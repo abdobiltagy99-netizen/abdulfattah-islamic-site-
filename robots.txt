@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://abdulfattahislamicsite.vercel.app/sitemap.xml
