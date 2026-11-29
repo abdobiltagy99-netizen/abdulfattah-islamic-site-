@@ -627,9 +627,16 @@ button.alt {
     <label>وصف الموقع</label>
     <textarea id="editDescription" style="display:block;width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccc;border-radius:8px"></textarea>
 
-    <label>اللون الأساسي</label>
-    <input id="editPrimaryColor" type="color" value="#064E46" style="display:block;width:100%;height:45px;margin:8px 0 15px">
-
+<label>اللون الأساسي</label>
+<div style="display:flex;gap:8px;align-items:center;margin:8px 0 15px">
+  <input id="editPrimaryColor" type="color" value="#064E46"
+    oninput="document.getElementById('primaryColorCode').value=this.value"
+    style="width:65px;height:45px">
+  <input id="primaryColorCode" type="text" value="#064E46"
+    placeholder="#064E46" maxlength="7"
+    oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value))document.getElementById('editPrimaryColor').value=this.value"
+    style="flex:1;padding:12px;border:1px solid #ccc;border-radius:8px;direction:ltr">
+</div>
     <label>اللون الثانوي</label>
     <input id="editSecondaryColor" type="color" value="#0B6B60" style="display:block;width:100%;height:45px;margin:8px 0 15px">
 
@@ -694,6 +701,7 @@ document.querySelector("#siteHeader img").src = data.logoUrl || "./1000037383.jp
 document.documentElement.style.setProperty("--teal", data.secondaryColor || "#07534e");
       document.getElementById("editDescription").value = data.description || "";
       document.getElementById("editPrimaryColor").value = data.primaryColor || "#064E46";
+document.getElementById("primaryColorCode").value = data.primaryColor || "#064E46";
       document.getElementById("editSecondaryColor").value = data.secondaryColor || "#0B6B60";
     }
   } catch (error) {
