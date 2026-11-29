@@ -3360,4 +3360,12 @@ auth.onAuthStateChanged(async function(user) {
     message.textContent = "تعذر تحميل الصورة الشخصية.";
   }
 });
-</script></body></html>
+</script><style>
+/* إصلاح لون النصوص داخل المساحات الفاتحة */
+:where(.panel, .card, details)
+:not(button):not(button *)
+:not(a):not(a *)
+:not(input):not(select):not(option) {
+  color: #263c30 !important;
+}
+</style></body></html>
