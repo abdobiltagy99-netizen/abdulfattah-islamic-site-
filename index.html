@@ -3361,11 +3361,25 @@ auth.onAuthStateChanged(async function(user) {
   }
 });
 </script><style>
-/* إصلاح لون النصوص داخل المساحات الفاتحة */
-:where(.panel, .card, details)
-:not(button):not(button *)
-:not(a):not(a *)
-:not(input):not(select):not(option) {
+/* لون النص الأساسي في البطاقات والخلفيات الفاتحة */
+.panel,
+.card,
+details,
+#quizAccount,
+#quizAchievements,
+#quizLeaderboardPanel {
   color: #263c30 !important;
+}
+
+/* إصلاح النصوص الداخلية مع الحفاظ على ألوان الأزرار */
+.panel :not(button):not(a),
+.card :not(button):not(a),
+details :not(button):not(a) {
+  color: #263c30 !important;
+}
+
+/* الحفاظ على لون نصوص الأزرار */
+button {
+  color: white;
 }
 </style></body></html>
