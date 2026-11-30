@@ -2230,13 +2230,81 @@ searchInput.addEventListener('input', function () {
 
   results.slice(0, 40).forEach(result => {
     const item = document.createElement('div');
+const searchInput = document.getElementById('globalSearch');
+const searchResults = document.getElementById('searchResults');
+
+function normalizeArabic(text) {
+  return text
+    .toLowerCase()
+    .replace(/[ًٌٍَُِّْـ]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .trim();
+}
+
+const sectionNames = {
+  quran: 'القرآن الكريم',
+  hadith: 'الأحاديث النبوية',
+  adhkar: 'الأذكار',
+  seerah: 'السيرة النبوية',
+  learning: 'العلوم الشرعية',
+  books: 'الكتب الإسلامية',
+  islamicQuiz: 'المسابقات الإسلامية',
+  myYouTubeVideos: 'الفيديوهات'
+};
+
+searchInput.addEventListener('input', function () {
+  const query = normalizeArabic(this.value);
+  searchResults.innerHTML = '';
+
+  if (query.length < 2) return;
+
+  const results = [];
+
+  document.querySelectorAll('main section').forEach(section => {
+    const sectionName =
+      sectionNames[section.id] ||
+      section.querySelector('h2')?.textContent ||
+      'الموقع';
+
+    section.querySelectorAll(
+      'h2,h3,p,li,summary,.ayah,.hadithText,.dhikr'
+    ).forEach(el => {
+      const originalText = el.textContent.trim();
+
+      if (
+        originalText.length > 2 &&
+        normalizeArabic(originalText).includes(query)
+      ) {
+        results.push({
+          text: originalText.slice(0, 220),
+          section: sectionName,
+          element: el
+        });
+      }
+    });
+  });
+
+  if (!results.length) {
+    searchResults.textContent = 'لا توجد نتائج مطابقة.';
+    return;
+  }
+
+  const heading = document.createElement('p');
+  heading.textContent = 'عدد النتائج: ' + results.length;
+  searchResults.appendChild(heading);
+
+  results.slice(0, 40).forEach(result => {
+    const item = document.createElement('div');
 
     item.style.cssText =
-      'padding:12px;margin:8px 0;background:#fff;border:1px solid #dce8e3;border-right:4px solid #08736a;border-radius:10px;cursor:pointer';
+      'padding:12px;margin:8px 0;background:#fff;border:1px solid #d8c69a;border-right:4px solid #c9a24e;border-radius:10px;cursor:pointer';
 
     const section = document.createElement('small');
     section.textContent = result.section;
-    section.style.cssText = 'display:block;color:#08736a;font-weight:bold';
+    section.style.cssText =
+      'display:block;color:#0b5b40;font-weight:bold';
 
     const content = document.createElement('div');
     content.textContent = result.text;
@@ -2253,7 +2321,6 @@ searchInput.addEventListener('input', function () {
     searchResults.appendChild(item);
   });
 });
-  const sectionControls = {
   showQuran: "quran",
   showHadith: "hadith",
   showAdhkar: "adhkar",
