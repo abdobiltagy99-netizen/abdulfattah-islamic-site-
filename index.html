@@ -3381,4 +3381,42 @@ footer { padding: 18px 12px; margin-top: 20px; }
   .quick-sections a { min-height: 76px; }
 }
 
-</style></body></html>
+</style><style>
+#backToTop {
+  position: fixed;
+  bottom: 22px;
+  left: 18px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #0b665b;
+  color: #fff;
+  font-size: 25px;
+  cursor: pointer;
+  display: none;
+  z-index: 9999;
+  box-shadow: 0 3px 10px #0003;
+}
+#backToTop:hover {
+  background: #b79545;
+}
+</style>
+
+<button id="backToTop" title="العودة للأعلى">↑</button>
+
+<script>
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function () {
+  backToTop.style.display =
+    window.scrollY > 300 ? "block" : "none";
+});
+
+backToTop.addEventListener("click", function () {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+</script></body></html>
