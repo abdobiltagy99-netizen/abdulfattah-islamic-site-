@@ -1108,14 +1108,25 @@ document.getElementById("adminLogout").onclick = () => auth.signOut();
       const key=p.day+'-'+p.month;
       if(eventNames[key]){
         results.push({
-          name:eventNames[key],
-          date:d,
-          hijri:p.day+' '+monthNames[p.month-1]
-        });
+  name:eventNames[key],
+  date:d,
+  hijri:p.day+' '+monthNames[p.month-1],
+  daysLeft:i
+});
       }
     }
 
     document.getElementById('upcomingEvents').innerHTML=
+  results.slice(0,5).map(e=>
+    '<div class="islamic-event"><strong>'+
+    e.name+'</strong><br>'+
+    e.hijri+' هـ — '+dateText(e.date)+
+    '<br><span style="color:#9a7428;font-weight:bold">'+
+    (e.daysLeft===0?'المناسبة اليوم':
+    'باقي '+e.daysLeft+' يوم'+
+    (e.daysLeft===1?'':'ًا')+' على المناسبة')+
+    '</span></div>'
+  ).join('') || '<p>لا توجد مناسبات قادمة ظاهرة.</p>';
       results.slice(0,5).map(e=>
         '<div class="islamic-event"><strong>'+
         e.name+'</strong><br>'+e.hijri+' هـ — '+
