@@ -889,6 +889,9 @@ document.getElementById("adminLogout").onclick = () => auth.signOut();
   <button type="button" onclick="openIslamicWindow('eventsWindow')">
     🌙 مناسبات وأعمال
   </button>
+  <button type="button" onclick="openIslamicWindow('dailyWirdWindow')">
+  📿 وردك اليومي
+  </button>
 </div>
 
 <div id="calendarWindow" class="islamic-window">
@@ -953,6 +956,70 @@ document.getElementById("adminLogout").onclick = () => auth.signOut();
     <p class="islamic-note">هذه الأعمال مبنية على الأدلة المذكورة، ولا تُنسب عبادة مخصوصة إلى مناسبة دون دليل صحيح.</p>
   </div>
 </div>
+  <div id="dailyWirdWindow" class="islamic-window">
+  <div class="islamic-window-content daily-wird-content">
+    <button class="islamic-close" onclick="closeIslamicWindows()">✕</button>
+
+    <h2>📿 وردك اليومي</h2>
+    <p id="wirdTodayDate" class="islamic-note"></p>
+
+    <div class="wird-total">
+      <strong id="wirdPercent">0%</strong>
+      <p>نسبة إنجاز وردك اليوم</p>
+      <div class="wird-progress">
+        <div id="wirdProgressBar"></div>
+      </div>
+      <span id="wirdCompletedText">0 من 4 أعمال مكتملة</span>
+    </div>
+
+    <div class="wird-item">
+      <h3>📖 القرآن الكريم</h3>
+      <p>الصفحات التي قرأتها اليوم</p>
+      <div class="wird-controls">
+        <button type="button" onclick="changeWirdPages(-1)">−</button>
+        <strong id="wirdPagesDone">0</strong>
+        <button type="button" onclick="changeWirdPages(1)">+</button>
+      </div>
+      <p>هدفك اليومي: <strong id="wirdPagesGoalText">5</strong> صفحات</p>
+      <label>تعديل عدد الصفحات المقروءة:</label>
+      <input id="wirdPagesInput" type="number" min="0" value="0">
+      <button type="button" onclick="saveWirdPages()">حفظ الصفحات</button>
+    </div>
+
+    <div class="wird-item">
+      <h3>🌅 أذكار الصباح</h3>
+      <p id="wirdMorningStatus">لم تكتمل بعد</p>
+    </div>
+
+    <div class="wird-item">
+      <h3>🌙 أذكار المساء</h3>
+      <p id="wirdEveningStatus">لم تكتمل بعد</p>
+    </div>
+
+    <div class="wird-item">
+      <h3>📿 التسبيح</h3>
+      <strong id="wirdTasbeehDone">0</strong>
+      <p>من <strong id="wirdTasbeehGoalText">100</strong> تسبيحة</p>
+      <div class="wird-progress">
+        <div id="wirdTasbeehBar"></div>
+      </div>
+    </div>
+
+    <div class="wird-item">
+      <h3>🏆 سجل الالتزام</h3>
+      <p>الأيام المكتملة: <strong id="wirdDaysCompleted">0</strong></p>
+      <p>سلسلة الالتزام الحالية: <strong id="wirdStreak">0</strong> يوم</p>
+      <details>
+        <summary>عرض سجل آخر 7 أيام</summary>
+        <div id="wirdHistory"></div>
+      </details>
+    </div>
+
+    <p class="islamic-note">
+      يُحفظ تقدمك على هذا الجهاز والمتصفح، ولا يُعد مجرد فتح القرآن قراءةً مكتملة.
+    </p>
+  </div>
+        </div>
 
 <style>
 #islamicTools{
@@ -2991,6 +3058,89 @@ imageShareObserver.observe(document.body, {
   background: #c9a45c;
   color: #073f3b;
 }
+  .daily-wird-content{
+  max-width:600px;
+  width:94%;
+  max-height:85vh;
+  overflow-y:auto;
+  text-align:center;
+  direction:rtl;
+}
+
+.daily-wird-content h2{
+  color:#c9a24e;
+  margin:10px 0 18px;
+}
+
+.wird-total,
+.wird-item{
+  background:#f8f5eb;
+  border:1px solid #d8c18a;
+  border-radius:14px;
+  padding:14px;
+  margin:12px 0;
+  color:#173d2d;
+}
+
+.wird-total strong{
+  font-size:27px;
+  color:#145b3e;
+}
+
+.wird-progress{
+  height:10px;
+  background:#ddd;
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0;
+}
+
+.wird-progress div{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#145b3e,#c9a24e);
+  border-radius:20px;
+  transition:width .3s;
+}
+
+.wird-controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin:12px;
+}
+
+.wird-controls button,
+.wird-item button{
+  background:#145b3e;
+  color:#fff;
+  border:0;
+  border-radius:9px;
+  padding:8px 16px;
+  cursor:pointer;
+}
+
+.wird-item input{
+  display:block;
+  width:90%;
+  max-width:180px;
+  margin:10px auto;
+  padding:9px;
+  border:1px solid #c9a24e;
+  border-radius:8px;
+  text-align:center;
+}
+
+.wird-item details{
+  margin-top:10px;
+}
+
+#wirdHistory{
+  text-align:right;
+  line-height:2;
+  margin-top:8px;
+  }
 </style><script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
