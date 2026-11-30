@@ -882,6 +882,273 @@ document.getElementById("adminLogout").onclick = () => auth.signOut();
 <a href="#islamicQuiz">المسابقات</a>
 <a href="#myYouTubeVideos">الفيديوهات</a>
 </nav>
+<div id="islamicTools">
+  <button type="button" onclick="openIslamicWindow('calendarWindow')">
+    🗓️ التقويم الإسلامي
+  </button>
+  <button type="button" onclick="openIslamicWindow('eventsWindow')">
+    🌙 مناسبات وأعمال
+  </button>
+</div>
+
+<div id="calendarWindow" class="islamic-window">
+  <div class="islamic-window-content">
+    <button class="islamic-close" onclick="closeIslamicWindows()">✕</button>
+    <h2>التقويم الإسلامي</h2>
+    <div class="islamic-date-box">
+      <p>التاريخ الميلادي</p>
+      <strong id="gregorianDate"></strong>
+    </div>
+    <div class="islamic-date-box">
+      <p>التاريخ الهجري</p>
+      <strong id="hijriDate"></strong>
+    </div>
+    <h3>المناسبات القادمة</h3>
+    <div id="upcomingEvents"></div>
+    <h3>الأيام المستحبة للصيام</h3>
+    <p>الاثنين والخميس، والأيام البيض (13 و14 و15 من الشهر الهجري).</p>
+    <p class="islamic-note">قد تختلف التواريخ الهجرية بحسب رؤية الهلال والجهة المعتمدة في بلدك.</p>
+  </div>
+</div>
+
+<div id="eventsWindow" class="islamic-window">
+  <div class="islamic-window-content">
+    <button class="islamic-close" onclick="closeIslamicWindows()">✕</button>
+    <h2>مناسبات وأعمال</h2>
+    <div class="islamic-event">
+      <h3>شهر رمضان</h3>
+      <p>صيام رمضان من أركان الإسلام، قال تعالى: ﴿كُتِبَ عَلَيْكُمُ الصِّيَامُ﴾ [البقرة: 183].</p>
+      <p class="islamic-source">الدليل: سورة البقرة، الآية 183.</p>
+    </div>
+    <div class="islamic-event">
+      <h3>العشر الأواخر من رمضان</h3>
+      <p>الاجتهاد في العبادة وتحري ليلة القدر، فقد كان النبي ﷺ يجتهد في العشر الأواخر.</p>
+      <p class="islamic-source">صحيح البخاري (2024)، وصحيح مسلم (1174).</p>
+    </div>
+    <div class="islamic-event">
+      <h3>يوم عرفة – 9 ذي الحجة</h3>
+      <p>يُستحب لغير الحاج صيامه، ويكفّر الله به السنة الماضية والباقية.</p>
+      <p class="islamic-source">صحيح مسلم (1162).</p>
+    </div>
+    <div class="islamic-event">
+      <h3>يوم عاشوراء – 10 محرم</h3>
+      <p>يُستحب صيامه، ويُستحب صيام يوم قبله مخالفةً لليهود.</p>
+      <p class="islamic-source">صحيح مسلم (1134).</p>
+    </div>
+    <div class="islamic-event">
+      <h3>الأيام البيض – 13 و14 و15</h3>
+      <p>يُستحب صيامها من كل شهر هجري.</p>
+      <p class="islamic-source">سنن أبي داود (2449)، وجامع الترمذي (761).</p>
+    </div>
+    <div class="islamic-event">
+      <h3>الاثنين والخميس</h3>
+      <p>يُستحب صيامهما، فقد كان النبي ﷺ يتحرى صيامهما.</p>
+      <p class="islamic-source">سنن الترمذي (745)، وصححه الألباني.</p>
+    </div>
+    <div class="islamic-event">
+      <h3>عيد الفطر وعيد الأضحى</h3>
+      <p>يُشرع إظهار الفرح وصلاة العيد، ويحرم صيام يوم العيد.</p>
+      <p class="islamic-source">صحيح البخاري (1992)، وصحيح مسلم (1137).</p>
+    </div>
+    <p class="islamic-note">هذه الأعمال مبنية على الأدلة المذكورة، ولا تُنسب عبادة مخصوصة إلى مناسبة دون دليل صحيح.</p>
+  </div>
+</div>
+
+<style>
+#islamicTools{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:12px auto 15px;
+  flex-wrap:wrap;
+}
+#islamicTools button{
+  background:linear-gradient(145deg,#073b2b,#145b3e);
+  color:#f5d995;
+  border:2px solid #c9a24e;
+  border-radius:30px;
+  padding:8px 19px;
+  font-size:15px;
+  min-height:42px;
+  box-shadow:0 3px 10px #173c3020;
+}
+#islamicTools button:hover{
+  background:#c9a24e;
+  color:#073b2b;
+}
+.islamic-window{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:#0009;
+  padding:15px;
+  align-items:center;
+  justify-content:center;
+}
+.islamic-window-content{
+  position:relative;
+  background:#fffdf7;
+  color:#263c30;
+  border:2px solid #c9a24e;
+  border-radius:17px;
+  padding:22px;
+  width:100%;
+  max-width:540px;
+  max-height:85vh;
+  overflow-y:auto;
+  text-align:right;
+  box-shadow:0 10px 35px #0005;
+}
+.islamic-window-content h2{
+  color:#15563a;
+  text-align:center;
+  border-bottom:2px solid #c9a24e;
+  padding-bottom:10px;
+}
+.islamic-window-content h3{
+  color:#15563a;
+  margin-bottom:6px;
+}
+.islamic-close{
+  position:sticky;
+  top:0;
+  float:left;
+  background:#8b2929;
+  padding:5px 12px;
+  min-height:35px;
+}
+.islamic-date-box{
+  background:#f3eddb;
+  border:1px solid #d8c69a;
+  border-radius:12px;
+  padding:10px;
+  margin:10px 0;
+  text-align:center;
+}
+.islamic-date-box p{margin:0;color:#806b3c}
+.islamic-date-box strong{font-size:19px;color:#15563a}
+.islamic-event{
+  background:#f8f3e7;
+  border-right:4px solid #c9a24e;
+  border-radius:10px;
+  padding:10px 13px;
+  margin:10px 0;
+}
+.islamic-event p{margin:5px 0}
+.islamic-source{
+  color:#806b3c;
+  font-size:12px;
+}
+.islamic-note{
+  background:#eee7d4;
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
+}
+@media(max-width:480px){
+  #islamicTools{gap:7px}
+  #islamicTools button{font-size:13px;padding:7px 12px}
+  .islamic-window-content{padding:15px}
+}
+</style>
+
+<script>
+(function(){
+  const calendar = new Intl.DateTimeFormat(
+    'en-u-ca-islamic-umalqura-nu-latn',
+    {day:'numeric',month:'numeric',year:'numeric'}
+  );
+
+  function hijriParts(date){
+    const parts = calendar.formatToParts(date);
+    return {
+      day:Number(parts.find(p=>p.type==='day').value),
+      month:Number(parts.find(p=>p.type==='month').value),
+      year:Number(parts.find(p=>p.type==='year').value)
+    };
+  }
+
+  const monthNames=[
+    'محرم','صفر','ربيع الأول','ربيع الآخر',
+    'جمادى الأولى','جمادى الآخرة','رجب','شعبان',
+    'رمضان','شوال','ذو القعدة','ذو الحجة'
+  ];
+
+  const eventNames={
+    '1-1':'رأس السنة الهجرية',
+    '10-1':'يوم عاشوراء',
+    '12-3':'ذكرى المولد النبوي التاريخية',
+    '1-9':'بداية شهر رمضان',
+    '1-10':'عيد الفطر',
+    '9-12':'يوم عرفة',
+    '10-12':'عيد الأضحى'
+  };
+
+  function dateText(date){
+    return new Intl.DateTimeFormat('ar-EG',{
+      day:'numeric',month:'long',year:'numeric'
+    }).format(date);
+  }
+
+  function updateCalendar(){
+    const today=new Date();
+    const h=hijriParts(today);
+
+    document.getElementById('gregorianDate').textContent=dateText(today);
+    document.getElementById('hijriDate').textContent=
+      h.day+' '+monthNames[h.month-1]+' '+h.year+' هـ';
+
+    const results=[];
+    for(let i=0;i<=370;i++){
+      const d=new Date(today);
+      d.setDate(today.getDate()+i);
+      const p=hijriParts(d);
+      const key=p.day+'-'+p.month;
+      if(eventNames[key]){
+        results.push({
+          name:eventNames[key],
+          date:d,
+          hijri:p.day+' '+monthNames[p.month-1]
+        });
+      }
+    }
+
+    document.getElementById('upcomingEvents').innerHTML=
+      results.slice(0,5).map(e=>
+        '<div class="islamic-event"><strong>'+
+        e.name+'</strong><br>'+e.hijri+' هـ — '+
+        dateText(e.date)+'</div>'
+      ).join('') || '<p>لا توجد مناسبات قادمة ظاهرة.</p>';
+  }
+
+  window.openIslamicWindow=function(id){
+    updateCalendar();
+    closeIslamicWindows();
+    document.getElementById(id).style.display='flex';
+  };
+
+  window.closeIslamicWindows=function(){
+    document.querySelectorAll('.islamic-window').forEach(w=>{
+      w.style.display='none';
+    });
+  };
+
+  document.querySelectorAll('.islamic-window').forEach(w=>{
+    w.addEventListener('click',e=>{
+      if(e.target===w) closeIslamicWindows();
+    });
+  });
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape') closeIslamicWindows();
+  });
+
+  updateCalendar();
+})();
+</script>
+
 <div class="hero"><div class="verse">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div><div class="ref">طه: 114</div><p>اقرأ وتعلّم وتدبّر، واجعل العلم طريقًا للعمل.</p></div>
 <div class="quick-sections">
   <a href="#quran">📖<span>القرآن الكريم</span></a>
