@@ -427,6 +427,7 @@ section > h2 {
 .card h3 {
   color: #15563a;
 }
+
 .hadith {
   background: #f8f3e7;
   border: 1px solid #d8c69a;
@@ -854,7 +855,8 @@ document.getElementById("adminLogout").onclick = () => auth.signOut();
   max-width:100%;
   color:white;
 }
-#topProfile {  align-items:center;
+#topProfile {
+  align-items:center;
   justify-content:center;
   flex-wrap:wrap;
   gap:8px;
@@ -1282,6 +1284,7 @@ nav a{white-space:nowrap;}
 
   <label>آخر سورة وصلت إليها:</label>
   <input id="khatmaSurah" type="text" placeholder="مثال: سورة البقرة">
+
   <label>رقم الآية:</label>
   <input id="khatmaAyah" type="number" min="1" placeholder="رقم الآية">
 
@@ -1708,7 +1711,8 @@ if (savedKhatma) {
       <label for="prayerSchool">حساب العصر:</label>
       <select id="prayerSchool"><option value="0" selected>العصر - الطريقة القياسية</option><option value="1">العصر - المذهب الحنفي</option></select>
       <button type="button" id="loadPrayerTimes">تحديد موقعي وعرض المواقيت</button>
-    </div>    <p id="prayerStatus" class="feature-status" aria-live="polite">لم يتم طلب موقعك بعد.</p>
+    </div>
+    <p id="prayerStatus" class="feature-status" aria-live="polite">لم يتم طلب موقعك بعد.</p>
     <div id="nextPrayerBox" class="next-prayer-box" hidden>
       <span>الصلاة القادمة</span>
       <strong id="nextPrayerName">—</strong>
@@ -2135,7 +2139,8 @@ const islamicQuestions = [
  {"q": "في أي سورة وردت قصة داود عليه السلام في الخصمين، ثم أعقبتها قصة سليمان؟", "a": ["ص", "الأنبياء", "سبأ", "النمل"], "c": 0, "d": "ورد ذكر داود وسليمان في سورة ص، ومنها قوله تعالى: ﴿وَظَنَّ دَاوُودُ أَنَّمَا فَتَنَّاهُ﴾ [ص: 24]."},
  {"q": "ما السورة التي ورد فيها لفظ «بكة»؟", "a": ["آل عمران", "البقرة", "الحج", "الفتح"], "c": 0, "d": "ورد لفظ بكة في قوله تعالى: ﴿إِنَّ أَوَّلَ بَيْتٍ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ﴾ [آل عمران: 96]."},
  {"q": "في أي سورة وردت قصة أصحاب الجنة الذين أقسموا ليصرمنها مصبحين؟", "a": ["الكهف", "القلم", "الواقعة", "الحاقة"], "c": 1, "d": "قصة أصحاب الجنة في سورة القلم، من الآيات 17 إلى 33."},
- {"q": "ما السورة التي افتتحت بقوله تعالى: «قد سمع الله قول التي تجادلك في زوجها»؟", "a": ["التحريم", "الطلاق", "المجادلة", "الممتحنة"], "c": 2, "d": "افتتحت سورة المجادلة بهذه الآية [المجادلة: 1]."}, {"q": "ما السورة التي ورد فيها ذكر غزوة حنين صراحة؟", "a": ["التوبة", "الأنفال", "محمد", "الفتح"], "c": 0, "d": "ورد ذكر يوم حنين في سورة التوبة، الآية 25."},
+ {"q": "ما السورة التي افتتحت بقوله تعالى: «قد سمع الله قول التي تجادلك في زوجها»؟", "a": ["التحريم", "الطلاق", "المجادلة", "الممتحنة"], "c": 2, "d": "افتتحت سورة المجادلة بهذه الآية [المجادلة: 1]."},
+ {"q": "ما السورة التي ورد فيها ذكر غزوة حنين صراحة؟", "a": ["التوبة", "الأنفال", "محمد", "الفتح"], "c": 0, "d": "ورد ذكر يوم حنين في سورة التوبة، الآية 25."},
  {"q": "في أي سورة وردت قصة ذي القرنين؟", "a": ["سبأ", "الأنبياء", "الكهف", "الإسراء"], "c": 2, "d": "قصة ذي القرنين في سورة الكهف، من الآية 83 وما بعدها."},
  {"q": "ما السورة التي ورد فيها ذكر تحويل القبلة؟", "a": ["المائدة", "النساء", "آل عمران", "البقرة"], "c": 3, "d": "ورد تحويل القبلة في سورة البقرة، ولا سيما الآيات 142–150."},
  {"q": "أي سورة سُمّيت باسم وقت من أوقات اليوم؟", "a": ["الشرح", "الفجر", "الكوثر", "القدر"], "c": 1, "d": "سورة الفجر سميت باسم وقت الفجر."},
@@ -2562,7 +2567,8 @@ function shareQuizCertificate() {
     <p>
       <a href="https://youtube.com/@abdobiltagy/shorts" target="_blank">
         مشاهدة كل الشورتس على يوتيوب
-      </a>    </p>
+      </a>
+    </p>
   </div>
 </section>
 
@@ -2989,7 +2995,8 @@ async function shareAsImage(text) {
   // خلفية متدرجة
   const bg = ctx.createLinearGradient(0, 0, 1080, 1080);
 bg.addColorStop(0, "#031b19");
-bg.addColorStop(0.45, "#075447");bg.addColorStop(1, "#012b27");
+bg.addColorStop(0.45, "#075447");
+bg.addColorStop(1, "#012b27");
 ctx.fillStyle = bg;
 ctx.fillRect(0, 0, 1080, 1080);
   // زخارف هندسية إسلامية بنجوم ثمانية
@@ -3417,6 +3424,7 @@ if ("serviceWorker" in navigator) {
     const url = books[title];
 
     if (!url) return;
+
     let button = card.querySelector(".full-book-link");
 
     if (!button && title === "رياض الصالحين") {
@@ -3843,7 +3851,8 @@ window.profileLogin = function() {
   document.getElementById("quizEmail").focus();
 };
 
-window.chooseProfilePhoto = function() {  document.getElementById("profilePhotoInput").click();
+window.chooseProfilePhoto = function() {
+  document.getElementById("profilePhotoInput").click();
 };
 
 window.profileSignOut = async function() {
@@ -4270,7 +4279,8 @@ section[id] > .section-toggle[aria-expanded="true"]{background:#eee7d4;color:#15
         button.setAttribute('aria-expanded',String(opening));
         button.textContent=opening?'إغلاق المحتوى':'فتح المحتوى';
         Array.from(section.children).forEach(child=>{
-          if(child===heading || child===button) return;          child.hidden=!opening;
+          if(child===heading || child===button) return;
+          child.hidden=!opening;
         });
       });
       heading.insertAdjacentElement('afterend',button);
@@ -4697,7 +4707,8 @@ section[id] > .section-toggle[aria-expanded="true"]{background:#eee7d4;color:#15
     const total=Math.max(0,cash+trade+gold+silver-debts);
     const hawl=$('zakatHawl').checked;
     if(nisab<=0){$('zakatResult').textContent='أدخل سعر جرام الذهب والفضة المناسب لأساس النصاب الذي اخترته.';return;}
-    const reached=total>=nisab;    const due=reached&&hawl?total*0.025:0;
+    const reached=total>=nisab;
+    const due=reached&&hawl?total*0.025:0;
     let message='إجمالي المال الزكوي بعد خصم الديون المدخلة: '+moneyFmt(total)+'. النصاب التقديري: '+moneyFmt(nisab)+'. ';
     if(!reached)message+='لم يبلغ المال النصاب وفق الأساس المختار.';
     else if(!hawl)message+='بلغ المال النصاب، لكنك لم تحدد اكتمال الحول القمري؛ لا تحسب الحاسبة الزكاة الواجبة حتى تؤكد اكتماله.';
@@ -5124,7 +5135,8 @@ header#siteHeader>*:not(.islamic-window){display:none!important}
   const head=document.createElement('div');head.className='ps-head';
   const hdr=g('siteHeader');
   [hdr&&hdr.querySelector('img'),g('siteNameDisplay'),g('siteDescriptionDisplay')].forEach(el=>{if(el)head.appendChild(el);});
-  side.appendChild(head);  const nav=document.createElement('nav');nav.className='ps-nav';
+  side.appendChild(head);
+  const nav=document.createElement('nav');nav.className='ps-nav';
   groups.forEach(gr=>{
     const h=document.createElement('div');h.className='ps-h';h.textContent=gr[0];nav.appendChild(h);
     gr[1].forEach(x=>{const a=document.createElement('a');a.href='#'+x[0];a.innerHTML='<span class="ps-e">'+emo(x[0])+'</span>'+x[1];nav.appendChild(a);});
