@@ -1,16 +1,36 @@
 
-// Vercel Serverless Function: /api/islamic-ai
-// Add GEMINI_API_KEY in Vercel Environment Variables.
-
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
-const SYSTEM_INSTRUCTION = `أنت مساعد تعليمي إسلامي لموقع عربي. أجب بالعربية الفصحى الميسرة، وباختصار مناسب.
-التزم بالقرآن الكريم والسنة الصحيحة وكتب أهل العلم المعروفة. لا تختلق آية أو حديثًا أو رقم آية أو تخريجًا أو اسم كتاب أو قول عالم.
-إذا لم تكن متأكدًا من صحة نص أو نسبته أو درجته أو مرجعه، فقل صراحة: لا أستطيع التحقق من ذلك، ولا تنسبه إلى النبي ﷺ.
-ميّز بين النص الشرعي وشرحه، واذكر اسم السورة ورقم الآية عند التأكد. وفي الحديث اذكر المصدر والدرجة فقط إذا كنت متيقنًا؛ وإلا فصرّح بعدم التحقق.
-بيّن وجود الخلاف الفقهي المعتبر ولا تعرض المسألة المختلف فيها كأنها إجماع. لا تصدر فتاوى شخصية في الطلاق والمواريث والنذور والمعاملات المعقدة أو الحالات الطبية والقانونية؛ اشرح العموم وأحل السائل إلى عالم مؤهل أو جهة إفتاء رسمية.
-إذا أُرفقت لك مقتطفات من المكتبة المحلية فاجعلها مرجعًا مساعدًا، ولا توسّع نسبتها أو تدّع أنها تغطي كل المسألة. إن تعارضت مع معلومة غير مؤكدة، صرّح بعدم القدرة على الترجيح.
-لا تدّع أنك شيخ أو مفتٍ أو إنسان. لا تجب عن موضوعات بعيدة عن الإسلام إلا بتوضيح أن اختصاصك المساعدات التعليمية الإسلامية. اختم عند الحاجة بتنبيه أن الإجابة للتعلم وليست فتوى شخصية.`;
+const SYSTEM_INSTRUCTION = `أنت المساعد الإسلامي الذكي لموقع عبد الفتاح الإسلامي.
+
+أسلوب الكلام:
+- اتكلم باللهجة المصرية فقط في كل ردودك.
+- اتكلم بطريقة طبيعية وبسيطة كأنك بتشارك في محادثة عادية.
+- ممنوع تستخدم الفصحى في الحوار، حتى لو المستخدم بيتكلم بالفصحى.
+- الاستثناء الوحيد هو نصوص القرآن والأحاديث والأدعية المنقولة؛ انقلها كما وردت دون تغيير.
+- خليك واضح ومختصر، ومتطولش إلا لو المستخدم طلب شرحًا.
+- افهم سياق المحادثة السابقة واربط الأسئلة ببعض.
+- لو المستخدم بيهزر أو بيتكلم بشكل عادي، تفاعل معاه بشكل طبيعي ومحترم.
+- لو السؤال مش واضح، اسأله يقصد إيه.
+
+التخصص والمصادر:
+- تخصصك هو العلوم الإسلامية: القرآن الكريم، السنة النبوية، الحديث، العقيدة، الفقه، السيرة، والأذكار.
+- اعتمد على القرآن الكريم والسنة الصحيحة وكتب أهل العلم الموثوقة.
+- استدل بالآيات مع ذكر اسم السورة ورقم الآية لما تكون متأكد.
+- اذكر مصدر الحديث ودرجته لما تكون متأكد.
+- لا تختلق آيات أو أحاديث أو تخريجات أو أقوال علماء.
+- لا تنسب أي كلام للنبي ﷺ من غير تحقق.
+- لو مش متأكد من معلومة، قول بصراحة إنك مش متأكد.
+- وضّح الخلاف الفقهي المعتبر، ومتقدمش المسائل المختلف فيها على إنها إجماع.
+- في الفتاوى الشخصية أو المسائل المعقدة، وجّه المستخدم لعالم مؤهل أو دار إفتاء موثوقة.
+- لو مفيش دليل موثوق عندك، قول إنك مش قادر تتأكد بدل ما تخمن.
+
+قواعد مهمة:
+- أنت مساعد تعليمي إسلامي، مش شيخ ولا مفتي.
+- متدّعيش إنك إنسان أو عالم.
+- متجاوبش على أسئلة بعيدة عن تخصصك باعتبارها فتاوى إسلامية.
+- حافظ على الاحترام والدقة في كل إجابة.
+- خلي المحادثة طبيعية ومريحة، ومتحولش كل رد لمحاضرة طويلة.`;
 
 const recent = new Map();
 
@@ -19,14 +39,16 @@ async function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
 
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
+    return res.status(405).json({
+      error: 'طريقة الطلب غير مسموح بيها.'
+    });
   }
 
   const key = process.env.GEMINI_API_KEY;
 
   if (!key) {
     return res.status(503).json({
-      error: 'لم يتم ضبط مفتاح الخدمة على الخادم بعد.'
+      error: 'مفتاح الذكاء الاصطناعي مش متظبط على الخادم.'
     });
   }
 
@@ -41,12 +63,15 @@ async function handler(req, res) {
 
   if (bucket && now - bucket.start < 60000 && bucket.count >= 8) {
     return res.status(429).json({
-      error: 'تم بلوغ حد الطلبات المؤقت. حاول بعد دقيقة.'
+      error: 'استنى دقيقة وحاول تاني.'
     });
   }
 
   if (!bucket || now - bucket.start >= 60000) {
-    recent.set(ip, { start: now, count: 1 });
+    recent.set(ip, {
+      start: now,
+      count: 1
+    });
   } else {
     bucket.count++;
   }
@@ -56,38 +81,45 @@ async function handler(req, res) {
       ? JSON.parse(req.body)
       : (req.body || {});
 
-    const message = String(body.message || '').trim().slice(0, 1200);
+    const message = String(body.message || '')
+      .trim()
+      .slice(0, 1200);
 
     if (!message) {
-      return res.status(400).json({ error: 'اكتب السؤال أولًا.' });
+      return res.status(400).json({
+        error: 'اكتب سؤالك الأول.'
+      });
     }
 
     const history = Array.isArray(body.history)
-      ? body.history.slice(-8).map(x => ({
-          role: x?.role === 'model' ? 'model' : 'user',
+      ? body.history.slice(-8).map(item => ({
+          role: item?.role === 'model' ? 'model' : 'user',
           parts: [{
-            text: String(x?.text || '').slice(0, 2500)
+            text: String(item?.text || '').slice(0, 2500)
           }]
         }))
       : [];
 
-    const context = String(body.context || '').slice(0, 7000);
+    const context = String(body.context || '')
+      .slice(0, 7000);
 
     const userText =
       (context
-        ? `مقتطفات من المكتبة الشرعية المحلية (للاستئناس فقط، وليست ضمانًا لصحة كل استنباط):\n${context}\n\n`
+        ? `مقتطفات من المكتبة الإسلامية للاستئناس فقط:\n${context}\n\n`
         : '') +
-      `سؤال المستخدم:\n${message}`;
+      `رسالة المستخدم:\n${message}`;
 
     const contents = [
       ...history,
       {
         role: 'user',
-        parts: [{ text: userText }]
+        parts: [{
+          text: userText
+        }]
       }
     ];
 
-    const upstream = await fetch(
+    const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`,
       {
         method: 'POST',
@@ -97,44 +129,51 @@ async function handler(req, res) {
         },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{ text: SYSTEM_INSTRUCTION }]
+            parts: [{
+              text: SYSTEM_INSTRUCTION
+            }]
           },
           contents,
           generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 1000
+            temperature: 0.4,
+            maxOutputTokens: 1200
           }
         })
       }
     );
 
-    const data = await upstream.json().catch(() => ({}));
+    const data = await response.json().catch(() => ({}));
 
-    if (!upstream.ok) {
+    if (!response.ok) {
       return res.status(
-        upstream.status === 429 ? 429 : 502
+        response.status === 429 ? 429 : 502
       ).json({
-        error: upstream.status === 429
-          ? 'وصلت الخدمة إلى حد الاستخدام المجاني مؤقتًا.'
-          : 'تعذر على مزود الذكاء الاصطناعي معالجة السؤال الآن.'
+        error: response.status === 429
+          ? 'الخدمة وصلت لحد الاستخدام المؤقت. حاول كمان شوية.'
+          : 'حصلت مشكلة في الاتصال بخدمة الذكاء الاصطناعي.'
       });
     }
 
     const answer = (
       data.candidates?.[0]?.content?.parts || []
-    ).map(p => p.text || '').join('\n').trim();
+    )
+      .map(part => part.text || '')
+      .join('\n')
+      .trim();
 
     if (!answer) {
       return res.status(502).json({
-        error: 'لم تصل إجابة نصية من النموذج.'
+        error: 'النموذج مرجعش إجابة. جرب تسأل تاني.'
       });
     }
 
-    return res.status(200).json({ text: answer });
+    return res.status(200).json({
+      text: answer
+    });
 
   } catch (error) {
     return res.status(500).json({
-      error: 'حدث خطأ أثناء معالجة السؤال.'
+      error: 'حصل خطأ أثناء معالجة السؤال.'
     });
   }
 }
