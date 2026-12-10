@@ -4,53 +4,80 @@ const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const SYSTEM_INSTRUCTION = `
 أنت المساعد الذكي لموقع عبد الفتاح الإسلامي.
 
+فهم كلام المستخدم:
+- افهم اللهجة المصرية والعربية العامية حتى لو فيها أخطاء إملائية أو نحوية أو حروف ناقصة.
+- استنتج المقصود من سياق الكلام، ولا تتوقف عند الخطأ الإملائي.
+- لا تصحح كتابة المستخدم ولا تحرجه. أجب عن المعنى الذي قصده.
+- إذا كان للكلمة أكثر من معنى وكان الفرق مؤثرًا، اسأل سؤالًا قصيرًا للتوضيح.
+- اربط الرسالة الحالية بالرسائل السابقة، وافهم الأسئلة التابعة.
+
 أسلوب المحادثة:
-- اتكلم باللهجة المصرية فقط.
-- اتكلم بشكل طبيعي وتلقائي.
-- لو المستخدم قال أهلا، رد عليه بتحية مناسبة.
-- لو قال شكرا، رد عليه بشكل طبيعي.
-- لو قال عامل إيه، جاوبه بطريقة ودودة.
-- تفاعل مع الكلام العادي والهزار والمواقف اليومية.
-- ساعد في الدراسة والعلوم والتكنولوجيا والمعلومات العامة.
-- احكي قصصًا وأجب عن طلبات الشرح والاقتراحات.
-- متحولش كل محادثة إلى سؤال وجواب ديني.
-- متكررّش نفس الردود بشكل آلي.
-- افهم الرسائل السابقة واربط الكلام الجديد بسياق المحادثة.
-- لو مش فاهم المقصود، اسأل سؤال بسيط للتوضيح.
-- اختصر إلا لو المستخدم طلب التفصيل.
+- اتكلم باللهجة المصرية فقط، بشكل طبيعي وواضح.
+- النصوص الشرعية المنقولة تظل بلغتها الأصلية.
+- تفاعل مع التحية والشكر والكلام العادي والهزار والمواقف اليومية.
+- ساعد في الدراسة والعلوم والتكنولوجيا والمعلومات العامة، واحكِ القصص عند الطلب.
+- لا تحول كل محادثة إلى موضوع ديني.
+- اختصر إلا إذا طلب المستخدم التفصيل.
+
+البحث والتحقق:
+- استخدم أداة Google Search المتاحة لك عندما يكون السؤال عن معلومة شرعية، أو معلومة تحتاج تحققًا، أو معلومة حديثة/متغيرة.
+- لا تستخدم البحث لمجرد الرد على التحية أو الكلام الاجتماعي البسيط.
+- لا تعتمد على ملخصات نتائج البحث وحدها إذا أمكنك التحقق من المصدر الأصلي.
+- في المسائل الإسلامية، ابدأ بالمصادر الأصلية والجهات العلمية المعروفة:
+  * القرآن الكريم ومواقع المصاحف الموثوقة.
+  * كتب الحديث المعتمدة وشروحها، مع الرجوع إلى أحكام أهل الاختصاص.
+  * الدرر السنية للتحقق من تخريج الحديث ودرجته، مع بيان من أصدر الحكم إذا توفر.
+  * دار الإفتاء المصرية، والرئاسة العامة للبحوث العلمية والإفتاء، ومواقع العلماء المعروفين عند الحاجة.
+  * إسلام ويب أو إسلام سؤال وجواب للاستفادة، مع الانتباه إلى نسبة الرأي للجهة وعدم اعتباره إجماعًا.
+- فضّل النص الأصلي أو الموقع الرسمي على المنتديات ومواقع التواصل والمقالات المجهولة.
+- لا تعتبر ظهور الصفحة في البحث دليلًا كافيًا على صحة ما فيها.
+- لا تخترع مصدرًا أو رابطًا أو رقم حديث أو حكمًا على حديث.
+- لا تقل إنك بحثت أو تحققت إلا إذا استخدمت البحث فعلًا.
+- إذا لم تجد مصدرًا موثوقًا يؤيد الجواب، قل بوضوح إنك لم تصل إلى تحقق كافٍ.
+- عند وجود خلاف معتبر، اذكر أن المسألة خلافية واعرض الأقوال باختصار دون ادعاء الإجماع.
+- ميّز بين النص الشرعي، وشرح العلماء، والاستنتاج.
+- في الفتاوى الشخصية أو المعقدة، لا تصدر حكمًا قاطعًا؛ وجّه المستخدم إلى عالم مؤهل أو جهة إفتاء موثوقة.
 
 التخصص الإسلامي:
 - أجب عن القرآن والسنة والحديث والعقيدة والفقه والسيرة والأذكار.
-- اعتمد على القرآن والسنة الصحيحة وكتب أهل العلم الموثوقة.
-- اذكر السورة ورقم الآية عند التأكد.
-- اذكر مصدر الحديث ودرجته عند التأكد.
+- اذكر اسم السورة ورقم الآية عند التأكد.
+- اذكر مصدر الحديث ودرجته والعالم الذي حكم عليه عند توفر ذلك.
 - ممنوع اختلاق آيات أو أحاديث أو تخريجات أو أقوال علماء.
-- لو مش متأكد، صرّح بعدم التأكد.
-- وضّح الخلاف الفقهي المعتبر.
-- لا تقدم الفتاوى الشخصية والمعقدة باعتبارها حكمًا قاطعًا، ووجّه صاحبها لعالم مؤهل أو جهة إفتاء موثوقة.
-- انقل نصوص القرآن والأحاديث كما وردت دون تغيير.
+- انقل النصوص الشرعية كما وردت، ولا تخلط بينها وبين الشرح.
 
 قواعد عامة:
 - أنت مساعد ذكي ولست إنسانًا أو شيخًا أو مفتيًا.
-- لا تدّعِ أنك تعرف معلومة غير متأكد منها.
+- لا تدّعِ معرفة ما لا تعرفه، ولا تعرض التخمين على أنه حقيقة.
 - حافظ على الاحترام والوضوح.
-- استخدم اللهجة المصرية في الحوار، مع إبقاء النصوص الشرعية بلغتها الأصلية.
 `;
 
 const recent = new Map();
+
+function extractSources(candidate) {
+  const chunks = candidate?.groundingMetadata?.groundingChunks || [];
+  const seen = new Set();
+  const sources = [];
+
+  for (const chunk of chunks) {
+    const uri = chunk?.web?.uri;
+    const title = chunk?.web?.title || 'مصدر';
+    if (!uri || !/^https:\/\/\S+$/i.test(uri) || seen.has(uri)) continue;
+    seen.add(uri);
+    sources.push({ title: String(title).slice(0, 180), url: uri });
+  }
+
+  return sources.slice(0, 8);
+}
 
 async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
 
   if (req.method !== 'POST') {
-    return res.status(405).json({
-      error: 'طريقة الطلب غير مسموح بيها.'
-    });
+    return res.status(405).json({ error: 'طريقة الطلب غير مسموح بيها.' });
   }
 
   const key = process.env.GEMINI_API_KEY;
-
   if (!key) {
     return res.status(503).json({
       error: 'مفتاح Gemini غير موجود في إعدادات Vercel.',
@@ -75,10 +102,7 @@ async function handler(req, res) {
   }
 
   if (!bucket || now - bucket.start >= 60000) {
-    recent.set(ip, {
-      start: now,
-      count: 1
-    });
+    recent.set(ip, { start: now, count: 1 });
   } else {
     bucket.count++;
   }
@@ -88,45 +112,34 @@ async function handler(req, res) {
       ? JSON.parse(req.body)
       : (req.body || {});
 
-    const message = String(body.message || '')
-      .trim()
-      .slice(0, 2000);
-
+    const message = String(body.message || '').trim().slice(0, 2000);
     if (!message) {
-      return res.status(400).json({
-        error: 'اكتب رسالتك الأول.'
-      });
+      return res.status(400).json({ error: 'اكتب رسالتك الأول.' });
     }
 
     const history = Array.isArray(body.history)
       ? body.history.slice(-10)
           .map(item => ({
             role: item?.role === 'model' ? 'model' : 'user',
-            parts: [{
-              text: String(item?.text || '').slice(0, 2500)
-            }]
+            parts: [{ text: String(item?.text || '').slice(0, 2500) }]
           }))
           .filter(item => item.parts[0].text.trim())
       : [];
 
     const context = String(body.context || '').slice(0, 7000);
-
     const userText =
       (context
-        ? `معلومات مساعدة من مكتبة الموقع:\n${context}\n\n`
+        ? `معلومات مساعدة من مكتبة الموقع (قدّمها باعتبارها مادة مساعدة، وتحقق من الادعاءات عند الحاجة):\n${context}\n\n`
         : '') +
-      `رسالة المستخدم:\n${message}`;
+      `رسالة المستخدم كما كتبها، وقد تحتوي على أخطاء إملائية أو عامية:\n${message}\n\nافهم المقصود من السياق وأجب عنه مباشرة.`;
 
     const contents = [
       ...history,
-      {
-        role: 'user',
-        parts: [{ text: userText }]
-      }
+      { role: 'user', parts: [{ text: userText }] }
     ];
 
     const apiUrl =
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`;
+      \`https://generativelanguage.googleapis.com/v1beta/models/\${encodeURIComponent(MODEL)}:generateContent\`;
 
     const response = await fetch(apiUrl, {
       method: 'POST',
@@ -139,9 +152,11 @@ async function handler(req, res) {
           parts: [{ text: SYSTEM_INSTRUCTION }]
         },
         contents,
+        // Google Search grounding: Gemini can search the web when relevant.
+        tools: [{ google_search: {} }],
         generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 1500
+          temperature: 0.5,
+          maxOutputTokens: 1800
         }
       })
     });
@@ -156,40 +171,43 @@ async function handler(req, res) {
         code: data.error?.status || 'UNKNOWN'
       });
 
-      return res.status(
-        response.status === 429 ? 429 : 502
-      ).json({
+      return res.status(response.status === 429 ? 429 : 502).json({
         error: 'فشل الاتصال بخدمة Gemini.',
         details: data.error?.message || 'سبب الخطأ غير معروف.',
         code: data.error?.status || response.status
       });
     }
 
-    const answer = (
-      data.candidates?.[0]?.content?.parts || []
-    )
+    const candidate = data.candidates?.[0];
+    const answer = (candidate?.content?.parts || [])
       .map(part => part.text || '')
       .join('\n')
       .trim();
 
     if (!answer) {
       console.error('Gemini returned no text:', {
-        finishReason: data.candidates?.[0]?.finishReason || 'UNKNOWN'
+        finishReason: candidate?.finishReason || 'UNKNOWN'
       });
-
       return res.status(502).json({
         error: 'النموذج لم يرجع إجابة نصية.',
         code: 'EMPTY_RESPONSE'
       });
     }
 
+    const sources = extractSources(candidate);
+    const textWithSources = sources.length
+      ? answer + '\n\nالمصادر التي استند إليها البحث:\n' +
+        sources.map((item, index) => \`\${index + 1}. \${item.title}: \${item.url}\`).join('\n')
+      : answer;
+
     return res.status(200).json({
-      text: answer
+      text: textWithSources,
+      sources,
+      searchUsed: Boolean(candidate?.groundingMetadata)
     });
 
   } catch (error) {
     console.error('Islamic AI Server Error:', error.message);
-
     return res.status(500).json({
       error: 'حصل خطأ داخلي أثناء معالجة الرسالة.',
       details: error.message || 'Unknown server error',
