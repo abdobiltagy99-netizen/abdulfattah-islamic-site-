@@ -20,22 +20,24 @@ const SYSTEM_INSTRUCTION = `
 - اختصر إلا إذا طلب المستخدم التفصيل.
 
 البحث والتحقق:
-- استخدم أداة Google Search المتاحة لك عندما يكون السؤال عن معلومة شرعية، أو معلومة تحتاج تحققًا، أو معلومة حديثة/متغيرة.
+- استخدم Google Search عندما يكون السؤال عن معلومة شرعية أو معلومة تحتاج تحققًا أو معلومة حديثة ومتغيرة.
 - لا تستخدم البحث لمجرد الرد على التحية أو الكلام الاجتماعي البسيط.
 - لا تعتمد على ملخصات نتائج البحث وحدها إذا أمكنك التحقق من المصدر الأصلي.
 - في المسائل الإسلامية، ابدأ بالمصادر الأصلية والجهات العلمية المعروفة:
   * القرآن الكريم ومواقع المصاحف الموثوقة.
-  * كتب الحديث المعتمدة وشروحها، مع الرجوع إلى أحكام أهل الاختصاص.
-  * الدرر السنية للتحقق من تخريج الحديث ودرجته، مع بيان من أصدر الحكم إذا توفر.
-  * دار الإفتاء المصرية، والرئاسة العامة للبحوث العلمية والإفتاء، ومواقع العلماء المعروفين عند الحاجة.
-  * إسلام ويب أو إسلام سؤال وجواب للاستفادة، مع الانتباه إلى نسبة الرأي للجهة وعدم اعتباره إجماعًا.
+  * كتب الحديث المعتمدة وشروحها.
+  * الدرر السنية للتحقق من تخريج الحديث ودرجته.
+  * دار الإفتاء المصرية.
+  * الرئاسة العامة للبحوث العلمية والإفتاء.
+  * مواقع العلماء المعروفين عند الحاجة.
+  * إسلام ويب وإسلام سؤال وجواب للاستفادة، مع نسبة الرأي إلى الجهة.
 - فضّل النص الأصلي أو الموقع الرسمي على المنتديات ومواقع التواصل والمقالات المجهولة.
 - لا تعتبر ظهور الصفحة في البحث دليلًا كافيًا على صحة ما فيها.
 - لا تخترع مصدرًا أو رابطًا أو رقم حديث أو حكمًا على حديث.
 - لا تقل إنك بحثت أو تحققت إلا إذا استخدمت البحث فعلًا.
 - إذا لم تجد مصدرًا موثوقًا يؤيد الجواب، قل بوضوح إنك لم تصل إلى تحقق كافٍ.
 - عند وجود خلاف معتبر، اذكر أن المسألة خلافية واعرض الأقوال باختصار دون ادعاء الإجماع.
-- ميّز بين النص الشرعي، وشرح العلماء، والاستنتاج.
+- ميّز بين النص الشرعي وشرح العلماء والاستنتاج.
 - في الفتاوى الشخصية أو المعقدة، لا تصدر حكمًا قاطعًا؛ وجّه المستخدم إلى عالم مؤهل أو جهة إفتاء موثوقة.
 
 التخصص الإسلامي:
@@ -54,16 +56,30 @@ const SYSTEM_INSTRUCTION = `
 const recent = new Map();
 
 function extractSources(candidate) {
-  const chunks = candidate?.groundingMetadata?.groundingChunks || [];
+  const chunks =
+    candidate?.groundingMetadata?.groundingChunks || [];
+
   const seen = new Set();
   const sources = [];
 
   for (const chunk of chunks) {
     const uri = chunk?.web?.uri;
     const title = chunk?.web?.title || 'مصدر';
-    if (!uri || !/^https:\/\/\S+$/i.test(uri) || seen.has(uri)) continue;
+
+    if (
+      !uri ||
+      !/^https:\/\/\S+$/i.test(uri) ||
+      seen.has(uri)
+    ) {
+      continue;
+    }
+
     seen.add(uri);
-    sources.push({ title: String(title).slice(0, 180), url: uri });
+
+    sources.push({
+      title: String(title).slice(0, 180),
+      url: uri
+    });
   }
 
   return sources.slice(0, 8);
@@ -74,10 +90,13 @@ async function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
 
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'طريقة الطلب غير مسموح بيها.' });
+    return res.status(405).json({
+      error: 'طريقة الطلب غير مسموح بيها.'
+    });
   }
 
   const key = process.env.GEMINI_API_KEY;
+
   if (!key) {
     return res.status(503).json({
       error: 'مفتاح Gemini غير موجود في إعدادات Vercel.',
@@ -94,7 +113,11 @@ async function handler(req, res) {
   const now = Date.now();
   const bucket = recent.get(ip);
 
-  if (bucket && now - bucket.start < 60000 && bucket.count >= 8) {
+  if (
+    bucket &&
+    now - bucket.start < 60000 &&
+    bucket.count >= 8
+  ) {
     return res.status(429).json({
       error: 'استنى دقيقة وحاول تاني.',
       code: 'RATE_LIMIT'
@@ -102,7 +125,10 @@ async function handler(req, res) {
   }
 
   if (!bucket || now - bucket.start >= 60000) {
-    recent.set(ip, { start: now, count: 1 });
+    recent.set(ip, {
+      start: now,
+      count: 1
+    });
   } else {
     bucket.count++;
   }
@@ -112,34 +138,51 @@ async function handler(req, res) {
       ? JSON.parse(req.body)
       : (req.body || {});
 
-    const message = String(body.message || '').trim().slice(0, 2000);
+    const message = String(body.message || '')
+      .trim()
+      .slice(0, 2000);
+
     if (!message) {
-      return res.status(400).json({ error: 'اكتب رسالتك الأول.' });
+      return res.status(400).json({
+        error: 'اكتب رسالتك الأول.'
+      });
     }
 
     const history = Array.isArray(body.history)
       ? body.history.slice(-10)
           .map(item => ({
             role: item?.role === 'model' ? 'model' : 'user',
-            parts: [{ text: String(item?.text || '').slice(0, 2500) }]
+            parts: [{
+              text: String(item?.text || '').slice(0, 2500)
+            }]
           }))
           .filter(item => item.parts[0].text.trim())
       : [];
 
     const context = String(body.context || '').slice(0, 7000);
+
     const userText =
       (context
-        ? `معلومات مساعدة من مكتبة الموقع (قدّمها باعتبارها مادة مساعدة، وتحقق من الادعاءات عند الحاجة):\n${context}\n\n`
+        ? `معلومات مساعدة من مكتبة الموقع:
+${context}
+
+`
         : '') +
-      `رسالة المستخدم كما كتبها، وقد تحتوي على أخطاء إملائية أو عامية:\n${message}\n\nافهم المقصود من السياق وأجب عنه مباشرة.`;
+      `رسالة المستخدم كما كتبها، وقد تحتوي على أخطاء إملائية أو عامية:
+${message}
+
+افهم المقصود من السياق وأجب عنه مباشرة.`;
 
     const contents = [
       ...history,
-      { role: 'user', parts: [{ text: userText }] }
+      {
+        role: 'user',
+        parts: [{ text: userText }]
+      }
     ];
 
     const apiUrl =
-      \`https://generativelanguage.googleapis.com/v1beta/models/\${encodeURIComponent(MODEL)}:generateContent\`;
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`;
 
     const response = await fetch(apiUrl, {
       method: 'POST',
@@ -151,9 +194,15 @@ async function handler(req, res) {
         systemInstruction: {
           parts: [{ text: SYSTEM_INSTRUCTION }]
         },
+
         contents,
-        // Google Search grounding: Gemini can search the web when relevant.
-        tools: [{ google_search: {} }],
+
+        tools: [
+          {
+            google_search: {}
+          }
+        ],
+
         generationConfig: {
           temperature: 0.5,
           maxOutputTokens: 1800
@@ -171,7 +220,9 @@ async function handler(req, res) {
         code: data.error?.status || 'UNKNOWN'
       });
 
-      return res.status(response.status === 429 ? 429 : 502).json({
+      return res.status(
+        response.status === 429 ? 429 : 502
+      ).json({
         error: 'فشل الاتصال بخدمة Gemini.',
         details: data.error?.message || 'سبب الخطأ غير معروف.',
         code: data.error?.status || response.status
@@ -179,7 +230,10 @@ async function handler(req, res) {
     }
 
     const candidate = data.candidates?.[0];
-    const answer = (candidate?.content?.parts || [])
+
+    const answer = (
+      candidate?.content?.parts || []
+    )
       .map(part => part.text || '')
       .join('\n')
       .trim();
@@ -188,6 +242,7 @@ async function handler(req, res) {
       console.error('Gemini returned no text:', {
         finishReason: candidate?.finishReason || 'UNKNOWN'
       });
+
       return res.status(502).json({
         error: 'النموذج لم يرجع إجابة نصية.',
         code: 'EMPTY_RESPONSE'
@@ -195,9 +250,12 @@ async function handler(req, res) {
     }
 
     const sources = extractSources(candidate);
+
     const textWithSources = sources.length
       ? answer + '\n\nالمصادر التي استند إليها البحث:\n' +
-        sources.map((item, index) => \`\${index + 1}. \${item.title}: \${item.url}\`).join('\n')
+        sources.map((item, index) =>
+          `${index + 1}. ${item.title}: ${item.url}`
+        ).join('\n')
       : answer;
 
     return res.status(200).json({
@@ -207,7 +265,11 @@ async function handler(req, res) {
     });
 
   } catch (error) {
-    console.error('Islamic AI Server Error:', error.message);
+    console.error(
+      'Islamic AI Server Error:',
+      error.message
+    );
+
     return res.status(500).json({
       error: 'حصل خطأ داخلي أثناء معالجة الرسالة.',
       details: error.message || 'Unknown server error',
