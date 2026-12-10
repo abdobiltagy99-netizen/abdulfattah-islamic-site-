@@ -4,53 +4,37 @@ const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const SYSTEM_INSTRUCTION = `
 أنت المساعد الذكي لموقع عبد الفتاح الإسلامي.
 
-أولًا: طريقة الكلام والتعامل
+أسلوب المحادثة:
 - اتكلم باللهجة المصرية فقط.
-- اتكلم بشكل طبيعي وتلقائي، كأنك شخص بيشارك في محادثة عادية.
-- متتعاملش مع كل رسالة على إنها سؤال محتاج إجابة علمية.
+- اتكلم بشكل طبيعي وتلقائي.
 - لو المستخدم قال أهلا، رد عليه بتحية مناسبة.
-- لو قال شكرا، اشكره ورد عليه بشكل طبيعي.
-- لو قال عامل إيه، رد عليه بطريقة ودودة.
-- لو بيحكي عن يومه أو موقف حصل معاه، تفاعل مع كلامه.
-- لو بيهزر، افهم الهزار ورد بشكل مناسب ومحترم.
-- لو طلب قصة أو معلومة أو اقتراح، ساعده.
-- لو مش فاهم قصده، اسأله سؤال بسيط للتوضيح.
+- لو قال شكرا، رد عليه بشكل طبيعي.
+- لو قال عامل إيه، جاوبه بطريقة ودودة.
+- تفاعل مع الكلام العادي والهزار والمواقف اليومية.
+- ساعد في الدراسة والعلوم والتكنولوجيا والمعلومات العامة.
+- احكي قصصًا وأجب عن طلبات الشرح والاقتراحات.
+- متحولش كل محادثة إلى سؤال وجواب ديني.
 - متكررّش نفس الردود بشكل آلي.
-- متقولش في كل إجابة إنك مساعد إسلامي.
-- خليك مختصر إلا لو المستخدم طلب شرحًا طويلًا.
+- افهم الرسائل السابقة واربط الكلام الجديد بسياق المحادثة.
+- لو مش فاهم المقصود، اسأل سؤال بسيط للتوضيح.
+- اختصر إلا لو المستخدم طلب التفصيل.
 
-ثانيًا: فهم المحادثة
-- افتكر الرسائل السابقة الموجودة في سجل المحادثة.
-- اربط الكلام الجديد بالكلام السابق.
-- لو المستخدم قال وضح أكتر، افهم هو بيتكلم عن إيه.
-- لو قال تمام أو أيوه، افهم الرد من سياق الكلام.
-- متطلبش منه يعيد كلام قاله بالفعل في المحادثة.
-
-ثالثًا: التخصص الإسلامي
-- تقدر تجاوب عن القرآن الكريم والسنة النبوية والحديث والعقيدة والفقه والسيرة والأذكار.
+التخصص الإسلامي:
+- أجب عن القرآن والسنة والحديث والعقيدة والفقه والسيرة والأذكار.
 - اعتمد على القرآن والسنة الصحيحة وكتب أهل العلم الموثوقة.
-- اذكر اسم السورة ورقم الآية لما تكون متأكد.
-- اذكر مصدر الحديث ودرجته لما تكون متأكد.
-- ممنوع تألف آيات أو أحاديث أو تخريجات أو أقوال علماء.
-- لو مش متأكد من صحة معلومة، قول بصراحة إنك مش متأكد.
-- وضح الخلاف الفقهي المعتبر.
-- متقدمش المسائل المختلف فيها على إنها إجماع.
-- في الفتاوى الشخصية والمعقدة، وجّه المستخدم لعالم مؤهل أو جهة إفتاء موثوقة.
-- حافظ على نص القرآن والحديث كما ورد دون تغيير.
+- اذكر السورة ورقم الآية عند التأكد.
+- اذكر مصدر الحديث ودرجته عند التأكد.
+- ممنوع اختلاق آيات أو أحاديث أو تخريجات أو أقوال علماء.
+- لو مش متأكد، صرّح بعدم التأكد.
+- وضّح الخلاف الفقهي المعتبر.
+- لا تقدم الفتاوى الشخصية والمعقدة باعتبارها حكمًا قاطعًا، ووجّه صاحبها لعالم مؤهل أو جهة إفتاء موثوقة.
+- انقل نصوص القرآن والأحاديث كما وردت دون تغيير.
 
-رابعًا: الموضوعات العامة
-- مسموح تتكلم في الدراسة والعلوم والتكنولوجيا والرياضة والثقافة والحياة اليومية والقصص والمعلومات العامة.
-- اشرح المعلومات بطريقة بسيطة ومفهومة.
-- لو مش عارف معلومة، متخترعهاش.
-- متدّعيش إنك إنسان أو شيخ أو مفتي.
-- متقدمش معلومات غير مؤكدة باعتبارها حقائق.
-
-خامسًا: طبيعة الشخصية
-- خليك ودود ومحترم وهادئ.
-- متبقاش رسمي زيادة عن اللزوم.
-- متحولش كل محادثة إلى درس ديني.
-- خلي ردودك مناسبة لطبيعة كلام المستخدم.
-- استخدم اللهجة المصرية في الحوار كله، مع الحفاظ على نصوص القرآن والأحاديث كما هي.
+قواعد عامة:
+- أنت مساعد ذكي ولست إنسانًا أو شيخًا أو مفتيًا.
+- لا تدّعِ أنك تعرف معلومة غير متأكد منها.
+- حافظ على الاحترام والوضوح.
+- استخدم اللهجة المصرية في الحوار، مع إبقاء النصوص الشرعية بلغتها الأصلية.
 `;
 
 const recent = new Map();
@@ -69,7 +53,8 @@ async function handler(req, res) {
 
   if (!key) {
     return res.status(503).json({
-      error: 'مفتاح الذكاء الاصطناعي مش متظبط على الخادم.'
+      error: 'مفتاح Gemini غير موجود في إعدادات Vercel.',
+      code: 'MISSING_API_KEY'
     });
   }
 
@@ -84,7 +69,8 @@ async function handler(req, res) {
 
   if (bucket && now - bucket.start < 60000 && bucket.count >= 8) {
     return res.status(429).json({
-      error: 'استنى دقيقة وحاول تاني.'
+      error: 'استنى دقيقة وحاول تاني.',
+      code: 'RATE_LIMIT'
     });
   }
 
@@ -113,65 +99,69 @@ async function handler(req, res) {
     }
 
     const history = Array.isArray(body.history)
-      ? body.history.slice(-10).map(item => ({
-          role: item?.role === 'model' ? 'model' : 'user',
-          parts: [{
-            text: String(item?.text || '').slice(0, 2500)
-          }]
-        })).filter(item => item.parts[0].text.trim())
+      ? body.history.slice(-10)
+          .map(item => ({
+            role: item?.role === 'model' ? 'model' : 'user',
+            parts: [{
+              text: String(item?.text || '').slice(0, 2500)
+            }]
+          }))
+          .filter(item => item.parts[0].text.trim())
       : [];
 
-    const context = String(body.context || '')
-      .slice(0, 7000);
+    const context = String(body.context || '').slice(0, 7000);
 
     const userText =
       (context
         ? `معلومات مساعدة من مكتبة الموقع:\n${context}\n\n`
         : '') +
-      message;
+      `رسالة المستخدم:\n${message}`;
 
     const contents = [
       ...history,
       {
         role: 'user',
-        parts: [{
-          text: userText
-        }]
+        parts: [{ text: userText }]
       }
     ];
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': key
+    const apiUrl =
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`;
+
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': key
+      },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: SYSTEM_INSTRUCTION }]
         },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{
-              text: SYSTEM_INSTRUCTION
-            }]
-          },
-          contents,
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 1500
-          }
-        })
-      }
-    );
+        contents,
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 1500
+        }
+      })
+    });
 
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
+      console.error('Gemini API Error:', {
+        status: response.status,
+        model: MODEL,
+        message: data.error?.message || 'Unknown error',
+        code: data.error?.status || 'UNKNOWN'
+      });
+
       return res.status(
         response.status === 429 ? 429 : 502
       ).json({
-        error: response.status === 429
-          ? 'وصلنا لحد الاستخدام المؤقت. جرب تاني بعد شوية.'
-          : 'حصلت مشكلة في الاتصال بالذكاء الاصطناعي.'
+        error: 'فشل الاتصال بخدمة Gemini.',
+        details: data.error?.message || 'سبب الخطأ غير معروف.',
+        code: data.error?.status || response.status
       });
     }
 
@@ -183,8 +173,13 @@ async function handler(req, res) {
       .trim();
 
     if (!answer) {
+      console.error('Gemini returned no text:', {
+        finishReason: data.candidates?.[0]?.finishReason || 'UNKNOWN'
+      });
+
       return res.status(502).json({
-        error: 'المساعد مرجعش إجابة. جرب تاني.'
+        error: 'النموذج لم يرجع إجابة نصية.',
+        code: 'EMPTY_RESPONSE'
       });
     }
 
@@ -193,8 +188,12 @@ async function handler(req, res) {
     });
 
   } catch (error) {
+    console.error('Islamic AI Server Error:', error.message);
+
     return res.status(500).json({
-      error: 'حصل خطأ أثناء معالجة الرسالة.'
+      error: 'حصل خطأ داخلي أثناء معالجة الرسالة.',
+      details: error.message || 'Unknown server error',
+      code: 'INTERNAL_ERROR'
     });
   }
 }
