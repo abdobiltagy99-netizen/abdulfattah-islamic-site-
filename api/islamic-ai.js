@@ -219,48 +219,92 @@ module.exports = async function handler(req, res) {
       encodeURIComponent(MODEL) +
       ":generateContent";
 
-    const response = await fetch(endpoint, {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": API_KEY
+    const requestBody = JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: fullInstruction }]
       },
 
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: fullInstruction }]
-        },
+      contents,
 
-        contents,
-
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 1400
-        }
-      })
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 1400
+      }
     });
 
-    const data = await response.json();
+    // إعادة المحاولة عند الأعطال المؤقتة فقط.
+    const MAX_RETRIES = 2;
+    let response;
+    let data;
 
-    if (!response.ok) {
+    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+      try {
+        response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": API_KEY
+          },
+          body: requestBody
+        });
+      } catch (networkError) {
+        if (attempt < MAX_RETRIES) {
+          await new Promise(resolve =>
+            setTimeout(resolve, 900 * (attempt + 1))
+          );
+          continue;
+        }
+
+        throw networkError;
+      }
+
+      data = await response.json().catch(() => ({}));
+
+      if (response.ok) {
+        break;
+      }
+
+      const retryableStatus = [429, 500, 502, 503, 504].includes(
+        response.status
+      );
+
       console.error("Gemini API Error:", {
         status: response.status,
         model: MODEL,
+        attempt: attempt + 1,
         message: data?.error?.message || "Unknown error",
         code: data?.error?.status || ""
       });
 
-      if (response.status === 429) {
+      if (!retryableStatus || attempt === MAX_RETRIES) {
+        break;
+      }
+
+      await new Promise(resolve =>
+        setTimeout(resolve, 900 * (attempt + 1))
+      );
+    }
+
+    if (!response || !response.ok) {
+      const status = response?.status || 502;
+
+      if (status === 429) {
         return res.status(429).json({
           error:
-            "وصلنا إلى حد الاستخدام المتاح حالياً. حاول لاحقاً."
+            "وصل المساعد إلى حد الاستخدام المتاح من Gemini حالياً. انتظر قليلاً ثم حاول مرة أخرى."
+        });
+      }
+
+      if (status === 503) {
+        return res.status(503).json({
+          error:
+            "خدمة الذكاء الاصطناعي مشغولة حالياً بسبب ضغط الطلبات. حاول مرة أخرى بعد قليل."
         });
       }
 
       return res.status(502).json({
         error:
-          "تعذر الحصول على إجابة من خدمة الذكاء الاصطناعي حالياً."
+          "تعذر الحصول على إجابة من خدمة الذكاء الاصطناعي حالياً. حاول مرة أخرى."
       });
     }
 
