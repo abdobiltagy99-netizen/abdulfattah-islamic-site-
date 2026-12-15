@@ -31,8 +31,10 @@ const MODELS = [
   ...new Set([PRIMARY_MODEL, ...FALLBACK_MODELS])
 ].filter(Boolean);
 
-const REQUEST_TIMEOUT_MS = 25000;
-const MAX_PRIMARY_ATTEMPTS = 2;
+// مهلة أطول للنموذج الأساسي والبدائل.
+const PRIMARY_TIMEOUT_MS = 90000;
+const FALLBACK_TIMEOUT_MS = 60000;
+const MAX_PRIMARY_ATTEMPTS = 1;
 
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_CONTEXT_CHARS = 7000;
@@ -317,12 +319,12 @@ function getRetryDelay(response, attempt) {
   ) + Math.floor(Math.random() * 300);
 }
 
-async function callGemini(model, apiKey, requestBody) {
+async function callGemini(model, apiKey, requestBody, timeoutMs) {
   const controller = new AbortController();
 
   const timer = setTimeout(
     () => controller.abort(),
-    REQUEST_TIMEOUT_MS
+    timeoutMs
   );
 
   const startedAt = Date.now();
@@ -413,7 +415,9 @@ module.exports = async function handler(req, res) {
       service: 'islamic-ai',
       configured: Boolean(process.env.GEMINI_API_KEY),
       primaryModel: PRIMARY_MODEL,
-      fallbackCount: Math.max(0, MODELS.length - 1)
+      fallbackCount: Math.max(0, MODELS.length - 1),
+      primaryTimeoutMs: PRIMARY_TIMEOUT_MS,
+      fallbackTimeoutMs: FALLBACK_TIMEOUT_MS
     });
   }
 
@@ -525,10 +529,16 @@ module.exports = async function handler(req, res) {
       attempt += 1
     ) {
       try {
+        const timeoutMs =
+          modelIndex === 0
+            ? PRIMARY_TIMEOUT_MS
+            : FALLBACK_TIMEOUT_MS;
+
         const result = await callGemini(
           model,
           apiKey,
-          requestBody
+          requestBody,
+          timeoutMs
         );
 
         const {
@@ -676,9 +686,11 @@ module.exports = async function handler(req, res) {
             : 'Network error'
         };
 
-        if (attempt + 1 < attempts) {
+        // عند انتهاء المهلة ننتقل إلى النموذج البديل.
+        if (!timedOut && attempt + 1 < attempts) {
           await sleep(700 * (attempt + 1));
         }
+        if (timedOut) break;
       }
     }
   }
