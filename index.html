@@ -707,6 +707,51 @@ body.app-shell #quizAchievements{ }
 @media(max-width:380px){#appBottomNav button .app-nav-label{font-size:10px}#appBottomNav button .app-nav-icon{font-size:21px}}
 </style>
 
+
+<style id="completeLayoutRefresh">
+:root{--royal-navy:#091a30;--royal-blue:#132d4b;--royal-gold:#c9a75e;--royal-cream:#f4f0e6;--royal-ink:#172b43;--royal-muted:#68788b;--royal-border:#d9d1bd}
+body{background:var(--royal-cream)!important;color:var(--royal-ink)!important}
+#siteHeader{background:radial-gradient(ellipse at 50% -20%,#345474 0%,transparent 55%),linear-gradient(135deg,#071426,#102b49 65%,#091a30)!important;border:0!important;border-bottom:4px solid var(--royal-gold)!important;padding:28px 18px 22px!important;text-align:center!important}
+#siteHeader .brand{font-family:Tahoma,Arial,sans-serif!important;font-size:clamp(32px,5vw,49px)!important;letter-spacing:0!important;color:#f1d99e!important}
+#siteHeader .sub{color:#d7deea!important}
+#siteHeader>img{width:76px!important;height:76px!important;border:2px solid var(--royal-gold)!important;border-radius:22px!important;background:#ffffff10!important;padding:5px!important}
+#siteHeader nav{max-width:1100px!important;margin:20px auto 0!important;display:flex!important;justify-content:center!important;gap:7px!important}
+#siteHeader nav a{border:1px solid #c9a75e70!important;background:#ffffff0b!important;border-radius:8px!important;color:#f4e7c7!important;padding:7px 12px!important;font-size:13px!important}
+#siteHeader nav a:hover{background:var(--royal-gold)!important;color:#0b1d33!important}
+#themeToggle{border-radius:9px!important;background:#ffffff12!important;color:#f4e7c7!important;border:1px solid #c9a75e!important}
+.wrap{max-width:1380px!important}
+.hero{max-width:1380px!important;margin:28px auto 18px!important;background:linear-gradient(120deg,#0b1c32,#173b5b)!important;border:1px solid var(--royal-gold)!important;border-radius:7px!important;min-height:210px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;box-shadow:0 18px 40px #0b1c3220!important}
+.hero .verse{color:#f1d99e!important}
+#dailyCard{max-width:1380px!important;margin:18px auto 24px!important}
+#dailyCard .xf-card{border-radius:8px!important;border:1px solid var(--royal-border)!important;box-shadow:0 8px 24px #142b4510!important}
+.quick-sections{max-width:1380px!important;margin:20px auto 28px!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+.quick-sections a{border-radius:8px!important;min-height:74px!important;background:#fffdf8!important;border:1px solid var(--royal-border)!important;box-shadow:0 5px 14px #102b4910!important;color:#173451!important}
+.quick-sections a:hover{border-color:var(--royal-gold)!important;background:#f5edda!important}
+.content-layout{max-width:1440px;margin:0 auto;padding:0 18px 34px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start;direction:rtl}
+.section-sidebar{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:linear-gradient(160deg,#0a1b31,#122e4b)!important;color:#f4ead2!important;border:1px solid #c9a75e!important;border-radius:10px!important;padding:18px!important;box-shadow:0 12px 30px #0b1c3220!important}
+.sidebar-heading{display:flex;gap:10px;align-items:center;padding-bottom:15px;border-bottom:1px solid #ffffff24;margin-bottom:14px}
+.sidebar-mark{font-size:28px;color:#e2c47e}
+.sidebar-heading strong{display:block;font-size:17px;color:#f3dfad}
+.sidebar-heading small{display:block;color:#c4cfdb;font-size:11px;margin-top:3px}
+.sidebar-search-label{display:block;font-size:12px;color:#d9c58f;margin:10px 0 6px}
+#sectionFinder{width:100%!important;background:#f9f6ee!important;color:#152a43!important;border:1px solid #c9a75e!important;border-radius:7px!important}
+.section-index{display:flex;flex-direction:column;gap:4px;margin-top:12px}
+.section-index a{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:6px;color:#e7eaf0!important;text-decoration:none!important;font-size:13px;border-right:2px solid transparent}
+.section-index a:hover,.section-index a.active{background:#ffffff12!important;border-right-color:#d7b86b!important;color:#f4d994!important}
+.sidebar-footnote{font-size:10px;color:#aebdcd;border-top:1px solid #ffffff24;padding-top:12px;margin:14px 0 0}
+.site-main{min-width:0}
+.site-main>section{scroll-margin-top:18px!important;margin:0 0 22px!important;padding:clamp(18px,2.5vw,30px)!important;background:#fffdf8!important;border:1px solid var(--royal-border)!important;border-radius:9px!important;box-shadow:0 8px 25px #102b4910!important;color:var(--royal-ink)!important}
+.site-main>section>h2{font-size:clamp(21px,2.2vw,27px)!important;color:#173b5b!important;border:0!important;border-bottom:1px solid #e8dfca!important;padding:0 0 13px!important;margin:0 0 18px!important}
+.site-main .panel,.site-main .card,.site-main details,.site-main .hadith{background:#fbf8f0!important;border:1px solid #e3dac5!important;border-radius:8px!important;box-shadow:none!important}
+.site-main button{background:linear-gradient(135deg,#d7bd7b,#b38c43)!important;color:#10233b!important;border:1px solid #c7a45b!important;border-radius:7px!important;box-shadow:none!important}
+.site-main button.alt{background:#173653!important;color:#f7edda!important;border-color:#173653!important}
+.site-main input,.site-main select,.site-main textarea{border-radius:7px!important}
+.site-main .ayah,.site-main .dhikr,.site-main .hadithText{color:#173b5b!important}
+.site-main .counter{background:#f1ead8!important;border:1px solid #ddcfad!important;color:#173b5b!important}
+@media(max-width:900px){.content-layout{grid-template-columns:1fr;padding:0 12px 24px}.section-sidebar{position:relative;top:auto;max-height:none}.section-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.sidebar-footnote{display:none}}
+@media(max-width:600px){#siteHeader{padding:70px 12px 20px!important}#siteHeader nav{justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important;padding-bottom:8px!important}#siteHeader nav a{flex:0 0 auto!important}.hero{margin:15px 10px!important;min-height:185px!important}.quick-sections{margin:14px 10px 20px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.content-layout{padding:0 9px 20px;gap:12px}.section-sidebar{padding:13px!important}.site-main>section{padding:15px 12px!important;margin-bottom:13px!important}.section-index a{font-size:12px;padding:7px}}
+</style>
+
 </head>
 <div id="adminEntry" style="display:none;position:fixed;top:118px;left:14px;z-index:999999;text-align:center;padding:10px;background:#ffffff;border:1px solid #d9e5df;border-radius:14px;box-shadow:0 5px 20px #173c3020">
   <button id="adminOpenButton" type="button" style="display:none;padding:11px 20px;background:#064E46;color:#fff;border:0;border-radius:10px;font-weight:700">فتح لوحة التحكم</button>
@@ -1468,6 +1513,15 @@ nav a{white-space:nowrap;}
   <a href="#quranAudioSection">🎧<span>الاستماع للقرآن</span></a>
   <a href="#quranVideoMakerSection">🎬<span>صانع فيديو القرآن</span></a>
 </div>
+<div id="contentLayout" class="content-layout">
+  <aside id="sectionSidebar" class="section-sidebar" aria-label="فهرس أقسام الموقع">
+    <div class="sidebar-heading"><span class="sidebar-mark">۞</span><div><strong>استكشف الموقع</strong><small>كل أدواتك ومكتبتك في مكان واحد</small></div></div>
+    <label class="sidebar-search-label" for="sectionFinder">ابحث عن قسم</label>
+    <input id="sectionFinder" type="search" placeholder="مثال: القرآن، الأذكار..." autocomplete="off">
+    <nav id="sectionIndex" class="section-index" aria-label="فهرس الأقسام"></nav>
+    <p class="sidebar-footnote">موقع عبد الفتاح الإسلامي</p>
+  </aside>
+  <main id="siteMain" class="site-main">
 <section id="quran"><h2>القرآن الكريم</h2><div class="panel"><div class="ref">114 سورة · المصحف بالرسم العثماني · المصدر: AlQuran Cloud</div>
 <div class="controls"><label for="surahSelect">السورة:</label><select id="surahSelect"><option>جارٍ تحميل السور...</option></select><button id="loadSurah">عرض السورة</button></div>
 <div id="quranStatus" class="muted">يتم تحميل فهرس السور...</div><div id="surahMeta" class="ref"></div><div id="ayahList"></div></div></section>
@@ -4892,6 +4946,8 @@ imageShareObserver.observe(document.body, {
   subtree: true
 });
 </script>
+  </main>
+</div>
 <footer class="site-footer" dir="rtl">
   <div class="site-footer-grid">
     <div class="footer-column footer-tabs">
@@ -8418,6 +8474,41 @@ html[data-theme="dark"] .xf-muted{color:#bdc8d2!important}
     }
   });
 })();
+</script>
+
+
+<script id="sectionNavigationRefresh">
+document.addEventListener('DOMContentLoaded',function(){
+  var host=document.getElementById('sectionIndex');
+  var finder=document.getElementById('sectionFinder');
+  var main=document.getElementById('siteMain');
+  if(!host||!main)return;
+  var sections=Array.from(main.querySelectorAll(':scope > section[id]'));
+  sections.forEach(function(section){
+    var heading=section.querySelector(':scope > h2');
+    if(!heading)return;
+    var link=document.createElement('a');
+    link.href='#'+section.id;
+    link.textContent=heading.textContent.trim();
+    link.dataset.search=heading.textContent.trim().toLocaleLowerCase('ar');
+    host.appendChild(link);
+  });
+  if(finder)finder.addEventListener('input',function(){
+    var term=finder.value.trim().toLocaleLowerCase('ar');
+    Array.from(host.children).forEach(function(link){link.hidden=term&&!link.dataset.search.includes(term);});
+  });
+  if('IntersectionObserver' in window){
+    var links=Array.from(host.querySelectorAll('a'));
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          links.forEach(function(link){link.classList.toggle('active',link.hash==='#'+entry.target.id);});
+        }
+      });
+    },{rootMargin:'-15% 0px -70% 0px'});
+    sections.forEach(function(section){observer.observe(section);});
+  }
+});
 </script>
 
 </body></html>
