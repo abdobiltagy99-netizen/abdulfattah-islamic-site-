@@ -571,7 +571,7 @@
       let hadithMatches=hadithItems.map((_,i)=>i);
       const topic=document.getElementById("hadith-topic"),body=document.getElementById("hadith-text"),meta=document.getElementById("hadith-meta"),source=document.getElementById("hadith-source"),count=document.getElementById("hadith-count"),prev=document.getElementById("hadith-prev"),next=document.getElementById("hadith-next"),fill=document.getElementById("hadith-progress-fill"),search=document.getElementById("hadith-search");
       if(!topic||!body||!meta||!source||!count||!prev||!next||!fill)return;
-      const clean=value=>(value||"").toLocaleLowerCase("ar").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[ًٌٍَُِّْـٰٓۖۗۚۙۘۛۜ۞]/g,"").replace(/[^\\p{L}\\p{N}]+/gu," ").trim();
+      const clean=value=>(value||"").toLocaleLowerCase("ar").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[ًٌٍَُِّْـٰٓۖۗۚۙۘۛۜ۞]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
       function showHadith(){
         if(!hadithMatches.length){
           topic.textContent="لا توجد نتائج";
