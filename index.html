@@ -721,6 +721,86 @@ body.app-shell #quizAchievements{ }
 @media(max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.category-hub{padding:20px 12px;border-radius:18px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-tile{min-height:125px;padding:13px 8px}.category-tile b{font-size:13px}.category-tile small{font-size:10px}}
 </style>
+
+<style id="riwaq-new-design">
+/* Riwaq Biltagy — rebuilt visual system; original Quran, hadith, source and app logic remains intact */
+:root{--deep:#17263f!important;--teal:#187f78!important;--gold:#e6a45b!important;--mint:#eaf4f1!important;--ink:#202d42!important;--muted:#738095!important;--paper:#f2f5fa!important;--line:#e1e7ef!important;--cream:#fff!important;--shadow:0 14px 38px rgba(25,42,69,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0!important;background:linear-gradient(180deg,#eaf0f7 0,#f4f6fa 420px,#f4f6fa 100%)!important;color:var(--ink)!important;font-family:"Cairo",Tahoma,Arial,sans-serif!important;line-height:1.9!important;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;background-image:radial-gradient(#8da3bd 0.7px,transparent .7px);background-size:22px 22px}
+#topDailyDua{background:#17263f!important;border:0!important;border-bottom:3px solid var(--gold)!important;box-shadow:none!important;padding:10px 16px!important}
+#topDailyDua h2{color:#f4c88e!important}
+#topDailyDua p{color:#f6f8fc!important}
+#siteHeader{position:relative!important;background:linear-gradient(120deg,#17263f 0%,#243e5b 60%,#176e6a 130%)!important;color:#fff!important;text-align:right!important;padding:20px clamp(16px,4vw,58px) 24px!important;border:0!important;border-radius:0 0 30px 30px!important;box-shadow:0 16px 38px rgba(20,39,64,.18)!important;overflow:hidden}
+#siteHeader:before{content:"";position:absolute;left:-90px;top:-130px;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+#siteHeader:after{content:"۞";position:absolute;left:7%;bottom:-58px;font-size:220px;line-height:1;color:#ffffff0b;pointer-events:none}
+#siteHeader>*{position:relative;z-index:1}
+#siteHeader>img{width:64px!important;height:64px!important;border-radius:18px!important;object-fit:cover!important;margin:0 0 8px!important;border:1px solid #ffffff40!important;background:#ffffff16!important;padding:4px!important}
+#siteHeader .brand{font-size:clamp(29px,5vw,46px)!important;font-weight:800!important;color:#fff!important;letter-spacing:0!important;line-height:1.4!important}
+#siteHeader .sub{color:#d5e4ef!important;font-size:14px!important;margin:3px 0 10px!important}
+#siteHeader nav{justify-content:flex-start!important;gap:7px!important;margin-top:16px!important;max-width:100%;overflow-x:auto;flex-wrap:nowrap!important;padding:3px 0 8px;scrollbar-width:thin}
+#siteHeader nav a{flex:0 0 auto!important;color:#f5f8fc!important;background:#ffffff12!important;border:1px solid #ffffff35!important;border-radius:10px!important;padding:7px 12px!important;font-size:13px!important}
+#siteHeader nav a:hover{background:#ffffff26!important;border-color:#f1bd7b!important}
+#topAccountBar{justify-content:flex-start!important;margin:0 0 10px!important;padding:0!important}
+#topAccountBar button{background:#f0b96e!important;color:#1b2a40!important;border:0!important;border-radius:10px!important}
+#islamicTools{justify-content:flex-start!important;margin:14px 0 0!important;gap:8px!important}
+#islamicTools button{background:#ffffff14!important;color:#fff!important;border:1px solid #ffffff40!important;border-radius:11px!important;box-shadow:none!important}
+.wrap{max-width:1320px!important;margin:auto!important;padding:24px clamp(12px,3vw,34px)!important}
+.hero{position:relative!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:right!important;min-height:245px!important;margin:22px 0!important;padding:clamp(25px,5vw,54px)!important;border:0!important;border-radius:26px!important;background:linear-gradient(115deg,#1a2b47 0%,#24516a 68%,#188078 130%)!important;color:#fff!important;box-shadow:0 18px 45px rgba(25,48,76,.16)!important}
+.hero:after{content:"۞";position:absolute;left:4%;top:50%;transform:translateY(-50%);font-size:clamp(140px,25vw,270px);color:#ffffff12;line-height:1;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .verse{color:#f5c98e!important;font-size:clamp(26px,5vw,39px)!important;font-weight:800!important}
+.hero .ref,.hero p{color:#e1edf4!important}
+#dailyCard{display:block!important;background:transparent!important;border:0!important;padding:0!important;margin:22px 0 30px!important}
+#dailyCard .xf-daily-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+#dailyCard .xf-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;padding:18px!important;box-shadow:var(--shadow)!important;min-width:0}
+#dailyCard .xf-card h3{color:#187f78!important}
+.category-hub{background:transparent!important;border:0!important;padding:10px 0 22px!important;margin:26px 0!important;box-shadow:none!important}
+.category-hub>h2{color:var(--deep)!important;border:0!important;font-size:clamp(23px,3vw,30px)!important;margin:0 0 3px!important}
+.category-subtitle{color:var(--muted)!important;margin:0 0 18px!important}
+.category-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:13px!important}
+.category-tile{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:5px!important;min-height:142px!important;padding:17px!important;background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:18px!important;text-decoration:none!important;box-shadow:var(--shadow)!important;transition:transform .2s,box-shadow .2s,border-color .2s!important}
+.category-tile:hover{transform:translateY(-4px)!important;border-color:#9acac2!important;box-shadow:0 18px 42px rgba(25,42,69,.12)!important}
+.category-tile>span{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;background:#e8f3f1!important;border-radius:13px!important;font-size:23px!important}
+.category-tile b{font-size:15px!important;color:#1c3850!important}
+.category-tile small{font-size:12px!important;color:var(--muted)!important;line-height:1.7!important}
+.more-categories{margin-top:14px!important;background:#17263f!important;border:0!important;border-radius:11px!important}
+.more-category-links{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important;gap:9px!important;margin-top:12px!important}
+.more-category-links a{display:block!important;padding:10px 13px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:11px!important;text-decoration:none!important;color:var(--teal)!important}
+section:not(.category-hub){margin:20px 0!important;padding:clamp(17px,2.6vw,28px)!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:21px!important;box-shadow:var(--shadow)!important;scroll-margin-top:18px!important}
+section>h2{display:flex!important;align-items:center!important;gap:11px!important;color:#1d3851!important;border:0!important;padding:0 0 13px!important;margin:0 0 17px!important;font-size:clamp(21px,2.7vw,28px)!important;border-bottom:1px solid var(--line)!important}
+section>h2:before{content:"";width:5px;height:27px;border-radius:6px;background:linear-gradient(180deg,#e6a45b,#187f78);flex:0 0 5px}
+.panel,.card,.hadith,.note,details,.islamic-window-content{background:#f8fafc!important;border:1px solid var(--line)!important;border-radius:15px!important;box-shadow:none!important}
+.grid{gap:14px!important}
+.card{padding:18px!important}
+.card h3,section h3,.islamic-window-content h2,.islamic-window-content h3{color:#18766f!important}
+button{background:#187f78!important;color:#fff!important;border:1px solid #187f78!important;border-radius:10px!important;padding:9px 15px!important;box-shadow:none!important;font-weight:700!important}
+button:hover{background:#126b65!important;transform:translateY(-1px)}
+button.alt{background:#edf2f7!important;color:#344a62!important;border-color:#dbe3ec!important}
+input,select,textarea{border:1px solid #d9e2ec!important;border-radius:10px!important;background:#fff!important;color:#202d42!important;padding:10px 12px!important}
+.ayah,.hadithText,.dhikr{color:#205f58!important}
+.pill{background:#e9f4f1!important;color:#176f68!important}
+.counter{background:#edf5f4!important;color:#176f68!important}
+footer{background:#17263f!important;color:#e5edf5!important;border:0!important;border-radius:24px 24px 0 0!important;padding:30px 16px!important;margin-top:40px!important}
+#islamicAiButton{background:linear-gradient(135deg,#e6a45b,#c9823d)!important;color:#17263f!important;border:2px solid #fff!important;box-shadow:0 12px 30px #17263f35!important}
+#islamicAiWindow{border:1px solid #d9e2ec!important;border-radius:22px!important;box-shadow:0 22px 60px #17263f40!important}
+@media(max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#dailyCard .xf-daily-grid{grid-template-columns:1fr!important}}
+@media(max-width:600px){
+#siteHeader{padding:17px 14px 19px!important;border-radius:0 0 22px 22px!important}
+#siteHeader>img{width:54px!important;height:54px!important}
+#siteHeader nav{gap:6px!important}
+#siteHeader nav a{font-size:12px!important;padding:6px 9px!important}
+.wrap{padding:13px 10px!important}
+.hero{min-height:205px!important;border-radius:20px!important;padding:24px 19px!important}
+.hero:after{left:-10%;opacity:.7}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.category-tile{min-height:130px!important;padding:13px!important;border-radius:15px!important}
+.category-tile b{font-size:13px!important}
+.category-tile small{font-size:11px!important}
+section:not(.category-hub){margin:14px 0!important;padding:15px 12px!important;border-radius:17px!important}
+}
+</style>
 </head>
 <div id="adminEntry" style="display:none;position:fixed;top:118px;left:14px;z-index:999999;text-align:center;padding:10px;background:#ffffff;border:1px solid #d9e5df;border-radius:14px;box-shadow:0 5px 20px #173c3020">
   <button id="adminOpenButton" type="button" style="display:none;padding:11px 20px;background:#064E46;color:#fff;border:0;border-radius:10px;font-weight:700">فتح لوحة التحكم</button>
@@ -1071,8 +1151,8 @@ body.mushaf-fs-lock{overflow:hidden!important}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
 nav a{white-space:nowrap;}
 </style><img src="./1000037383.jpg" alt="شعار الموقع" style="width:90px;height:90px;object-fit:contain;margin:auto auto 10px;display:block">
-<div class="brand" id="siteNameDisplay">؏ــبــدالــڣــتــاح</div>
-<div class="sub" id="siteDescriptionDisplay">𝓐𝓫𝓭𝓸𝓑𝓲𝓵𝓽𝓪𝓰𝔂 · مكتبة إسلامية</div>
+<div class="brand" id="siteNameDisplay">رواق بلتاجي</div>
+<div class="sub" id="siteDescriptionDisplay">مكتبة إسلامية رقمية للقرآن والسنة والمعرفة</div>
 <nav><a href="#quran">القرآن</a><a href="#mushafReader">المصحف الشريف</a><a href="#ramadanSection">رمضان</a><a href="#tasbihSection">المسبحة</a><a href="#hadith">الحديث</a><a href="#adhkar">الأذكار</a><a href="#seerah">السيرة</a><a href="#learning">علوم شرعية</a><a href="#books">كتب نافعة</a>
 <a href="#islamicQuiz">المسابقات</a>
 <a href="#myYouTubeVideos">الفيديوهات</a>
