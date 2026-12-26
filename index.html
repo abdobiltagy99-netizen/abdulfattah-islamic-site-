@@ -66,6 +66,20 @@
     .account-dialog .close-account{position:absolute;top:8px;left:12px;width:auto;margin:0;padding:3px 9px;border:0;background:transparent;color:var(--emerald);font-size:24px}
     .account-dialog p{min-height:22px;margin:12px 0 0;color:#6c5540;font-size:13px;line-height:1.7}
     @media(max-width:560px){.account-tools{justify-content:center}.account-profile{justify-content:center}}
+
+    .quran-tools{display:grid;grid-template-columns:1fr 2fr;gap:9px 12px;align-items:center;max-width:720px;margin:18px auto}
+    .quran-tools label{color:var(--emerald);font-size:13px;font-weight:700}
+    .quran-tools input,.quran-tools select{width:100%;min-width:0;padding:12px;border:1px solid #d5cbb5;border-radius:11px;background:#fff;color:var(--ink);font:14px Tahoma,Arial,sans-serif}
+    .quran-status{text-align:center;padding:14px;color:var(--muted);font-size:13px;line-height:1.8}
+    .quran-heading{margin:18px auto;padding:17px;text-align:center;border:1px solid var(--gold);border-radius:14px;background:#f7f3e7;color:var(--emerald)}
+    .quran-heading strong{display:block;font-size:23px;margin-bottom:5px}
+    .quran-verses{display:grid;gap:12px;max-width:850px;margin:0 auto}
+    .quran-verse{padding:17px;border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5}
+    .quran-verse-text{margin:0;color:#203a31;font-family:Tahoma,Arial,sans-serif;font-size:clamp(21px,3.4vw,28px);line-height:2.2;text-align:justify}
+    .quran-verse-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #e8e1d1}
+    .quran-verse-number{color:var(--emerald);font-size:12px;font-weight:700}
+    .quran-verse audio{width:min(280px,100%);height:34px}
+    @media(max-width:560px){.quran-tools{grid-template-columns:1fr}.quran-verse-foot{align-items:flex-start}.quran-verse audio{width:100%}}
 </style>
 </head>
 <body>
@@ -113,10 +127,19 @@
       <p class="source-note">النصوص مرتبة وفق باب أذكار الصباح والمساء من كتاب «حصن المسلم» للشيخ سعيد بن وهف القحطاني، مع مراجعة نصوص الصباح والمساء وتكراراتها في <a href="https://quran.tv/adhkar/أذكار-الصباح/" target="_blank" rel="noopener noreferrer">مصدر أذكار الصباح</a> و<a href="https://quran.tv/adhkar/أذكار-المساء/" target="_blank" rel="noopener noreferrer">مصدر أذكار المساء</a>. تُذكر المراجع الحديثية بجوار الأذكار، ويُراعى اختلاف الصيغة بين الصباح والمساء.</p>
     </section>
 
-    <section class="panel" id="quran">
-      <h2>القرآن الكريم</h2>
-      <p class="intro">قسم المصحف والتلاوة.</p>
-      <div class="coming"><strong>القسم قيد التجهيز</strong>سنضيف نص المصحف من مصدر معتمد مع مراجعة الرسم والنص قبل إتاحته.</div>
+    <section class="panel" id="quran" aria-labelledby="quran-title">
+      <h2 id="quran-title">القرآن الكريم</h2>
+      <p class="intro">اقرأ سور القرآن الكريم بالرسم العثماني، واستمع إلى التلاوة. اختر السورة من الفهرس للبدء.</p>
+      <div class="quran-tools">
+        <label for="surah-search">ابحث عن سورة</label>
+        <input id="surah-search" type="search" placeholder="اكتب اسم السورة أو رقمها..." autocomplete="off">
+        <label for="surah-select">اختر السورة</label>
+        <select id="surah-select"><option value="">جارٍ تحميل فهرس السور...</option></select>
+      </div>
+      <div id="quran-status" class="quran-status" role="status" aria-live="polite">جارٍ تحميل فهرس القرآن الكريم...</div>
+      <div id="quran-heading" class="quran-heading" hidden></div>
+      <div id="quran-verses" class="quran-verses" aria-live="polite"></div>
+      <p class="source-note">النص القرآني بالرسم العثماني والتلاوة الصوتية من خدمة <a href="https://alquran.cloud/api" target="_blank" rel="noopener noreferrer">AlQuran Cloud API</a>. عند تعذّر تحميل البيانات لن يُعرض نص بديل أو مُنشأ؛ حاول تحديث الصفحة لاحقًا.</p>
     </section>
     <section class="panel" id="hadith">
       <h2>الأحاديث النبوية</h2>
@@ -245,6 +268,77 @@
     tabs.morning.addEventListener("click",()=>setPeriod("morning"));
     tabs.evening.addEventListener("click",()=>setPeriod("evening"));
     render();
+  </script>
+
+
+  <script>
+    (function(){
+      const select=document.getElementById("surah-select");
+      const search=document.getElementById("surah-search");
+      const status=document.getElementById("quran-status");
+      const heading=document.getElementById("quran-heading");
+      const verses=document.getElementById("quran-verses");
+      let surahs=[];
+      function setStatus(message){status.textContent=message;}
+      async function getJson(url){
+        const response=await fetch(url,{headers:{"Accept":"application/json"}});
+        if(!response.ok)throw new Error("HTTP "+response.status);
+        const payload=await response.json();
+        if(payload.code!==200||!payload.data)throw new Error("Invalid Quran API response");
+        return payload.data;
+      }
+      function fillSurahs(items){
+        const previous=select.value;
+        select.replaceChildren();
+        const first=document.createElement("option");first.value="";first.textContent="اختر السورة";select.append(first);
+        items.forEach(s=>{
+          const option=document.createElement("option");option.value=String(s.number);
+          option.textContent=s.number+" — "+s.name+" ("+s.numberOfAyahs+" آية)";
+          select.append(option);
+        });
+        if(previous&&items.some(s=>String(s.number)===previous))select.value=previous;
+      }
+      async function loadSurah(number){
+        if(!number)return;
+        verses.replaceChildren();heading.hidden=true;setStatus("جارٍ تحميل السورة...");select.disabled=true;
+        try{
+          const data=await getJson("https://api.alquran.cloud/v1/surah/"+encodeURIComponent(number)+"/editions/quran-uthmani,ar.alafasy");
+          const textEdition=Array.isArray(data)?data.find(x=>x.edition&&x.edition.identifier==="quran-uthmani"):null;
+          const audioEdition=Array.isArray(data)?data.find(x=>x.edition&&x.edition.identifier==="ar.alafasy"):null;
+          if(!textEdition||!Array.isArray(textEdition.ayahs))throw new Error("Arabic text edition missing");
+          const info=textEdition;
+          const title=document.createElement("strong");title.textContent=info.name;
+          const detail=document.createElement("span");detail.textContent=info.englishName+" · "+info.numberOfAyahs+" آية · "+(info.revelationType==="Meccan"?"مكية":"مدنية");
+          heading.replaceChildren(title,detail);heading.hidden=false;
+          const audioMap=new Map((audioEdition&&audioEdition.ayahs||[]).map(a=>[a.numberInSurah,a.audio]));
+          const fragment=document.createDocumentFragment();
+          info.ayahs.forEach(ayah=>{
+            const card=document.createElement("article");card.className="quran-verse";
+            const verse=document.createElement("p");verse.className="quran-verse-text";verse.textContent=ayah.text+" ﴿"+ayah.numberInSurah+"﴾";
+            const foot=document.createElement("div");foot.className="quran-verse-foot";
+            const number=document.createElement("span");number.className="quran-verse-number";number.textContent="الآية "+ayah.numberInSurah;
+            foot.append(number);
+            const audioUrl=audioMap.get(ayah.numberInSurah);
+            if(audioUrl){
+              const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=audioUrl;audio.setAttribute("aria-label","تلاوة الآية "+ayah.numberInSurah);foot.append(audio);
+            }
+            card.append(verse,foot);fragment.append(card);
+          });
+          verses.append(fragment);setStatus("تم تحميل السورة. النص بالرسم العثماني.");
+        }catch(error){setStatus("تعذّر تحميل السورة حاليًا. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.");}
+        finally{select.disabled=false;}
+      }
+      search.addEventListener("input",()=>{
+        const q=search.value.trim().toLocaleLowerCase();
+        fillSurahs(surahs.filter(s=>String(s.number).includes(q)||s.name.toLocaleLowerCase().includes(q)||s.englishName.toLocaleLowerCase().includes(q)));
+      });
+      select.addEventListener("change",()=>loadSurah(select.value));
+      getJson("https://api.alquran.cloud/v1/surah").then(data=>{
+        surahs=data;fillSurahs(surahs);setStatus("اختر سورة من القائمة لعرض آياتها.");
+        const hash=location.hash;
+        if(hash==="#quran")document.getElementById("quran").scrollIntoView({behavior:"smooth"});
+      }).catch(()=>{select.replaceChildren();const option=document.createElement("option");option.textContent="تعذّر تحميل فهرس السور";select.append(option);setStatus("تعذّر تحميل فهرس القرآن. حاول تحديث الصفحة.");});
+    })();
   </script>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
