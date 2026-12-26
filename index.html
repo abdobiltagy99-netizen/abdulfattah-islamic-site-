@@ -69,6 +69,15 @@
 
     .quran-tools{display:grid;grid-template-columns:1fr 2fr;gap:9px 12px;align-items:center;max-width:720px;margin:18px auto}
     .quran-tools label{color:var(--emerald);font-size:13px;font-weight:700}
+    .hadith-list{display:grid;gap:16px;max-width:900px;margin:22px auto}
+    .hadith-card{padding:22px;border:1px solid #d9cfb5;border-radius:17px;background:#fffdf7;box-shadow:0 7px 22px #20312d0a}
+    .hadith-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .hadith-topic{color:var(--emerald);font-size:13px;font-weight:700}
+    .hadith-grade{padding:5px 11px;border-radius:20px;background:#e8f1e9;color:#17613f;font-size:12px;font-weight:700}
+    .hadith-text{margin:20px 0;color:#203a31;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif;font-size:clamp(21px,3.5vw,29px);line-height:2.1;text-align:center}
+    .hadith-meta{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:12px;border-top:1px solid #e9e1d2;color:var(--muted);font-size:12px;line-height:1.8}
+    .hadith-source{display:inline-block;margin-top:13px;color:var(--emerald);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    @media(max-width:560px){.hadith-card{padding:17px}.hadith-meta{display:grid;gap:3px}}
     .quran-tools input,.quran-tools select{width:100%;min-width:0;padding:12px;border:1px solid #d5cbb5;border-radius:11px;background:#fff;color:var(--ink);font:14px Tahoma,Arial,sans-serif}
     .quran-status{text-align:center;padding:14px;color:var(--muted);font-size:13px;line-height:1.8}
     .quran-heading{margin:18px auto;padding:17px;text-align:center;border:1px solid var(--gold);border-radius:14px;background:#f7f3e7;color:var(--emerald)}
@@ -148,8 +157,28 @@
     </section>
     <section class="panel" id="hadith">
       <h2>الأحاديث النبوية</h2>
-      <p class="intro">أحاديث مع التخريج وبيان درجة الصحة.</p>
-      <div class="coming"><strong>القسم قيد التجهيز</strong>لن نعرض حديثًا قبل التحقق من مصدره ودرجة صحته، وسنوضح موضع الخلاف إن وُجد.</div>
+      <p class="intro">أحاديث نبوية موثقة، مع الراوي والمصدر ودرجة الحديث وروابط التخريج.</p>
+      <div class="hadith-list" dir="rtl">
+        <article class="hadith-card">
+          <div class="hadith-card-top"><span class="hadith-topic">الإيمان وحسن الخلق</span><span class="hadith-grade">صحيح</span></div>
+          <p class="hadith-text">«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»</p>
+          <div class="hadith-meta"><span>الراوي: أنس بن مالك رضي الله عنه</span><span>صحيح البخاري: 13</span></div>
+          <a class="hadith-source" href="https://dorar.net/hadith/sharh/7317" target="_blank" rel="noopener noreferrer">عرض التخريج والحكم في الموسوعة الحديثية – الدرر السنية</a>
+        </article>
+        <article class="hadith-card">
+          <div class="hadith-card-top"><span class="hadith-topic">الإخلاص والنية</span><span class="hadith-grade">صحيح</span></div>
+          <p class="hadith-text">«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»</p>
+          <div class="hadith-meta"><span>الراوي: عمر بن الخطاب رضي الله عنه</span><span>صحيح البخاري: 1 · صحيح مسلم: 1907 بلفظ مقارب</span></div>
+          <a class="hadith-source" href="https://dorar.net/hadith/sharh/70031" target="_blank" rel="noopener noreferrer">عرض التخريج والحكم في الموسوعة الحديثية – الدرر السنية</a>
+        </article>
+        <article class="hadith-card">
+          <div class="hadith-card-top"><span class="hadith-topic">النصيحة</span><span class="hadith-grade">صحيح</span></div>
+          <p class="hadith-text">«الدِّينُ النَّصِيحَةُ». قُلْنَا: لِمَنْ؟ قَالَ: «لِلَّهِ، وَلِكِتَابِهِ، وَلِرَسُولِهِ، وَلِأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ»</p>
+          <div class="hadith-meta"><span>الراوي: تميم الداري رضي الله عنه</span><span>صحيح مسلم: 55</span></div>
+          <a class="hadith-source" href="https://dorar.net/hadith/sharh/66991" target="_blank" rel="noopener noreferrer">عرض التخريج والحكم في الموسوعة الحديثية – الدرر السنية</a>
+        </article>
+      </div>
+      <p class="source-note">تم التحقق من نصوص هذه الأحاديث وتخريجها ودرجة صحتها من الموسوعة الحديثية بالدرر السنية. ستُضاف الأحاديث تباعًا بعد مراجعة مصادرها، ولن نعرض حديثًا بلا توثيق.</p>
     </section>
     <section class="panel" id="assistant">
       <h2>المساعد الذكي</h2>
