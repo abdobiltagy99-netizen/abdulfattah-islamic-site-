@@ -707,6 +707,58 @@ body.app-shell #quizAchievements{ }
 @media(max-width:380px){#appBottomNav button .app-nav-label{font-size:10px}#appBottomNav button .app-nav-icon{font-size:21px}}
 </style>
 
+<style id="freshEditorialDesign">
+/* FRESH EDITORIAL REDESIGN */
+:root{--fresh-bg:#f7f7f2;--fresh-paper:#fff;--fresh-ink:#172b26;--fresh-muted:#718078;--fresh-green:#176b52;--fresh-green2:#0d4939;--fresh-line:#e5e9e2;--fresh-orange:#d77b50}
+html{scroll-behavior:smooth;background:var(--fresh-bg)}
+body{margin:0!important;background:var(--fresh-bg)!important;color:var(--fresh-ink)!important;font-family:Tahoma,Arial,sans-serif!important;line-height:1.85!important}
+#topDailyDua{display:none!important}
+body>div[style*="max-width:700px"]{display:none!important}
+#siteHeader{position:sticky!important;top:0!important;z-index:900!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;flex-wrap:wrap!important;padding:12px clamp(16px,4vw,56px)!important;background:#fff!important;color:var(--fresh-ink)!important;border-bottom:1px solid var(--fresh-line)!important;box-shadow:0 5px 22px #183b2b0a!important;text-align:right!important}
+#siteHeader .brand{font-size:22px!important;color:var(--fresh-green2)!important}
+#siteHeader .sub{color:var(--fresh-muted)!important}
+#siteHeader nav a{color:var(--fresh-ink)!important;border:1px solid var(--fresh-line)!important;border-radius:30px!important;background:#fff!important;padding:7px 14px!important}
+#siteHeader nav a:hover{background:#eaf3ed!important;color:var(--fresh-green)!important}
+#topAccountBar{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
+#topLoginButton{background:var(--fresh-green)!important;border-radius:30px!important;padding:10px 20px!important}
+#freshWelcome{position:relative;overflow:hidden;margin:26px auto 34px;width:min(1320px,calc(100% - 32px));min-height:340px;padding:clamp(28px,6vw,76px);border-radius:28px;background:linear-gradient(112deg,#0c4939 0%,#176b52 65%,#2b8062 100%);color:#fff;box-shadow:0 18px 45px #164b3520}
+#freshWelcome:after{content:"۞";position:absolute;left:4%;top:-85px;font-size:360px;line-height:1;color:#ffffff0b;pointer-events:none}
+.fresh-kicker{color:#c5e4d1;font-size:13px;letter-spacing:2px;font-weight:bold}
+#freshWelcome h1{font-size:clamp(38px,7vw,76px);line-height:1.2;margin:16px 0 8px;font-weight:900}
+#freshWelcome h1 em{font-style:normal;color:#f1c49b}
+#freshWelcome>p{font-size:clamp(17px,2vw,22px);color:#e3f0e8;margin:0 0 26px}
+.fresh-actions{display:flex;gap:10px;flex-wrap:wrap}
+.fresh-actions a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;border:1px solid #ffffff70;border-radius:30px;padding:11px 20px;font-weight:bold}
+.fresh-actions a:first-child{background:#fff;color:var(--fresh-green2);border-color:#fff}
+.fresh-verse{margin-top:32px;padding-top:17px;border-top:1px solid #ffffff35;color:#f8e5d5;font-size:clamp(18px,2.5vw,25px);font-weight:bold}
+.fresh-verse small{display:inline-block;margin-right:10px;color:#c5e4d1;font-size:12px}
+.content-layout,#contentLayout{display:block!important;max-width:1320px!important;margin:0 auto!important;padding:0 16px!important}
+#sectionSidebar,.section-sidebar{display:none!important}
+#siteMain,main{max-width:1320px!important;margin:auto!important;padding:0!important}
+section{scroll-margin-top:100px!important;margin:22px 0 34px!important;padding:clamp(18px,3vw,30px)!important;background:var(--fresh-paper)!important;border:1px solid var(--fresh-line)!important;border-radius:22px!important;box-shadow:0 8px 28px #1c38250a!important}
+section>h2{display:flex!important;align-items:center!important;gap:12px!important;color:var(--fresh-green2)!important;border:0!important;padding:0 0 14px!important;margin:0 0 18px!important;border-bottom:1px solid var(--fresh-line)!important;font-size:clamp(22px,3vw,30px)!important}
+section>h2:before{content:"";width:7px;height:30px;border-radius:8px;background:var(--fresh-orange)}
+.panel,.card,.hero{background:#fbfcf9!important;border:1px solid var(--fresh-line)!important;border-radius:16px!important;box-shadow:none!important}
+.grid{gap:16px!important}
+.card h3,.hadithText,.dhikr,.ayah{color:var(--fresh-green2)!important}
+button{background:var(--fresh-green)!important;border-radius:11px!important}
+button.alt{background:#64776d!important}
+input,select,textarea{border:1px solid #dce5dd!important;border-radius:11px!important;background:#fff!important;color:var(--fresh-ink)!important}
+#appBottomNav{background:#fff!important;border:1px solid var(--fresh-line)!important;box-shadow:0 8px 30px #172b2620!important;border-radius:20px 20px 0 0!important}
+#appBottomNav button,#appBottomNav a{background:transparent!important;color:var(--fresh-green2)!important}
+.site-footer{background:#103e31!important;color:#fff!important;border-radius:26px 26px 0 0!important;margin-top:50px!important;padding:36px 20px!important}
+.site-footer a{color:#d8e9dd!important}
+@media(max-width:700px){
+ #siteHeader{position:relative!important;padding:12px 14px!important}
+ #siteHeader nav{justify-content:flex-start!important;overflow-x:auto!important;flex-wrap:nowrap!important;width:100%!important}
+ #siteHeader nav a{white-space:nowrap!important;font-size:12px!important}
+ #freshWelcome{width:calc(100% - 20px);margin:12px auto 20px;min-height:0;padding:28px 22px;border-radius:20px}
+ #freshWelcome:after{font-size:210px;top:-35px}
+ .fresh-actions a{padding:9px 14px;font-size:13px}
+ section{margin:14px 0 22px!important;padding:16px!important;border-radius:17px!important}
+ section>h2{font-size:21px!important}
+}
+</style>
 </head>
 <div id="adminEntry" style="display:none;position:fixed;top:118px;left:14px;z-index:999999;text-align:center;padding:10px;background:#ffffff;border:1px solid #d9e5df;border-radius:14px;box-shadow:0 5px 20px #173c3020">
   <button id="adminOpenButton" type="button" style="display:none;padding:11px 20px;background:#064E46;color:#fff;border:0;border-radius:10px;font-weight:700">فتح لوحة التحكم</button>
@@ -955,6 +1007,17 @@ body.mushaf-fs-lock{overflow:hidden!important}
 @media(max-width:520px){#mushafReader .mushaf-page-wrap{padding:4px;border-radius:7px}#mushafReader #mushafPageImage{max-height:70vh}#mushafReader .mushaf-toolbar{gap:6px}#mushafReader .mushaf-toolbar button,#mushafReader .mushaf-navigation button{font-size:13px;padding:8px 10px}}
 </style>
 <body>
+<div id="freshWelcome" dir="rtl">
+  <div class="fresh-kicker">مَسَاحَةٌ لِلسَّكِينَةِ وَالْمَعْرِفَة</div>
+  <h1>رفيقك إلى <em>الخير</em></h1>
+  <p>اقرأ، وتعلّم، واذكر الله في كل يوم.</p>
+  <div class="fresh-actions">
+    <a href="#quran">ابدأ القراءة <span>←</span></a>
+    <a href="#adhkar">وردك اليومي</a>
+    <a href="#prayerTimesSection">مواقيت الصلاة</a>
+  </div>
+  <div class="fresh-verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾ <small>سورة الرعد · ٢٨</small></div>
+</div>
   <style>
     #topDailyDua{box-sizing:border-box;width:100%;margin:0;padding:12px 20px;text-align:center;direction:rtl;background:linear-gradient(135deg,#073f3b 0%,#0b5b51 100%);color:#fffdf3;border-bottom:2px solid #d4af37;box-shadow:0 3px 12px rgba(0,0,0,.12)}
     #topDailyDua h2{margin:0 0 5px;color:#f1d77a;font-size:clamp(17px,2.5vw,22px);font-weight:800}
