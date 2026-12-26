@@ -203,6 +203,19 @@
       </a>
     </section>
 
+    <section class="panel hijri-panel" id="hijri-calendar" aria-labelledby="hijri-title">
+      <div class="section-heading"><h2 id="hijri-title">🗓️ التقويم الهجري والإسلامي</h2><p>تابع التاريخ الهجري، واعرف المناسبات الإسلامية القادمة.</p></div>
+      <div class="hijri-today" aria-live="polite">
+        <span class="hijri-today-label">تاريخ اليوم بالتقويم الهجري</span>
+        <strong id="hijri-today-date">جارٍ حساب التاريخ...</strong>
+        <span id="hijri-today-gregorian" class="hijri-muted"></span>
+      </div>
+      <div class="hijri-month-head"><button type="button" id="hijri-prev" aria-label="الشهر الهجري السابق">‹</button><h3 id="hijri-month-title">الشهر الهجري</h3><button type="button" id="hijri-next" aria-label="الشهر الهجري التالي">›</button></div>
+      <div class="hijri-calendar-grid" id="hijri-calendar-grid" role="grid" aria-label="أيام الشهر الهجري"></div>
+      <div class="hijri-upcoming"><h3>المناسبات الإسلامية القادمة</h3><div id="hijri-events" class="hijri-events" aria-live="polite"></div></div>
+      <p class="source-note">التاريخ المعروض تقديري ومحسوب آليًا، وقد يختلف عن التقويم الرسمي في مصر بيوم بحسب ثبوت رؤية الهلال. مواعيد المناسبات المرتبطة ببداية الشهور تُعتمد فيها الإعلانات الرسمية. وليلة القدر تُلتمس في العشر الأواخر، ولا يصح الجزم بليلة محددة مسبقًا.</p>
+    </section>
+
     <section id="sections" aria-labelledby="sections-title">
       <div class="section-heading"><h2 id="sections-title">أقسام الرواق</h2><p>اختر القسم الذي تريد زيارته</p></div>
       <nav class="cards" aria-label="أقسام الموقع">
@@ -320,18 +333,7 @@
       <p id="learn-empty" class="quran-status" hidden>لا توجد موضوعات مطابقة لبحثك.</p>
       <p class="source-note">روابط الآيات تفتح مواضعها في المصحف، وروابط السنة تفتح مصدر الحديث. المحتوى تعريفي مختصر، وقد توجد تفاصيل فقهية معتبرة تختلف باختلاف المذاهب والأحوال؛ تُطلب الفتوى من أهل العلم.</p>
     </section>
-    <section class="panel hijri-panel" id="hijri-calendar" aria-labelledby="hijri-title">
-      <div class="section-heading"><h2 id="hijri-title">🗓️ التقويم الهجري والإسلامي</h2><p>تابع التاريخ الهجري، واعرف المناسبات الإسلامية القادمة.</p></div>
-      <div class="hijri-today" aria-live="polite">
-        <span class="hijri-today-label">تاريخ اليوم بالتقويم الهجري</span>
-        <strong id="hijri-today-date">جارٍ حساب التاريخ...</strong>
-        <span id="hijri-today-gregorian" class="hijri-muted"></span>
-      </div>
-      <div class="hijri-month-head"><button type="button" id="hijri-prev" aria-label="الشهر الهجري السابق">‹</button><h3 id="hijri-month-title">الشهر الهجري</h3><button type="button" id="hijri-next" aria-label="الشهر الهجري التالي">›</button></div>
-      <div class="hijri-calendar-grid" id="hijri-calendar-grid" role="grid" aria-label="أيام الشهر الهجري"></div>
-      <div class="hijri-upcoming"><h3>المناسبات الإسلامية القادمة</h3><div id="hijri-events" class="hijri-events" aria-live="polite"></div></div>
-      <p class="source-note">التاريخ المعروض تقديري ومحسوب آليًا، وقد يختلف عن التقويم الرسمي في مصر بيوم بحسب ثبوت رؤية الهلال. مواعيد المناسبات المرتبطة ببداية الشهور تُعتمد فيها الإعلانات الرسمية. وليلة القدر تُلتمس في العشر الأواخر، ولا يصح الجزم بليلة محددة مسبقًا.</p>
-    </section>
+
 
   </main>
   <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
