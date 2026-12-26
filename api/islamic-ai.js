@@ -31,9 +31,9 @@ const MODELS = [
   ...new Set([PRIMARY_MODEL, ...FALLBACK_MODELS])
 ].filter(Boolean);
 
-// مهلة أطول للنموذج الأساسي والبدائل.
-const PRIMARY_TIMEOUT_MS = 45000;
-const FALLBACK_TIMEOUT_MS = 25000;
+// مهل أقصر حتى لا يظل المستخدم منتظراً طويلاً عند تعطل مزود الخدمة.
+const PRIMARY_TIMEOUT_MS = 20000;
+const FALLBACK_TIMEOUT_MS = 12000;
 const MAX_PRIMARY_ATTEMPTS = 1;
 
 const MAX_MESSAGE_CHARS = 4000;
