@@ -47,10 +47,41 @@
     footer{padding:24px;text-align:center;color:#69756e;font-size:13px}
     @media(max-width:650px){.cards{grid-template-columns:1fr}.nav-card{min-height:94px}.counter-row{align-items:flex-start}.counter-actions{width:100%}.count-btn,.reset-btn{flex:1}}
     @media(prefers-reduced-motion:no-preference){.welcome-button{animation:appear .65s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
-  </style>
+  
+    /* حسابات رواق بلتاجي — متصلة بمشروع Firebase القديم */
+    .account-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+    .account-btn{border:1px solid var(--gold);border-radius:999px;padding:10px 17px;background:#fff8e8;color:var(--emerald);font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}
+    .account-profile{display:none;align-items:center;gap:9px;color:#fff8e8;font-size:13px;flex-wrap:wrap}
+    .account-profile img{width:36px;height:36px;object-fit:cover;border-radius:50%;border:1px solid var(--gold);display:none}
+    .account-profile button{border:1px solid #d9c58e;border-radius:9px;background:transparent;color:#fff8e8;padding:7px 10px;font:inherit;cursor:pointer}
+    .account-message{width:100%;margin:4px 0 0;color:#f3ead5;font-size:12px}
+    .account-modal{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:16px;background:#061f1dcc}
+    .account-modal.open{display:flex}
+    .account-dialog{position:relative;width:min(420px,100%);padding:24px;border:1px solid var(--gold);border-radius:20px;background:var(--white);box-shadow:0 20px 60px #0005;text-align:center}
+    .account-dialog h2{margin:0 0 16px;color:var(--emerald);font-size:23px}
+    .account-dialog input{display:block;width:100%;margin:9px 0;padding:12px;border:1px solid #cfc7b5;border-radius:10px;background:white;color:var(--ink);font:15px Tahoma,Arial,sans-serif;direction:ltr;text-align:left}
+    .account-dialog button{width:100%;margin-top:8px;padding:11px;border:1px solid var(--emerald);border-radius:10px;background:var(--emerald);color:white;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}
+    .account-dialog button.secondary{background:transparent;color:var(--emerald)}
+    .account-dialog button:disabled{opacity:.55;cursor:wait}
+    .account-dialog .close-account{position:absolute;top:8px;left:12px;width:auto;margin:0;padding:3px 9px;border:0;background:transparent;color:var(--emerald);font-size:24px}
+    .account-dialog p{min-height:22px;margin:12px 0 0;color:#6c5540;font-size:13px;line-height:1.7}
+    @media(max-width:560px){.account-tools{justify-content:center}.account-profile{justify-content:center}}
+</style>
 </head>
 <body>
-  <header><h1>رواق بلتاجي</h1></header>
+  <header><h1>رواق بلتاجي</h1>
+    <div class="account-tools" dir="rtl">
+      <button class="account-btn" id="account-login-open" type="button">تسجيل الدخول / إنشاء حساب</button>
+      <div class="account-profile" id="account-profile">
+        <img id="account-photo" alt="الصورة الشخصية">
+        <strong id="account-name"></strong>
+        <button id="account-photo-change" type="button">تغيير الصورة</button>
+        <button id="account-logout" type="button">تسجيل الخروج</button>
+        <input id="account-photo-file" type="file" accept="image/*" hidden>
+      </div>
+      <p class="account-message" id="account-status" aria-live="polite"></p>
+    </div>
+  </header>
   <main>
     <section class="welcome" aria-label="رسالة الترحيب">
       <a class="welcome-button" href="#sections">
@@ -214,6 +245,113 @@
     tabs.morning.addEventListener("click",()=>setPeriod("morning"));
     tabs.evening.addEventListener("click",()=>setPeriod("evening"));
     render();
+  </script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  
+  <div class="account-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+    <div class="account-dialog">
+      <button class="close-account" id="account-modal-close" type="button" aria-label="إغلاق">×</button>
+      <h2 id="account-modal-title">حسابك في رواق بلتاجي</h2>
+      <input id="account-email" type="email" autocomplete="email" placeholder="البريد الإلكتروني">
+      <input id="account-password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+      <button id="account-signin" type="button">تسجيل الدخول</button>
+      <button id="account-signup" type="button" class="secondary">إنشاء حساب جديد</button>
+      <button id="account-google" type="button" class="secondary">الدخول بحساب Google</button>
+      <button id="account-reset" type="button" class="secondary">نسيت كلمة المرور؟</button>
+      <p id="account-modal-message" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const firebaseConfig = {
+        apiKey: "AIzaSyC-vcmyQn-dH_NfdCMI3-_NRM2-Ab3-eO4",
+        authDomain: "abdulfattah-islamic.firebaseapp.com",
+        projectId: "abdulfattah-islamic",
+        storageBucket: "abdulfattah-islamic.firebasestorage.app",
+        messagingSenderId: "63407229652",
+        appId: "1:63407229652:web:85cfd929b0fb62e1414941",
+        measurementId: "G-29ECKTEGTD"
+      };
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      window.auth = firebase.auth();
+      window.db = firebase.firestore();
+      const $ = id => document.getElementById(id);
+      const modalEl=$("account-modal"), modalMessage=$("account-modal-message");
+      const loginBtn=$("account-login-open"), profile=$("account-profile");
+      const status=$("account-status"), photo=$("account-photo"), name=$("account-name");
+      const ownerEmail="abdobiltagy99@gmail.com";
+      function openModal(){modalEl.classList.add("open");modalMessage.textContent="";}
+      function closeModal(){modalEl.classList.remove("open");}
+      $("account-modal-close").addEventListener("click",closeModal);
+      modalEl.addEventListener("click",e=>{if(e.target===modalEl)closeModal();});
+      document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+      async function runAuth(action){
+        const email=$("account-email").value.trim();
+        const password=$("account-password").value;
+        const buttons=["account-signin","account-signup","account-google","account-reset"].map($);
+        const msg={
+          "auth/invalid-credential":"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+          "auth/user-not-found":"لا يوجد حساب بهذا البريد الإلكتروني.",
+          "auth/wrong-password":"كلمة المرور غير صحيحة.",
+          "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
+          "auth/email-already-in-use":"هذا البريد مسجل بالفعل. استخدم تسجيل الدخول.",
+          "auth/weak-password":"كلمة المرور ضعيفة؛ استخدم 6 أحرف على الأقل.",
+          "auth/unauthorized-domain":"هذا النطاق غير مسموح به في إعدادات Firebase.",
+          "auth/popup-blocked":"المتصفح منع نافذة Google المنبثقة."
+        };
+        if(action!=="google"&&!email){modalMessage.textContent="اكتب البريد الإلكتروني أولًا.";return;}
+        if((action==="signin"||action==="signup")&&!password){modalMessage.textContent="اكتب كلمة المرور.";return;}
+        if(action==="signup"&&password.length<6){modalMessage.textContent="كلمة المرور يجب ألا تقل عن 6 أحرف.";return;}
+        buttons.forEach(b=>b.disabled=true);modalMessage.textContent="جارٍ تنفيذ الطلب...";
+        try{
+          if(action==="signin") await auth.signInWithEmailAndPassword(email,password);
+          if(action==="signup") await auth.createUserWithEmailAndPassword(email,password);
+          if(action==="google") await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+          if(action==="reset"){await auth.sendPasswordResetEmail(email);modalMessage.textContent="تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.";return;}
+          closeModal();
+        }catch(error){modalMessage.textContent=msg[error.code]||"تعذر إتمام العملية. تحقق من الاتصال وإعدادات الحساب ثم حاول مرة أخرى.";}
+        finally{buttons.forEach(b=>b.disabled=false);}
+      }
+      $("account-signin").addEventListener("click",()=>runAuth("signin"));
+      $("account-signup").addEventListener("click",()=>runAuth("signup"));
+      $("account-google").addEventListener("click",()=>runAuth("google"));
+      $("account-reset").addEventListener("click",()=>runAuth("reset"));
+      loginBtn.addEventListener("click",openModal);
+      $("account-logout").addEventListener("click",()=>auth.signOut().catch(()=>status.textContent="تعذر تسجيل الخروج."));
+      $("account-photo-change").addEventListener("click",()=>$("account-photo-file").click());
+      $("account-photo-file").addEventListener("change",async event=>{
+        const file=event.target.files&&event.target.files[0],user=auth.currentUser;
+        if(!file||!user)return;
+        if(!file.type.startsWith("image/")||file.size>8*1024*1024){status.textContent="اختر صورة صحيحة لا يتجاوز حجمها 8 ميجابايت.";event.target.value="";return;}
+        status.textContent="جارٍ حفظ الصورة...";
+        try{
+          const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
+          const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=data;});
+          const canvas=document.createElement("canvas");canvas.width=256;canvas.height=256;
+          const ctx=canvas.getContext("2d"),scale=Math.min(256/img.width,256/img.height),w=img.width*scale,h=img.height*scale;
+          ctx.fillStyle="#fff";ctx.fillRect(0,0,256,256);ctx.drawImage(img,(256-w)/2,(256-h)/2,w,h);
+          const compressed=canvas.toDataURL("image/jpeg",.65);
+          if(compressed.length>180000){status.textContent="الصورة كبيرة بعد الضغط؛ اختر صورة أصغر.";return;}
+          await db.collection("players").doc(user.uid).set({profilePhotoData:compressed},{merge:true});
+          photo.src=compressed;photo.style.display="block";status.textContent="تم حفظ الصورة الشخصية.";
+        }catch(error){status.textContent="تعذر حفظ الصورة. قد تكون صلاحيات قاعدة البيانات بحاجة إلى مراجعة.";}
+        finally{event.target.value="";}
+      });
+      auth.onAuthStateChanged(async user=>{
+        if(!user){loginBtn.style.display="inline-block";profile.style.display="none";photo.style.display="none";photo.removeAttribute("src");name.textContent="";return;}
+        loginBtn.style.display="none";profile.style.display="flex";name.textContent=user.displayName||(user.email||"").split("@")[0]||"عضو";
+        status.textContent="";
+        try{
+          const doc=await db.collection("players").doc(user.uid).get();
+          if(auth.currentUser&&auth.currentUser.uid===user.uid&&doc.exists&&doc.data().profilePhotoData){photo.src=doc.data().profilePhotoData;photo.style.display="block";}
+        }catch(error){status.textContent="تم تسجيل الدخول، لكن تعذر تحميل بيانات الملف الشخصي.";}
+      });
+      window.rwaqFirebaseReady=true;
+    })();
   </script>
 </body>
 </html>
