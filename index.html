@@ -29,6 +29,21 @@
     .progress{height:5px;margin-top:10px;border-radius:9px;background:#e6e1d5;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
     .session-progress{max-width:760px;margin:0 auto 12px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}\n    .source-note{margin:18px 0 0;padding:13px 15px;border-right:3px solid var(--gold);background:#f4f1e8;color:#5c665e;font-size:13px;line-height:1.9}.source-note a{color:var(--emerald);font-weight:700}
     .coming{padding:22px;text-align:center;border:1px dashed #c8bd9f;border-radius:14px;color:var(--muted);line-height:2;background:#fbfaf5}.coming strong{display:block;color:var(--emerald);font-size:18px}
+    .ai-launcher{position:fixed;left:18px;bottom:18px;z-index:1000;display:flex;align-items:center;gap:9px;padding:13px 17px;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(135deg,var(--emerald),var(--deep));color:#fff8e8;font:700 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 25px #061f1d45;cursor:pointer}
+    .ai-launcher .ai-bot{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#ffffff20;font-size:18px}
+    .ai-chat{position:fixed;left:18px;bottom:82px;z-index:1001;display:none;flex-direction:column;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 115px));overflow:hidden;border:1px solid #c8ad70;border-radius:18px;background:#fffdf7;box-shadow:0 18px 55px #061f1d40;direction:rtl}
+    .ai-chat.open{display:flex}.ai-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:var(--emerald);color:#fff3d7}
+    .ai-head strong{font-size:16px}.ai-head small{display:block;margin-top:4px;color:#e5d7b5;font-size:11px}
+    .ai-close{width:32px;height:32px;border:1px solid #ffffff55;border-radius:50%;background:transparent;color:white;font-size:20px;cursor:pointer}
+    .ai-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:13px;background:#f6f3e9}
+    .ai-msg{max-width:90%;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+    .ai-msg.bot{align-self:flex-start;background:white;border:1px solid #e2dac8;color:#253a32;border-top-right-radius:4px}
+    .ai-msg.user{align-self:flex-end;background:#e5eee6;color:#173c34;border:1px solid #d0dfd2;border-top-left-radius:4px}
+    .ai-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3dccb;background:white}
+    .ai-input{min-width:0;flex:1;padding:11px;border:1px solid #d8d0bd;border-radius:11px;font:14px Tahoma,Arial,sans-serif;outline-color:var(--gold)}
+    .ai-send{padding:0 15px;border:0;border-radius:11px;background:var(--emerald);color:white;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}.ai-send:disabled{opacity:.55;cursor:wait}
+    .ai-footnote{padding:0 12px 9px;background:white;color:#7b8178;font-size:10px;line-height:1.6}
+    @media(max-width:480px){.ai-launcher{left:12px;bottom:12px}.ai-chat{left:10px;bottom:72px;width:calc(100vw - 20px);height:min(500px,calc(100dvh - 95px))}}
     footer{padding:24px;text-align:center;color:#69756e;font-size:13px}
     @media(max-width:650px){.cards{grid-template-columns:1fr}.nav-card{min-height:94px}.counter-row{align-items:flex-start}.counter-actions{width:100%}.count-btn,.reset-btn{flex:1}}
     @media(prefers-reduced-motion:no-preference){.welcome-button{animation:appear .65s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
@@ -79,11 +94,44 @@
     </section>
     <section class="panel" id="assistant">
       <h2>المساعد الذكي</h2>
-      <p class="intro">مساعد للاستفسارات والمعرفة الإسلامية.</p>
-      <div class="coming"><strong>القسم قيد التجهيز</strong>ملف المساعد محفوظ، وسنربطه بالواجهة الجديدة بعد ضبط ضوابط المصادر والإجابات.</div>
+      <p class="intro">يمكنك فتح المساعد من الزر العائم أسفل يسار الصفحة وطرح سؤالك مباشرة.</p>
+      <div class="coming"><strong>المساعد متاح من أي مكان في الموقع</strong>اضغط زر «اسأل المساعد» أسفل يسار الشاشة لبدء المحادثة.</div>
     </section>
   </main>
+  <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false"><span class="ai-bot">🤖</span> اسأل المساعد</button>
+  <section class="ai-chat" id="ai-chat" role="dialog" aria-label="المساعد الذكي" aria-modal="false">
+    <div class="ai-head"><div><strong>المساعد الذكي</strong><small>رواق بلتاجي · اسأل بأدب ووضوح</small></div><button class="ai-close" id="ai-close" type="button" aria-label="إغلاق">×</button></div>
+    <div class="ai-messages" id="ai-messages" aria-live="polite"><div class="ai-msg bot">السلام عليكم! أنا مساعد رواق بلتاجي. اكتب سؤالك، وسأحاول الإجابة مع مراعاة التثبت من المصادر.</div></div>
+    <form class="ai-form" id="ai-form"><input class="ai-input" id="ai-input" type="text" maxlength="2000" placeholder="اكتب سؤالك هنا..." autocomplete="off" required><button class="ai-send" id="ai-send" type="submit">إرسال</button></form>
+    <div class="ai-footnote">المساعد تعليمي وليس جهة إفتاء. في المسائل الشرعية الخاصة ارجع إلى عالم موثوق.</div>
+  </section>
   <footer>رواق بلتاجي · نحرص على التثبت من النصوص والمصادر</footer>
+  <script>
+    (function(){
+      const launcher=document.getElementById("ai-launcher"), panel=document.getElementById("ai-chat"), close=document.getElementById("ai-close");
+      const form=document.getElementById("ai-form"), input=document.getElementById("ai-input"), send=document.getElementById("ai-send"), messages=document.getElementById("ai-messages");
+      const history=[];
+      function toggle(open){panel.classList.toggle("open",open);launcher.setAttribute("aria-expanded",String(open));if(open)input.focus()}
+      launcher.addEventListener("click",()=>toggle(!panel.classList.contains("open")));
+      close.addEventListener("click",()=>toggle(false));
+      function addMessage(text,who){const node=document.createElement("div");node.className="ai-msg "+who;node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;return node}
+      form.addEventListener("submit",async event=>{
+        event.preventDefault();const message=input.value.trim();if(!message||send.disabled)return;
+        addMessage(message,"user");input.value="";send.disabled=true;send.textContent="...";
+        const waiting=addMessage("جارٍ تجهيز الإجابة…","bot");
+        try{
+          const response=await fetch("/api/islamic-ai.js",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:history.slice(-10)})});
+          const data=await response.json().catch(()=>({}));
+          if(!response.ok)throw new Error(data.error||"تعذر الاتصال بالمساعد. حاول مرة أخرى.");
+          const answer=typeof data.text==="string"&&data.text.trim()?data.text.trim():"لم يصل رد نصي. حاول مرة أخرى.";
+          waiting.textContent=answer;
+          history.push({role:"user",text:message},{role:"assistant",text:answer});
+          if(history.length>20)history.splice(0,history.length-20);
+        }catch(error){waiting.textContent=error.message||"حدث خطأ غير متوقع. حاول مرة أخرى."}
+        finally{send.disabled=false;send.textContent="إرسال";input.focus();messages.scrollTop=messages.scrollHeight}
+      });
+    })();
+  </script>
   <script>
     const morning = [
       {t:"الحمد لله وحده والصلاة والسلام على من لا نبي بعده",x:"الْحَمْدُ لِلَّهِ وَحْدَهُ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى مَنْ لَا نَبِيَّ بَعْدَهُ",n:1,s:"مقدمة باب أذكار الصباح والمساء في حصن المسلم."},
