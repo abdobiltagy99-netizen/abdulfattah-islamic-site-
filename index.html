@@ -184,6 +184,12 @@
     .hijri-event strong{display:block;color:var(--emerald);font-size:11px}.hijri-event span{display:block;margin-top:2px;color:#7a806f;font-size:10px;line-height:1.6}
     .hijri-panel>.source-note{font-size:10px;margin-top:8px}
     @media(max-width:480px){.hijri-calendar-grid{gap:2px}.hijri-weekday,.hijri-day,.hijri-empty{min-height:25px;font-size:9px}.hijri-panel{padding:11px 9px}.hijri-month-head h3{font-size:13px}.hijri-events{grid-template-columns:1fr}.hijri-today{gap:5px}.hijri-today strong{font-size:15px}}
+
+    .main-section-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 15px;border:1px solid #d8c79b;border-radius:12px;background:linear-gradient(145deg,#0b3934,#061f1d);color:#f5e9c9;font:700 15px Tahoma,Arial,sans-serif;text-align:right;cursor:pointer}
+    .main-section-toggle span:last-child{color:#e5d5aa;font-size:19px;flex:none}
+    .main-section-toggle:focus-visible{outline:2px solid #b69753;outline-offset:3px}
+    .main-section-content[hidden]{display:none!important}
+    .main-section-content{margin-top:10px}
   </style>
 </head>
 <body>
@@ -940,5 +946,29 @@
     })();
   </script>
 
+
+  <script>
+    (function(){
+      const ids=["hijri-calendar","quran","azkar","hadith","seerah","learn"];
+      const panels=ids.map(id=>document.getElementById(id)).filter(Boolean);
+      function closeOthers(keep){panels.forEach(panel=>{if(panel===keep)return;const body=panel.querySelector(":scope > .main-section-content");const button=panel.querySelector(":scope > .main-section-toggle");if(body)body.hidden=true;if(button){button.setAttribute("aria-expanded","false");const icon=button.querySelector("span:last-child");if(icon)icon.textContent="＋";}});}
+      panels.forEach(panel=>{
+        const title=panel.querySelector("h2");if(!title)return;
+        const body=document.createElement("div");body.className="main-section-content";body.hidden=true;
+        while(panel.firstChild)body.appendChild(panel.firstChild);
+        const button=document.createElement("button");button.type="button";button.className="main-section-toggle";button.setAttribute("aria-expanded","false");
+        const label=document.createElement("span");label.textContent=title.textContent.trim();
+        const icon=document.createElement("span");icon.setAttribute("aria-hidden","true");icon.textContent="＋";
+        button.append(label,icon);
+        button.addEventListener("click",()=>{const open=button.getAttribute("aria-expanded")!=="true";closeOthers(panel);body.hidden=!open;button.setAttribute("aria-expanded",String(open));icon.textContent=open?"−":"＋";});
+        panel.append(button,body);
+      });
+      document.querySelectorAll('.nav-card[href^="#"]').forEach(link=>link.addEventListener("click",()=>{
+        const id=link.getAttribute("href").slice(1);const panel=panels.find(item=>item.id===id);if(!panel)return;
+        const body=panel.querySelector(":scope > .main-section-content");const button=panel.querySelector(":scope > .main-section-toggle");if(!body||!button)return;
+        closeOthers(panel);body.hidden=false;button.setAttribute("aria-expanded","true");const icon=button.querySelector("span:last-child");if(icon)icon.textContent="−";
+      }));
+    })();
+  </script>
 </body>
 </html>
