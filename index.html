@@ -74,12 +74,15 @@
     .quran-heading{margin:18px auto;padding:17px;text-align:center;border:1px solid var(--gold);border-radius:14px;background:#f7f3e7;color:var(--emerald)}
     .quran-heading strong{display:block;font-size:23px;margin-bottom:5px}
     .quran-verses{display:grid;gap:12px;max-width:850px;margin:0 auto}
-    .quran-verse{padding:17px;border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5}
-    .quran-verse-text{margin:0;color:#203a31;font-family:Tahoma,Arial,sans-serif;font-size:clamp(21px,3.4vw,28px);line-height:2.2;text-align:justify}
-    .quran-verse-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #e8e1d1}
-    .quran-verse-number{color:var(--emerald);font-size:12px;font-weight:700}
-    .quran-verse audio{width:min(280px,100%);height:34px}
-    @media(max-width:560px){.quran-tools{grid-template-columns:1fr}.quran-verse-foot{align-items:flex-start}.quran-verse audio{width:100%}}
+    .quran-full-card{max-width:950px;margin:18px auto;padding:clamp(20px,4vw,42px);border:1px solid #d9cfb5;border-radius:18px;background:#fffdf7;box-shadow:0 8px 25px #20312d0b}
+    .quran-full-text{margin:0;color:#203a31;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif;font-size:clamp(25px,4.1vw,37px);line-height:2.35;text-align:justify;text-align-last:center;white-space:normal;overflow-wrap:anywhere}
+    .quran-audio-box{max-width:950px;margin:16px auto;padding:18px;border:1px solid #e1dac8;border-radius:15px;background:#f8f5eb}
+    .quran-audio-box label{display:block;margin-bottom:12px;color:var(--emerald);font-weight:700}
+    .quran-audio-box audio{display:block;width:100%;height:46px}
+    .quran-actions{display:flex;justify-content:center;margin:16px auto}
+    .quran-share{border:0;border-radius:12px;padding:13px 22px;background:var(--emerald);color:#fffdf7;font:700 15px Tahoma,Arial,sans-serif;cursor:pointer}
+    .quran-share:disabled{opacity:.6;cursor:wait}
+    @media(max-width:560px){.quran-tools{grid-template-columns:1fr}.quran-full-card{padding:18px 15px}.quran-full-text{line-height:2.15}}
 </style>
 </head>
 <body>
@@ -139,6 +142,8 @@
       <div id="quran-status" class="quran-status" role="status" aria-live="polite">جارٍ تحميل فهرس القرآن الكريم...</div>
       <div id="quran-heading" class="quran-heading" hidden></div>
       <div id="quran-verses" class="quran-verses" aria-live="polite"></div>
+      <div class="quran-actions"><button type="button" id="quran-share" class="quran-share" hidden>مشاركة السورة كصورة</button></div>
+      <div id="quran-audio-box" class="quran-audio-box" hidden><label id="quran-audio-label" for="quran-full-audio">استمع إلى السورة كاملة</label><audio id="quran-full-audio" controls preload="none"></audio></div>
       <p class="source-note">النص القرآني بالرسم العثماني والتلاوة الصوتية من خدمة <a href="https://alquran.cloud/api" target="_blank" rel="noopener noreferrer">AlQuran Cloud API</a>. عند تعذّر تحميل البيانات لن يُعرض نص بديل أو مُنشأ؛ حاول تحديث الصفحة لاحقًا.</p>
     </section>
     <section class="panel" id="hadith">
@@ -298,36 +303,85 @@
         });
         if(previous&&items.some(s=>String(s.number)===previous))select.value=previous;
       }
+      const shareButton=document.getElementById("quran-share");
+      const audioBox=document.getElementById("quran-audio-box");
+      const fullAudio=document.getElementById("quran-full-audio");
+      let currentSurah=null;
       async function loadSurah(number){
         if(!number)return;
-        verses.replaceChildren();heading.hidden=true;setStatus("جارٍ تحميل السورة...");select.disabled=true;
+        verses.replaceChildren();heading.hidden=true;shareButton.hidden=true;audioBox.hidden=true;
+        fullAudio.pause();fullAudio.removeAttribute("src");fullAudio.load();
+        setStatus("جارٍ تحميل السورة...");select.disabled=true;
         try{
-          const data=await getJson("https://api.alquran.cloud/v1/surah/"+encodeURIComponent(number)+"/editions/quran-uthmani,ar.alafasy");
-          const textEdition=Array.isArray(data)?data.find(x=>x.edition&&x.edition.identifier==="quran-uthmani"):null;
-          const audioEdition=Array.isArray(data)?data.find(x=>x.edition&&x.edition.identifier==="ar.alafasy"):null;
-          if(!textEdition||!Array.isArray(textEdition.ayahs))throw new Error("Arabic text edition missing");
-          const info=textEdition;
-          const title=document.createElement("strong");title.textContent=info.name;
-          const detail=document.createElement("span");detail.textContent=info.englishName+" · "+info.numberOfAyahs+" آية · "+(info.revelationType==="Meccan"?"مكية":"مدنية");
+          const data=await getJson("https://api.alquran.cloud/v1/surah/"+encodeURIComponent(number)+"/quran-uthmani");
+          if(!data||!Array.isArray(data.ayahs))throw new Error("Arabic text edition missing");
+          currentSurah=data;
+          const title=document.createElement("strong");title.textContent=data.name;
+          const detail=document.createElement("span");detail.textContent=data.englishName+" · "+data.numberOfAyahs+" آية · "+(data.revelationType==="Meccan"?"مكية":"مدنية");
           heading.replaceChildren(title,detail);heading.hidden=false;
-          const audioMap=new Map((audioEdition&&audioEdition.ayahs||[]).map(a=>[a.numberInSurah,a.audio]));
-          const fragment=document.createDocumentFragment();
-          info.ayahs.forEach(ayah=>{
-            const card=document.createElement("article");card.className="quran-verse";
-            const verse=document.createElement("p");verse.className="quran-verse-text";verse.textContent=ayah.text+" ﴿"+ayah.numberInSurah+"﴾";
-            const foot=document.createElement("div");foot.className="quran-verse-foot";
-            const number=document.createElement("span");number.className="quran-verse-number";number.textContent="الآية "+ayah.numberInSurah;
-            foot.append(number);
-            const audioUrl=audioMap.get(ayah.numberInSurah);
-            if(audioUrl){
-              const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=audioUrl;audio.setAttribute("aria-label","تلاوة الآية "+ayah.numberInSurah);foot.append(audio);
-            }
-            card.append(verse,foot);fragment.append(card);
-          });
-          verses.append(fragment);setStatus("تم تحميل السورة. النص بالرسم العثماني.");
-        }catch(error){setStatus("تعذّر تحميل السورة حاليًا. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.");}
-        finally{select.disabled=false;}
+          const allText=data.ayahs.map(ayah=>ayah.text+" ﴿"+ayah.numberInSurah+"﴾").join(" ");
+          const card=document.createElement("article");card.className="quran-full-card";
+          const paragraph=document.createElement("p");paragraph.className="quran-full-text";paragraph.dir="rtl";paragraph.textContent=allText;
+          card.append(paragraph);verses.append(card);
+          fullAudio.src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/"+data.number+".mp3";
+          fullAudio.load();audioBox.hidden=false;shareButton.hidden=false;
+          setStatus("تم تحميل السورة كاملة بالرسم العثماني.");
+        }catch(error){
+          currentSurah=null;setStatus("تعذّر تحميل السورة حاليًا. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.");
+        }finally{select.disabled=false;}
       }
+      function makeSurahImage(surah){
+        const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+        const width=1400,pad=90,maxWidth=width-pad*2;
+        ctx.direction="rtl";ctx.textAlign="right";
+        ctx.font="bold 62px 'Noto Naskh Arabic', 'Amiri', Tahoma, serif";
+        const title=surah.name;
+        const lines=[];let line="";
+        const text=surah.ayahs.map(a=>a.text+" ﴿"+a.numberInSurah+"﴾").join(" ");
+        const words=text.split(/\s+/);
+        ctx.font="48px 'Noto Naskh Arabic', 'Amiri', Tahoma, serif";
+        words.forEach(word=>{
+          const candidate=line?line+" "+word:word;
+          if(line&&ctx.measureText(candidate).width>maxWidth){lines.push(line);line=word;}
+          else line=candidate;
+        });
+        if(line)lines.push(line);
+        const lineHeight=100,headerHeight=250,footerHeight=110;
+        canvas.width=width;canvas.height=pad*2+headerHeight+lines.length*lineHeight+footerHeight;
+        ctx.fillStyle="#f7f3e8";ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.strokeStyle="#c8ad70";ctx.lineWidth=5;ctx.strokeRect(28,28,width-56,canvas.height-56);
+        ctx.fillStyle="#0b3934";ctx.textAlign="center";ctx.direction="rtl";
+        ctx.font="bold 62px 'Noto Naskh Arabic', 'Amiri', Tahoma, serif";
+        ctx.fillText(title,width/2,pad+75);
+        ctx.font="28px Tahoma,Arial,sans-serif";
+        ctx.fillText("رواق بلتاجي  •  "+surah.ayahs.length+" آية",width/2,pad+135);
+        ctx.strokeStyle="#c8ad70";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad,pad+175);ctx.lineTo(width-pad,pad+175);ctx.stroke();
+        ctx.textAlign="right";ctx.direction="rtl";ctx.fillStyle="#203a31";
+        ctx.font="48px 'Noto Naskh Arabic', 'Amiri', Tahoma, serif";
+        lines.forEach((item,index)=>ctx.fillText(item,width-pad,pad+headerHeight+index*lineHeight));
+        ctx.textAlign="center";ctx.fillStyle="#65736c";ctx.font="22px Tahoma,Arial,sans-serif";
+        ctx.fillText("النص القرآني بالرسم العثماني",width/2,canvas.height-pad-28);
+        return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+      }
+      shareButton.addEventListener("click",async()=>{
+        if(!currentSurah)return;
+        shareButton.disabled=true;shareButton.textContent="جارٍ تجهيز الصورة...";
+        try{
+          const blob=await makeSurahImage(currentSurah);
+          if(!blob)throw new Error("Image creation failed");
+          const file=new File([blob], "سورة-"+currentSurah.number+".png",{type:"image/png"});
+          if(navigator.canShare&&navigator.canShare({files:[file]})){
+            await navigator.share({files:[file],title:currentSurah.name,text:"سورة "+currentSurah.name+" — رواق بلتاجي"});
+          }else{
+            const url=URL.createObjectURL(blob),link=document.createElement("a");
+            link.href=url;link.download="سورة-"+currentSurah.number+".png";document.body.append(link);link.click();link.remove();
+            setStatus("تم تجهيز صورة السورة وحفظها. يمكنك مشاركتها من معرض الصور.");
+            setTimeout(()=>URL.revokeObjectURL(url),30000);
+          }
+        }catch(error){
+          if(error.name!=="AbortError")setStatus("لم نتمكن من مشاركة الصورة. جرّب مرة أخرى أو استخدم متصفحًا يدعم مشاركة الملفات.");
+        }finally{shareButton.disabled=false;shareButton.textContent="مشاركة السورة كصورة";}
+      });
       search.addEventListener("input",()=>{
         const q=search.value.trim().toLocaleLowerCase();
         fillSurahs(surahs.filter(s=>String(s.number).includes(q)||s.name.toLocaleLowerCase().includes(q)||s.englishName.toLocaleLowerCase().includes(q)));
