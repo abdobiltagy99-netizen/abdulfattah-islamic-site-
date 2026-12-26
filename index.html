@@ -166,7 +166,10 @@
     .hijri-panel>.section-heading h2{font-size:19px;margin-bottom:3px}
     .hijri-panel>.section-heading p{font-size:12px;margin:0}
     .hijri-today{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:9px auto;padding:9px 12px;border:1px solid #d8c79b;border-radius:11px;background:linear-gradient(145deg,#0b3934,#061f1d);color:#f5e9c9;text-align:center}
-    .hijri-today-label{font-size:11px;color:#e5d5aa}.hijri-today strong{font-size:17px;line-height:1.5}.hijri-muted{color:#c9d8ce;font-size:10px}
+    .hijri-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 12px;width:100%;padding:10px 12px;border:1px solid #d8c79b;border-radius:11px;background:linear-gradient(145deg,#0b3934,#061f1d);color:#f5e9c9;text-align:center;cursor:pointer}
+    .hijri-summary-day{font-size:12px;color:#e5d5aa}.hijri-summary strong{font-size:16px;line-height:1.5}.hijri-muted{color:#c9d8ce;font-size:10px}
+    .hijri-summary-hint{flex-basis:100%;font-size:10px;color:#d9c99e}
+    .hijri-summary:focus-visible{outline:2px solid #b69753;outline-offset:3px}
     .hijri-month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:540px;margin:9px auto 5px}
     .hijri-month-head h3{margin:0;color:var(--emerald);font-size:15px;text-align:center}
     .hijri-month-head button{width:29px;height:29px;border:1px solid #d8c79b;border-radius:8px;background:#f8f4e9;color:var(--emerald);font-size:20px;cursor:pointer}
@@ -208,16 +211,19 @@
     </section>
 
     <section class="panel hijri-panel" id="hijri-calendar" aria-labelledby="hijri-title">
-      <div class="section-heading"><h2 id="hijri-title">🗓️ التقويم الهجري والإسلامي</h2><p>تابع التاريخ الهجري، واعرف المناسبات الإسلامية القادمة.</p></div>
-      <div class="hijri-today" aria-live="polite">
-        <span class="hijri-today-label">تاريخ اليوم بالتقويم الهجري</span>
+      <button class="hijri-summary" id="hijri-expand" type="button" aria-expanded="false" aria-controls="hijri-details">
+        <span class="hijri-summary-day" id="hijri-weekday">اليوم</span>
         <strong id="hijri-today-date">جارٍ حساب التاريخ...</strong>
-        <span id="hijri-today-gregorian" class="hijri-muted"></span>
+        <span class="hijri-muted" id="hijri-today-gregorian"></span>
+        <span class="hijri-summary-hint" id="hijri-expand-hint">اضغط لعرض التقويم والمناسبات ＋</span>
+      </button>
+      <div id="hijri-details" hidden>
+        <div class="section-heading"><h2 id="hijri-title">🗓️ التقويم الهجري والإسلامي</h2><p>تابع الشهر الهجري والمناسبات الإسلامية القادمة.</p></div>
+        <div class="hijri-month-head"><button type="button" id="hijri-prev" aria-label="الشهر الهجري السابق">‹</button><h3 id="hijri-month-title">الشهر الهجري</h3><button type="button" id="hijri-next" aria-label="الشهر الهجري التالي">›</button></div>
+        <div class="hijri-calendar-grid" id="hijri-calendar-grid" role="grid" aria-label="أيام الشهر الهجري"></div>
+        <div class="hijri-upcoming"><h3>المناسبات الإسلامية القادمة</h3><div id="hijri-events" class="hijri-events" aria-live="polite"></div></div>
+        <p class="source-note">التاريخ المعروض تقديري ومحسوب آليًا، وقد يختلف عن التقويم الرسمي في مصر بيوم بحسب ثبوت رؤية الهلال. مواعيد المناسبات المرتبطة ببداية الشهور تُعتمد فيها الإعلانات الرسمية. وليلة القدر تُلتمس في العشر الأواخر، ولا يصح الجزم بليلة محددة مسبقًا.</p>
       </div>
-      <div class="hijri-month-head"><button type="button" id="hijri-prev" aria-label="الشهر الهجري السابق">‹</button><h3 id="hijri-month-title">الشهر الهجري</h3><button type="button" id="hijri-next" aria-label="الشهر الهجري التالي">›</button></div>
-      <div class="hijri-calendar-grid" id="hijri-calendar-grid" role="grid" aria-label="أيام الشهر الهجري"></div>
-      <div class="hijri-upcoming"><h3>المناسبات الإسلامية القادمة</h3><div id="hijri-events" class="hijri-events" aria-live="polite"></div></div>
-      <p class="source-note">التاريخ المعروض تقديري ومحسوب آليًا، وقد يختلف عن التقويم الرسمي في مصر بيوم بحسب ثبوت رؤية الهلال. مواعيد المناسبات المرتبطة ببداية الشهور تُعتمد فيها الإعلانات الرسمية. وليلة القدر تُلتمس في العشر الأواخر، ولا يصح الجزم بليلة محددة مسبقًا.</p>
     </section>
 
     <section id="sections" aria-labelledby="sections-title">
@@ -862,6 +868,11 @@
     (function(){
       const todayDate=document.getElementById("hijri-today-date");
       const gregorianDate=document.getElementById("hijri-today-gregorian");
+      const weekdayLabel=document.getElementById("hijri-weekday");
+      const expandButton=document.getElementById("hijri-expand");
+      const details=document.getElementById("hijri-details");
+      const expandHint=document.getElementById("hijri-expand-hint");
+      expandButton.addEventListener("click",()=>{const open=expandButton.getAttribute("aria-expanded")!=="true";expandButton.setAttribute("aria-expanded",String(open));details.hidden=!open;expandHint.textContent=open?"اضغط لإخفاء التقويم والمناسبات −":"اضغط لعرض التقويم والمناسبات ＋";});
       const grid=document.getElementById("hijri-calendar-grid");
       const monthTitle=document.getElementById("hijri-month-title");
       const eventsBox=document.getElementById("hijri-events");
@@ -885,7 +896,8 @@
         const now=new Date();now.setHours(12,0,0,0);
         const todayParts=getParts(now);
         todayDate.textContent=fmt.format(now);
-        gregorianDate.textContent="الموافق "+new Intl.DateTimeFormat("ar-EG",{dateStyle:"full"}).format(now);
+        weekdayLabel.textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long"}).format(now);
+        gregorianDate.textContent="الميلادي: "+new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long",year:"numeric"}).format(now);
         let anchor=new Date(now);anchor.setDate(anchor.getDate()+offset*30);
         const target=getParts(anchor);
         let first=null,last=null;
