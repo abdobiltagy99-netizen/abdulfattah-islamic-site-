@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082d2a">
-  <meta name="description" content="رواق بلتاجي — مساحة للذكر والقراءة والمعرفة.">
+  <meta name="description" content="رواق بلتاجي — مساحة تجمع المعرفة والفائدة.">
   <title>رواق بلتاجي</title>
   <style>
     :root{
@@ -15,36 +15,49 @@
       --soft-gold:#e4d2a5;
       --ivory:#f3f0e6;
       --ink:#20312d;
-      --muted:#c9d5ce;
+      --muted:#65736c;
     }
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{margin:0;min-height:100vh;background:var(--ivory);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
     header{padding:25px 6vw;background:linear-gradient(135deg,var(--deep-emerald),var(--emerald));border-bottom:3px solid var(--gold)}
     h1{margin:0;color:var(--soft-gold);font-size:clamp(28px,5vw,42px)}
-    main{width:min(900px,100%);margin:0 auto;padding:clamp(28px,7vw,70px) 22px}
-    .welcome{text-align:center;padding:35px 18px 42px}
-    .welcome h2{margin:0 0 12px;color:var(--emerald);font-size:clamp(25px,4vw,34px)}
-    .welcome p{margin:0;color:#58645e;line-height:2}
-    .dua{position:relative;overflow:hidden;margin:24px auto 0;padding:clamp(28px,6vw,48px) 22px;text-align:center;background:linear-gradient(145deg,var(--emerald),var(--deep-emerald));border:1px solid var(--gold);border-radius:22px;box-shadow:0 16px 40px rgba(6,31,29,.13)}
-    .dua:before{content:"";position:absolute;inset:9px;border:1px solid rgba(200,173,112,.35);border-radius:15px;pointer-events:none}
-    .dua h3{position:relative;margin:0 0 24px;color:var(--soft-gold);font-size:22px}
-    .dua-text{position:relative;margin:0 auto;color:#f3e8c9;font-family:Georgia,Tahoma,serif;font-size:clamp(25px,5vw,36px);line-height:2.1}
-    .source{position:relative;display:block;margin-top:20px;color:var(--muted);font-size:14px}
+    main{width:min(960px,100%);margin:0 auto;padding:clamp(28px,7vw,70px) 22px}
+    .welcome{text-align:center;padding:clamp(25px,6vw,56px) 10px 65px}
+    .welcome-button{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;
+      width:min(680px,100%);min-height:190px;margin:0 auto;padding:30px 24px;
+      color:var(--soft-gold);text-decoration:none;text-align:center;
+      background:linear-gradient(145deg,var(--emerald),var(--deep-emerald));
+      border:2px solid var(--gold);border-radius:25px;
+      box-shadow:0 16px 38px rgba(6,31,29,.17);
+      transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+    }
+    .welcome-button:hover{transform:translateY(-4px);box-shadow:0 21px 44px rgba(6,31,29,.22);border-color:var(--soft-gold)}
+    .welcome-button:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+    .welcome-title{font-size:clamp(26px,5vw,38px);font-weight:700;line-height:1.5}
+    .welcome-copy{max-width:520px;color:#f3ead5;font-size:clamp(15px,2.5vw,18px);line-height:2}
+    .welcome-hint{margin-top:4px;color:var(--soft-gold);font-size:14px}
+    .sections{min-height:230px;padding:35px 24px;text-align:center;border:1px solid rgba(11,57,52,.16);border-radius:22px;background:rgba(255,255,255,.48);scroll-margin-top:24px}
+    .sections h2{margin:0 0 12px;color:var(--emerald);font-size:clamp(24px,4vw,30px)}
+    .sections p{margin:0;color:var(--muted);line-height:2}
     footer{padding:22px;text-align:center;color:#69756e;font-size:13px}
-    @media(prefers-reduced-motion:no-preference){.dua{animation:appear .7s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+    @media(prefers-reduced-motion:no-preference){.welcome-button{animation:appear .7s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
   </style>
 </head>
 <body>
   <header><h1>رواق بلتاجي</h1></header>
   <main>
-    <section class="welcome">
-      <h2>أهلًا بك في رواق بلتاجي</h2>
-      <p>مساحة للذكر والقراءة والمعرفة، نبدأها بذكر الله والتوكل عليه.</p>
+    <section class="welcome" aria-label="رسالة الترحيب">
+      <a class="welcome-button" href="#sections">
+        <span class="welcome-title">أهلًا بك في رواق بلتاجي</span>
+        <span class="welcome-copy">مساحة تجمع المعرفة والفائدة، صُممت لتكون رفيقك في رحلة البحث والتعلّم.</span>
+        <span class="welcome-hint">اضغط للانتقال إلى أقسام الرواق ↓</span>
+      </a>
     </section>
-    <section class="dua" aria-labelledby="dua-title">
-      <h3 id="dua-title">آية التوكل على الله</h3>
-      <p class="dua-text">حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ</p>
-      <span class="source">سورة التوبة — الآية ١٢٩</span>
+    <section class="sections" id="sections" aria-labelledby="sections-title">
+      <h2 id="sections-title">أقسام الرواق</h2>
+      <p>هنا هتظهر أقسام الموقع، وهنبنيها معًا خطوة بخطوة.</p>
     </section>
   </main>
   <footer>رواق بلتاجي</footer>
