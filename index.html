@@ -112,6 +112,7 @@
         <strong id="account-name"></strong>
         <button id="account-photo-change" type="button">تغيير الصورة</button>
         <button id="account-logout" type="button">تسجيل الخروج</button>
+        <button id="account-old-backup" type="button" hidden>تنزيل بياناتي القديمة</button>
         <input id="account-photo-file" type="file" accept="image/*" hidden>
       </div>
       <p class="account-message" id="account-status" aria-live="polite"></p>
@@ -493,6 +494,8 @@
       const modalEl=$("account-modal"), modalMessage=$("account-modal-message");
       const loginBtn=$("account-login-open"), profile=$("account-profile");
       const status=$("account-status"), photo=$("account-photo"), name=$("account-name");
+      const oldBackupButton=$("account-old-backup");
+      let legacyBackupJson=null;
       const ownerEmail="abdobiltagy99@gmail.com";
       function openModal(){modalEl.classList.add("open");modalMessage.textContent="";}
       function closeModal(){modalEl.classList.remove("open");}
@@ -532,6 +535,15 @@
       $("account-reset").addEventListener("click",()=>runAuth("reset"));
       loginBtn.addEventListener("click",openModal);
       $("account-logout").addEventListener("click",()=>auth.signOut().catch(()=>status.textContent="تعذر تسجيل الخروج."));
+      oldBackupButton.addEventListener("click",()=>{
+        if(!legacyBackupJson)return;
+        const blob=new Blob([legacyBackupJson],{type:"application/json"});
+        const url=URL.createObjectURL(blob),link=document.createElement("a");
+        link.href=url;link.download="نسخة-بيانات-رواق-القديمة-"+new Date().toISOString().slice(0,10)+".json";
+        document.body.appendChild(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1500);
+        status.textContent="تم تنزيل نسخة بياناتك القديمة. احتفظ بها في مكان آمن.";
+      });
       $("account-photo-change").addEventListener("click",()=>$("account-photo-file").click());
       $("account-photo-file").addEventListener("change",async event=>{
         const file=event.target.files&&event.target.files[0],user=auth.currentUser;
@@ -552,13 +564,38 @@
         finally{event.target.value="";}
       });
       auth.onAuthStateChanged(async user=>{
-        if(!user){loginBtn.style.display="inline-block";profile.style.display="none";photo.style.display="none";photo.removeAttribute("src");name.textContent="";return;}
-        loginBtn.style.display="none";profile.style.display="flex";name.textContent=user.displayName||(user.email||"").split("@")[0]||"عضو";
-        status.textContent="";
+        if(!user){
+          loginBtn.style.display="inline-block";profile.style.display="none";photo.style.display="none";
+          photo.removeAttribute("src");name.textContent="";oldBackupButton.hidden=true;legacyBackupJson=null;status.textContent="";
+          return;
+        }
+        loginBtn.style.display="none";profile.style.display="flex";
+        name.textContent=user.displayName||(user.email||"").split("@")[0]||"عضو";
+        status.textContent="";oldBackupButton.hidden=true;legacyBackupJson=null;
         try{
-          const doc=await db.collection("players").doc(user.uid).get();
-          if(auth.currentUser&&auth.currentUser.uid===user.uid&&doc.exists&&doc.data().profilePhotoData){photo.src=doc.data().profilePhotoData;photo.style.display="block";}
-        }catch(error){status.textContent="تم تسجيل الدخول، لكن تعذر تحميل بيانات الملف الشخصي.";}
+          const [playerDoc,backupDoc]=await Promise.all([
+            db.collection("players").doc(user.uid).get(),
+            db.collection("userBackups").doc(user.uid).get()
+          ]);
+          if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
+          const player=playerDoc.exists?playerDoc.data():{};
+          if(!user.displayName&&player.name)name.textContent=player.name;
+          if(player.profilePhotoData){photo.src=player.profilePhotoData;photo.style.display="block";}
+          const stats=[];
+          if(Number.isFinite(Number(player.totalPoints)))stats.push("النقاط السابقة: "+Number(player.totalPoints));
+          if(Number.isFinite(Number(player.gamesPlayed)))stats.push("مرات اللعب السابقة: "+Number(player.gamesPlayed));
+          if(Number.isFinite(Number(player.bestScorePercent)))stats.push("أفضل نتيجة سابقة: "+Number(player.bestScorePercent)+"٪");
+          if(stats.length)status.textContent="بياناتك السابقة محفوظة — "+stats.join(" · ");
+          if(backupDoc.exists&&typeof backupDoc.data().data==="string"){
+            try{
+              const parsed=JSON.parse(backupDoc.data().data);
+              if(parsed&&parsed.app==="abdulfattah-islamic"&&parsed.data&&typeof parsed.data==="object"){
+                legacyBackupJson=JSON.stringify(parsed);oldBackupButton.hidden=false;
+                if(!stats.length)status.textContent="وجدنا نسخة احتياطية قديمة مرتبطة بحسابك.";
+              }
+            }catch(_){}
+          }
+        }catch(error){status.textContent="تم تسجيل الدخول، لكن تعذر تحميل بعض بيانات الحساب القديمة.";}
       });
       window.rwaqFirebaseReady=true;
     })();
