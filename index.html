@@ -120,7 +120,7 @@
         addMessage(message,"user");input.value="";send.disabled=true;send.textContent="...";
         const waiting=addMessage("جارٍ تجهيز الإجابة…","bot");
         try{
-          const response=await fetch("/api/islamic-ai.js",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:history.slice(-10)})});
+          const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:history.slice(-10)})});
           const data=await response.json().catch(()=>({}));
           if(!response.ok)throw new Error(data.error||"تعذر الاتصال بالمساعد. حاول مرة أخرى.");
           const answer=typeof data.text==="string"&&data.text.trim()?data.text.trim():"لم يصل رد نصي. حاول مرة أخرى.";
