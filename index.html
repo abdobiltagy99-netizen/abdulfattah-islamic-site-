@@ -136,6 +136,27 @@
     .learning-step{margin:0 0 0 8px;vertical-align:middle}
     @media(max-width:650px){.learning-grid{grid-template-columns:1fr}.learning-toggle{min-height:54px;padding:13px 14px}.learning-content{padding:0 14px 14px}}
 
+
+    /* وضع رمضان المستقل */
+    .ramadan-panel{border-color:#c8ad70;background:#fffdf7}
+    .ramadan-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .ramadan-kicker{margin:0 0 5px;color:#9a7c3e;font-size:12px;font-weight:700}
+    .ramadan-back{padding:10px 15px;border:1px solid #c8ad70;border-radius:999px;background:#0b3934;color:#fff8e8;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
+    .ramadan-banner{display:grid;gap:7px;place-items:center;margin:15px 0 20px;padding:25px 14px;border:1px solid #c8ad70;border-radius:16px;background:radial-gradient(ellipse at top,#1a5a4b,#082d2a);color:#f3e6bd;text-align:center;line-height:2}
+    .ramadan-banner span{font-family:Tahoma,Arial,sans-serif;font-size:clamp(18px,3vw,25px)}.ramadan-banner small{color:#e3d2a1}
+    .ramadan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .ramadan-card{overflow:hidden;border:1px solid #e0d5ba;border-radius:14px;background:#fff}
+    .ramadan-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:57px;padding:14px;border:0;background:#fff;color:#0b3934;font:700 15px Tahoma,Arial,sans-serif;text-align:right;cursor:pointer}
+    .ramadan-toggle:hover{background:#f7f3e8}.ramadan-toggle b{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#f0ead9;font-size:19px}
+    .ramadan-content{padding:0 15px 15px;border-top:1px solid #eee7d8;color:#4c5d53;font-size:13px;line-height:2}.ramadan-content[hidden]{display:none}.ramadan-content p{margin:11px 0 0}
+    .ramadan-label{display:block;margin-top:12px;color:#0b3934;font-weight:700}.ramadan-inline{display:flex;align-items:center;gap:9px;margin-top:6px}.ramadan-inline input{width:85px;padding:8px;border:1px solid #d5cbb5;border-radius:9px;font:inherit}.ramadan-progress{height:7px;margin-top:12px;border-radius:9px;background:#eee8da;overflow:hidden}.ramadan-progress span{display:block;width:0;height:100%;background:#c8ad70;transition:width .2s}
+    .ramadan-muted,.ramadan-note{color:#718076;font-size:12px}.ramadan-checks{display:grid;gap:9px;margin-top:12px}.ramadan-checks label{display:flex;align-items:center;gap:9px}.ramadan-checks input{accent-color:#0b3934;width:17px;height:17px}
+    .ramadan-dua{padding:12px;border-radius:10px;background:#f6f1e4;color:#0b3934;font-size:18px;text-align:center}.ramadan-links a{color:#0b3934;font-weight:700}
+    .ramadan-counter{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}.ramadan-counter button{min-width:38px;padding:9px 12px;border:1px solid #c8ad70;border-radius:9px;background:#0b3934;color:white;font:700 17px Tahoma,Arial,sans-serif;cursor:pointer}.ramadan-counter #ramadan-count-reset{background:transparent;color:#0b3934;font-size:12px}.ramadan-counter strong{min-width:48px;color:#0b3934;font-size:25px;text-align:center}
+    body.ramadan-view main>.welcome,body.ramadan-view main>#sections,body.ramadan-view main>.panel:not(#ramadan),body.ramadan-view footer{display:none!important}
+    body.ramadan-view #ramadan{display:block!important}
+    #ramadan[hidden]{display:none!important}
+    @media(max-width:650px){.ramadan-grid{grid-template-columns:1fr}.ramadan-top{align-items:flex-start}.ramadan-back{width:100%}}
   </style>
 </head>
 <body>
@@ -170,7 +191,27 @@
         <a class="nav-card" href="#hadith"><span class="nav-icon">📚</span><span><strong>الأحاديث النبوية</strong><small>مع بيان المصدر ودرجة الحديث</small></span></a>
         <a class="nav-card" href="#seerah"><span class="nav-icon">🌙</span><span><strong>السيرة النبوية</strong><small>محطات من حياة الرسول ﷺ بترتيب زمني</small></span></a>
         <a class="nav-card" href="#learn"><span class="nav-icon">🧭</span><span><strong>تعلّم الإسلام</strong><small>موضوعات أساسية ومراجع للتعلّم</small></span></a>
+        <a class="nav-card" href="#ramadan"><span class="nav-icon">🌙</span><span><strong>رمضان</strong><small>عبادات وخطة يومية وفوائد الشهر</small></span></a>
       </nav>
+    </section>
+
+    <section class="panel ramadan-panel" id="ramadan" aria-labelledby="ramadan-title" hidden>
+      <div class="ramadan-top">
+        <div><p class="ramadan-kicker">رواق بلتاجي · مساحة رمضانية</p><h2 id="ramadan-title">🌙 زاد رمضان</h2><p class="intro">اجعل للشهر خطة متوازنة، وخذ من الأعمال ما تستطيع المداومة عليه.</p></div>
+        <button class="ramadan-back" id="ramadan-back" type="button">← العودة للموقع</button>
+      </div>
+      <div class="ramadan-banner"><span>﴿ شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ ﴾</span><small>البقرة: ١٨٥</small></div>
+      <div class="ramadan-grid">
+        <article class="ramadan-card"><button class="ramadan-toggle" type="button" aria-expanded="false"><span>📖 خطة ختم القرآن</span><b>＋</b></button><div class="ramadan-content" hidden><p>خطة مقترحة لختم القرآن مرة: جزء يوميًا على مدار ٣٠ يومًا. ويمكن تقسيم الجزء على أوقات اليوم بما يناسبك.</p><label class="ramadan-label" for="ramadan-juz">آخر جزء أتممته</label><div class="ramadan-inline"><input id="ramadan-juz" type="number" min="0" max="30" value="0"><span>من ٣٠ جزءًا</span></div><div class="ramadan-progress"><span id="ramadan-quran-progress"></span></div><p id="ramadan-quran-status" class="ramadan-muted" aria-live="polite">لم تسجل تقدمًا بعد.</p></div></article>
+        <article class="ramadan-card"><button class="ramadan-toggle" type="button" aria-expanded="false"><span>🤲 قائمة العبادة اليومية</span><b>＋</b></button><div class="ramadan-content" hidden><p>ضع علامة بعد إنجاز ما تيسر لك، واجعلها وسيلة للتذكير لا للمقارنة أو الضغط.</p><div class="ramadan-checks"><label><input type="checkbox" data-ramadan-task="quran"> ورد من القرآن</label><label><input type="checkbox" data-ramadan-task="prayer"> المحافظة على الصلوات</label><label><input type="checkbox" data-ramadan-task="dhikr"> أذكار ودعاء</label><label><input type="checkbox" data-ramadan-task="charity"> عمل خير أو صدقة</label><label><input type="checkbox" data-ramadan-task="kindness"> برّ وصلة رحم وحسن خلق</label></div><p class="ramadan-muted" id="ramadan-task-status" aria-live="polite"></p></div></article>
+        <article class="ramadan-card"><button class="ramadan-toggle" type="button" aria-expanded="false"><span>🌅 الصيام وآدابه</span><b>＋</b></button><div class="ramadan-content" hidden><p>الصيام عبادة تقوم على الإمساك عن المفطرات من طلوع الفجر إلى غروب الشمس مع النية. ومن آدابه حفظ اللسان، وترك الخصام، والإكثار من الطاعات.</p><p>قال النبي ﷺ: «من لم يدع قول الزور والعمل به فليس لله حاجة في أن يدع طعامه وشرابه» — صحيح البخاري.</p><p class="ramadan-note">هذه معلومات عامة، وتفاصيل الأعذار وأحكام القضاء والكفارة يُرجع فيها إلى أهل العلم.</p></div></article>
+        <article class="ramadan-card"><button class="ramadan-toggle" type="button" aria-expanded="false"><span>🌙 القيام والتراويح</span><b>＋</b></button><div class="ramadan-content" hidden><p>قيام رمضان من الأعمال العظيمة، ويشمل صلاة التراويح والتهجد. صلِّ ما تيسر لك بخشوع وطمأنينة، ولا تجعل العدد أو طول القيام سببًا للمشقة.</p><p>قال رسول الله ﷺ: «من قام رمضان إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه» — متفق عليه.</p></div></article>
+        <article class="ramadan-card"><button class="ramadan-toggle" type="button" aria-expanded="false"><span>✨ العشر الأواخر وليلة القدر</span><b>＋</b></button><div class="ramadan-content" hidden><p>كان النبي ﷺ يجتهد في العشر الأواخر من رمضان. ومن الدعاء المأثور الذي علّمه لعائشة رضي الله عنها:</p><p class="ramadan-dua">اللهم إنك عفو تحب العفو فاعفُ عني.</p><p class="ramadan-muted">رواه الترمذي (٣٥١٣)، وقال: حديث حسن صحيح.</p><p>اجتهد في الصلاة والقرآن والدعاء والذكر، دون تخصيص ليلة بعينها بالجزم بأنها ليلة القدر.</p></div></article>
+        <article class="ramadan-card"><button class="ramadan-toggle" type="button" aria-expanded="false"><span>📿 المسبحة الإلكترونية</span><b>＋</b></button><div class="ramadan-content" hidden><p>استخدم العداد للذكر الذي تختاره، دون اعتقاد أن لهذا العدد فضلًا مخصوصًا إلا بدليل.</p><div class="ramadan-counter"><button id="ramadan-count-minus" type="button" aria-label="إنقاص العدّاد">−</button><strong id="ramadan-count">٠</strong><button id="ramadan-count-plus" type="button" aria-label="زيادة العدّاد">+</button><button id="ramadan-count-reset" type="button">تصفير</button></div></div></article>
+        <article class="ramadan-card"><button class="ramadan-toggle" type="button" aria-expanded="false"><span>💛 الخير والصدقة</span><b>＋</b></button><div class="ramadan-content" hidden><p>اجعل لك عمل خير متكررًا: مساعدة الأهل، إطعام محتاج، صلة رحم، تعليم نافع، أو كلمة طيبة. ليس الخير مقصورًا على المال.</p><p>ابدأ بما تقدر عليه، واستمر عليه بإخلاص.</p></div></article>
+        <article class="ramadan-card"><button class="ramadan-toggle" type="button" aria-expanded="false"><span>📚 أدعية وفوائد موثوقة</span><b>＋</b></button><div class="ramadan-content" hidden><p><strong>دعاء ليلة القدر:</strong> اللهم إنك عفو تحب العفو فاعف عني.</p><p><strong>فائدة:</strong> رمضان شهر القرآن؛ قال تعالى: ﴿شهر رمضان الذي أنزل فيه القرآن هدى للناس وبينات من الهدى والفرقان﴾.</p><p class="ramadan-links"><a href="https://quran.com/2/185" target="_blank" rel="noopener noreferrer">الآية في القرآن الكريم</a> · <a href="https://sunnah.com/tirmidhi:3513" target="_blank" rel="noopener noreferrer">حديث دعاء ليلة القدر</a></p></div></article>
+      </div>
+      <p class="source-note">المحتوى للتذكير والتعلّم، مع عزو النصوص المذكورة إلى مصادرها. لا يتضمن مواقيت صلاة أو إمساكية؛ لأنها تختلف باختلاف المكان والتاريخ.</p>
     </section>
 
     <section class="panel" id="azkar" aria-labelledby="azkar-title">
@@ -268,6 +309,23 @@
   </section>
   <footer>رواق بلتاجي · نحرص على التثبت من النصوص والمصادر</footer>
   <script>
+    (function(){
+      const panel=document.getElementById("ramadan"),back=document.getElementById("ramadan-back");
+      const enter=()=>{if(!panel)return;panel.hidden=false;document.body.classList.add("ramadan-view");history.replaceState(null,"","#ramadan");window.scrollTo({top:0,behavior:"smooth"});};
+      const leave=()=>{if(!panel)return;document.body.classList.remove("ramadan-view");panel.hidden=true;history.replaceState(null,"","#sections");window.scrollTo({top:0,behavior:"smooth"});};
+      document.querySelectorAll('.nav-card[href="#ramadan"]').forEach(link=>link.addEventListener("click",event=>{event.preventDefault();enter();}));
+      back?.addEventListener("click",leave);
+      if(location.hash==="#ramadan")enter();
+      panel?.querySelectorAll(".ramadan-toggle").forEach(button=>button.addEventListener("click",()=>{const content=button.nextElementSibling;const open=button.getAttribute("aria-expanded")==="true";button.setAttribute("aria-expanded",String(!open));content.hidden=open;button.querySelector("b").textContent=open?"＋":"−";}));
+      const juz=document.getElementById("ramadan-juz"),fill=document.getElementById("ramadan-quran-progress"),status=document.getElementById("ramadan-quran-status");
+      if(juz&&fill&&status){juz.value=localStorage.getItem("ramadanJuz")||"0";const update=()=>{const n=Math.max(0,Math.min(30,Number(juz.value)||0));juz.value=String(n);localStorage.setItem("ramadanJuz",String(n));fill.style.width=(n/30*100)+"%";status.textContent=n===30?"أتممت الختمة، تقبّل الله منك.":"أتممت "+n+" من ٣٠ جزءًا.";};juz.addEventListener("change",update);update();}
+      const checks=[...document.querySelectorAll("[data-ramadan-task]")],taskStatus=document.getElementById("ramadan-task-status");
+      const today=new Date().toLocaleDateString("en-CA");let saved={};try{const raw=JSON.parse(localStorage.getItem("ramadanTasks")||"{}");saved=raw.date===today?raw.items||{}:{};}catch(_){}
+      const updateTasks=()=>{const items={};checks.forEach(box=>{items[box.dataset.ramadanTask]=box.checked;});localStorage.setItem("ramadanTasks",JSON.stringify({date:today,items}));const done=checks.filter(box=>box.checked).length;if(taskStatus)taskStatus.textContent="أنجزت "+done+" من "+checks.length+" أعمال اليوم.";};
+      checks.forEach(box=>{box.checked=!!saved[box.dataset.ramadanTask];box.addEventListener("change",updateTasks);});updateTasks();
+      let count=Number(localStorage.getItem("ramadanTasbeeh")||0);const countNode=document.getElementById("ramadan-count");const render=()=>{if(countNode)countNode.textContent=count.toLocaleString("ar-EG");localStorage.setItem("ramadanTasbeeh",String(count));};
+      document.getElementById("ramadan-count-plus")?.addEventListener("click",()=>{count++;render();});document.getElementById("ramadan-count-minus")?.addEventListener("click",()=>{count=Math.max(0,count-1);render();});document.getElementById("ramadan-count-reset")?.addEventListener("click",()=>{count=0;render();});render();
+    })();
     (function(){
       document.querySelectorAll("#seerah .learning-card,#learning-topics .learning-card").forEach(card=>{
         const toggle=card.querySelector(".learning-toggle"),content=card.querySelector(".learning-content");
