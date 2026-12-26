@@ -8406,4 +8406,40 @@ btn.textContent=open?"إخفاء باقي الأقسام −":"عرض باقي �
 });
 })();
 </script>
+
+<style id="riwaq-mobile-final-fix">
+/* Final shell harmonization — overrides legacy app-shell and hero spacing */
+:root{--app-nav-bg:#17263f;--app-nav-line:#e6a45b;--app-nav-active:#f0bd7a;--app-nav-muted:#dce5ee}
+html,body{max-width:100%;overflow-x:hidden}
+#topDailyDua{padding:8px 14px!important;border-bottom:2px solid #e6a45b!important}
+#topDailyDua h2{font-size:16px!important;margin:0 0 2px!important}
+#topDailyDua p{font-size:clamp(13px,2vw,16px)!important;line-height:1.65!important;max-width:1100px!important}
+#proBar{background:rgba(245,248,251,.97)!important;border-bottom:1px solid #dce5ee!important;box-shadow:0 5px 18px #17263f0c!important}
+#proBar .pb-in{min-height:62px!important;height:auto!important;padding:7px 12px!important;gap:8px!important}
+#proBar .pb-brand{color:#17263f!important;font-size:16px!important;margin-left:4px!important}
+#proBar .pb-links a{color:#29435b!important}
+#proBar .pro-search input#globalSearch,#proBar input#globalSearch{border:1px solid #e0e7ef!important;background:#fff!important;box-shadow:0 3px 12px #17263f0c!important;padding:10px 16px!important;min-height:44px!important}
+#proBar #topAccountBar button,#proBar .pb-share{border-radius:10px!important}
+body.app-shell{padding-bottom:88px!important;background:#f3f6fa!important}
+body.app-shell .hero{display:block!important;position:relative!important;width:calc(100% - 24px)!important;max-width:1120px!important;min-height:0!important;height:auto!important;margin:18px auto 20px!important;padding:24px 18px!important;border-radius:20px!important;text-align:center!important;transform:none!important}
+body.app-shell .hero .verse{font-size:clamp(25px,5vw,38px)!important;line-height:1.8!important}
+body.app-shell .hero .ref{margin-top:4px!important}
+body.app-shell .hero p{margin:5px 0 0!important}
+body.app-shell #dailyCard{margin:14px 12px 20px!important}
+body.app-shell #dailyCard .xf-daily-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+body.app-shell #appBottomNav{background:rgba(23,38,63,.98)!important;border-top:2px solid #e6a45b!important;box-shadow:0 -8px 26px #17263f25!important;border-radius:16px 16px 0 0!important}
+body.app-shell #appBottomNav button{color:#dce5ee!important;background:transparent!important;border:0!important;min-height:58px!important}
+body.app-shell #appBottomNav button[aria-current="page"],body.app-shell #appBottomNav button.active{background:#ffffff16!important;color:#f3c58c!important}
+body.app-shell #appBottomNav .app-nav-icon{font-size:21px!important}
+body.app-shell #appBottomNav .app-nav-label{font-size:11px!important}
+body.app-shell #xfA11yBtn{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+body.app-shell section.app-tab-visible{margin:14px 10px!important;padding:16px 12px!important}
+@media(max-width:600px){
+ #proBar .pb-in{padding:6px 9px!important;gap:6px!important}
+ #proBar .pb-brand{font-size:14px!important}
+ body.app-shell .hero{width:calc(100% - 20px)!important;margin:13px auto 16px!important;padding:20px 14px!important}
+ body.app-shell #dailyCard .xf-daily-grid{grid-template-columns:1fr!important}
+ body.app-shell #appBottomNav{gap:1px!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom))!important}
+}
+</style>
 </body></html>
