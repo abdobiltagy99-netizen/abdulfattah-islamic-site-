@@ -16,7 +16,7 @@ const PRIMARY_MODEL =
 
 const DEFAULT_FALLBACKS = [
   'gemini-3.8-flash',
-  'gemini-4-hydrogen'
+  'gemini-3.5-flash'
 ];
 
 const FALLBACK_MODELS = (
@@ -32,14 +32,14 @@ const MODELS = [
 ].filter(Boolean);
 
 // مهلة أطول للنموذج الأساسي والبدائل.
-const PRIMARY_TIMEOUT_MS = 90000;
-const FALLBACK_TIMEOUT_MS = 60000;
+const PRIMARY_TIMEOUT_MS = 45000;
+const FALLBACK_TIMEOUT_MS = 25000;
 const MAX_PRIMARY_ATTEMPTS = 1;
 
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_CONTEXT_CHARS = 7000;
-const MAX_HISTORY_ITEMS = 12;
-const MAX_HISTORY_ITEM_CHARS = 3000;
+const MAX_HISTORY_ITEMS = 8;
+const MAX_HISTORY_ITEM_CHARS = 1800;
 
 const MAX_REQUESTS_PER_WINDOW = 10;
 const RATE_WINDOW_MS = 60 * 1000;
@@ -503,7 +503,7 @@ module.exports = async function handler(req, res) {
     generationConfig: {
       temperature: 0.35,
       topP: 0.9,
-      maxOutputTokens: 1800
+      maxOutputTokens: 1000
     }
   });
 
