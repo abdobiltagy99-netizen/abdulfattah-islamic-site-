@@ -159,6 +159,24 @@
     body.ramadan-view #ramadan{display:block!important}
     #ramadan[hidden]{display:none!important}
     @media(max-width:650px){.ramadan-grid{grid-template-columns:1fr}.ramadan-top{align-items:flex-start}.ramadan-back{width:100%}}
+
+    /* التقويم الهجري */
+    .hijri-panel{border-color:#d8c79b}
+    .hijri-today{display:grid;gap:8px;place-items:center;margin:18px auto;padding:23px 14px;border:1px solid #d8c79b;border-radius:17px;background:linear-gradient(145deg,#0b3934,#061f1d);color:#f5e9c9;text-align:center}
+    .hijri-today-label{font-size:13px;color:#e5d5aa}.hijri-today strong{font-size:clamp(23px,4vw,32px);line-height:1.6}.hijri-muted{color:#c9d8ce;font-size:12px}
+    .hijri-month-head{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:22px auto 12px}
+    .hijri-month-head h3{margin:0;color:var(--emerald);font-size:19px;text-align:center}
+    .hijri-month-head button{width:40px;height:40px;border:1px solid #d8c79b;border-radius:11px;background:#f8f4e9;color:var(--emerald);font-size:25px;cursor:pointer}
+    .hijri-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:760px;margin:0 auto}
+    .hijri-weekday,.hijri-day,.hijri-empty{display:grid;place-items:center;min-height:42px;border-radius:9px}
+    .hijri-weekday{min-height:34px;color:#7c704f;font-size:11px;font-weight:700}
+    .hijri-day{border:1px solid #e8e1d1;background:#fffdf7;color:#294239;font:14px Tahoma,Arial,sans-serif}
+    .hijri-day.today{border:2px solid #b69753;background:#f5eedb;color:#0b3934;font-weight:800}
+    .hijri-day:disabled{opacity:1;cursor:default}
+    .hijri-upcoming{max-width:760px;margin:25px auto 0}.hijri-upcoming h3{margin:0 0 12px;color:var(--emerald);font-size:19px}
+    .hijri-events{display:grid;gap:9px}.hijri-event{padding:12px 14px;border:1px solid #e5ddca;border-radius:12px;background:#fbfaf5}
+    .hijri-event strong{display:block;color:var(--emerald);font-size:14px}.hijri-event span{display:block;margin-top:4px;color:#7a806f;font-size:12px;line-height:1.8}
+    @media(max-width:480px){.hijri-calendar-grid{gap:3px}.hijri-weekday,.hijri-day,.hijri-empty{min-height:38px;font-size:11px}.hijri-panel{padding:17px 12px}.hijri-month-head h3{font-size:16px}}
   </style>
 </head>
 <body>
@@ -194,6 +212,7 @@
         <a class="nav-card" href="#seerah"><span class="nav-icon">🌙</span><span><strong>السيرة النبوية</strong><small>محطات من حياة الرسول ﷺ بترتيب زمني</small></span></a>
         <a class="nav-card" href="#learn"><span class="nav-icon">🧭</span><span><strong>تعلّم الإسلام</strong><small>موضوعات أساسية ومراجع للتعلّم</small></span></a>
         <a class="nav-card" href="#ramadan"><span class="nav-icon">🌙</span><span><strong>رمضان</strong><small>عبادات وخطة يومية وفوائد الشهر</small></span></a>
+        <a class="nav-card" href="#hijri-calendar"><span class="nav-icon">🗓️</span><span><strong>التقويم الهجري</strong><small>التاريخ الهجري والشهر والمناسبات الإسلامية</small></span></a>
       </nav>
     </section>
 
@@ -301,6 +320,19 @@
       <p id="learn-empty" class="quran-status" hidden>لا توجد موضوعات مطابقة لبحثك.</p>
       <p class="source-note">روابط الآيات تفتح مواضعها في المصحف، وروابط السنة تفتح مصدر الحديث. المحتوى تعريفي مختصر، وقد توجد تفاصيل فقهية معتبرة تختلف باختلاف المذاهب والأحوال؛ تُطلب الفتوى من أهل العلم.</p>
     </section>
+    <section class="panel hijri-panel" id="hijri-calendar" aria-labelledby="hijri-title">
+      <div class="section-heading"><h2 id="hijri-title">🗓️ التقويم الهجري والإسلامي</h2><p>تابع التاريخ الهجري، واعرف المناسبات الإسلامية القادمة.</p></div>
+      <div class="hijri-today" aria-live="polite">
+        <span class="hijri-today-label">تاريخ اليوم بالتقويم الهجري</span>
+        <strong id="hijri-today-date">جارٍ حساب التاريخ...</strong>
+        <span id="hijri-today-gregorian" class="hijri-muted"></span>
+      </div>
+      <div class="hijri-month-head"><button type="button" id="hijri-prev" aria-label="الشهر الهجري السابق">‹</button><h3 id="hijri-month-title">الشهر الهجري</h3><button type="button" id="hijri-next" aria-label="الشهر الهجري التالي">›</button></div>
+      <div class="hijri-calendar-grid" id="hijri-calendar-grid" role="grid" aria-label="أيام الشهر الهجري"></div>
+      <div class="hijri-upcoming"><h3>المناسبات الإسلامية القادمة</h3><div id="hijri-events" class="hijri-events" aria-live="polite"></div></div>
+      <p class="source-note">التاريخ المعروض تقديري ومحسوب آليًا، وقد يختلف عن التقويم الرسمي في مصر بيوم بحسب ثبوت رؤية الهلال. مواعيد المناسبات المرتبطة ببداية الشهور تُعتمد فيها الإعلانات الرسمية. وليلة القدر تُلتمس في العشر الأواخر، ولا يصح الجزم بليلة محددة مسبقًا.</p>
+    </section>
+
   </main>
   <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
   <section class="ai-chat" id="ai-chat" role="dialog" aria-label="المساعد الذكي" aria-modal="false">
@@ -816,6 +848,77 @@
       fetch("data/hadith-extra.json").then(response=>{if(!response.ok)throw new Error("تعذر تحميل مكتبة الأحاديث");return response.json();}).then(extra=>{
         if(Array.isArray(extra)&&extra.length){hadithItems=hadithItems.concat(extra);applyHadithSearch();}
       }).catch(error=>console.warn("Hadith library:",error));
+    })();
+  </script>
+
+
+  <script>
+    (function(){
+      const todayDate=document.getElementById("hijri-today-date");
+      const gregorianDate=document.getElementById("hijri-today-gregorian");
+      const grid=document.getElementById("hijri-calendar-grid");
+      const monthTitle=document.getElementById("hijri-month-title");
+      const eventsBox=document.getElementById("hijri-events");
+      if(!todayDate||!grid||!monthTitle||!eventsBox)return;
+      const fmt=new Intl.DateTimeFormat("ar-EG-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"});
+      const partsFmt=new Intl.DateTimeFormat("en-US-u-ca-islamic",{day:"numeric",month:"numeric",year:"numeric"});
+      const monthFmt=new Intl.DateTimeFormat("ar-EG-u-ca-islamic",{month:"long",year:"numeric"});
+      const weekdays=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+      const events=[
+        {m:1,d:1,n:"بداية العام الهجري",desc:"بداية شهر محرّم، أول شهور السنة الهجرية."},
+        {m:1,d:10,n:"يوم عاشوراء",desc:"يوم صيام مستحب، ويُستحب صيام يوم قبله أو بعده."},
+        {m:9,d:1,n:"بداية شهر رمضان",desc:"بداية شهر الصيام والقرآن، ويثبت دخول الشهر بالرؤية أو الإعلان الرسمي."},
+        {m:10,d:1,n:"عيد الفطر",desc:"يوم فرح وإتمام للصيام، ويُعلن موعده رسميًا بعد تحري الهلال."},
+        {m:12,d:9,n:"يوم عرفة",desc:"التاسع من ذي الحجة، وله فضل عظيم لغير الحاج."},
+        {m:12,d:10,n:"عيد الأضحى",desc:"يوم النحر، وتليه أيام التشريق."}
+      ];
+      const getParts=date=>{const p={};for(const x of partsFmt.formatToParts(date)){if(x.type!=="literal")p[x.type]=Number(x.value);}return p;};
+      const arNum=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+      let offset=0;
+      function render(){
+        const now=new Date();now.setHours(12,0,0,0);
+        const todayParts=getParts(now);
+        todayDate.textContent=fmt.format(now);
+        gregorianDate.textContent="الموافق "+new Intl.DateTimeFormat("ar-EG",{dateStyle:"full"}).format(now);
+        let anchor=new Date(now);anchor.setDate(anchor.getDate()+offset*30);
+        const target=getParts(anchor);
+        let first=null,last=null;
+        for(let delta=-20;delta<=20;delta++){
+          const d=new Date(anchor);d.setDate(anchor.getDate()+delta);
+          const p=getParts(d);
+          if(p.month===target.month&&p.year===target.year){if(!first||d<first)first=new Date(d);if(!last||d>last)last=new Date(d);}
+        }
+        if(!first||!last){monthTitle.textContent="تعذر حساب الشهر";return;}
+        monthTitle.textContent=monthFmt.format(anchor);
+        grid.replaceChildren();
+        weekdays.forEach(day=>{const el=document.createElement("div");el.className="hijri-weekday";el.textContent=day;el.setAttribute("role","columnheader");grid.append(el);});
+        for(let i=0;i<first.getDay();i++){const blank=document.createElement("div");blank.className="hijri-empty";blank.setAttribute("aria-hidden","true");grid.append(blank);}
+        for(let d=new Date(first);d<=last;d.setDate(d.getDate()+1)){
+          const p=getParts(d);const cell=document.createElement("div");cell.className="hijri-day";cell.setAttribute("role","gridcell");cell.textContent=arNum(p.day);
+          if(p.day===todayParts.day&&p.month===todayParts.month&&p.year===todayParts.year)cell.classList.add("today");
+          grid.append(cell);
+        }
+        renderEvents(now);
+      }
+      function renderEvents(now){
+        const found=[];
+        for(let i=0;i<400;i++){
+          const d=new Date(now);d.setDate(now.getDate()+i);
+          const p=getParts(d);
+          for(const ev of events){if(p.month===ev.m&&p.day===ev.d)found.push({date:new Date(d),...ev});}
+        }
+        eventsBox.replaceChildren();
+        found.slice(0,6).forEach(ev=>{
+          const article=document.createElement("article");article.className="hijri-event";
+          const title=document.createElement("strong");title.textContent=ev.n;
+          const detail=document.createElement("span");detail.textContent=fmt.format(ev.date)+" · "+new Intl.DateTimeFormat("ar-EG",{dateStyle:"medium"}).format(ev.date)+" — "+ev.desc;
+          article.append(title,detail);eventsBox.append(article);
+        });
+        const note=document.createElement("p");note.className="hijri-muted";note.textContent="ليلة القدر: تُلتمس في الليالي الوترية من العشر الأواخر من رمضان، ولا تُدرج كتاريخ ثابت.";eventsBox.append(note);
+      }
+      document.getElementById("hijri-prev")?.addEventListener("click",()=>{offset--;render();});
+      document.getElementById("hijri-next")?.addEventListener("click",()=>{offset++;render();});
+      render();
     })();
   </script>
 
