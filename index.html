@@ -142,7 +142,7 @@
       <div id="quran-status" class="quran-status" role="status" aria-live="polite">جارٍ تحميل فهرس القرآن الكريم...</div>
       <div id="quran-heading" class="quran-heading" hidden></div>
       <div id="quran-verses" class="quran-verses" aria-live="polite"></div>
-      <div class="quran-actions" dir="rtl"><label for="quran-image-count" class="quran-count-label">عدد الآيات في الصورة (حد أقصى 20)</label><input id="quran-image-count" class="quran-count-input" type="number" min="1" max="20" value="20" inputmode="numeric" hidden><button type="button" id="quran-share" class="quran-share" hidden>مشاركة الآيات كصورة</button></div>
+      <div class="quran-actions" dir="rtl"><label id="quran-count-label" for="quran-image-count" class="quran-count-label" hidden>عدد الآيات في الصورة (حد أقصى 20)</label><input id="quran-image-count" class="quran-count-input" type="number" min="1" max="20" value="20" inputmode="numeric" hidden><button type="button" id="quran-share" class="quran-share" hidden>مشاركة الآيات كصورة</button></div>
       <div id="quran-audio-box" class="quran-audio-box" hidden><label id="quran-audio-label" for="quran-full-audio">استمع إلى السورة كاملة</label><audio id="quran-full-audio" controls preload="none"></audio></div>
       <p class="source-note">النص القرآني بالرسم العثماني والتلاوة الصوتية من خدمة <a href="https://alquran.cloud/api" target="_blank" rel="noopener noreferrer">AlQuran Cloud API</a>. عند تعذّر تحميل البيانات لن يُعرض نص بديل أو مُنشأ؛ حاول تحديث الصفحة لاحقًا.</p>
     </section>
@@ -305,12 +305,13 @@
       }
       const shareButton=document.getElementById("quran-share");
       const imageCount=document.getElementById("quran-image-count");
+      const imageCountLabel=document.getElementById("quran-count-label");
       const audioBox=document.getElementById("quran-audio-box");
       const fullAudio=document.getElementById("quran-full-audio");
       let currentSurah=null;
       async function loadSurah(number){
         if(!number)return;
-        verses.replaceChildren();heading.hidden=true;shareButton.hidden=true;imageCount.hidden=true;audioBox.hidden=true;
+        verses.replaceChildren();heading.hidden=true;shareButton.hidden=true;imageCount.hidden=true;imageCountLabel.hidden=true;audioBox.hidden=true;
         fullAudio.pause();fullAudio.removeAttribute("src");fullAudio.load();
         setStatus("جارٍ تحميل السورة...");select.disabled=true;
         try{
@@ -325,7 +326,7 @@
           const paragraph=document.createElement("p");paragraph.className="quran-full-text";paragraph.dir="rtl";paragraph.textContent=allText;
           card.append(paragraph);verses.append(card);
           fullAudio.src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/"+data.number+".mp3";
-          fullAudio.load();audioBox.hidden=false;imageCount.max=Math.min(20,data.ayahs.length);imageCount.value=Math.min(20,data.ayahs.length);imageCount.hidden=false;shareButton.hidden=false;
+          fullAudio.load();audioBox.hidden=false;imageCount.max=Math.min(20,data.ayahs.length);imageCount.value=Math.min(20,data.ayahs.length);imageCount.hidden=false;imageCountLabel.hidden=false;shareButton.hidden=false;
           setStatus("تم تحميل السورة كاملة بالرسم العثماني.");
         }catch(error){
           currentSurah=null;setStatus("تعذّر تحميل السورة حاليًا. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.");
