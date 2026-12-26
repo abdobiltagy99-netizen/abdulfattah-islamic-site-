@@ -7,42 +7,31 @@
   <meta name="description" content="رواق بلتاجي — مساحة تجمع المعرفة والفائدة.">
   <title>رواق بلتاجي</title>
   <style>
-    :root{
-      color-scheme:light;
-      --emerald:#0b3934;
-      --deep-emerald:#061f1d;
-      --gold:#c8ad70;
-      --soft-gold:#e4d2a5;
-      --ivory:#f3f0e6;
-      --ink:#20312d;
-      --muted:#65736c;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+    :root{color-scheme:light;--emerald:#0b3934;--deep:#061f1d;--gold:#c8ad70;--soft:#e4d2a5;--ivory:#f3f0e6;--ink:#20312d;--muted:#65736c;--white:#fffdf7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
     body{margin:0;min-height:100vh;background:var(--ivory);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-    header{padding:25px 6vw;background:linear-gradient(135deg,var(--deep-emerald),var(--emerald));border-bottom:3px solid var(--gold)}
-    h1{margin:0;color:var(--soft-gold);font-size:clamp(28px,5vw,42px)}
-    main{width:min(960px,100%);margin:0 auto;padding:clamp(28px,7vw,70px) 22px}
-    .welcome{text-align:center;padding:clamp(25px,6vw,56px) 10px 65px}
-    .welcome-button{
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;
-      width:min(680px,100%);min-height:190px;margin:0 auto;padding:30px 24px;
-      color:var(--soft-gold);text-decoration:none;text-align:center;
-      background:linear-gradient(145deg,var(--emerald),var(--deep-emerald));
-      border:2px solid var(--gold);border-radius:25px;
-      box-shadow:0 16px 38px rgba(6,31,29,.17);
-      transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
-    }
-    .welcome-button:hover{transform:translateY(-4px);box-shadow:0 21px 44px rgba(6,31,29,.22);border-color:var(--soft-gold)}
-    .welcome-button:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
-    .welcome-title{font-size:clamp(26px,5vw,38px);font-weight:700;line-height:1.5}
-    .welcome-copy{max-width:520px;color:#f3ead5;font-size:clamp(15px,2.5vw,18px);line-height:2}
-    .welcome-hint{margin-top:4px;color:var(--soft-gold);font-size:14px}
-    .sections{min-height:230px;padding:35px 24px;text-align:center;border:1px solid rgba(11,57,52,.16);border-radius:22px;background:rgba(255,255,255,.48);scroll-margin-top:24px}
-    .sections h2{margin:0 0 12px;color:var(--emerald);font-size:clamp(24px,4vw,30px)}
-    .sections p{margin:0;color:var(--muted);line-height:2}
-    footer{padding:22px;text-align:center;color:#69756e;font-size:13px}
-    @media(prefers-reduced-motion:no-preference){.welcome-button{animation:appear .7s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+    header{padding:22px 6vw;background:linear-gradient(135deg,var(--deep),var(--emerald));border-bottom:3px solid var(--gold)}
+    h1{margin:0;color:var(--soft);font-size:clamp(28px,5vw,40px)}
+    main{width:min(1100px,100%);margin:auto;padding:28px 20px 60px}
+    .welcome{text-align:center;padding:clamp(22px,5vw,48px) 8px}
+    .welcome-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:min(700px,100%);min-height:185px;margin:auto;padding:28px 22px;color:var(--soft);text-decoration:none;text-align:center;background:linear-gradient(145deg,var(--emerald),var(--deep));border:2px solid var(--gold);border-radius:25px;box-shadow:0 16px 38px #061f1d24;transition:transform .2s,box-shadow .2s}
+    .welcome-button:hover{transform:translateY(-3px);box-shadow:0 20px 42px #061f1d30}.welcome-button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    .welcome-title{font-size:clamp(26px,5vw,38px);font-weight:700;line-height:1.5}.welcome-copy{max-width:540px;color:#f3ead5;font-size:17px;line-height:2}.welcome-hint{font-size:14px}
+    .section-heading{text-align:center;margin:22px 0 24px}.section-heading h2{margin:0 0 8px;color:var(--emerald);font-size:clamp(25px,4vw,32px)}.section-heading p{margin:0;color:var(--muted);line-height:1.9}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .nav-card{display:flex;align-items:center;gap:16px;min-height:112px;padding:20px;color:var(--ink);text-decoration:none;background:var(--white);border:1px solid #d9d2bf;border-radius:18px;box-shadow:0 8px 22px #182b2410;transition:transform .18s,border-color .18s}
+    .nav-card:hover{transform:translateY(-3px);border-color:var(--gold)}.nav-icon{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:16px;background:#e9eee7;font-size:27px}.nav-card strong{display:block;color:var(--emerald);font-size:19px;margin-bottom:6px}.nav-card small{color:var(--muted);font-size:13px;line-height:1.7}
+    .panel{margin-top:28px;padding:clamp(20px,4vw,34px);background:var(--white);border:1px solid #d9d2bf;border-radius:22px;box-shadow:0 10px 28px #182b240d;scroll-margin-top:20px}
+    .panel h2{margin:0 0 10px;color:var(--emerald);font-size:27px}.intro{margin:0 0 20px;color:var(--muted);line-height:1.9}
+    .tabs{display:flex;gap:10px;margin:18px 0 20px}.tab{flex:1;padding:13px 16px;border:1px solid var(--emerald);border-radius:12px;background:transparent;color:var(--emerald);font:inherit;font-weight:700;cursor:pointer}.tab[aria-selected="true"]{background:var(--emerald);color:var(--soft)}
+    .dhikr-list{display:grid;gap:14px}.dhikr{padding:20px;border:1px solid #e1dac8;border-radius:16px;background:#fbfaf5}.dhikr h3{margin:0 0 13px;color:var(--emerald);font-size:19px}.dhikr-text{margin:0;color:#253a32;font-family:Tahoma,Arial,sans-serif;font-size:clamp(20px,3.3vw,26px);line-height:2.1;text-align:center}.dhikr-meta{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
+    .counter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #e8e1d1}.count{font-weight:700;color:var(--emerald)}.counter-actions{display:flex;gap:8px}.count-btn,.reset-btn{padding:10px 15px;border-radius:10px;font:inherit;cursor:pointer}.count-btn{border:1px solid var(--emerald);background:var(--emerald);color:white}.count-btn:disabled{opacity:.55;cursor:default}.reset-btn{border:1px solid #c9c1af;background:transparent;color:var(--muted)}
+    .progress{height:7px;margin-top:13px;border-radius:9px;background:#e6e1d5;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+    .source-note{margin:18px 0 0;padding:13px 15px;border-right:3px solid var(--gold);background:#f4f1e8;color:#5c665e;font-size:13px;line-height:1.9}.source-note a{color:var(--emerald);font-weight:700}
+    .coming{padding:22px;text-align:center;border:1px dashed #c8bd9f;border-radius:14px;color:var(--muted);line-height:2;background:#fbfaf5}.coming strong{display:block;color:var(--emerald);font-size:18px}
+    footer{padding:24px;text-align:center;color:#69756e;font-size:13px}
+    @media(max-width:650px){.cards{grid-template-columns:1fr}.nav-card{min-height:94px}.counter-row{align-items:flex-start}.counter-actions{width:100%}.count-btn,.reset-btn{flex:1}}
+    @media(prefers-reduced-motion:no-preference){.welcome-button{animation:appear .65s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
   </style>
 </head>
 <body>
@@ -55,11 +44,88 @@
         <span class="welcome-hint">اضغط للانتقال إلى أقسام الرواق ↓</span>
       </a>
     </section>
-    <section class="sections" id="sections" aria-labelledby="sections-title">
-      <h2 id="sections-title">أقسام الرواق</h2>
-      <p>هنا هتظهر أقسام الموقع، وهنبنيها معًا خطوة بخطوة.</p>
+
+    <section id="sections" aria-labelledby="sections-title">
+      <div class="section-heading"><h2 id="sections-title">أقسام الرواق</h2><p>اختر القسم الذي تريد زيارته</p></div>
+      <nav class="cards" aria-label="أقسام الموقع">
+        <a class="nav-card" href="#quran"><span class="nav-icon">📖</span><span><strong>القرآن الكريم</strong><small>المصحف وتلاوة الآيات</small></span></a>
+        <a class="nav-card" href="#azkar"><span class="nav-icon">🤲</span><span><strong>أذكار الصباح والمساء</strong><small>أذكار موثقة مع عدّاد لكل ذكر</small></span></a>
+        <a class="nav-card" href="#hadith"><span class="nav-icon">📚</span><span><strong>الأحاديث النبوية</strong><small>مع بيان المصدر ودرجة الحديث</small></span></a>
+        <a class="nav-card" href="#assistant"><span class="nav-icon">🤖</span><span><strong>المساعد الذكي</strong><small>مساعد معرفي إسلامي</small></span></a>
+      </nav>
+    </section>
+
+    <section class="panel" id="azkar" aria-labelledby="azkar-title">
+      <h2 id="azkar-title">أذكار الصباح والمساء</h2>
+      <p class="intro">اختر أذكار الصباح أو المساء، ثم اضغط «سجّل مرة» بعد قراءة الذكر. العدّاد مستقل لكل ذكر، ويمكنك تصفيره في أي وقت.</p>
+      <div class="tabs" role="tablist" aria-label="وقت الأذكار">
+        <button class="tab" id="morning-tab" type="button" role="tab" aria-selected="true" aria-controls="dhikr-list">أذكار الصباح</button>
+        <button class="tab" id="evening-tab" type="button" role="tab" aria-selected="false" aria-controls="dhikr-list">أذكار المساء</button>
+      </div>
+      <div class="dhikr-list" id="dhikr-list" aria-live="polite"></div>
+      <p class="source-note">التوثيق: ورد في حديث عبد الله بن خُبيب رضي الله عنه الأمر بقراءة سورة الإخلاص والمعوّذتين ثلاث مرات حين يصبح وحين يمسي. حكم الحديث: حسن، وصححه بعض أهل العلم. رواه أبو داود (5082) والترمذي (3575) والنسائي (5428). <a href="https://dorar.net/h/mtK5XAI4/osoul" target="_blank" rel="noopener noreferrer">مراجعة التخريج والحكم في الموسوعة الحديثية – الدرر السنية</a>.</p>
+      <p class="source-note">وورد ذكر «بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم» ثلاث مرات صباحًا ومساءً؛ وصحح إسناده شعيب الأرناؤوط. <a href="https://dorar.net/hadith-category/cat/0cd6cd007af56fc4cd2f6b9602ddf43b?page=20" target="_blank" rel="noopener noreferrer">مراجعة التخريج في الدرر السنية</a>.</p>
+    </section>
+
+    <section class="panel" id="quran">
+      <h2>القرآن الكريم</h2>
+      <p class="intro">قسم المصحف والتلاوة.</p>
+      <div class="coming"><strong>القسم قيد التجهيز</strong>سنضيف نص المصحف من مصدر معتمد مع مراجعة الرسم والنص قبل إتاحته.</div>
+    </section>
+    <section class="panel" id="hadith">
+      <h2>الأحاديث النبوية</h2>
+      <p class="intro">أحاديث مع التخريج وبيان درجة الصحة.</p>
+      <div class="coming"><strong>القسم قيد التجهيز</strong>لن نعرض حديثًا قبل التحقق من مصدره ودرجة صحته، وسنوضح موضع الخلاف إن وُجد.</div>
+    </section>
+    <section class="panel" id="assistant">
+      <h2>المساعد الذكي</h2>
+      <p class="intro">مساعد للاستفسارات والمعرفة الإسلامية.</p>
+      <div class="coming"><strong>القسم قيد التجهيز</strong>ملف المساعد محفوظ، وسنربطه بالواجهة الجديدة بعد ضبط ضوابط المصادر والإجابات.</div>
     </section>
   </main>
-  <footer>رواق بلتاجي</footer>
+  <footer>رواق بلتاجي · نحرص على التثبت من النصوص والمصادر</footer>
+  <script>
+    const adhkar = [
+      {id:"ikhlas",title:"سورة الإخلاص",text:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",repeat:3,reference:"سورة الإخلاص"},
+      {id:"falaq",title:"سورة الفلق",text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",repeat:3,reference:"سورة الفلق"},
+      {id:"nas",title:"سورة الناس",text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",repeat:3,reference:"سورة الناس"},
+      {id:"bismillah",title:"ذكر الحفظ",text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",repeat:3,reference:"رواه أبو داود (5088) والترمذي (3388) وابن ماجه (3869)، وصحح إسناده شعيب الأرناؤوط."}
+    ];
+    const counts = {morning:{},evening:{}};
+    let period = "morning";
+    const list = document.getElementById("dhikr-list");
+    const tabs = {morning:document.getElementById("morning-tab"),evening:document.getElementById("evening-tab")};
+    function render(){
+      list.innerHTML = "";
+      adhkar.forEach(item=>{
+        const count = counts[period][item.id] || 0;
+        const card = document.createElement("article");
+        card.className = "dhikr";
+        const title = document.createElement("h3"); title.textContent = item.title;
+        const text = document.createElement("p"); text.className = "dhikr-text"; text.textContent = item.text;
+        const meta = document.createElement("p"); meta.className = "dhikr-meta"; meta.textContent = "عدد التكرار: " + item.repeat + " مرات · " + item.reference;
+        const row = document.createElement("div"); row.className = "counter-row";
+        const countLabel = document.createElement("span"); countLabel.className = "count"; countLabel.textContent = count >= item.repeat ? "اكتمل الذكر ✓" : "التقدم: " + count + " / " + item.repeat;
+        const actions = document.createElement("div"); actions.className = "counter-actions";
+        const add = document.createElement("button"); add.type = "button"; add.className = "count-btn"; add.textContent = count >= item.repeat ? "اكتمل" : "سجّل مرة";
+        add.disabled = count >= item.repeat;
+        add.addEventListener("click",()=>{counts[period][item.id]=Math.min(item.repeat,(counts[period][item.id]||0)+1);render();});
+        const reset = document.createElement("button"); reset.type = "button"; reset.className = "reset-btn"; reset.textContent = "تصفير";
+        reset.addEventListener("click",()=>{counts[period][item.id]=0;render();});
+        actions.append(add,reset); row.append(countLabel,actions);
+        const progress = document.createElement("div"); progress.className = "progress"; progress.setAttribute("role","progressbar"); progress.setAttribute("aria-valuemin","0"); progress.setAttribute("aria-valuemax",String(item.repeat)); progress.setAttribute("aria-valuenow",String(count)); progress.setAttribute("aria-label","تقدم قراءة "+item.title);
+        const fill = document.createElement("span"); fill.style.width=(count/item.repeat*100)+"%"; progress.append(fill);
+        card.append(title,text,meta,row,progress); list.append(card);
+      });
+    }
+    function setPeriod(next){
+      period=next;
+      Object.entries(tabs).forEach(([key,button])=>button.setAttribute("aria-selected",String(key===period)));
+      render();
+    }
+    tabs.morning.addEventListener("click",()=>setPeriod("morning"));
+    tabs.evening.addEventListener("click",()=>setPeriod("evening"));
+    render();
+  </script>
 </body>
 </html>
