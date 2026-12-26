@@ -29,7 +29,7 @@
     .progress{height:5px;margin-top:10px;border-radius:9px;background:#e6e1d5;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
     .session-progress{max-width:760px;margin:0 auto 12px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}\n    .source-note{margin:18px 0 0;padding:13px 15px;border-right:3px solid var(--gold);background:#f4f1e8;color:#5c665e;font-size:13px;line-height:1.9}.source-note a{color:var(--emerald);font-weight:700}
     .coming{padding:22px;text-align:center;border:1px dashed #c8bd9f;border-radius:14px;color:var(--muted);line-height:2;background:#fbfaf5}.coming strong{display:block;color:var(--emerald);font-size:18px}
-    .ai-launcher{position:fixed;left:18px;bottom:18px;z-index:1000;display:flex;align-items:center;gap:9px;padding:13px 17px;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(135deg,var(--emerald),var(--deep));color:#fff8e8;font:700 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 25px #061f1d45;cursor:pointer}
+    .ai-launcher{position:fixed;left:18px;bottom:18px;z-index:2147483000;pointer-events:auto;touch-action:manipulation;display:flex;align-items:center;gap:9px;padding:13px 17px;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(135deg,var(--emerald),var(--deep));color:#fff8e8;font:700 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 25px #061f1d45;cursor:pointer}
     .ai-launcher .ai-bot{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#ffffff20;font-size:18px}
     .ai-chat{position:fixed;left:18px;bottom:82px;z-index:1001;display:none;flex-direction:column;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 115px));overflow:hidden;border:1px solid #c8ad70;border-radius:18px;background:#fffdf7;box-shadow:0 18px 55px #061f1d40;direction:rtl}
     .ai-chat.open{display:flex}.ai-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:var(--emerald);color:#fff3d7}
@@ -195,7 +195,7 @@
       <p class="source-note">الأحاديث من صحيح البخاري وصحيح مسلم، أو من نصوصهما الموثقة أعلاه. المجموعة الجديدة من صحيح البخاري، وأرقامها وروابطها تقود إلى مواضعها في المصدر. قد تختلف أرقام بعض الروايات باختلاف الطبعات والترقيم.</p>
     </section>
   </main>
-  <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false"><span class="ai-bot">🤖</span> اسأل المساعد</button>
+  <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
   <section class="ai-chat" id="ai-chat" role="dialog" aria-label="المساعد الذكي" aria-modal="false">
     <div class="ai-head"><div><strong>المساعد الذكي</strong><small>رواق بلتاجي · اسأل بأدب ووضوح</small></div><button class="ai-close" id="ai-close" type="button" aria-label="إغلاق">×</button></div>
     <div class="ai-messages" id="ai-messages" aria-live="polite"><div class="ai-msg bot">السلام عليكم! أنا مساعد رواق بلتاجي. اكتب سؤالك، وسأحاول الإجابة مع مراعاة التثبت من المصادر.</div></div>
@@ -212,7 +212,7 @@
       const stop=document.getElementById("ai-stop"),newChat=document.getElementById("ai-new-chat"),copyLast=document.getElementById("ai-copy-last"),shareLast=document.getElementById("ai-share-last"),voice=document.getElementById("ai-voice"),theme=document.getElementById("ai-theme");
       const history=[];let controller=null,lastAnswer="";
       function toggle(open){panel.classList.toggle("open",open);launcher.setAttribute("aria-expanded",String(open));if(open)input.focus()}
-      launcher.addEventListener("click",()=>toggle(!panel.classList.contains("open")));close.addEventListener("click",()=>toggle(false));
+      close.addEventListener("click",()=>toggle(false));
       function addMessage(text,who){const node=document.createElement("div");node.className="ai-msg "+who;node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;return node}
       function busy(value){send.disabled=value;send.textContent=value?"جارٍ الرد…":"إرسال";stop.hidden=!value;input.disabled=value}
       function reset(){if(controller)controller.abort();controller=null;history.length=0;lastAnswer="";messages.replaceChildren();addMessage("بدأنا محادثة جديدة. اكتب سؤالك، وسأراعي التثبت من المعلومات والمراجع.","bot");busy(false);input.value="";input.focus()}
