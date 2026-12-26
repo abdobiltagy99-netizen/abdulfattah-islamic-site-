@@ -330,36 +330,36 @@
           currentSurah=null;setStatus("تعذّر تحميل السورة حاليًا. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.");
         }finally{select.disabled=false;}
       }
-      function makeSurahImage(surah){
-        const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+      async function makeSurahImage(surah){
+        const canvas=document.createElement("canvas");
+        const ctx=canvas.getContext("2d");
         const width=1400,pad=112,maxWidth=width-pad*2;
+        canvas.width=width;
         const title=surah.name;
-        const lines=[];let line="";
         const text=surah.ayahs.map(a=>a.text+" ﴿"+a.numberInSurah+"﴾").join(" ");
-        const words=text.split(/\\s+/);
+        const words=text.trim().split(/\s+/);
+        const fontSize=40,lineHeight=82,headerHeight=290,footerHeight=150;
         ctx.direction="rtl";ctx.textAlign="right";
-        ctx.font="50px 'Noto Naskh Arabic','Amiri',Tahoma,serif";
-        words.forEach(word=>{
+        ctx.font=fontSize+"px 'Noto Naskh Arabic','Amiri',Tahoma,serif";
+        const lines=[];let line="";
+        for(const word of words){
           const candidate=line?line+" "+word:word;
-          if(line&&ctx.measureText(candidate).width>maxWidth){lines.push(line);line=word;}
-          else line=candidate;
-        });
+          if(line&&ctx.measureText(candidate).width>maxWidth){
+            lines.push(line);line=word;
+          }else line=candidate;
+        }
         if(line)lines.push(line);
-        const lineHeight=108,headerHeight=290,footerHeight=140;
-        canvas.width=width;canvas.height=pad*2+headerHeight+lines.length*lineHeight+footerHeight;
+        canvas.height=pad*2+headerHeight+lines.length*lineHeight+footerHeight;
         const roundRect=(x,y,w,h,r)=>{
           ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
           ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);
           ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
         };
-        // Deep emerald outer frame with a warm ivory reading panel.
         ctx.fillStyle="#073b35";ctx.fillRect(0,0,width,canvas.height);
         ctx.fillStyle="#c6a45b";roundRect(27,27,width-54,canvas.height-54,42);ctx.fill();
         ctx.fillStyle="#f8f4e9";roundRect(39,39,width-78,canvas.height-78,34);ctx.fill();
         ctx.strokeStyle="#b9954d";ctx.lineWidth=3;roundRect(58,58,width-116,canvas.height-116,26);ctx.stroke();
-        // Small ornamental divider.
-        ctx.fillStyle="#b9954d";
-        ctx.beginPath();ctx.arc(width/2,pad+22,9,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle="#b9954d";ctx.beginPath();ctx.arc(width/2,pad+22,9,0,Math.PI*2);ctx.fill();
         ctx.strokeStyle="#d7c18e";ctx.lineWidth=2;
         ctx.beginPath();ctx.moveTo(width/2-110,pad+22);ctx.lineTo(width/2-25,pad+22);
         ctx.moveTo(width/2+25,pad+22);ctx.lineTo(width/2+110,pad+22);ctx.stroke();
@@ -371,7 +371,7 @@
         ctx.strokeStyle="#d7c18e";ctx.lineWidth=2;
         ctx.beginPath();ctx.moveTo(pad+45,pad+220);ctx.lineTo(width-pad-45,pad+220);ctx.stroke();
         ctx.textAlign="right";ctx.direction="rtl";ctx.fillStyle="#1c342d";
-        ctx.font="50px 'Noto Naskh Arabic','Amiri',Tahoma,serif";
+        ctx.font=fontSize+"px 'Noto Naskh Arabic','Amiri',Tahoma,serif";
         lines.forEach((item,index)=>ctx.fillText(item,width-pad,pad+headerHeight+index*lineHeight));
         const footerY=canvas.height-pad-92;
         ctx.strokeStyle="#d7c18e";ctx.lineWidth=2;
