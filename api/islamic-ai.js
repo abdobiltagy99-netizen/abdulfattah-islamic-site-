@@ -565,6 +565,11 @@ module.exports = async function handler(req, res) {
       const result=await streamGemini(model,apiKey,requestBody,timeout,res);
       if(result.started)return;
       streamFailure={status:result.status,model};
+      console.error('Gemini stream attempt failed:', {
+        model,
+        status: result.status || null,
+        message: String(result.data?.error?.message || result.data?.message || '').slice(0, 240)
+      });
       if(result.status===429)quota=true;
       if(result.status===401||result.status===403)return json(res,503,{error:'مفتاح Gemini أو صلاحيات المشروع تحتاج إلى مراجعة في إعدادات الخادم.'});
       if(result.status===400)return json(res,400,{error:'رفضت خدمة الذكاء الاصطناعي صيغة الطلب. راجع السؤال أو إعدادات النموذج.'});
@@ -572,7 +577,10 @@ module.exports = async function handler(req, res) {
     }
     if(quota)return json(res,429,{error:'تعذر الحصول على رد بسبب حدود الاستخدام الحالية في نماذج Gemini المتاحة. حاول لاحقاً.'});
     if(streamFailure?.status===404)return json(res,503,{error:'النماذج المحددة غير متاحة لمفتاح المشروع الحالي. راجع إعدادات Gemini.'});
-    return json(res,503,{error:'تعذر بدء الرد المباشر حالياً. حاول مرة أخرى بعد قليل.'});
+    if(streamFailure?.status===504)return json(res,504,{error:'تأخر اتصال Gemini عن المهلة المحددة. حاول مرة أخرى بعد قليل.'});
+    if(streamFailure?.status===502)return json(res,502,{error:'تعذر الوصول إلى خدمة Gemini من الخادم. قد تكون مشكلة اتصال مؤقتة.'});
+    if([500,503,408].includes(streamFailure?.status))return json(res,503,{error:'خدمة Gemini مشغولة أو تواجه عطلاً مؤقتاً. حاول مرة أخرى بعد قليل.'});
+    return json(res,503,{error:'تعذر بدء الرد المباشر حالياً. راجع سجل أخطاء الخدمة لمعرفة السبب.'});
   }
 
   let lastFailure = null;
