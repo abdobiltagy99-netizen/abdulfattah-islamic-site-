@@ -1421,6 +1421,15 @@ nav a{white-space:nowrap;}
 </script>
 
 </header>
+<div id="modernWelcome" dir="rtl">
+  <div class="mw-topline"><span>مكتبة عبد الفتاح الإسلامية</span><span>معرفة • عبادة • حياة</span></div>
+  <div class="mw-main">
+    <div class="mw-copy"><p class="mw-eyebrow">ابدأ رحلتك اليومية</p><h1>كل ما يقربك إلى الله،<br><i>في مكان واحد.</i></h1><p class="mw-lead">مساحة هادئة للقرآن والذكر والتعلّم. اختر ما تحتاجه الآن، وتقدّم بخطوات بسيطة.</p>
+    <div class="mw-buttons"><a href="#quran">افتح القرآن <b>←</b></a><a href="#adhkar">ابدأ بالأذكار</a></div></div>
+    <div class="mw-art" aria-hidden="true"><div class="mw-orbit"></div><div class="mw-book">۞</div><span>اقرأ بقلب حاضر</span></div>
+  </div>
+  <div class="mw-quote"><strong>﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</strong><span>طه · ١١٤</span></div>
+</div>
 <div class="hero"><div class="verse">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div><div class="ref">طه: 114</div><p>اقرأ وتعلّم وتدبّر، واجعل العلم طريقًا للعمل.</p></div>
 <div id="dailyCard" class="xf-daily" dir="rtl">
   <div id="dcTime" class="xf-banner" hidden></div>
@@ -8300,3 +8309,75 @@ footer a,.site-footer a{color:#e8d6a7!important}
 
 </style>
 </body></html>
+
+<style id="newPlatformFinalStyles">
+
+/* NEW PLATFORM: independent visual system and navigation */
+:root{--np-bg:#f3f5f8;--np-paper:#fff;--np-ink:#182538;--np-muted:#6b7787;--np-blue:#243f67;--np-blue2:#152b49;--np-accent:#df815f;--np-line:#e3e8ef}
+html{background:var(--np-bg)!important;scroll-behavior:smooth}
+body{margin:0!important;padding:0 0 28px!important;background:var(--np-bg)!important;color:var(--np-ink)!important;font-family:Tahoma,Arial,sans-serif!important;line-height:1.85!important}
+#proSide,#appBottomNav,#proSideToggle,#proSideBackdrop{display:none!important}
+body{padding-right:0!important;padding-bottom:24px!important}
+#siteHeader{position:relative!important;top:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;flex-wrap:wrap!important;padding:14px clamp(16px,5vw,72px)!important;background:#fff!important;color:var(--np-ink)!important;border:0!important;border-bottom:1px solid var(--np-line)!important;box-shadow:0 5px 22px #172b4610!important;text-align:right!important}
+#siteHeader:before,#siteHeader:after{display:none!important}
+#siteHeader .brand{font-size:21px!important;color:var(--np-blue2)!important}
+#siteHeader .sub{color:var(--np-muted)!important}
+#siteHeader nav{gap:7px!important}
+#siteHeader nav a{color:var(--np-blue)!important;background:#f5f7fa!important;border:1px solid var(--np-line)!important;border-radius:9px!important;padding:7px 12px!important}
+#topAccountBar{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+#topLoginButton{background:var(--np-blue)!important;color:#fff!important;border-radius:9px!important;padding:10px 17px!important}
+#globalSearch{border:1px solid var(--np-line)!important;background:#f7f9fb!important;border-radius:10px!important;box-shadow:none!important}
+#modernWelcome{max-width:1380px;width:calc(100% - 36px);margin:28px auto 36px;padding:clamp(22px,4vw,48px);border-radius:20px;background:linear-gradient(118deg,#172d4c,#294c78 72%,#41678b);color:#fff;box-shadow:0 20px 50px #182d4a20;overflow:hidden}
+.mw-topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#c7d5e6;font-size:13px;border-bottom:1px solid #ffffff25;padding-bottom:14px}
+.mw-main{display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:24px;padding:30px 0 22px}
+.mw-eyebrow{color:#f2b79f;font-weight:bold;letter-spacing:1px;margin:0 0 10px}
+.mw-copy h1{font-size:clamp(34px,5vw,62px);line-height:1.28;margin:0 0 14px;color:#fff}
+.mw-copy h1 i{font-style:normal;color:#f4b89f}
+.mw-lead{max-width:580px;color:#d8e2ee;font-size:clamp(15px,2vw,19px);margin:0 0 22px}
+.mw-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.mw-buttons a{display:inline-flex;gap:12px;align-items:center;text-decoration:none;border:1px solid #ffffff60;border-radius:9px;padding:10px 17px;color:#fff;font-weight:bold}
+.mw-buttons a:first-child{background:#f3b69c;color:#182c46;border-color:#f3b69c}
+.mw-art{min-height:230px;position:relative;display:grid;place-items:center}
+.mw-orbit{position:absolute;width:min(250px,80%);aspect-ratio:1;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff06}
+.mw-book{width:145px;height:175px;border-radius:10px 18px 18px 10px;background:linear-gradient(145deg,#f5c6ad,#d97f62);display:grid;place-items:center;color:#203a5b;font-size:65px;box-shadow:15px 18px 35px #08182c60;transform:rotate(-7deg);border:8px solid #f8d9c8}
+.mw-art span{position:absolute;bottom:0;color:#d7e4f0;font-size:13px}
+.mw-quote{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #ffffff25;padding-top:17px;color:#ffe1d4}
+.mw-quote span{font-size:12px;color:#c7d5e6}
+#topDailyDua{display:none!important}
+body>div[style*="max-width:700px"]{display:none!important}
+.hero{display:none!important}
+.quick-sections{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:12px!important;max-width:1380px!important;margin:0 auto 32px!important;padding:0 18px!important}
+.quick-sections a{min-height:105px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex-direction:column!important;background:#fff!important;color:var(--np-blue)!important;border:1px solid var(--np-line)!important;border-radius:13px!important;box-shadow:0 5px 18px #182d4a08!important;text-decoration:none!important;font-weight:bold!important}
+.quick-sections a:hover{border-color:#d98b6e!important;transform:translateY(-2px)}
+#dailyCard{max-width:1380px!important;margin:0 auto 28px!important;padding:0 18px!important}
+#dailyCard .xf-daily-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+#dailyCard .xf-card{background:#fff!important;border:1px solid var(--np-line)!important;border-radius:14px!important;padding:18px!important;box-shadow:0 5px 18px #182d4a08!important}
+#dailyCard .xf-card h3{color:var(--np-blue)!important}
+section[id]{max-width:1380px!important;width:calc(100% - 36px)!important;margin:22px auto 30px!important;padding:clamp(17px,3vw,30px)!important;background:#fff!important;border:1px solid var(--np-line)!important;border-radius:16px!important;box-shadow:0 7px 24px #182d4a08!important;scroll-margin-top:18px!important}
+section[id]>h2{color:var(--np-blue2)!important;border:0!important;border-bottom:1px solid var(--np-line)!important;padding:0 0 13px!important;margin:0 0 18px!important;font-size:clamp(22px,3vw,30px)!important}
+section[id]>h2:before{content:"";display:inline-block;width:6px;height:25px;background:var(--np-accent);border-radius:6px;margin-left:10px;vertical-align:middle}
+.panel,.card,.hadith,.xf-card{background:#f8fafc!important;border:1px solid var(--np-line)!important;border-radius:12px!important;box-shadow:none!important}
+.card h3,.hadithText,.dhikr,.ayah{color:var(--np-blue)!important}
+button{background:var(--np-blue)!important;border-radius:9px!important}
+button.alt{background:#68788d!important}
+input,select,textarea{border:1px solid var(--np-line)!important;border-radius:9px!important;background:#fff!important;color:var(--np-ink)!important}
+.site-footer{background:#172d4c!important;color:#fff!important;border-radius:18px 18px 0 0!important;margin-top:45px!important;padding:36px 20px!important}
+.site-footer a{color:#dce7f3!important}
+@media(max-width:760px){
+ #siteHeader{padding:12px 14px!important}
+ #siteHeader nav{overflow-x:auto!important;justify-content:flex-start!important;flex-wrap:nowrap!important;width:100%!important}
+ #siteHeader nav a{white-space:nowrap!important;font-size:12px!important}
+ #modernWelcome{width:calc(100% - 20px);margin:12px auto 22px;padding:20px;border-radius:15px}
+ .mw-main{grid-template-columns:1fr;padding:22px 0 16px}
+ .mw-art{min-height:125px;order:-1}
+ .mw-book{width:85px;height:105px;font-size:40px;border-width:5px}
+ .mw-orbit{width:120px}
+ .mw-art span{display:none}
+ .mw-copy h1{font-size:36px}
+ .mw-topline{font-size:11px}
+ #dailyCard .xf-daily-grid{grid-template-columns:1fr!important}
+ .quick-sections{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ section[id]{width:calc(100% - 20px)!important;margin:14px auto 20px!important;padding:15px!important}
+}
+
+</style>
