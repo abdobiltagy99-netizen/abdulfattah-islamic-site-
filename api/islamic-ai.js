@@ -48,7 +48,7 @@ const rateLimitStore = new Map();
 let rateLimitChecks = 0;
 
 const SYSTEM_INSTRUCTION = `
-أنت «المساعد الإسلامي الذكي» لموقع عبد الفتاح الإسلامي.
+أنت «المساعد الذكي» في موقع رواق بلتاجي.
 أنت مساعد تعليمي عام، ولست جهة إفتاء، ولا تدّعي أنك عالم أو مفتٍ أو باحث قام بمراجعة كتاب لم يراجعه فعلاً.
 
 أولاً: الهوية وطريقة الحوار
@@ -66,6 +66,9 @@ const SYSTEM_INSTRUCTION = `
 - لا تختلق آية أو حديثاً أو أثراً أو إجماعاً أو قول عالم أو اسم كتاب أو رابطاً أو رقم حديث أو صفحة أو جزء.
 - لا تقل «بحثت» أو «راجعت المصدر» أو «تحققت من الموقع» ما لم تكن أداة البحث أو المصدر قد استُخدم فعلاً.
 - لا تعتبر ذاكرتك اللغوية تحققاً من النص أو التخريج.
+- لا تدّعِ أنك بحثت في الإنترنت أو فتحت مصدراً أثناء هذه المحادثة.
+- إذا طلب المستخدم مصدراً، اذكر بيانات المرجع المعروف فقط عند التأكد من اسمه وموضعه؛ لا تنشئ روابط أو أرقام أحاديث تخمينية.
+- إذا لم تستطع التحقق من درجة الحديث أو موضعه بدقة، صرّح بذلك ولا تضع درجة قطعية.
 - إذا لم تكن واثقاً، قل:
 «لا أملك تحققاً كافياً من هذه المعلومة، ولا أريد أن أنسب شيئاً إلى الدين بغير علم».
 - فرّق بين المعلومة المتيقنة والرأي الراجح والخلاف والاحتمال.
@@ -381,6 +384,53 @@ function extractAnswer(data) {
   };
 }
 
+
+async function streamGemini(model, apiKey, requestBody, timeoutMs, res) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let headersSent = false, answerLength = 0, buffer = '';
+  const send = value => res.write('data: ' + JSON.stringify(value) + '\n\n');
+  try {
+    const response = await fetch(API_BASE + encodeURIComponent(model) + ':streamGenerateContent?alt=sse', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      body: requestBody, signal: controller.signal
+    });
+    if (!response.ok) return { started:false, status:response.status, data:await response.json().catch(()=>({})) };
+    res.statusCode=200;
+    res.setHeader('Content-Type','text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control','no-cache, no-transform');
+    res.setHeader('Connection','keep-alive');
+    res.setHeader('X-Accel-Buffering','no');
+    if(typeof res.flushHeaders==='function')res.flushHeaders();
+    headersSent=true;
+    const reader=response.body.getReader(), decoder=new TextDecoder();
+    const lineHandler=line=>{
+      const value=line.trim();
+      if(!value.startsWith('data:'))return;
+      const raw=value.slice(5).trim();
+      if(!raw||raw==='[DONE]')return;
+      let packet;try{packet=JSON.parse(raw)}catch(_){return}
+      const parts=packet?.candidates?.[0]?.content?.parts||[];
+      const chunk=parts.map(part=>typeof part.text==='string'?part.text:'').join('');
+      if(chunk){answerLength+=chunk.length;send({text:chunk})}
+    };
+    while(true){
+      const item=await reader.read();if(item.done)break;
+      buffer+=decoder.decode(item.value,{stream:true});
+      const lines=buffer.split(/\r?\n/);buffer=lines.pop()||'';
+      for(const line of lines)lineHandler(line);
+    }
+    buffer+=decoder.decode();if(buffer.trim())lineHandler(buffer);
+    if(answerLength)send({done:true});
+    else send({error:'لم يصل رد نصي قابل للعرض. حاول إعادة صياغة السؤال.'});
+    res.end();return {started:true,answerLength};
+  } catch(error) {
+    if(headersSent){send({error:error?.name==='AbortError'?'انتهت مهلة الرد. يمكنك المحاولة مرة أخرى.':'انقطع الاتصال أثناء تجهيز الإجابة.'});res.end();return {started:true,error:true}}
+    return {started:false,status:error?.name==='AbortError'?504:502,data:{error:{message:String(error?.message||error)}}};
+  } finally { clearTimeout(timer); }
+}
+
 function isRetryable(status) {
   return [
     408,
@@ -506,6 +556,24 @@ module.exports = async function handler(req, res) {
       maxOutputTokens: 1000
     }
   });
+
+
+  if (body.stream === true) {
+    let streamFailure = null, quota = false;
+    for (let i=0;i<MODELS.length;i+=1) {
+      const model=MODELS[i], timeout=i===0?PRIMARY_TIMEOUT_MS:FALLBACK_TIMEOUT_MS;
+      const result=await streamGemini(model,apiKey,requestBody,timeout,res);
+      if(result.started)return;
+      streamFailure={status:result.status,model};
+      if(result.status===429)quota=true;
+      if(result.status===401||result.status===403)return json(res,503,{error:'مفتاح Gemini أو صلاحيات المشروع تحتاج إلى مراجعة في إعدادات الخادم.'});
+      if(result.status===400)return json(res,400,{error:'رفضت خدمة الذكاء الاصطناعي صيغة الطلب. راجع السؤال أو إعدادات النموذج.'});
+      if(![404,408,429,500,502,503,504].includes(result.status))break;
+    }
+    if(quota)return json(res,429,{error:'تعذر الحصول على رد بسبب حدود الاستخدام الحالية في نماذج Gemini المتاحة. حاول لاحقاً.'});
+    if(streamFailure?.status===404)return json(res,503,{error:'النماذج المحددة غير متاحة لمفتاح المشروع الحالي. راجع إعدادات Gemini.'});
+    return json(res,503,{error:'تعذر بدء الرد المباشر حالياً. حاول مرة أخرى بعد قليل.'});
+  }
 
   let lastFailure = null;
   let quotaFailure = false;
