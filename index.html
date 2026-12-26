@@ -43,6 +43,16 @@
     .ai-input{min-width:0;flex:1;padding:11px;border:1px solid #d8d0bd;border-radius:11px;font:14px Tahoma,Arial,sans-serif;outline-color:var(--gold)}
     .ai-send{padding:0 15px;border:0;border-radius:11px;background:var(--emerald);color:white;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}.ai-send:disabled{opacity:.55;cursor:wait}
     .ai-footnote{padding:0 12px 9px;background:white;color:#7b8178;font-size:10px;line-height:1.6}
+    .ai-tools,.ai-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:7px 10px;background:#fffdf7}
+    .ai-tools{border-top:1px solid #eee7d8}
+    .ai-tools button,.ai-suggestions button{border:1px solid #d9cfb5;border-radius:9px;background:#fbfaf5;color:#31534a;padding:6px 8px;font:11px Tahoma,Arial,sans-serif;cursor:pointer}
+    .ai-suggestions{padding-top:0}
+    .ai-tools button:disabled{opacity:.45;cursor:not-allowed}
+    .ai-chat.ai-dark{background:#172522;border-color:#9d8754}
+    .ai-chat.ai-dark .ai-messages{background:#172522}
+    .ai-chat.ai-dark .ai-msg.bot{background:#263b35;border-color:#40584e;color:#f3f0e6}
+    .ai-chat.ai-dark .ai-form,.ai-chat.ai-dark .ai-footnote,.ai-chat.ai-dark .ai-tools,.ai-chat.ai-dark .ai-suggestions{background:#20342e;border-color:#40584e;color:#e8e2d2}
+    .ai-chat.ai-dark .ai-tools button,.ai-chat.ai-dark .ai-suggestions button{background:#2b443c;border-color:#587064;color:#f3ead5}
     @media(max-width:480px){.ai-launcher{left:12px;bottom:12px}.ai-chat{left:10px;bottom:72px;width:calc(100vw - 20px);height:min(500px,calc(100dvh - 95px))}}
     footer{padding:24px;text-align:center;color:#69756e;font-size:13px}
     @media(max-width:650px){.cards{grid-template-columns:1fr}.nav-card{min-height:94px}.counter-row{align-items:flex-start}.counter-actions{width:100%}.count-btn,.reset-btn{flex:1}}
@@ -189,38 +199,50 @@
   <section class="ai-chat" id="ai-chat" role="dialog" aria-label="المساعد الذكي" aria-modal="false">
     <div class="ai-head"><div><strong>المساعد الذكي</strong><small>رواق بلتاجي · اسأل بأدب ووضوح</small></div><button class="ai-close" id="ai-close" type="button" aria-label="إغلاق">×</button></div>
     <div class="ai-messages" id="ai-messages" aria-live="polite"><div class="ai-msg bot">السلام عليكم! أنا مساعد رواق بلتاجي. اكتب سؤالك، وسأحاول الإجابة مع مراعاة التثبت من المصادر.</div></div>
+    <div class="ai-tools" aria-label="أدوات المساعد"><button type="button" id="ai-new-chat">محادثة جديدة</button><button type="button" id="ai-copy-last">نسخ آخر إجابة</button><button type="button" id="ai-voice" hidden>🎙️ إملاء صوتي</button><button type="button" id="ai-theme">الوضع الداكن</button><button type="button" id="ai-stop" hidden>إيقاف الرد</button></div>
+    <div class="ai-suggestions" aria-label="أسئلة مقترحة"><button type="button">اشرح لي آية من القرآن</button><button type="button">ما الفرق بين الحديث الصحيح والحسن؟</button><button type="button">ساعدني في فهم مسألة علمية</button></div>
     <form class="ai-form" id="ai-form"><input class="ai-input" id="ai-input" type="text" maxlength="2000" placeholder="اكتب سؤالك هنا..." autocomplete="off" required><button class="ai-send" id="ai-send" type="submit">إرسال</button></form>
     <div class="ai-footnote">المساعد تعليمي وليس جهة إفتاء. في المسائل الشرعية الخاصة ارجع إلى عالم موثوق.</div>
   </section>
   <footer>رواق بلتاجي · نحرص على التثبت من النصوص والمصادر</footer>
   <script>
     (function(){
-      const launcher=document.getElementById("ai-launcher"), panel=document.getElementById("ai-chat"), close=document.getElementById("ai-close");
-      const form=document.getElementById("ai-form"), input=document.getElementById("ai-input"), send=document.getElementById("ai-send"), messages=document.getElementById("ai-messages");
-      const history=[];
+      const launcher=document.getElementById("ai-launcher"),panel=document.getElementById("ai-chat"),close=document.getElementById("ai-close");
+      const form=document.getElementById("ai-form"),input=document.getElementById("ai-input"),send=document.getElementById("ai-send"),messages=document.getElementById("ai-messages");
+      const stop=document.getElementById("ai-stop"),newChat=document.getElementById("ai-new-chat"),copyLast=document.getElementById("ai-copy-last"),voice=document.getElementById("ai-voice"),theme=document.getElementById("ai-theme");
+      const history=[];let controller=null,lastAnswer="";
       function toggle(open){panel.classList.toggle("open",open);launcher.setAttribute("aria-expanded",String(open));if(open)input.focus()}
-      launcher.addEventListener("click",()=>toggle(!panel.classList.contains("open")));
-      close.addEventListener("click",()=>toggle(false));
+      launcher.addEventListener("click",()=>toggle(!panel.classList.contains("open")));close.addEventListener("click",()=>toggle(false));
       function addMessage(text,who){const node=document.createElement("div");node.className="ai-msg "+who;node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;return node}
+      function busy(value){send.disabled=value;send.textContent=value?"جارٍ الرد…":"إرسال";stop.hidden=!value;input.disabled=value}
+      function reset(){if(controller)controller.abort();controller=null;history.length=0;lastAnswer="";messages.replaceChildren();addMessage("بدأنا محادثة جديدة. اكتب سؤالك، وسأراعي التثبت من المعلومات والمراجع.","bot");busy(false);input.value="";input.focus()}
+      newChat.addEventListener("click",reset);
+      copyLast.addEventListener("click",async()=>{if(!lastAnswer)return;try{await navigator.clipboard.writeText(lastAnswer);copyLast.textContent="تم النسخ";setTimeout(()=>copyLast.textContent="نسخ آخر إجابة",1600)}catch(_){addMessage("تعذر النسخ تلقائياً. حدّد الإجابة وانسخها يدوياً.","bot")}});
+      theme.addEventListener("click",()=>{const dark=panel.classList.toggle("ai-dark");theme.textContent=dark?"الوضع الفاتح":"الوضع الداكن"});
+      document.querySelectorAll(".ai-suggestions button").forEach(button=>button.addEventListener("click",()=>{input.value=button.textContent;form.requestSubmit()}));
+      stop.addEventListener("click",()=>{if(controller)controller.abort()});
+      const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(Recognition){voice.hidden=false;voice.addEventListener("click",()=>{const rec=new Recognition();rec.lang="ar-EG";rec.interimResults=false;rec.maxAlternatives=1;voice.disabled=true;voice.textContent="استمع…";rec.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};rec.onerror=()=>{voice.textContent="تعذر الإملاء"};rec.onend=()=>{voice.disabled=false;voice.textContent="🎙️ إملاء صوتي"};rec.start()})}
       form.addEventListener("submit",async event=>{
         event.preventDefault();const message=input.value.trim();if(!message||send.disabled)return;
-        addMessage(message,"user");input.value="";send.disabled=true;send.textContent="...";
-        const waiting=addMessage("جارٍ تجهيز الإجابة…","bot");
+        addMessage(message,"user");input.value="";busy(true);const waiting=addMessage("جارٍ بدء الإجابة…","bot");controller=new AbortController();let answer="";
         try{
-          const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:history.slice(-6)})});
-          const data=await response.json().catch(()=>({}));
-          if(!response.ok)throw new Error(data.error||"تعذر الاتصال بالمساعد. حاول مرة أخرى.");
-          const answer=typeof data.text==="string"&&data.text.trim()?data.text.trim():"لم يصل رد نصي. حاول مرة أخرى.";
-          waiting.textContent=answer;
-          history.push({role:"user",text:message},{role:"assistant",text:answer});
-          if(history.length>12)history.splice(0,history.length-12);
-        }catch(error){waiting.textContent=error.message||"حدث خطأ غير متوقع. حاول مرة أخرى."}
-        finally{send.disabled=false;send.textContent="إرسال";input.focus();messages.scrollTop=messages.scrollHeight}
+          const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},body:JSON.stringify({message,history:history.slice(-6),stream:true}),signal:controller.signal});
+          if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"تعذر الاتصال بالمساعد. حاول مرة أخرى.")}
+          if(!response.body)throw new Error("المتصفح لا يدعم عرض الرد المباشر.");
+          const reader=response.body.getReader(),decoder=new TextDecoder();let buffer="";
+          const lineHandler=line=>{const s=line.trim();if(!s.startsWith("data:"))return;const raw=s.slice(5).trim();if(!raw)return;let packet;try{packet=JSON.parse(raw)}catch(_){return}if(packet.text){answer+=packet.text;waiting.textContent=answer;messages.scrollTop=messages.scrollHeight}if(packet.error)throw new Error(packet.error)};
+          while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=decoder.decode(chunk.value,{stream:true});const lines=buffer.split(/\r?\n/);buffer=lines.pop()||"";for(const line of lines)lineHandler(line)}
+          buffer+=decoder.decode();if(buffer.trim())lineHandler(buffer);
+          if(!answer.trim())throw new Error("لم يصل رد نصي. حاول مرة أخرى.");
+          lastAnswer=answer.trim();history.push({role:"user",text:message},{role:"assistant",text:lastAnswer});if(history.length>12)history.splice(0,history.length-12);
+        }catch(error){if(error.name==="AbortError")waiting.textContent=answer?answer+"\n\n(تم إيقاف الرد)":"تم إيقاف الرد.";else waiting.textContent=error.message||"حدث خطأ غير متوقع. حاول مرة أخرى.";if(answer)lastAnswer=answer}
+        finally{controller=null;busy(false);input.disabled=false;input.focus();messages.scrollTop=messages.scrollHeight}
       });
     })();
   </script>
   <script>
-    const morning = [
+    const morning = [    const morning = [
       {t:"الحمد لله وحده والصلاة والسلام على من لا نبي بعده",x:"الْحَمْدُ لِلَّهِ وَحْدَهُ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى مَنْ لَا نَبِيَّ بَعْدَهُ",n:1,s:"مقدمة باب أذكار الصباح والمساء في حصن المسلم."},
       {t:"آية الكرسي",x:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ۝ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",n:1,s:"البقرة: 255؛ أخرجه الحاكم وصححه الألباني."},
       {t:"سورة الإخلاص والمعوذتان",x:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",n:3,s:"أبو داود والترمذي؛ قال الترمذي: حسن صحيح."},
