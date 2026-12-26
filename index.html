@@ -207,13 +207,13 @@
         addMessage(message,"user");input.value="";send.disabled=true;send.textContent="...";
         const waiting=addMessage("جارٍ تجهيز الإجابة…","bot");
         try{
-          const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:history.slice(-10)})});
+          const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:history.slice(-6)})});
           const data=await response.json().catch(()=>({}));
           if(!response.ok)throw new Error(data.error||"تعذر الاتصال بالمساعد. حاول مرة أخرى.");
           const answer=typeof data.text==="string"&&data.text.trim()?data.text.trim():"لم يصل رد نصي. حاول مرة أخرى.";
           waiting.textContent=answer;
           history.push({role:"user",text:message},{role:"assistant",text:answer});
-          if(history.length>20)history.splice(0,history.length-20);
+          if(history.length>12)history.splice(0,history.length-12);
         }catch(error){waiting.textContent=error.message||"حدث خطأ غير متوقع. حاول مرة أخرى."}
         finally{send.disabled=false;send.textContent="إرسال";input.focus();messages.scrollTop=messages.scrollHeight}
       });
