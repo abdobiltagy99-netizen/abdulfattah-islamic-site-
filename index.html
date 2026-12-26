@@ -24,10 +24,10 @@
     .panel{margin-top:28px;padding:clamp(20px,4vw,34px);background:var(--white);border:1px solid #d9d2bf;border-radius:22px;box-shadow:0 10px 28px #182b240d;scroll-margin-top:20px}
     .panel h2{margin:0 0 10px;color:var(--emerald);font-size:27px}.intro{margin:0 0 20px;color:var(--muted);line-height:1.9}
     .tabs{display:flex;gap:10px;margin:18px 0 20px}.tab{flex:1;padding:13px 16px;border:1px solid var(--emerald);border-radius:12px;background:transparent;color:var(--emerald);font:inherit;font-weight:700;cursor:pointer}.tab[aria-selected="true"]{background:var(--emerald);color:var(--soft)}
-    .dhikr-list{display:grid;gap:14px}.dhikr{padding:20px;border:1px solid #e1dac8;border-radius:16px;background:#fbfaf5}.dhikr h3{margin:0 0 13px;color:var(--emerald);font-size:19px}.dhikr-text{margin:0;color:#253a32;font-family:Tahoma,Arial,sans-serif;font-size:clamp(20px,3.3vw,26px);line-height:2.1;text-align:center}.dhikr-meta{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
-    .counter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #e8e1d1}.count{font-weight:700;color:var(--emerald)}.counter-actions{display:flex;gap:8px}.count-btn,.reset-btn{padding:10px 15px;border-radius:10px;font:inherit;cursor:pointer}.count-btn{border:1px solid var(--emerald);background:var(--emerald);color:white}.count-btn:disabled{opacity:.55;cursor:default}.reset-btn{border:1px solid #c9c1af;background:transparent;color:var(--muted)}
-    .progress{height:7px;margin-top:13px;border-radius:9px;background:#e6e1d5;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
-    .source-note{margin:18px 0 0;padding:13px 15px;border-right:3px solid var(--gold);background:#f4f1e8;color:#5c665e;font-size:13px;line-height:1.9}.source-note a{color:var(--emerald);font-weight:700}
+    .dhikr-list{display:grid;gap:10px;max-width:760px;margin:0 auto}.dhikr{padding:clamp(14px,3vw,20px);border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5}.dhikr h3{margin:0 0 9px;color:var(--emerald);font-size:16px}.dhikr-text{margin:0;color:#253a32;font-family:Tahoma,Arial,sans-serif;font-size:clamp(17px,2.7vw,21px);line-height:2;text-align:center}.dhikr-meta{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+    .counter-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #e8e1d1}.count{font-weight:700;color:var(--emerald)}.counter-actions{display:flex;gap:8px}.count-btn,.reset-btn{padding:8px 12px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer}.count-btn{border:1px solid var(--emerald);background:var(--emerald);color:white}.count-btn:disabled{opacity:.55;cursor:default}.reset-btn{border:1px solid #c9c1af;background:transparent;color:var(--muted)}
+    .progress{height:5px;margin-top:10px;border-radius:9px;background:#e6e1d5;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+    .session-progress{max-width:760px;margin:0 auto 12px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}\n    .source-note{margin:18px 0 0;padding:13px 15px;border-right:3px solid var(--gold);background:#f4f1e8;color:#5c665e;font-size:13px;line-height:1.9}.source-note a{color:var(--emerald);font-weight:700}
     .coming{padding:22px;text-align:center;border:1px dashed #c8bd9f;border-radius:14px;color:var(--muted);line-height:2;background:#fbfaf5}.coming strong{display:block;color:var(--emerald);font-size:18px}
     footer{padding:24px;text-align:center;color:#69756e;font-size:13px}
     @media(max-width:650px){.cards{grid-template-columns:1fr}.nav-card{min-height:94px}.counter-row{align-items:flex-start}.counter-actions{width:100%}.count-btn,.reset-btn{flex:1}}
@@ -59,12 +59,12 @@
       <h2 id="azkar-title">أذكار الصباح والمساء</h2>
       <p class="intro">اختر أذكار الصباح أو المساء، ثم اضغط «سجّل مرة» بعد قراءة الذكر. العدّاد مستقل لكل ذكر، ويمكنك تصفيره في أي وقت.</p>
       <div class="tabs" role="tablist" aria-label="وقت الأذكار">
-        <button class="tab" id="morning-tab" type="button" role="tab" aria-selected="true" aria-controls="dhikr-list">أذكار الصباح</button>
-        <button class="tab" id="evening-tab" type="button" role="tab" aria-selected="false" aria-controls="dhikr-list">أذكار المساء</button>
+        <button class="tab" id="morning-tab" type="button" role="tab" aria-selected="true" aria-controls="dhikr-card">أذكار الصباح</button>
+        <button class="tab" id="evening-tab" type="button" role="tab" aria-selected="false" aria-controls="dhikr-card">أذكار المساء</button>
       </div>
-      <div class="dhikr-list" id="dhikr-list" aria-live="polite"></div>
-      <p class="source-note">التوثيق: ورد في حديث عبد الله بن خُبيب رضي الله عنه الأمر بقراءة سورة الإخلاص والمعوّذتين ثلاث مرات حين يصبح وحين يمسي. حكم الحديث: حسن، وصححه بعض أهل العلم. رواه أبو داود (5082) والترمذي (3575) والنسائي (5428). <a href="https://dorar.net/h/mtK5XAI4/osoul" target="_blank" rel="noopener noreferrer">مراجعة التخريج والحكم في الموسوعة الحديثية – الدرر السنية</a>.</p>
-      <p class="source-note">وورد ذكر «بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم» ثلاث مرات صباحًا ومساءً؛ وصحح إسناده شعيب الأرناؤوط. <a href="https://dorar.net/hadith-category/cat/0cd6cd007af56fc4cd2f6b9602ddf43b?page=20" target="_blank" rel="noopener noreferrer">مراجعة التخريج في الدرر السنية</a>.</p>
+      <div class="session-progress" id="session-progress" aria-live="polite"></div>
+      <div class="dhikr-list" id="dhikr-card" aria-live="polite"></div>
+      <p class="source-note">النصوص مرتبة وفق باب أذكار الصباح والمساء من كتاب «حصن المسلم» للشيخ سعيد بن وهف القحطاني، مع مراجعة نصوص الصباح والمساء وتكراراتها في <a href="https://quran.tv/adhkar/أذكار-الصباح/" target="_blank" rel="noopener noreferrer">مصدر أذكار الصباح</a> و<a href="https://quran.tv/adhkar/أذكار-المساء/" target="_blank" rel="noopener noreferrer">مصدر أذكار المساء</a>. تُذكر المراجع الحديثية بجوار الأذكار، ويُراعى اختلاف الصيغة بين الصباح والمساء.</p>
     </section>
 
     <section class="panel" id="quran">
@@ -85,44 +85,77 @@
   </main>
   <footer>رواق بلتاجي · نحرص على التثبت من النصوص والمصادر</footer>
   <script>
-    const adhkar = [
-      {id:"ikhlas",title:"سورة الإخلاص",text:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",repeat:3,reference:"سورة الإخلاص"},
-      {id:"falaq",title:"سورة الفلق",text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",repeat:3,reference:"سورة الفلق"},
-      {id:"nas",title:"سورة الناس",text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",repeat:3,reference:"سورة الناس"},
-      {id:"bismillah",title:"ذكر الحفظ",text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",repeat:3,reference:"رواه أبو داود (5088) والترمذي (3388) وابن ماجه (3869)، وصحح إسناده شعيب الأرناؤوط."}
+    const morning = [
+      {t:"آية الكرسي",x:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ۝ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",n:1,s:"البقرة: 255؛ أخرجه الحاكم وصححه الألباني."},
+      {t:"سورة الإخلاص والمعوذتان",x:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",n:3,s:"أبو داود والترمذي؛ قال الترمذي: حسن صحيح."},
+      {t:"أصبحنا وأصبح الملك لله",x:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",n:1,s:"رواه مسلم."},
+      {t:"اللهم بك أصبحنا",x:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",n:1,s:"رواه أبو داود والترمذي."},
+      {t:"سيد الاستغفار",x:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",n:1,s:"رواه البخاري."},
+      {t:"اللهم إني أصبحت أشهدك",x:"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",n:4,s:"أبو داود والنسائي؛ حسّن إسناده ابن باز."},
+      {t:"اللهم ما أصبح بي من نعمة",x:"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",n:1,s:"أبو داود والنسائي؛ حسّن إسناده ابن باز."},
+      {t:"اللهم عافني في بدني",x:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",n:3,s:"رواه أبو داود وأحمد؛ حسّن إسناده ابن باز."},
+      {t:"حسبي الله لا إله إلا هو",x:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",n:7,s:"أبو داود موقوفًا وابن السني مرفوعًا؛ صحح إسناده الأرناؤوط."},
+      {t:"اللهم إني أسألك العفو والعافية",x:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",n:1,s:"رواه أبو داود وابن ماجه؛ وصححه أهل العلم."},
+      {t:"عالم الغيب والشهادة",x:"اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",n:1,s:"رواه أبو داود والترمذي."},
+      {t:"بسم الله الذي لا يضر",x:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ",n:3,s:"رواه أبو داود والترمذي وابن ماجه؛ حسّن إسناده ابن باز."},
+      {t:"رضيت بالله ربًا",x:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",n:3,s:"رواه أبو داود والترمذي وأحمد؛ حسّنه ابن باز."},
+      {t:"يا حي يا قيوم",x:"يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",n:1,s:"رواه الحاكم؛ صححه ووافقه الذهبي."},
+      {t:"أصبحنا وأصبح الملك لله رب العالمين",x:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",n:1,s:"رواه أبو داود؛ حسّن إسناده الأرناؤوط."},
+      {t:"أصبحنا على فطرة الإسلام",x:"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",n:1,s:"رواه أحمد وابن السني؛ ورد في صحيح الجامع."},
+      {t:"سبحان الله وبحمده",x:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",n:100,s:"رواه مسلم."},
+      {t:"لا إله إلا الله وحده لا شريك له",x:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",n:10,s:"ورد عشر مرات في أذكار اليوم؛ النسائي في عمل اليوم والليلة."},
+      {t:"لا إله إلا الله وحده لا شريك له",x:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",n:100,s:"رواه البخاري ومسلم."},
+      {t:"سبحان الله وبحمده عدد خلقه",x:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",n:3,s:"رواه مسلم."},
+      {t:"اللهم إني أسألك علمًا نافعًا",x:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",n:1,s:"رواه ابن ماجه؛ حسّن إسناده الأرناؤوط."},
+      {t:"أستغفر الله وأتوب إليه",x:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",n:100,s:"رواه البخاري ومسلم."},
+      {t:"اللهم صل وسلم على نبينا محمد",x:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",n:10,s:"رواه الطبراني؛ له إسناد جيد."}
     ];
-    const counts = {morning:{},evening:{}};
-    let period = "morning";
-    const list = document.getElementById("dhikr-list");
-    const tabs = {morning:document.getElementById("morning-tab"),evening:document.getElementById("evening-tab")};
+    const evening = [
+      {...morning[0]},
+      {...morning[1]},
+      {t:"أمسينا وأمسى الملك لله",x:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",n:1,s:"رواه مسلم."},
+      {t:"اللهم بك أمسينا",x:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",n:1,s:"رواه أبو داود والترمذي."},
+      {...morning[4]},
+      {t:"اللهم إني أمسيت أشهدك",x:"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",n:4,s:"رواه أبو داود والنسائي؛ حسّن إسناده ابن باز."},
+      {t:"اللهم ما أمسى بي من نعمة",x:"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",n:1,s:"رواه أبو داود والنسائي؛ حسّن إسناده ابن باز."},
+      ...morning.slice(7,15),
+      {t:"أمسينا وأمسى الملك لله رب العالمين",x:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا وَنَصْرَهَا وَنُورَهَا وَبَرَكَتَهَا وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا",n:1,s:"رواه أبو داود؛ حسّن إسناده الأرناؤوط."},
+      {t:"أمسينا على فطرة الإسلام",x:"أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",n:1,s:"رواه أحمد وابن السني؛ ورد في صحيح الجامع."},
+      {...morning[16]},
+      {...morning[17]},
+      {...morning[19]},
+      {...morning[22]},
+      {t:"أعوذ بكلمات الله التامات",x:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",n:3,s:"رواه أحمد والنسائي؛ صححه أهل العلم."},
+      {...morning[23]}
+    ];
+    let period="morning", index=0, count=0;
+    const counts={morning:{},evening:{}};
+    const list=document.getElementById("dhikr-card");
+    const progress=document.getElementById("session-progress");
+    const tabs={morning:document.getElementById("morning-tab"),evening:document.getElementById("evening-tab")};
+    function currentList(){return period==="morning"?morning:evening}
     function render(){
-      list.innerHTML = "";
-      adhkar.forEach(item=>{
-        const count = counts[period][item.id] || 0;
-        const card = document.createElement("article");
-        card.className = "dhikr";
-        const title = document.createElement("h3"); title.textContent = item.title;
-        const text = document.createElement("p"); text.className = "dhikr-text"; text.textContent = item.text;
-        const meta = document.createElement("p"); meta.className = "dhikr-meta"; meta.textContent = "عدد التكرار: " + item.repeat + " مرات · " + item.reference;
-        const row = document.createElement("div"); row.className = "counter-row";
-        const countLabel = document.createElement("span"); countLabel.className = "count"; countLabel.textContent = count >= item.repeat ? "اكتمل الذكر ✓" : "التقدم: " + count + " / " + item.repeat;
-        const actions = document.createElement("div"); actions.className = "counter-actions";
-        const add = document.createElement("button"); add.type = "button"; add.className = "count-btn"; add.textContent = count >= item.repeat ? "اكتمل" : "سجّل مرة";
-        add.disabled = count >= item.repeat;
-        add.addEventListener("click",()=>{counts[period][item.id]=Math.min(item.repeat,(counts[period][item.id]||0)+1);render();});
-        const reset = document.createElement("button"); reset.type = "button"; reset.className = "reset-btn"; reset.textContent = "تصفير";
-        reset.addEventListener("click",()=>{counts[period][item.id]=0;render();});
-        actions.append(add,reset); row.append(countLabel,actions);
-        const progress = document.createElement("div"); progress.className = "progress"; progress.setAttribute("role","progressbar"); progress.setAttribute("aria-valuemin","0"); progress.setAttribute("aria-valuemax",String(item.repeat)); progress.setAttribute("aria-valuenow",String(count)); progress.setAttribute("aria-label","تقدم قراءة "+item.title);
-        const fill = document.createElement("span"); fill.style.width=(count/item.repeat*100)+"%"; progress.append(fill);
-        card.append(title,text,meta,row,progress); list.append(card);
-      });
+      const data=currentList();
+      if(index>=data.length){list.innerHTML='<article class="dhikr"><h3>اكتمل الورد ✓</h3><p class="dhikr-text">تقبّل الله منك، وأعانك على ذكره وشكره وحسن عبادته.</p><div class="counter-actions"><button class="reset-btn" id="restart" type="button">إعادة الورد</button></div></article>';progress.textContent="اكتمل "+data.length+" من "+data.length+" أذكار";document.getElementById("restart").addEventListener("click",()=>{index=0;count=0;counts[period]={};render()});return}
+      const item=data[index];count=counts[period][index]||0;
+      progress.textContent="الذكر "+(index+1)+" من "+data.length+" · التكرار "+count+" من "+item.n;
+      const card=document.createElement("article");card.className="dhikr";
+      const title=document.createElement("h3");title.textContent=item.t;
+      const text=document.createElement("p");text.className="dhikr-text";text.style.whiteSpace="pre-line";text.textContent=item.x;
+      const meta=document.createElement("p");meta.className="dhikr-meta";meta.textContent="عدد المرات: "+item.n+" · المصدر: "+item.s;
+      const row=document.createElement("div");row.className="counter-row";
+      const label=document.createElement("span");label.className="count";label.textContent="تم "+count+" / "+item.n;
+      const actions=document.createElement("div");actions.className="counter-actions";
+      const add=document.createElement("button");add.type="button";add.className="count-btn";add.textContent=count+1>=item.n?"إتمام الذكر والانتقال ←":"سجّل مرة";
+      add.addEventListener("click",()=>{count++;counts[period][index]=count;if(count>=item.n){index++;count=0;}render()});
+      const reset=document.createElement("button");reset.type="button";reset.className="reset-btn";reset.textContent="تصفير الذكر";
+      reset.addEventListener("click",()=>{count=0;counts[period][index]=0;render()});
+      actions.append(add,reset);row.append(label,actions);
+      const bar=document.createElement("div");bar.className="progress";bar.setAttribute("role","progressbar");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(item.n));bar.setAttribute("aria-valuenow",String(count));bar.setAttribute("aria-label","تقدم الذكر");
+      const fill=document.createElement("span");fill.style.width=(count/item.n*100)+"%";bar.append(fill);
+      card.append(title,text,meta,row,bar);list.replaceChildren(card);
     }
-    function setPeriod(next){
-      period=next;
-      Object.entries(tabs).forEach(([key,button])=>button.setAttribute("aria-selected",String(key===period)));
-      render();
-    }
+    function setPeriod(next){period=next;index=0;count=0;Object.entries(tabs).forEach(([key,button])=>button.setAttribute("aria-selected",String(key===period)));render()}
     tabs.morning.addEventListener("click",()=>setPeriod("morning"));
     tabs.evening.addEventListener("click",()=>setPeriod("evening"));
     render();
