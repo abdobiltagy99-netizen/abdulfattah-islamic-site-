@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "۞ رِوَاقُ بِلْتَاجِي ۞",
+  "short_name": "رواق بلتاجي",
+  "description": "مساحة تجمع المعرفة والفائدة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f0e6",
+  "theme_color": "#082d2a",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
