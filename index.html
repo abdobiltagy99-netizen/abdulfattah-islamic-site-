@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082d2a">
-  <meta name="description" content="رواق بلتاجي — مساحة تجمع المعرفة والفائدة.">
-  <title>رواق بلتاجي</title>
+  <meta name="description" content="۞ رِوَاقُ بِلْتَاجِي ۞ — مساحة تجمع المعرفة والفائدة.">
+  <title>۞ رِوَاقُ بِلْتَاجِي ۞</title>
   <style>
     :root{color-scheme:light;--emerald:#0b3934;--deep:#061f1d;--gold:#c8ad70;--soft:#e4d2a5;--ivory:#f3f0e6;--ink:#20312d;--muted:#65736c;--white:#fffdf7}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
     body{margin:0;min-height:100vh;background:var(--ivory);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
     header{padding:22px 6vw;background:linear-gradient(135deg,var(--deep),var(--emerald));border-bottom:3px solid var(--gold)}
+    header h1{font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif;letter-spacing:.4px;text-shadow:0 2px 10px #0004;color:#f6e7bd;}
     h1{margin:0;color:var(--soft);font-size:clamp(28px,5vw,40px)}
     main{width:min(1100px,100%);margin:auto;padding:28px 20px 60px}
     .welcome{text-align:center;padding:clamp(22px,5vw,48px) 8px}
@@ -69,7 +70,7 @@
     @media(max-width:650px){.cards{grid-template-columns:1fr}.nav-card{min-height:94px}.counter-row{align-items:flex-start}.counter-actions{width:100%}.count-btn,.reset-btn{flex:1}}
     @media(prefers-reduced-motion:no-preference){.welcome-button{animation:appear .65s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
   
-    /* حسابات رواق بلتاجي — متصلة بمشروع Firebase القديم */
+    /* حسابات ۞ رِوَاقُ بِلْتَاجِي ۞ — متصلة بمشروع Firebase القديم */
     .account-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
     .account-btn{border:1px solid var(--gold);border-radius:999px;padding:10px 17px;background:#fff8e8;color:var(--emerald);font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}
     .account-profile{display:none;align-items:center;gap:9px;color:#fff8e8;font-size:13px;flex-wrap:wrap}
@@ -214,7 +215,7 @@
 </style>
 </head>
 <body>
-  <header><h1>رواق بلتاجي</h1>
+  <header><h1>۞ رِوَاقُ بِلْتَاجِي ۞</h1>
     <div class="account-tools" dir="rtl">
       <button class="account-btn" id="account-login-open" type="button">تسجيل الدخول / إنشاء حساب</button>
       <div class="account-profile" id="account-profile">
@@ -231,7 +232,7 @@
   <main>
     <section class="welcome" aria-label="رسالة الترحيب">
       <a class="welcome-button" href="#sections">
-        <span class="welcome-title">أهلًا بك في رواق بلتاجي</span>
+        <span class="welcome-title">أهلًا بك في ۞ رِوَاقُ بِلْتَاجِي ۞</span>
         <span class="welcome-copy">مساحة تجمع المعرفة والفائدة، صُممت لتكون رفيقك في رحلة البحث والتعلّم.</span>
         <span class="welcome-hint">اضغط للانتقال إلى أقسام الرواق ↓</span>
       </a>
@@ -271,7 +272,7 @@
 
     <section class="panel ramadan-panel" id="ramadan" aria-labelledby="ramadan-title" hidden>
       <div class="ramadan-top">
-        <div><p class="ramadan-kicker">رواق بلتاجي · مساحة رمضانية</p><h2 id="ramadan-title">🌙 زاد رمضان</h2><p class="intro">اجعل للشهر خطة متوازنة، وخذ من الأعمال ما تستطيع المداومة عليه.</p></div>
+        <div><p class="ramadan-kicker">۞ رِوَاقُ بِلْتَاجِي ۞ · مساحة رمضانية</p><h2 id="ramadan-title">🌙 زاد رمضان</h2><p class="intro">اجعل للشهر خطة متوازنة، وخذ من الأعمال ما تستطيع المداومة عليه.</p></div>
         <button class="ramadan-back" id="ramadan-back" type="button">← العودة للموقع</button>
       </div>
       <div class="ramadan-banner"><span>﴿ شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ ﴾</span><small>البقرة: ١٨٥</small></div>
@@ -382,8 +383,8 @@
       <div class="library-tools"><label for="library-search">ابحث باسم الكتاب أو المجال</label><input id="library-search" type="search" placeholder="مثال: تفسير، حديث، سيرة..." autocomplete="off"></div>
       <div class="library-reader" id="library-reader" hidden>
         <div class="library-reader-head"><strong id="library-reader-title">قارئ المكتبة</strong><button type="button" id="library-reader-close">إغلاق القارئ</button></div>
-        <iframe id="library-reader-frame" title="قارئ الكتاب داخل رواق بلتاجي" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p class="source-note">يعرض القارئ محتوى الكتاب من مصدره داخل صفحة رواق بلتاجي. إذا منع المصدر العرض المضمّن، استخدم رابط فتح المصدر الظاهر أسفل القارئ.</p>
+        <iframe id="library-reader-frame" title="قارئ الكتاب داخل ۞ رِوَاقُ بِلْتَاجِي ۞" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p class="source-note">يعرض القارئ محتوى الكتاب من مصدره داخل صفحة ۞ رِوَاقُ بِلْتَاجِي ۞. إذا منع المصدر العرض المضمّن، استخدم رابط فتح المصدر الظاهر أسفل القارئ.</p>
         <a id="library-reader-fallback" href="#" target="_blank" rel="noopener noreferrer">فتح الكتاب في صفحة المصدر</a>
       </div>
       <div class="library-grid" id="library-grid">
@@ -474,14 +475,14 @@
 </main>
   <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
   <section class="ai-chat" id="ai-chat" role="dialog" aria-label="المساعد الذكي" aria-modal="false">
-    <div class="ai-head"><div><strong>المساعد الذكي</strong><small>رواق بلتاجي · اسأل بأدب ووضوح</small></div><button class="ai-close" id="ai-close" type="button" aria-label="إغلاق">×</button></div>
-    <div class="ai-messages" id="ai-messages" aria-live="polite"><div class="ai-msg bot">السلام عليكم! أنا مساعد رواق بلتاجي. اكتب سؤالك، وسأحاول الإجابة مع مراعاة التثبت من المصادر.</div></div>
+    <div class="ai-head"><div><strong>المساعد الذكي</strong><small>۞ رِوَاقُ بِلْتَاجِي ۞ · اسأل بأدب ووضوح</small></div><button class="ai-close" id="ai-close" type="button" aria-label="إغلاق">×</button></div>
+    <div class="ai-messages" id="ai-messages" aria-live="polite"><div class="ai-msg bot">السلام عليكم! أنا مساعد ۞ رِوَاقُ بِلْتَاجِي ۞. اكتب سؤالك، وسأحاول الإجابة مع مراعاة التثبت من المصادر.</div></div>
     <div class="ai-tools" aria-label="أدوات المساعد"><button type="button" id="ai-new-chat">محادثة جديدة</button><button type="button" id="ai-copy-last">نسخ آخر إجابة</button><button type="button" id="ai-share-last">مشاركة الإجابة</button><button type="button" id="ai-voice" hidden>🎙️ إملاء صوتي</button><button type="button" id="ai-theme">الوضع الداكن</button><button type="button" id="ai-stop" hidden>إيقاف الرد</button></div>
     <div class="ai-suggestions" aria-label="أسئلة مقترحة"><button type="button">اشرح لي آية من القرآن</button><button type="button">ما الفرق بين الحديث الصحيح والحسن؟</button><button type="button">ساعدني في فهم مسألة علمية</button></div>
     <form class="ai-form" id="ai-form"><input class="ai-input" id="ai-input" type="text" maxlength="2000" placeholder="اكتب سؤالك هنا..." autocomplete="off" required><button class="ai-send" id="ai-send" type="submit">إرسال</button></form>
     <div class="ai-footnote">المساعد تعليمي وليس جهة إفتاء. في المسائل الشرعية الخاصة ارجع إلى عالم موثوق.</div>
   </section>
-  <footer>رواق بلتاجي · نحرص على التثبت من النصوص والمصادر</footer>
+  <footer>۞ رِوَاقُ بِلْتَاجِي ۞ · نحرص على التثبت من النصوص والمصادر</footer>
   <script>
     (function(){
       const panel=document.getElementById("ramadan"),back=document.getElementById("ramadan-back");
@@ -543,7 +544,7 @@
       function reset(){if(controller)controller.abort();controller=null;history.length=0;lastAnswer="";messages.replaceChildren();addMessage("بدأنا محادثة جديدة. اكتب سؤالك، وسأراعي التثبت من المعلومات والمراجع.","bot");busy(false);input.value="";input.focus()}
       newChat.addEventListener("click",reset);
       copyLast.addEventListener("click",async()=>{if(!lastAnswer)return;try{await navigator.clipboard.writeText(lastAnswer);copyLast.textContent="تم النسخ";setTimeout(()=>copyLast.textContent="نسخ آخر إجابة",1600)}catch(_){addMessage("تعذر النسخ تلقائياً. حدّد الإجابة وانسخها يدوياً.","bot")}});
-      shareLast.addEventListener("click",async()=>{if(!lastAnswer)return;try{if(navigator.share)await navigator.share({title:"إجابة المساعد — رواق بلتاجي",text:lastAnswer});else{await navigator.clipboard.writeText(lastAnswer);shareLast.textContent="تم نسخ الإجابة";setTimeout(()=>shareLast.textContent="مشاركة الإجابة",1600)}}catch(error){if(error?.name!=="AbortError")addMessage("تعذرت المشاركة من هذا المتصفح. يمكنك استخدام زر النسخ.","bot")}});
+      shareLast.addEventListener("click",async()=>{if(!lastAnswer)return;try{if(navigator.share)await navigator.share({title:"إجابة المساعد — ۞ رِوَاقُ بِلْتَاجِي ۞",text:lastAnswer});else{await navigator.clipboard.writeText(lastAnswer);shareLast.textContent="تم نسخ الإجابة";setTimeout(()=>shareLast.textContent="مشاركة الإجابة",1600)}}catch(error){if(error?.name!=="AbortError")addMessage("تعذرت المشاركة من هذا المتصفح. يمكنك استخدام زر النسخ.","bot")}});
       theme.addEventListener("click",()=>{const dark=panel.classList.toggle("ai-dark");theme.textContent=dark?"الوضع الفاتح":"الوضع الداكن"});
       document.querySelectorAll(".ai-suggestions button").forEach(button=>button.addEventListener("click",()=>{input.value=button.textContent;form.requestSubmit()}));
       stop.addEventListener("click",()=>{if(controller)controller.abort()});
@@ -757,7 +758,7 @@
         ctx.beginPath();ctx.moveTo(pad+35,footerY-34);ctx.lineTo(width-pad-35,footerY-34);ctx.stroke();
         ctx.fillStyle="#073b35";ctx.font="15px Tahoma,Arial,sans-serif";
         ctx.direction="rtl";ctx.textAlign="right";
-        ctx.fillText("رواق بلتاجي",width-pad-8,footerY+8);
+        ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",width-pad-8,footerY+8);
         ctx.textAlign="left";ctx.fillText("عبدالفتاح بلتاجي",pad+8,footerY+8);
         return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
       }
@@ -798,7 +799,7 @@
           if(!blob)throw new Error("Image creation failed");
           const file=new File([blob], "سورة-"+currentSurah.number+"-من-"+start+"-إلى-"+end+".png",{type:"image/png"});
           if(navigator.canShare&&navigator.canShare({files:[file]})){
-            await navigator.share({files:[file],title:currentSurah.name,text:"سورة "+currentSurah.name+" — رواق بلتاجي"});
+            await navigator.share({files:[file],title:currentSurah.name,text:"سورة "+currentSurah.name+" — ۞ رِوَاقُ بِلْتَاجِي ۞"});
           }else{
             const url=URL.createObjectURL(blob),link=document.createElement("a");
             link.href=url;link.download="سورة-"+currentSurah.number+"-من-"+start+"-إلى-"+end+".png";document.body.append(link);link.click();link.remove();
@@ -829,7 +830,7 @@
   <div class="account-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
     <div class="account-dialog">
       <button class="close-account" id="account-modal-close" type="button" aria-label="إغلاق">×</button>
-      <h2 id="account-modal-title">حسابك في رواق بلتاجي</h2>
+      <h2 id="account-modal-title">حسابك في ۞ رِوَاقُ بِلْتَاجِي ۞</h2>
       <input id="account-email" type="email" autocomplete="email" placeholder="البريد الإلكتروني">
       <input id="account-password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
       <button id="account-signin" type="button">تسجيل الدخول</button>
@@ -1414,7 +1415,7 @@
         for(let a=0;a<12;a++){ctx.save();ctx.translate(w/2,505);ctx.rotate(a*Math.PI/6);ctx.beginPath();ctx.ellipse(0,-120,38,120,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
         ctx.restore();
         ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="rtl";
-        ctx.fillStyle="#0b6253";ctx.font="bold 34px Tahoma,Arial";ctx.fillText("رواق بلتاجي",w/2,170);
+        ctx.fillStyle="#0b6253";ctx.font="bold 38px \"Noto Naskh Arabic\",\"Amiri\",Tahoma,serif";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,170);
         ctx.strokeStyle="#b79550";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(480,218);ctx.lineTo(1056,218);ctx.stroke();
         ctx.fillStyle="#a17c3c";ctx.font="bold 68px Tahoma,Arial";ctx.fillText("شهادة تقدير",w/2,305);
         // آية سورة سبأ (٢٦)، مع إبراز اسم الفتاح بلون ذهبي.
@@ -1431,7 +1432,7 @@
         ctx.fillStyle="#a17c3c";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("النتيجة: "+digits(score)+" من "+digits(order.length)+"  —  "+digits(percent)+"٪",w/2,700);
         ctx.fillStyle="#46564e";ctx.font="26px Tahoma,Arial";ctx.fillText("تاريخ الحصول على الشهادة: "+date,w/2,780);
         ctx.strokeStyle="#b79550";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(520,850);ctx.lineTo(1016,850);ctx.stroke();
-        ctx.fillStyle="#31554b";ctx.font="22px Tahoma,Arial";ctx.fillText("رواق بلتاجي",w/2,900);
+        ctx.fillStyle="#31554b";ctx.font="bold 25px \"Noto Naskh Arabic\",\"Amiri\",Tahoma,serif";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,900);
         // إدراج صورة التوقيع الأصلي 2AB المستخرجة من الشهادة المرجعية، دون إعادة رسم الحروف.
         const signatureImage=new Image();
         signatureImage.crossOrigin="anonymous";
@@ -1454,7 +1455,7 @@
         try{
           const file=await makeCertificate(name);
           if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-            await navigator.share({files:[file],title:"شهادة تقدير — رواق بلتاجي",text:"شهادة إتمام اختبار المعلومات الإسلامية"});
+            await navigator.share({files:[file],title:"شهادة تقدير — ۞ رِوَاقُ بِلْتَاجِي ۞",text:"شهادة إتمام اختبار المعلومات الإسلامية"});
             status.textContent="تم فتح خيارات مشاركة صورة الشهادة.";
           }else{
             const url=URL.createObjectURL(file),link=document.createElement("a");link.href=url;link.download=file.name;link.style.display="none";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -1527,14 +1528,14 @@
           ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
           const bg=ctx.createLinearGradient(0,0,width,canvas.height);bg.addColorStop(0,"#fffdf6");bg.addColorStop(1,"#f0ead8");ctx.fillStyle=bg;ctx.fillRect(0,0,width,canvas.height);
           ctx.strokeStyle="#b99b5d";ctx.lineWidth=8;ctx.strokeRect(28,28,width-56,canvas.height-56);ctx.strokeStyle="#0b6253";ctx.lineWidth=2;ctx.strokeRect(45,45,width-90,canvas.height-90);
-          ctx.fillStyle="#0b6253";ctx.font="bold 38px Tahoma,Arial";ctx.fillText("رواق بلتاجي",width/2,125);
+          ctx.fillStyle="#0b6253";ctx.font="bold 42px \"Noto Naskh Arabic\",\"Amiri\",Tahoma,serif";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",width/2,125);
           ctx.fillStyle="#b08d45";ctx.font="bold 27px Tahoma,Arial";ctx.fillText("حديث نبوي",width/2,190);
           let y=285;ctx.fillStyle="#203a31";ctx.font="bold 48px Tahoma,Arial";
           quoteLines.forEach(line=>{ctx.fillText(line,width/2,y);y+=88;});
           if(metaLines.length){y+=35;ctx.strokeStyle="#d9cfb5";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(150,y-25);ctx.lineTo(width-150,y-25);ctx.stroke();y+=30;ctx.fillStyle="#53635a";ctx.font="30px Tahoma,Arial";metaLines.forEach(line=>{ctx.fillText(line,width/2,y,width-pad*2);y+=48;});}
           const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء الصورة");
           const file=new File([blob],"حديث-رواق-بلتاجي.png",{type:"image/png"});
-          if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"حديث نبوي — رواق بلتاجي"});
+          if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"حديث نبوي — ۞ رِوَاقُ بِلْتَاجِي ۞"});
           else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);action.textContent="تم حفظ الصورة";}
         }catch(error){if(error.name!=="AbortError")action.textContent="تعذرت المشاركة";}
         finally{action.disabled=false;setTimeout(()=>action.textContent="مشاركة الحديث كصورة",2200);}
@@ -1553,14 +1554,14 @@
         action.disabled=true;action.textContent="جارٍ تجهيز الصورة...";
         try{
           const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),width=1200,pad=76,lineHeight=58;
-          ctx.font="bold 34px Tahoma,Arial";ctx.direction="rtl";
+          ctx.font="bold 38px \"Noto Naskh Arabic\",\"Amiri\",Tahoma,serif";ctx.direction="rtl";
           const paragraphs=["السؤال:",q,"",...choices.map((v,i)=>(["١","٢","٣","٤","٥","٦"][i]||String(i+1))+". "+v)];
           const lines=[];paragraphs.forEach(p=>{let line="";p.split(/\\s+/).filter(Boolean).forEach(word=>{const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>width-180){lines.push(line);line=word;}else line=next;});lines.push(line);});
           const height=Math.max(470,pad*2+180+lines.length*lineHeight);canvas.width=width;canvas.height=height;
           const bg=ctx.createLinearGradient(0,0,width,height);bg.addColorStop(0,"#fffdf6");bg.addColorStop(1,"#f0ead8");ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
           ctx.strokeStyle="#b99b5d";ctx.lineWidth=8;ctx.strokeRect(28,28,width-56,height-56);ctx.strokeStyle="#0b6253";ctx.lineWidth=2;ctx.strokeRect(45,45,width-90,height-90);
           ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#0b3934";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("اختبر معلوماتك",width/2,110);
-          ctx.fillStyle="#203a31";ctx.font="bold 34px Tahoma,Arial";let y=210;lines.forEach(line=>{if(line)ctx.fillText(line,width/2,y,width-150);y+=lineHeight;});
+          ctx.fillStyle="#203a31";ctx.font="bold 38px \"Noto Naskh Arabic\",\"Amiri\",Tahoma,serif";let y=210;lines.forEach(line=>{if(line)ctx.fillText(line,width/2,y,width-150);y+=lineHeight;});
           const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء الصورة");
           const file=new File([blob],"سؤال-رواق-بلتاجي.png",{type:"image/png"});
           if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"سؤال مع الاختيارات"});
