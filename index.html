@@ -1506,6 +1506,40 @@
       });
       const holder=document.createElement("div");holder.className="share-text-actions";holder.append(button);card.append(holder);
     }
+    function addHadithImageButton(card){
+      if(card.dataset.hadithImageShareReady==="1")return;
+      card.dataset.hadithImageShareReady="1";
+      const action=document.createElement("button");action.type="button";action.className="share-image-action";action.textContent="مشاركة الحديث كصورة";
+      action.addEventListener("click",async()=>{
+        const hadith=card.querySelector(".hadith-text"),meta=card.querySelector(".hadith-meta");
+        const quote=(hadith?.innerText||hadith?.textContent||"").replace(/\\s+/g," ").trim();
+        const attribution=(meta?.innerText||meta?.textContent||"").replace(/\\s+/g," ").trim();
+        if(!quote){action.textContent="لا يوجد حديث ظاهر";return;}
+        action.disabled=true;action.textContent="جارٍ تجهيز الصورة...";
+        try{
+          const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),width=1200,pad=100;
+          canvas.width=width;ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
+          const wrap=(value,font,maxWidth)=>{ctx.font=font;const out=[];let line="";value.split(/\\s+/).filter(Boolean).forEach(word=>{const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>maxWidth){out.push(line);line=word;}else line=next;});if(line)out.push(line);return out;};
+          const quoteLines=wrap(quote,"bold 48px Tahoma,Arial",width-pad*2);
+          const metaLines=attribution?wrap(attribution,"30px Tahoma,Arial",width-pad*2):[];
+          const quoteHeight=quoteLines.length*88,metaHeight=metaLines.length*48;
+          canvas.height=Math.max(600,250+quoteHeight+metaHeight+180);
+          const bg=ctx.createLinearGradient(0,0,width,canvas.height);bg.addColorStop(0,"#fffdf6");bg.addColorStop(1,"#f0ead8");ctx.fillStyle=bg;ctx.fillRect(0,0,width,canvas.height);
+          ctx.strokeStyle="#b99b5d";ctx.lineWidth=8;ctx.strokeRect(28,28,width-56,canvas.height-56);ctx.strokeStyle="#0b6253";ctx.lineWidth=2;ctx.strokeRect(45,45,width-90,canvas.height-90);
+          ctx.fillStyle="#0b6253";ctx.font="bold 38px Tahoma,Arial";ctx.fillText("رواق بلتاجي",width/2,125);
+          ctx.fillStyle="#b08d45";ctx.font="bold 27px Tahoma,Arial";ctx.fillText("حديث نبوي",width/2,190);
+          let y=285;ctx.fillStyle="#203a31";ctx.font="bold 48px Tahoma,Arial";
+          quoteLines.forEach(line=>{ctx.fillText(line,width/2,y,width-pad*2);y+=88;});
+          if(metaLines.length){y+=35;ctx.strokeStyle="#d9cfb5";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(150,y-25);ctx.lineTo(width-150,y-25);ctx.stroke();y+=30;ctx.fillStyle="#53635a";ctx.font="30px Tahoma,Arial";metaLines.forEach(line=>{ctx.fillText(line,width/2,y,width-pad*2);y+=48;});}
+          const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء الصورة");
+          const file=new File([blob],"حديث-رواق-بلتاجي.png",{type:"image/png"});
+          if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"حديث نبوي — رواق بلتاجي"});
+          else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);action.textContent="تم حفظ الصورة";}
+        }catch(error){if(error.name!=="AbortError")action.textContent="تعذرت المشاركة";}
+        finally{action.disabled=false;setTimeout(()=>action.textContent="مشاركة الحديث كصورة",2200);}
+      });
+      const holder=document.createElement("div");holder.className="share-image-actions";holder.append(action);card.append(holder);
+    }
     function addQuizImageButton(card){
       if(card.dataset.imageShareReady==="1")return;
       card.dataset.imageShareReady="1";
@@ -1538,6 +1572,7 @@
     function scan(root){
       if(!root||root.nodeType!==1&&root!==document)return;
       textTargets.forEach(sel=>{if(root.matches?.(sel))addTextButton(root);root.querySelectorAll?.(sel).forEach(addTextButton);});
+      [".hadith-card",".hadith-single"].forEach(sel=>{if(root.matches?.(sel))addHadithImageButton(root);root.querySelectorAll?.(sel).forEach(addHadithImageButton);});
       imageTargets.forEach(sel=>{if(root.matches?.(sel))addQuizImageButton(root);root.querySelectorAll?.(sel).forEach(addQuizImageButton);});
     }
     scan(document);
