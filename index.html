@@ -196,7 +196,9 @@
     .hijri-panel>.source-note{font-size:10px;margin-top:8px}
     @media(max-width:480px){.hijri-calendar-grid{gap:2px}.hijri-weekday,.hijri-day,.hijri-empty{min-height:25px;font-size:9px}.hijri-panel{padding:11px 9px}.hijri-month-head h3{font-size:13px}.hijri-events{grid-template-columns:1fr}.hijri-today{gap:5px}.hijri-today strong{font-size:15px}}
 
-  </style>
+  
+    .quiz-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--emerald);font-size:14px;font-weight:700;margin:18px 0 8px}.quiz-progress{height:7px;border-radius:20px;background:#e8e1d1;overflow:hidden}.quiz-progress span{display:block;height:100%;width:10%;background:var(--gold);transition:width .2s}.quiz-card{max-width:760px;margin:18px auto;padding:clamp(18px,4vw,28px);border:1px solid #e1dac8;border-radius:16px;background:#fbfaf5}.quiz-card h3{margin:0 0 18px;color:var(--emerald);font-size:20px;line-height:1.8}.quiz-options{display:grid;gap:10px}.quiz-option{width:100%;padding:13px 15px;border:1px solid #d9d2bf;border-radius:11px;background:#fff;color:var(--ink);font:inherit;text-align:right;cursor:pointer}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{border-color:#28734c;background:#e8f3eb;color:#145b37}.quiz-option.wrong{border-color:#b45a4b;background:#f8ece8;color:#873d32}.quiz-feedback{margin:15px 0 0;padding:12px;border-radius:10px;background:#f1eee4;color:#46564d;line-height:1.8}.quiz-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}.quiz-actions button{padding:11px 20px;border:1px solid var(--emerald);border-radius:10px;background:var(--emerald);color:white;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}.quiz-actions button:disabled{opacity:.45;cursor:not-allowed}.quiz-actions #quiz-restart{background:transparent;color:var(--emerald)}
+\n  </style>
 </head>
 <body>
   <header><h1>رواق بلتاجي</h1>
@@ -250,6 +252,7 @@
         <a class="nav-card" href="#hijri-calendar"><span class="nav-icon">🗓️</span><span><strong>التقويم الهجري</strong><small>التاريخ الهجري والشهر والمناسبات الإسلامية</small></span></a>
         <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
         <a class="nav-card" href="#audio-library"><span class="nav-icon">🎧</span><span><strong>الاستماع الإسلامي</strong><small>تلاوات وإذاعات ومحتوى صوتي</small></span></a>
+        <a class="nav-card" href="#quiz"><span class="nav-icon">🧠</span><span><strong>اختبر معلوماتك</strong><small>أسئلة إسلامية قصيرة مع نتيجة فورية</small></span></a>
       </nav>
     </section>
 
@@ -423,6 +426,20 @@
       </div>
       <div id="audio-favorites-view" hidden><div class="audio-list" id="audio-favorites-list"><p class="audio-empty">لم تضف عناصر للمفضلة بعد.</p></div></div>
       <p class="source-note">مصدر التلاوات والإذاعات: MP3Quran API. قد يتوقف بث أو ملف مؤقتًا بسبب المصدر أو الاتصال. احترم حقوق أصحاب التسجيلات وشروط إعادة الاستخدام.</p>
+    </section>
+
+    <section class="panel" id="quiz" aria-labelledby="quiz-title" hidden>
+      <h2 id="quiz-title">🧠 اختبر معلوماتك</h2>
+      <p class="intro">اختبر معلوماتك في القرآن والسيرة والعبادات بأسئلة قصيرة. اختر إجابة واحدة، وستظهر لك النتيجة والتوضيح.</p>
+      <div class="quiz-top"><span id="quiz-progress">السؤال ١ من ١٠</span><span id="quiz-score">النقاط: ٠</span></div>
+      <div class="quiz-progress"><span id="quiz-progress-fill"></span></div>
+      <article class="quiz-card" aria-live="polite">
+        <h3 id="quiz-question">جارٍ تجهيز السؤال...</h3>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback" hidden></p>
+      </article>
+      <div class="quiz-actions"><button id="quiz-next" type="button" disabled>السؤال التالي ←</button><button id="quiz-restart" type="button" hidden>إعادة الاختبار</button></div>
+      <p class="source-note">الأسئلة معلومات أساسية مختارة، مع الاستناد إلى القرآن الكريم والسنة الصحيحة في مواضعها. هذا الاختبار للتعلّم والمراجعة، وليس مصدرًا للفتوى.</p>
     </section>
 </main>
   <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
@@ -1277,6 +1294,31 @@
         [...surah.options].forEach(o=>{o.hidden=!!q&&!norm(o.textContent).includes(q);});
       });
       loadSurahs();loadReciters();
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const root=document.getElementById("quiz");if(!root)return;
+      const questions=[
+        {q:"ما السورة التي تُفتتح بها المصاحف؟",a:["سورة البقرة","سورة الفاتحة","سورة الإخلاص","سورة الناس"],c:1,e:"سورة الفاتحة هي أول سورة في ترتيب المصحف."},
+        {q:"كم عدد أركان الإسلام؟",a:["ثلاثة","أربعة","خمسة","ستة"],c:2,e:"أركان الإسلام خمسة، كما في حديث ابن عمر رضي الله عنهما."},
+        {q:"ما أطول سورة في القرآن الكريم؟",a:["آل عمران","النساء","المائدة","البقرة"],c:3,e:"سورة البقرة هي أطول سور القرآن الكريم."},
+        {q:"في أي شهر يصوم المسلمون صيام الفريضة؟",a:["شعبان","رمضان","شوال","محرم"],c:1,e:"قال الله تعالى: ﴿فمن شهد منكم الشهر فليصمه﴾ [البقرة: ١٨٥]."},
+        {q:"من صاحب النبي ﷺ في الغار أثناء الهجرة؟",a:["عمر بن الخطاب","علي بن أبي طالب","أبو بكر الصديق","عثمان بن عفان"],c:2,e:"ذكر القرآن صاحب النبي ﷺ في الغار في سورة التوبة، الآية ٤٠، وهو أبو بكر الصديق رضي الله عنه."},
+        {q:"كم صلاة مفروضة على المسلم في اليوم والليلة؟",a:["ثلاث صلوات","أربع صلوات","خمس صلوات","ست صلوات"],c:2,e:"الصلوات المفروضة خمس في اليوم والليلة."},
+        {q:"ما السورة التي لا تبدأ بالبسملة؟",a:["التوبة","يونس","الأنفال","هود"],c:0,e:"سورة التوبة هي السورة الوحيدة التي لا تبدأ بالبسملة في المصحف."},
+        {q:"إلى أي جهة يتجه المسلمون في الصلاة؟",a:["المسجد الأقصى","الكعبة المشرفة","المسجد النبوي","جبل عرفات"],c:1,e:"قبلة المسلمين هي الكعبة المشرفة في المسجد الحرام."},
+        {q:"ما اسم الليلة التي نزل فيها القرآن؟",a:["ليلة النصف من شعبان","ليلة الإسراء","ليلة القدر","ليلة العيد"],c:2,e:"أنزل الله القرآن في ليلة القدر، كما في سورة القدر."},
+        {q:"ما أقصر سورة في القرآن الكريم؟",a:["العصر","الكوثر","الإخلاص","الفلق"],c:1,e:"سورة الكوثر هي أقصر سور القرآن الكريم من حيث عدد الآيات."}
+      ];
+      const $=id=>document.getElementById(id);let order=[],index=0,score=0,answered=false;
+      const digits=n=>String(n).replace(/\\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+      function start(){order=questions.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}index=0;score=0;answered=false;$("quiz-restart").hidden=true;$("quiz-next").hidden=false;render();}
+      function render(){const item=questions[order[index]];$("quiz-progress").textContent="السؤال "+digits(index+1)+" من "+digits(order.length);$("quiz-score").textContent="النقاط: "+digits(score);$("quiz-progress-fill").style.width=((index+1)/order.length*100)+"%";$("quiz-question").textContent=item.q;$("quiz-options").replaceChildren();$("quiz-feedback").hidden=true;$("quiz-next").disabled=true;$("quiz-next").textContent=index===order.length-1?"عرض النتيجة":"السؤال التالي ←";item.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=answer;b.addEventListener("click",()=>choose(i));$("quiz-options").append(b);});}
+      function choose(choice){if(answered)return;answered=true;const item=questions[order[index]],buttons=[...$("quiz-options").querySelectorAll("button")];buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});if(choice===item.c)score++;$("quiz-score").textContent="النقاط: "+digits(score);$("quiz-feedback").hidden=false;$("quiz-feedback").textContent=(choice===item.c?"إجابة صحيحة! ":"الإجابة الصحيحة: "+item.a[item.c]+". ")+item.e;$("quiz-next").disabled=false;}
+      function finish(){$("quiz-question").textContent="انتهى الاختبار! نتيجتك "+digits(score)+" من "+digits(order.length);$("quiz-options").replaceChildren();$("quiz-feedback").hidden=false;$("quiz-feedback").textContent=score===10?"ممتاز! إجاباتك كلها صحيحة.":score>=7?"أحسنت! راجع التوضيحات لتثبيت المعلومات.": "واصل التعلّم، وراجع توضيح كل إجابة ثم أعد الاختبار."; $("quiz-next").hidden=true;$("quiz-restart").hidden=false;$("quiz-progress").textContent="اكتمل الاختبار";$("quiz-progress-fill").style.width="100%";}
+      $("quiz-next").addEventListener("click",()=>{if(!answered)return;if(index===order.length-1){finish();return;}index++;answered=false;render();});$("quiz-restart").addEventListener("click",start);start();
     })();
   </script>
 </body>
