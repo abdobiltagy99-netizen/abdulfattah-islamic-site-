@@ -22,6 +22,10 @@
     .nav-card{display:flex;align-items:center;gap:16px;min-height:112px;padding:20px;color:var(--ink);text-decoration:none;background:var(--white);border:1px solid #d9d2bf;border-radius:18px;box-shadow:0 8px 22px #182b2410;transition:transform .18s,border-color .18s}
     .nav-card:hover{transform:translateY(-3px);border-color:var(--gold)}.nav-icon{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:16px;background:#e9eee7;font-size:27px}.nav-card strong{display:block;color:var(--emerald);font-size:19px;margin-bottom:6px}.nav-card small{color:var(--muted);font-size:13px;line-height:1.7}
     .panel{margin-top:28px;padding:clamp(20px,4vw,34px);background:var(--white);border:1px solid #d9d2bf;border-radius:22px;box-shadow:0 10px 28px #182b240d;scroll-margin-top:20px}
+    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{display:block;margin-bottom:7px;color:var(--emerald);font-weight:700}.library-tools input{width:100%;padding:12px 14px;border:1px solid #d9d2bf;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+    .library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.library-card{border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5;overflow:hidden}.library-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:15px;border:0;background:transparent;color:var(--emerald);font:inherit;font-weight:700;text-align:right;cursor:pointer}.library-toggle span:last-child{font-size:20px}.library-content{padding:0 15px 15px;color:var(--ink);line-height:1.9}.library-content p{margin:0 0 8px}.library-content a{color:var(--emerald);font-weight:700}.library-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:18px}
+    @media(max-width:600px){.library-grid{grid-template-columns:1fr}.library-toggle{padding:13px}}
+
     .panel h2{margin:0 0 10px;color:var(--emerald);font-size:27px}.intro{margin:0 0 20px;color:var(--muted);line-height:1.9}
     .tabs{display:flex;gap:10px;margin:18px 0 20px}.tab{flex:1;padding:13px 16px;border:1px solid var(--emerald);border-radius:12px;background:transparent;color:var(--emerald);font:inherit;font-weight:700;cursor:pointer}.tab[aria-selected="true"]{background:var(--emerald);color:var(--soft)}
     .dhikr-list{display:grid;gap:10px;max-width:760px;margin:0 auto}.dhikr{padding:clamp(14px,3vw,20px);border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5}.dhikr h3{margin:0 0 9px;color:var(--emerald);font-size:16px}.dhikr-text{margin:0;color:#253a32;font-family:Tahoma,Arial,sans-serif;font-size:clamp(17px,2.7vw,21px);line-height:2;text-align:center}.dhikr-meta{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
@@ -237,6 +241,7 @@
         <a class="nav-card" href="#learn"><span class="nav-icon">🧭</span><span><strong>تعلّم الإسلام</strong><small>موضوعات أساسية ومراجع للتعلّم</small></span></a>
         <a class="nav-card" href="#ramadan"><span class="nav-icon">🌙</span><span><strong>رمضان</strong><small>عبادات وخطة يومية وفوائد الشهر</small></span></a>
         <a class="nav-card" href="#hijri-calendar"><span class="nav-icon">🗓️</span><span><strong>التقويم الهجري</strong><small>التاريخ الهجري والشهر والمناسبات الإسلامية</small></span></a>
+        <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
       </nav>
     </section>
 
@@ -346,7 +351,24 @@
     </section>
 
 
-  </main>
+  
+    <section class="panel" id="library" aria-labelledby="library-title">
+      <h2 id="library-title">📚 المكتبة الإسلامية</h2>
+      <p class="intro">بوابة مختصرة لكتب نافعة في التفسير والحديث والسيرة والعقيدة والفقه. افتح عنوان الكتاب لمعرفة نبذة عنه والوصول إلى منصة القراءة أو البحث.</p>
+      <div class="library-tools"><label for="library-search">ابحث باسم الكتاب أو المجال</label><input id="library-search" type="search" placeholder="مثال: تفسير، حديث، سيرة..." autocomplete="off"></div>
+      <div class="library-grid" id="library-grid">
+        <article class="library-card" data-search="تفسير القرآن تفسير السعدي تيسير الكريم الرحمن"><button class="library-toggle" type="button" aria-expanded="false"><span>تيسير الكريم الرحمن — تفسير السعدي</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>تفسير ميسر يعتني ببيان معاني الآيات والهدايات بأسلوب واضح.</p><p>للقراءة والبحث: <a href="https://quran.com/" target="_blank" rel="noopener noreferrer">موقع القرآن الكريم</a>، واختر التفسير المتاح للآية.</p></div></article>
+        <article class="library-card" data-search="تفسير ابن كثير القرآن"><button class="library-toggle" type="button" aria-expanded="false"><span>تفسير القرآن العظيم — ابن كثير</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>من كتب التفسير المشهورة، ويورد الآثار والأحاديث في بيان معاني الآيات.</p><p>للبحث في النصوص: <a href="https://shamela.ws/" target="_blank" rel="noopener noreferrer">المكتبة الشاملة</a>.</p></div></article>
+        <article class="library-card" data-search="الأربعون النووية حديث"><button class="library-toggle" type="button" aria-expanded="false"><span>الأربعون النووية — الإمام النووي</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>مجموعة أحاديث جامعة في أصول الدين والعبادات والأخلاق، مع شروح متعددة.</p><p>للبحث عن الحديث وشروحه: <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">موسوعة السنة النبوية</a>.</p></div></article>
+        <article class="library-card" data-search="رياض الصالحين حديث اخلاق اذكار"><button class="library-toggle" type="button" aria-expanded="false"><span>رياض الصالحين — الإمام النووي</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>أحاديث مرتبة في أبواب الإخلاص والتوبة والصبر والآداب والعبادات.</p><p>للبحث عن الأحاديث: <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">موسوعة السنة النبوية</a>.</p></div></article>
+        <article class="library-card" data-search="الرحيق المختوم السيرة النبوية"><button class="library-toggle" type="button" aria-expanded="false"><span>الرحيق المختوم — صفي الرحمن المباركفوري</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>كتاب معاصر يعرض السيرة النبوية وأحداثها بترتيب تاريخي.</p><p>للبحث عن نسخ وبيانات الكتاب: <a href="https://waqfeya.net/" target="_blank" rel="noopener noreferrer">مكتبة الوقفية</a>.</p></div></article>
+        <article class="library-card" data-search="الأصول الثلاثة عقيدة توحيد"><button class="library-toggle" type="button" aria-expanded="false"><span>الأصول الثلاثة — محمد بن عبد الوهاب</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>متن مختصر في مسائل معرفة العبد ربه ودينه ونبيه، وتوجد له شروح متعددة.</p><p>للبحث عن المتن وشروحه: <a href="https://shamela.ws/" target="_blank" rel="noopener noreferrer">المكتبة الشاملة</a>.</p></div></article>
+        <article class="library-card" data-search="فقه العبادات فقه مبسط"><button class="library-toggle" type="button" aria-expanded="false"><span>مراجع فقه العبادات</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>للتعلم المنظم في الطهارة والصلاة والصيام والزكاة، ارجع إلى كتب الفقه المعتمدة في المذهب الذي تدرسه، مع شرح أهل العلم.</p><p>بوابة للبحث عن الكتب: <a href="https://waqfeya.net/" target="_blank" rel="noopener noreferrer">مكتبة الوقفية</a>.</p></div></article>
+        <article class="library-card" data-search="مصادر وموسوعات بحث كتب اسلامية"><button class="library-toggle" type="button" aria-expanded="false"><span>منصات البحث في المصادر</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>استخدم المنصات للبحث عن بيانات الكتب والنصوص، وتحقق من الطبعة والتحقيق قبل النقل أو الاستشهاد.</p><p><a href="https://shamela.ws/" target="_blank" rel="noopener noreferrer">المكتبة الشاملة</a> · <a href="https://waqfeya.net/" target="_blank" rel="noopener noreferrer">مكتبة الوقفية</a> · <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">موسوعة السنة</a>.</p></div></article>
+      </div>
+      <p class="source-note">تنبيه: هذه قائمة بداية وليست حكمًا بصحة كل طبعة أو شرح. تختلف الطبعات والتحقيقات، وفي مسائل الفقه والفتوى يُرجع إلى أهل العلم والمصادر المعتمدة.</p>
+    </section>
+</main>
   <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
   <section class="ai-chat" id="ai-chat" role="dialog" aria-label="المساعد الذكي" aria-modal="false">
     <div class="ai-head"><div><strong>المساعد الذكي</strong><small>رواق بلتاجي · اسأل بأدب ووضوح</small></div><button class="ai-close" id="ai-close" type="button" aria-label="إغلاق">×</button></div>
@@ -966,5 +988,36 @@
     })();
   </script>
 
+
+  <script>
+    (function(){
+      const grid=document.getElementById("library-grid");
+      const search=document.getElementById("library-search");
+      if(!grid||!search)return;
+      const cards=[...grid.querySelectorAll(".library-card")];
+      grid.addEventListener("click",event=>{
+        const button=event.target.closest(".library-toggle");
+        if(!button)return;
+        const content=button.nextElementSibling;
+        const opening=content.hidden;
+        content.hidden=!opening;
+        button.setAttribute("aria-expanded",String(opening));
+        button.lastElementChild.textContent=opening?"−":"＋";
+      });
+      search.addEventListener("input",()=>{
+        const query=search.value.trim().toLocaleLowerCase("ar");
+        let visible=0;
+        cards.forEach(card=>{
+          const match=(card.dataset.search+" "+card.textContent).toLocaleLowerCase("ar").includes(query);
+          card.hidden=!match;
+          if(!match){const content=card.querySelector(".library-content");content.hidden=true;card.querySelector(".library-toggle").setAttribute("aria-expanded","false");card.querySelector(".library-toggle").lastElementChild.textContent="＋";}
+          if(match)visible++;
+        });
+        let empty=grid.querySelector(".library-empty");
+        if(!empty){empty=document.createElement("p");empty.className="library-empty";empty.textContent="لا توجد نتائج مطابقة.";grid.append(empty);}
+        empty.hidden=visible!==0;
+      });
+    })();
+  </script>
 </body>
 </html>
