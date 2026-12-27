@@ -1362,19 +1362,28 @@
         ctx.fillStyle="#0b6253";ctx.font="bold 34px Tahoma,Arial";ctx.fillText("رواق بلتاجي",w/2,170);
         ctx.strokeStyle="#b79550";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(480,218);ctx.lineTo(1056,218);ctx.stroke();
         ctx.fillStyle="#a17c3c";ctx.font="bold 68px Tahoma,Arial";ctx.fillText("شهادة تقدير",w/2,305);
-        ctx.fillStyle="#31554b";ctx.font="32px Tahoma,Arial";ctx.fillText("تُمنح هذه الشهادة تقديرًا لإتمام اختبار المعلومات الإسلامية",w/2,390);
-        ctx.fillStyle="#0b6253";ctx.font="bold 66px Tahoma,Arial";ctx.fillText(name,w/2,505,1050);
-        ctx.fillStyle="#46564e";ctx.font="30px Tahoma,Arial";ctx.fillText("تقديرًا للجهد والمعرفة وحسن المشاركة",w/2,590);
+        // آية سورة سبأ (٢٦)، مع إبراز اسم الفتاح بلون ذهبي.
+        const verseParts=["قُلْ يَجْمَعُ بَيْنَنَا رَبُّنَا ثُمَّ يَفْتَحُ بَيْنَنَا بِالْحَقِّ وَهُوَ ","الْفَتَّاحُ"," الْعَلِيمُ"];
+        ctx.font="27px Tahoma,Arial";ctx.textAlign="right";
+        const verseWidths=verseParts.map(part=>ctx.measureText(part).width);
+        let verseX=w/2+verseWidths.reduce((sum,width)=>sum+width,0)/2;
+        verseParts.forEach((part,i)=>{ctx.fillStyle=i===1?"#b18432":"#31554b";ctx.fillText(part,verseX,365);verseX-=verseWidths[i];});
+        ctx.textAlign="center";
+        ctx.fillStyle="#31554b";ctx.font="32px Tahoma,Arial";ctx.fillText("تُمنح هذه الشهادة تقديرًا لإتمام اختبار المعلومات الإسلامية",w/2,430);
+        ctx.fillStyle="#0b6253";ctx.font="bold 66px Tahoma,Arial";ctx.fillText(name,w/2,530,1050);
+        ctx.fillStyle="#46564e";ctx.font="30px Tahoma,Arial";ctx.fillText("تقديرًا للجهد والمعرفة وحسن المشاركة",w/2,610);
         const percent=Math.round((score/questions.length)*100);
-        ctx.fillStyle="#a17c3c";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("النتيجة: "+digits(score)+" من "+digits(questions.length)+"  —  "+digits(percent)+"٪",w/2,680);
-        ctx.fillStyle="#46564e";ctx.font="26px Tahoma,Arial";ctx.fillText("تاريخ الحصول على الشهادة: "+date,w/2,790);
+        ctx.fillStyle="#a17c3c";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("النتيجة: "+digits(score)+" من "+digits(questions.length)+"  —  "+digits(percent)+"٪",w/2,700);
+        ctx.fillStyle="#46564e";ctx.font="26px Tahoma,Arial";ctx.fillText("تاريخ الحصول على الشهادة: "+date,w/2,780);
         ctx.strokeStyle="#b79550";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(520,850);ctx.lineTo(1016,850);ctx.stroke();
-        ctx.fillStyle="#31554b";ctx.font="22px Tahoma,Arial";ctx.fillText("رواق بلتاجي",w/2,890);
+        ctx.fillStyle="#31554b";ctx.font="22px Tahoma,Arial";ctx.fillText("رواق بلتاجي",w/2,900);
         // إدراج صورة التوقيع الأصلي 2AB المستخرجة من الشهادة المرجعية، دون إعادة رسم الحروف.
         const signatureImage=new Image();
         signatureImage.crossOrigin="anonymous";
         signatureImage.src="https://raw.githubusercontent.com/abdobiltagy99-netizen/abdulfattah-islamic-site-/main/signature-2AB.png";
         await signatureImage.decode();
+        ctx.fillStyle="#31554b";ctx.font="bold 22px Tahoma,Arial";ctx.textAlign="center";
+        ctx.fillText("توقيع إدارة الموقع",1135,805);
         ctx.drawImage(signatureImage,1000,820,270,68);
         const png=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
         if(!png)throw new Error("تعذر تحويل الشهادة إلى صورة PNG");
