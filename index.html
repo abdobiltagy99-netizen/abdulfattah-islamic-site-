@@ -942,5 +942,29 @@
   </script>
 
 
+
+  <script>
+    // لا يظهر أي محتوى قسم عند فتح الموقع؛ تبقى بطاقات الأقسام هي واجهة الاختيار.
+    (function(){
+      const panels=[...document.querySelectorAll("main > .panel")];
+      const cards=[...document.querySelectorAll('.nav-card[href^="#"]')];
+      panels.forEach(panel=>panel.hidden=true);
+      cards.forEach(card=>{
+        if(card.getAttribute("href")==="#ramadan")return;
+        card.addEventListener("click",event=>{
+          const id=card.getAttribute("href").slice(1);
+          const target=document.getElementById(id);
+          if(!target||!panels.includes(target))return;
+          event.preventDefault();
+          document.body.classList.remove("ramadan-view");
+          panels.forEach(panel=>panel.hidden=true);
+          target.hidden=false;
+          history.replaceState(null,"","#"+id);
+          window.scrollTo({top:0,behavior:"smooth"});
+        });
+      });
+    })();
+  </script>
+
 </body>
 </html>
