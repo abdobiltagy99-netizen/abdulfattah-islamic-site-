@@ -1206,8 +1206,8 @@
         // v4 documents /tafsirs with the kind filter; language is optional.
         // Avoid sending optional query parameters that can trigger HTTP 400.
         try{
-          /* The current v4 reference explicitly supports kind=podcast on /tafsirs. Keep this request minimal: no optional language/all parameters. */
-          const catalogue=await get("/tafsirs?kind=podcast");
+          /* /tafsirs contains both tafsir recordings and podcasts. Fetch the complete catalogue, then include all audio categories instead of assuming every source labels podcasts with kind=podcast. */
+          const catalogue=await get("/tafsirs?all=true");
           const entries=Array.isArray(catalogue)?catalogue:(Array.isArray(catalogue.tafsirs)?catalogue.tafsirs:Array.isArray(catalogue.podcasts)?catalogue.podcasts:Array.isArray(catalogue.items)?catalogue.items:Array.isArray(catalogue.data)?catalogue.data:[]);
           if(!entries.length){
             renderPodcasts();
@@ -1222,7 +1222,7 @@
               const items=Array.isArray(result)?result:(result.items||[]);
               return items.map(item=>({
                 title:item.title||item.name||entry.name||"مادة صوتية",
-                subtitle:[entry.name,item.surah?"السورة "+item.surah:""].filter(Boolean).join(" · "),
+                subtitle:[entry.name,entry.kind==="podcast"?"بودكاست":"تفسير صوتي",item.surah?"السورة "+item.surah:""].filter(Boolean).join(" · "),
                 url:item.url||item.audio?.url||item.stream_url,
                 group:entry.name||"",
                 type:"podcast"
