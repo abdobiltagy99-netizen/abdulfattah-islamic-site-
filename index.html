@@ -1480,12 +1480,12 @@
         const hadith=node.querySelector(".hadith-text");
         const meta=node.querySelector(".hadith-meta");
         const parts=[hadith?.innerText||hadith?.textContent||"",meta?.innerText||meta?.textContent||""]
-          .map(value=>value.replace(/\\s+/g," ").trim()).filter(Boolean);
-        return parts.join("\\n\\n");
+          .map(value=>value.replace(/\s+/g," ").trim()).filter(Boolean);
+        return parts.join("\n\n");
       }
       const copy=node.cloneNode(true);
       copy.querySelectorAll("button,audio,iframe,input,select,textarea,a,[hidden],.hadith-card-top,.hadith-pagination,.hadith-progress,.share-image-actions,.share-text-actions").forEach(el=>el.remove());
-      return (copy.innerText||copy.textContent||"").replace(/\\s+/g," ").trim();
+      return (copy.innerText||copy.textContent||"").replace(/\s+/g," ").trim();
     }
     async function shareText(text,title){
       if(navigator.share){await navigator.share({title,text});return "shared";}
@@ -1512,14 +1512,14 @@
       const action=document.createElement("button");action.type="button";action.className="share-image-action";action.textContent="مشاركة الحديث كصورة";
       action.addEventListener("click",async()=>{
         const hadith=card.querySelector(".hadith-text"),meta=card.querySelector(".hadith-meta");
-        const quote=(hadith?.innerText||hadith?.textContent||"").replace(/\\s+/g," ").trim();
-        const attribution=(meta?.innerText||meta?.textContent||"").replace(/\\s+/g," ").trim();
+        const quote=(hadith?.innerText||hadith?.textContent||"").replace(/\s+/g," ").trim();
+        const attribution=(meta?.innerText||meta?.textContent||"").replace(/\s+/g," ").trim();
         if(!quote){action.textContent="لا يوجد حديث ظاهر";return;}
         action.disabled=true;action.textContent="جارٍ تجهيز الصورة...";
         try{
           const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),width=1200,pad=100;
           canvas.width=width;ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
-          const wrap=(value,font,maxWidth)=>{ctx.font=font;const out=[];let line="";value.split(/\\s+/).filter(Boolean).forEach(word=>{const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>maxWidth){out.push(line);line=word;}else line=next;});if(line)out.push(line);return out;};
+          const wrap=(value,font,maxWidth)=>{ctx.font=font;const out=[];let line="";value.split(/\s+/).filter(Boolean).forEach(word=>{const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>maxWidth){out.push(line);line=word;}else line=next;});if(line)out.push(line);return out;};
           const quoteLines=wrap(quote,"bold 48px Tahoma,Arial",width-pad*2);
           const metaLines=attribution?wrap(attribution,"30px Tahoma,Arial",width-pad*2):[];
           const quoteHeight=quoteLines.length*88,metaHeight=metaLines.length*48;
