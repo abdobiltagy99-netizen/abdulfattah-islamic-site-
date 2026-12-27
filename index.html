@@ -22,8 +22,9 @@
     .nav-card{display:flex;align-items:center;gap:16px;min-height:112px;padding:20px;color:var(--ink);text-decoration:none;background:var(--white);border:1px solid #d9d2bf;border-radius:18px;box-shadow:0 8px 22px #182b2410;transition:transform .18s,border-color .18s}
     .nav-card:hover{transform:translateY(-3px);border-color:var(--gold)}.nav-icon{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:16px;background:#e9eee7;font-size:27px}.nav-card strong{display:block;color:var(--emerald);font-size:19px;margin-bottom:6px}.nav-card small{color:var(--muted);font-size:13px;line-height:1.7}
     .panel{margin-top:28px;padding:clamp(20px,4vw,34px);background:var(--white);border:1px solid #d9d2bf;border-radius:22px;box-shadow:0 10px 28px #182b240d;scroll-margin-top:20px}
+    .library-reader{margin:18px 0 24px;padding:12px;border:1px solid #d9d2bf;border-radius:14px;background:#fff}.library-reader-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--emerald)}.library-reader-head button{border:1px solid #d9d2bf;border-radius:9px;padding:7px 12px;background:#fbfaf5;color:var(--ink);font:inherit;cursor:pointer}.library-reader iframe{display:block;width:100%;height:min(72vh,850px);border:1px solid #e1dac8;border-radius:10px;background:#fff}.library-reader>a{display:inline-block;margin-top:8px;color:var(--emerald);font-weight:700}
     .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{display:block;margin-bottom:7px;color:var(--emerald);font-weight:700}.library-tools input{width:100%;padding:12px 14px;border:1px solid #d9d2bf;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
-    .library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.library-card{border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5;overflow:hidden}.library-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:15px;border:0;background:transparent;color:var(--emerald);font:inherit;font-weight:700;text-align:right;cursor:pointer}.library-toggle span:last-child{font-size:20px}.library-content{padding:0 15px 15px;color:var(--ink);line-height:1.9}.library-content p{margin:0 0 8px}.library-content a{color:var(--emerald);font-weight:700}.library-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:18px}
+    .library-read-btn{border:0;background:transparent;padding:0;color:var(--emerald);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.library-card{border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5;overflow:hidden}.library-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:15px;border:0;background:transparent;color:var(--emerald);font:inherit;font-weight:700;text-align:right;cursor:pointer}.library-toggle span:last-child{font-size:20px}.library-content{padding:0 15px 15px;color:var(--ink);line-height:1.9}.library-content p{margin:0 0 8px}.library-content a{color:var(--emerald);font-weight:700}.library-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:18px}
     @media(max-width:600px){.library-grid{grid-template-columns:1fr}.library-toggle{padding:13px}}
 
     .panel h2{margin:0 0 10px;color:var(--emerald);font-size:27px}.intro{margin:0 0 20px;color:var(--muted);line-height:1.9}
@@ -356,11 +357,17 @@
       <h2 id="library-title">📚 المكتبة الإسلامية</h2>
       <p class="intro">بوابة مختصرة لكتب نافعة في التفسير والحديث والسيرة والعقيدة والفقه. افتح عنوان الكتاب لمعرفة نبذة عنه والوصول إلى منصة القراءة أو البحث.</p>
       <div class="library-tools"><label for="library-search">ابحث باسم الكتاب أو المجال</label><input id="library-search" type="search" placeholder="مثال: تفسير، حديث، سيرة..." autocomplete="off"></div>
+      <div class="library-reader" id="library-reader" hidden>
+        <div class="library-reader-head"><strong id="library-reader-title">قارئ المكتبة</strong><button type="button" id="library-reader-close">إغلاق القارئ</button></div>
+        <iframe id="library-reader-frame" title="قارئ الكتاب داخل رواق بلتاجي" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p class="source-note">يعرض القارئ محتوى الكتاب من مصدره داخل صفحة رواق بلتاجي. إذا منع المصدر العرض المضمّن، استخدم رابط فتح المصدر الظاهر أسفل القارئ.</p>
+        <a id="library-reader-fallback" href="#" target="_blank" rel="noopener noreferrer">فتح الكتاب في صفحة المصدر</a>
+      </div>
       <div class="library-grid" id="library-grid">
-        <article class="library-card" data-search="تفسير القرآن تفسير السعدي تيسير الكريم الرحمن"><button class="library-toggle" type="button" aria-expanded="false"><span>تيسير الكريم الرحمن — تفسير السعدي</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>تفسير ميسر يعتني ببيان معاني الآيات والهدايات بأسلوب واضح.</p><p>للقراءة والبحث: <a href="https://quran.com/" target="_blank" rel="noopener noreferrer">موقع القرآن الكريم</a>، واختر التفسير المتاح للآية.</p></div></article>
+        <article class="library-card" data-search="تفسير القرآن تفسير السعدي تيسير الكريم الرحمن"><button class="library-toggle" type="button" aria-expanded="false"><span>تيسير الكريم الرحمن — تفسير السعدي</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>تفسير ميسر يعتني ببيان معاني الآيات والهدايات بأسلوب واضح.</p><p><button type="button" class="library-read-btn" data-library-book="ibnkatheer">اقرأ التفسير داخل الموقع</button></p></div></article>
         <article class="library-card" data-search="تفسير ابن كثير القرآن"><button class="library-toggle" type="button" aria-expanded="false"><span>تفسير القرآن العظيم — ابن كثير</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>من كتب التفسير المشهورة، ويورد الآثار والأحاديث في بيان معاني الآيات.</p><p>للبحث في النصوص: <a href="https://shamela.ws/" target="_blank" rel="noopener noreferrer">المكتبة الشاملة</a>.</p></div></article>
-        <article class="library-card" data-search="الأربعون النووية حديث"><button class="library-toggle" type="button" aria-expanded="false"><span>الأربعون النووية — الإمام النووي</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>مجموعة أحاديث جامعة في أصول الدين والعبادات والأخلاق، مع شروح متعددة.</p><p>للبحث عن الحديث وشروحه: <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">موسوعة السنة النبوية</a>.</p></div></article>
-        <article class="library-card" data-search="رياض الصالحين حديث اخلاق اذكار"><button class="library-toggle" type="button" aria-expanded="false"><span>رياض الصالحين — الإمام النووي</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>أحاديث مرتبة في أبواب الإخلاص والتوبة والصبر والآداب والعبادات.</p><p>للبحث عن الأحاديث: <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">موسوعة السنة النبوية</a>.</p></div></article>
+        <article class="library-card" data-search="الأربعون النووية حديث"><button class="library-toggle" type="button" aria-expanded="false"><span>الأربعون النووية — الإمام النووي</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>مجموعة أحاديث جامعة في أصول الدين والعبادات والأخلاق، مع شروح متعددة.</p><p><button type="button" class="library-read-btn" data-library-book="nawawi">اقرأ الكتاب داخل الموقع</button></p></div></article>
+        <article class="library-card" data-search="رياض الصالحين حديث اخلاق اذكار"><button class="library-toggle" type="button" aria-expanded="false"><span>رياض الصالحين — الإمام النووي</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>أحاديث مرتبة في أبواب الإخلاص والتوبة والصبر والآداب والعبادات.</p><p><button type="button" class="library-read-btn" data-library-book="riyad">اقرأ الكتاب داخل الموقع</button></p></div></article>
         <article class="library-card" data-search="الرحيق المختوم السيرة النبوية"><button class="library-toggle" type="button" aria-expanded="false"><span>الرحيق المختوم — صفي الرحمن المباركفوري</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>كتاب معاصر يعرض السيرة النبوية وأحداثها بترتيب تاريخي.</p><p>للبحث عن نسخ وبيانات الكتاب: <a href="https://waqfeya.net/" target="_blank" rel="noopener noreferrer">مكتبة الوقفية</a>.</p></div></article>
         <article class="library-card" data-search="الأصول الثلاثة عقيدة توحيد"><button class="library-toggle" type="button" aria-expanded="false"><span>الأصول الثلاثة — محمد بن عبد الوهاب</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>متن مختصر في مسائل معرفة العبد ربه ودينه ونبيه، وتوجد له شروح متعددة.</p><p>للبحث عن المتن وشروحه: <a href="https://shamela.ws/" target="_blank" rel="noopener noreferrer">المكتبة الشاملة</a>.</p></div></article>
         <article class="library-card" data-search="فقه العبادات فقه مبسط"><button class="library-toggle" type="button" aria-expanded="false"><span>مراجع فقه العبادات</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>للتعلم المنظم في الطهارة والصلاة والصيام والزكاة، ارجع إلى كتب الفقه المعتمدة في المذهب الذي تدرسه، مع شرح أهل العلم.</p><p>بوابة للبحث عن الكتب: <a href="https://waqfeya.net/" target="_blank" rel="noopener noreferrer">مكتبة الوقفية</a>.</p></div></article>
@@ -993,7 +1000,31 @@
     (function(){
       const grid=document.getElementById("library-grid");
       const search=document.getElementById("library-search");
+      const reader=document.getElementById("library-reader");
+      const frame=document.getElementById("library-reader-frame");
+      const readerTitle=document.getElementById("library-reader-title");
+      const fallback=document.getElementById("library-reader-fallback");
       if(!grid||!search)return;
+      const sources={
+        riyad:{title:"رياض الصالحين — الإمام النووي",url:"https://www.ihyaussunnah.co.uk/ar/kutub/riyad-al-salihin"},
+        nawawi:{title:"الأربعون النووية — الإمام النووي",url:"https://www.nawawiyya.sunnaonline.org/"},
+        ibnkatheer:{title:"تفسير ابن كثير",url:"https://islamhouse.com/ar/books/2458"}
+      };
+      grid.addEventListener("click",event=>{
+        const read=event.target.closest("[data-library-book]");
+        if(!read)return;
+        const item=sources[read.dataset.libraryBook];
+        if(!item)return;
+        readerTitle.textContent=item.title;
+        frame.src=item.url;
+        fallback.href=item.url;
+        reader.hidden=false;
+        reader.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      document.getElementById("library-reader-close")?.addEventListener("click",()=>{
+        reader.hidden=true;
+        frame.removeAttribute("src");
+      });
       const cards=[...grid.querySelectorAll(".library-card")];
       grid.addEventListener("click",event=>{
         const button=event.target.closest(".library-toggle");
