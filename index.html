@@ -1331,14 +1331,21 @@
       function xmlSafe(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[ch]));}
       async function makeCertificate(name){
         const date=new Intl.DateTimeFormat("ar-EG",{year:"numeric",month:"long",day:"numeric"}).format(new Date());
-        const templateUrl="https://raw.githubusercontent.com/abdobiltagy99-netizen/abdulfattah-islamic-site-/main/certificate-template.png";
+        const templateUrls=["/certificate-template.png?v=1","https://raw.githubusercontent.com/abdobiltagy99-netizen/abdulfattah-islamic-site-/main/certificate-template.png"];
         const img=new Image();
-        img.crossOrigin="anonymous";
-        await new Promise((resolve,reject)=>{
-          img.onload=resolve;
-          img.onerror=()=>reject(new Error("تعذر تحميل قالب الشهادة. تأكد أن certificate-template.png موجود في جذر المستودع."));
-          img.src=templateUrl;
-        });
+        let templateLoaded=false;
+        for(const templateUrl of templateUrls){
+          try{
+            await new Promise((resolve,reject)=>{
+              img.onload=resolve;
+              img.onerror=()=>reject(new Error("image load failed"));
+              img.src=templateUrl;
+            });
+            templateLoaded=true;
+            break;
+          }catch(_){}
+        }
+        if(!templateLoaded)throw new Error("تعذر تحميل ملف الصورة من الموقع أو GitHub. تحقق من اكتمال نشر ملف certificate-template.png.");
         const canvas=document.createElement("canvas");
         canvas.width=img.naturalWidth||1536;
         canvas.height=img.naturalHeight||1024;
