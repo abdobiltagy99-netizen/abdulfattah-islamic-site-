@@ -23,6 +23,12 @@
     .nav-card:hover{transform:translateY(-3px);border-color:var(--gold)}.nav-icon{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:16px;background:#e9eee7;font-size:27px}.nav-card strong{display:block;color:var(--emerald);font-size:19px;margin-bottom:6px}.nav-card small{color:var(--muted);font-size:13px;line-height:1.7}
     .panel{margin-top:28px;padding:clamp(20px,4vw,34px);background:var(--white);border:1px solid #d9d2bf;border-radius:22px;box-shadow:0 10px 28px #182b240d;scroll-margin-top:20px}
     .library-reader{margin:18px 0 24px;padding:12px;border:1px solid #d9d2bf;border-radius:14px;background:#fff}.library-reader-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--emerald)}.library-reader-head button{border:1px solid #d9d2bf;border-radius:9px;padding:7px 12px;background:#fbfaf5;color:var(--ink);font:inherit;cursor:pointer}.library-reader iframe{display:block;width:100%;height:min(72vh,850px);border:1px solid #e1dac8;border-radius:10px;background:#fff}.library-reader>a{display:inline-block;margin-top:8px;color:var(--emerald);font-weight:700}
+
+    .audio-hero{padding:18px;border-radius:18px;background:linear-gradient(135deg,#123f35,#176b52);color:#fff;margin:16px 0}.audio-hero h3{margin:0 0 7px;font-size:22px}.audio-hero p{margin:0;color:#e6eee7;line-height:1.8}
+    .audio-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.audio-tab{border:1px solid var(--emerald);border-radius:999px;padding:10px 16px;background:transparent;color:var(--emerald);font:inherit;font-weight:700;cursor:pointer}.audio-tab[aria-pressed="true"]{background:var(--emerald);color:#fff}
+    .audio-controls-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.audio-field label{display:block;color:var(--emerald);font-weight:700;margin-bottom:6px}.audio-field select,.audio-field input{width:100%;padding:11px;border:1px solid #d9d2bf;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+    .audio-player{margin:18px 0;padding:16px;border:1px solid #d9d2bf;border-radius:16px;background:#fbfaf5}.audio-now{font-weight:700;color:var(--emerald);margin-bottom:10px}.audio-player audio{width:100%;margin:8px 0}.audio-player-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.audio-player-actions button,.audio-player-actions select{padding:8px 12px;border:1px solid #d9d2bf;border-radius:9px;background:#fff;color:var(--ink);font:inherit}.audio-list{display:grid;gap:8px;margin:14px 0}.audio-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #e1dac8;border-radius:12px;background:#fff}.audio-item button{border:0;background:transparent;color:var(--emerald);font:inherit;font-weight:700;text-align:right;cursor:pointer}.audio-item small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.audio-status{padding:10px;border-radius:10px;background:#f1eee4;color:#596456;line-height:1.7}.audio-favorites{margin-top:18px}.audio-empty{padding:18px;text-align:center;color:var(--muted)}
+    @media(max-width:600px){.audio-controls-grid{grid-template-columns:1fr}.audio-item{align-items:flex-start}.audio-player-actions{gap:6px}}
     .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{display:block;margin-bottom:7px;color:var(--emerald);font-weight:700}.library-tools input{width:100%;padding:12px 14px;border:1px solid #d9d2bf;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
     .library-read-btn{border:0;background:transparent;padding:0;color:var(--emerald);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.library-card{border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5;overflow:hidden}.library-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:15px;border:0;background:transparent;color:var(--emerald);font:inherit;font-weight:700;text-align:right;cursor:pointer}.library-toggle span:last-child{font-size:20px}.library-content{padding:0 15px 15px;color:var(--ink);line-height:1.9}.library-content p{margin:0 0 8px}.library-content a{color:var(--emerald);font-weight:700}.library-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:18px}
     @media(max-width:600px){.library-grid{grid-template-columns:1fr}.library-toggle{padding:13px}}
@@ -243,6 +249,7 @@
         <a class="nav-card" href="#ramadan"><span class="nav-icon">🌙</span><span><strong>رمضان</strong><small>عبادات وخطة يومية وفوائد الشهر</small></span></a>
         <a class="nav-card" href="#hijri-calendar"><span class="nav-icon">🗓️</span><span><strong>التقويم الهجري</strong><small>التاريخ الهجري والشهر والمناسبات الإسلامية</small></span></a>
         <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
+        <a class="nav-card" href="#audio-library"><span class="nav-icon">🎧</span><span><strong>الاستماع الإسلامي</strong><small>تلاوات وإذاعات ومحتوى صوتي</small></span></a>
       </nav>
     </section>
 
@@ -374,6 +381,47 @@
         <article class="library-card" data-search="مصادر وموسوعات بحث كتب اسلامية"><button class="library-toggle" type="button" aria-expanded="false"><span>منصات البحث في المصادر</span><span aria-hidden="true">＋</span></button><div class="library-content" hidden><p>استخدم المنصات للبحث عن بيانات الكتب والنصوص، وتحقق من الطبعة والتحقيق قبل النقل أو الاستشهاد.</p><p><a href="https://shamela.ws/" target="_blank" rel="noopener noreferrer">المكتبة الشاملة</a> · <a href="https://waqfeya.net/" target="_blank" rel="noopener noreferrer">مكتبة الوقفية</a> · <a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">موسوعة السنة</a>.</p></div></article>
       </div>
       <p class="source-note">تنبيه: هذه قائمة بداية وليست حكمًا بصحة كل طبعة أو شرح. تختلف الطبعات والتحقيقات، وفي مسائل الفقه والفتوى يُرجع إلى أهل العلم والمصادر المعتمدة.</p>
+    </section>
+
+    <section class="panel" id="audio-library" aria-labelledby="audio-library-title">
+      <h2 id="audio-library-title">🎧 الاستماع الإسلامي</h2>
+      <div class="audio-hero"><h3>مساحتك للاستماع والتدبّر</h3><p>تصفّح التلاوات حسب القارئ والسورة، واستمع إلى الإذاعات الصوتية، واحفظ ما تحب في قائمتك. المحتوى الصوتي يُحمّل من مصادره مباشرة.</p></div>
+      <div class="audio-tabs" role="group" aria-label="أنواع المحتوى الصوتي">
+        <button class="audio-tab" type="button" data-audio-tab="quran" aria-pressed="true">📖 تلاوات القرآن</button>
+        <button class="audio-tab" type="button" data-audio-tab="radio" aria-pressed="false">📻 إذاعات القرآن</button>
+        <button class="audio-tab" type="button" data-audio-tab="podcast" aria-pressed="false">🎙️ مواد صوتية</button>
+        <button class="audio-tab" type="button" data-audio-tab="favorites" aria-pressed="false">⭐ المفضلة</button>
+      </div>
+      <div id="audio-quran-view">
+        <div class="audio-controls-grid">
+          <div class="audio-field"><label for="audio-reciter">القارئ</label><select id="audio-reciter"><option value="">جارٍ تحميل القراء...</option></select></div>
+          <div class="audio-field"><label for="audio-riwayah">الرواية / نوع التلاوة</label><select id="audio-riwayah"><option value="">اختر القارئ أولًا</option></select></div>
+          <div class="audio-field"><label for="audio-surah">السورة</label><select id="audio-surah"><option value="">جارٍ تحميل السور...</option></select></div>
+          <div class="audio-field"><label for="audio-search">ابحث عن قارئ أو سورة</label><input id="audio-search" type="search" placeholder="اكتب اسم القارئ أو السورة"></div>
+        </div>
+        <div class="audio-player">
+          <div class="audio-now" id="audio-now">اختر قارئًا وسورة لبدء الاستماع</div>
+          <audio id="audio-element" controls preload="none" playsinline></audio>
+          <div class="audio-player-actions">
+            <button type="button" id="audio-play-selected">▶ تشغيل الاختيار</button>
+            <button type="button" id="audio-add-favorite">☆ أضف للمفضلة</button>
+            <label for="audio-speed">السرعة</label><select id="audio-speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+            <label><input id="audio-repeat" type="checkbox"> تكرار السورة</label>
+          </div>
+        </div>
+        <p class="audio-status" id="audio-quran-status" aria-live="polite">يتم جلب قائمة القراء والسور من واجهة MP3Quran المفتوحة للمطورين.</p>
+      </div>
+      <div id="audio-radio-view" hidden>
+        <div class="audio-field"><label for="audio-radio-search">ابحث في الإذاعات</label><input id="audio-radio-search" type="search" placeholder="اسم الإذاعة..."></div>
+        <div class="audio-list" id="audio-radio-list"></div>
+      </div>
+      <div id="audio-podcast-view" hidden>
+        <div class="audio-field"><label for="audio-podcast-search">ابحث في المواد الصوتية</label><input id="audio-podcast-search" type="search" placeholder="اسم المادة أو الموضوع..."></div>
+        <div class="audio-list" id="audio-podcast-list"></div>
+        <p class="audio-status" id="audio-podcast-status">يتم تحميل المواد المتاحة من فهرس MP3Quran. قد تختلف الإتاحة بحسب المصدر.</p>
+      </div>
+      <div id="audio-favorites-view" hidden><div class="audio-list" id="audio-favorites-list"><p class="audio-empty">لم تضف عناصر للمفضلة بعد.</p></div></div>
+      <p class="source-note">مصدر التلاوات والإذاعات: MP3Quran API. قد يتوقف بث أو ملف مؤقتًا بسبب المصدر أو الاتصال. احترم حقوق أصحاب التسجيلات وشروط إعادة الاستخدام.</p>
     </section>
 </main>
   <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
@@ -1048,6 +1096,131 @@
         if(!empty){empty=document.createElement("p");empty.className="library-empty";empty.textContent="لا توجد نتائج مطابقة.";grid.append(empty);}
         empty.hidden=visible!==0;
       });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const root=document.getElementById("audio-library");
+      if(!root)return;
+      const $=id=>document.getElementById(id);
+      const api="https://api.mp3quran.net/v4";
+      const audio=$("audio-element");
+      const reciter=$("audio-reciter"),riwayah=$("audio-riwayah"),surah=$("audio-surah");
+      const status=$("audio-quran-status"),now=$("audio-now");
+      let reciters=[],surahs=[],recitations=[],radios=[],podcasts=[],activeTab="quran",currentItem=null;
+      let favorites=JSON.parse(localStorage.getItem("rawaqAudioFavorites")||"[]");
+      const safe=(v)=>String(v??"");
+      const norm=x=>safe(x).toLocaleLowerCase("ar");
+      async function get(path){const res=await fetch(api+path);if(!res.ok)throw new Error("HTTP "+res.status);const json=await res.json();return json.data??json;}
+      function option(select,items,label,value){select.innerHTML="";items.forEach(item=>{const o=document.createElement("option");o.value=value(item);o.textContent=label(item);select.append(o);});}
+      function setStatus(message){status.textContent=message;}
+      function setTab(tab){
+        activeTab=tab;
+        document.querySelectorAll("[data-audio-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.audioTab===tab)));
+        ["quran","radio","podcast","favorites"].forEach(v=>$( "audio-"+v+"-view").hidden=v!==tab);
+        if(tab==="favorites")renderFavorites();
+        if(tab==="radio"&&!radios.length)loadRadios();
+        if(tab==="podcast"&&!podcasts.length)loadPodcasts();
+      }
+      document.querySelectorAll("[data-audio-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.audioTab)));
+      async function loadReciters(){
+        try{
+          const d=await get("/reciters?all=true");
+          reciters=Array.isArray(d)?d:(d.reciters||[]);
+          if(!reciters.length)throw new Error("empty");
+          option(reciter,reciters,x=>x.name||x.name_ar||x.name_latin,x=>x.code);
+          await loadRecitations();
+        }catch(e){reciter.innerHTML='<option value="">تعذر تحميل القراء</option>';setStatus("تعذر جلب القراء الآن. تحقق من الاتصال ثم أعد تحميل القسم.");}
+      }
+      async function loadSurahs(){
+        try{const d=await get("/surahs?all=true");surahs=Array.isArray(d)?d:(d.surahs||[]);option(surah,surahs,x=>x.name||x.name_ar||("سورة "+x.number),x=>x.number);}
+        catch(e){surah.innerHTML='<option value="">تعذر تحميل السور</option>';}
+      }
+      async function loadRecitations(){
+        try{
+          const d=await get("/recitations?reciter="+encodeURIComponent(reciter.value)+"&all=true");
+          recitations=Array.isArray(d)?d:(d.recitations||[]);
+          option(riwayah,recitations,x=>(x.riwayahs||[]).map(r=>r.name||r.code).join(" · ")+" — "+(x.style||"تلاوة"),x=>x.code);
+          if(!recitations.length)throw new Error("no recitations");
+          setStatus("اختر الرواية والسورة، ثم اضغط تشغيل الاختيار.");
+        }catch(e){riwayah.innerHTML='<option value="">لا توجد روايات متاحة</option>';setStatus("لم تتوفر روايات لهذا القارئ حاليًا.");}
+      }
+      reciter.addEventListener("change",loadRecitations);
+      async function playSelected(){
+        const code=riwayah.value,n=surah.value;
+        if(!code||!n){setStatus("اختر القارئ والرواية والسورة أولًا.");return;}
+        setStatus("جارٍ تجهيز ملف التلاوة...");
+        try{
+          const d=await get("/recitations/"+encodeURIComponent(code)+"/surahs/"+n);
+          const file=d.files?.original?.url||d.files?.mp3_64?.url;
+          if(!file)throw new Error("no audio");
+          const s=surahs.find(x=>String(x.number)===String(n));
+          const r=reciters.find(x=>x.code===reciter.value);
+          currentItem={type:"quran",title:(s?.name||"السورة")+" — "+(r?.name||"القارئ"),url:file,code,n};
+          audio.src=file;audio.load();audio.play().catch(()=>setStatus("الملف جاهز. اضغط زر التشغيل في مشغل الصوت لبدء الاستماع."));
+          now.textContent=currentItem.title;setStatus("التلاوة جاهزة للتشغيل.");
+        }catch(e){setStatus("لم نتمكن من تحميل هذه السورة من المصدر. جرّب قارئًا أو رواية أخرى.");}
+      }
+      $("audio-play-selected").addEventListener("click",playSelected);
+      $("audio-speed").addEventListener("change",e=>audio.playbackRate=Number(e.target.value));
+      $("audio-repeat").addEventListener("change",e=>audio.loop=e.target.checked);
+      $("audio-add-favorite").addEventListener("click",()=>{
+        if(!currentItem){setStatus("شغّل سورة أولًا ثم أضفها للمفضلة.");return;}
+        if(!favorites.some(x=>x.url===currentItem.url)){favorites.unshift(currentItem);saveFavorites();renderFavorites();setStatus("أُضيفت السورة إلى المفضلة.");}
+        else setStatus("هذه السورة موجودة بالفعل في المفضلة.");
+      });
+      function saveFavorites(){localStorage.setItem("rawaqAudioFavorites",JSON.stringify(favorites));}
+      function playItem(item){currentItem=item;audio.src=item.url;audio.load();audio.play().catch(()=>{});now.textContent=item.title;setTab("quran");}
+      function itemNode(item,actionText,action){
+        const row=document.createElement("div");row.className="audio-item";
+        const info=document.createElement("div"),title=document.createElement("strong"),small=document.createElement("small"),btn=document.createElement("button");
+        title.textContent=item.title;small.textContent=item.subtitle||"";
+        info.append(title,small);btn.type="button";btn.textContent=actionText;btn.addEventListener("click",()=>action(item));row.append(info,btn);return row;
+      }
+      function renderFavorites(){
+        const box=$("audio-favorites-list");box.replaceChildren();
+        if(!favorites.length){const p=document.createElement("p");p.className="audio-empty";p.textContent="لم تضف عناصر للمفضلة بعد.";box.append(p);return;}
+        favorites.forEach(item=>box.append(itemNode(item,"▶ استمع",playItem)));
+      }
+      async function loadRadios(){
+        const box=$("audio-radio-list");box.innerHTML='<p class="audio-empty">جارٍ تحميل الإذاعات...</p>';
+        try{
+          const d=await get("/radios?all=true");radios=Array.isArray(d)?d:(d.radios||[]);
+          renderRadios();
+        }catch(e){box.innerHTML='<p class="audio-empty">تعذر تحميل الإذاعات حاليًا.</p>';}
+      }
+      function renderRadios(){
+        const q=norm($("audio-radio-search").value),box=$("audio-radio-list");box.replaceChildren();
+        const found=radios.filter(x=>norm(x.name||x.title).includes(q)&&x.stream_url);
+        if(!found.length){box.innerHTML='<p class="audio-empty">لا توجد إذاعات مطابقة.</p>';return;}
+        found.forEach(x=>box.append(itemNode({title:x.name||x.title||"إذاعة قرآنية",subtitle:x.description||"بث مباشر",url:x.stream_url},"▶ استمع",item=>{currentItem={...item,type:"radio"};audio.src=item.url;audio.load();audio.play().catch(()=>{});now.textContent=item.title;setTab("quran");})));
+      }
+      $("audio-radio-search").addEventListener("input",renderRadios);
+      async function loadPodcasts(){
+        const box=$("audio-podcast-list");box.innerHTML='<p class="audio-empty">جارٍ تحميل المواد الصوتية...</p>';
+        try{
+          const d=await get("/tafsirs?kind=podcast&all=true");podcasts=Array.isArray(d)?d:(d.tafsirs||d.podcasts||[]);
+          renderPodcasts();
+          $("audio-podcast-status").textContent=podcasts.length?"اختر مادة متاحة للاستماع.":"لا توجد مواد صوتية مدرجة حاليًا في الفهرس.";
+        }catch(e){box.innerHTML='<p class="audio-empty">تعذر تحميل المواد الصوتية من المصدر الآن. يمكنك استخدام التلاوات والإذاعات.</p>';}
+      }
+      function renderPodcasts(){
+        const q=norm($("audio-podcast-search").value),box=$("audio-podcast-list");box.replaceChildren();
+        const found=podcasts.filter(x=>norm(x.name||x.title).includes(q));
+        if(!found.length){box.innerHTML='<p class="audio-empty">لا توجد مواد مطابقة أو لم تتوفر بيانات بعد.</p>';return;}
+        found.forEach(x=>{
+          const url=x.audio?.url||x.url||x.stream_url;
+          if(url)box.append(itemNode({title:x.name||x.title||"مادة صوتية",subtitle:x.description||x.author||"",url},"▶ استمع",item=>{currentItem={...item,type:"podcast"};audio.src=item.url;audio.load();audio.play().catch(()=>{});now.textContent=item.title;setTab("quran");}));
+        });
+      }
+      $("audio-podcast-search").addEventListener("input",renderPodcasts);
+      $("audio-search").addEventListener("input",()=>{
+        const q=norm($("audio-search").value);
+        [...reciter.options].forEach(o=>{o.hidden=!!q&&!norm(o.textContent).includes(q);});
+        [...surah.options].forEach(o=>{o.hidden=!!q&&!norm(o.textContent).includes(q);});
+      });
+      loadSurahs();loadReciters();
     })();
   </script>
 </body>
