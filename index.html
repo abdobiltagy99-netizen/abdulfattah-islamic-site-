@@ -198,7 +198,9 @@
 
   
     .quiz-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--emerald);font-size:14px;font-weight:700;margin:18px 0 8px}.quiz-progress{height:7px;border-radius:20px;background:#e8e1d1;overflow:hidden}.quiz-progress span{display:block;height:100%;width:10%;background:var(--gold);transition:width .2s}.quiz-card{max-width:760px;margin:18px auto;padding:clamp(18px,4vw,28px);border:1px solid #e1dac8;border-radius:16px;background:#fbfaf5}.quiz-card h3{margin:0 0 18px;color:var(--emerald);font-size:20px;line-height:1.8}.quiz-options{display:grid;gap:10px}.quiz-option{width:100%;padding:13px 15px;border:1px solid #d9d2bf;border-radius:11px;background:#fff;color:var(--ink);font:inherit;text-align:right;cursor:pointer}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{border-color:#28734c;background:#e8f3eb;color:#145b37}.quiz-option.wrong{border-color:#b45a4b;background:#f8ece8;color:#873d32}.quiz-feedback{margin:15px 0 0;padding:12px;border-radius:10px;background:#f1eee4;color:#46564d;line-height:1.8}.quiz-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}.quiz-actions button{padding:11px 20px;border:1px solid var(--emerald);border-radius:10px;background:var(--emerald);color:white;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}.quiz-actions button:disabled{opacity:.45;cursor:not-allowed}.quiz-actions #quiz-restart{background:transparent;color:var(--emerald)}
-\n  </style>
+\n  
+    .quiz-certificate-tools{max-width:650px;margin:20px auto;padding:20px;border:1px solid var(--gold);border-radius:16px;background:#f8f4e8;text-align:center}.quiz-certificate-tools h3{margin:0 0 8px;color:var(--emerald)}.quiz-certificate-tools p{color:var(--muted);line-height:1.8}.quiz-certificate-tools label{display:block;margin:12px 0 6px;color:var(--emerald);font-weight:700}.quiz-certificate-tools input{width:100%;max-width:420px;padding:12px;border:1px solid #d9d2bf;border-radius:10px;background:#fff;font:inherit;text-align:center}.quiz-certificate-tools button{display:block;margin:14px auto 0;padding:12px 20px;border:0;border-radius:10px;background:var(--emerald);color:white;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}.quiz-certificate-tools button:disabled{opacity:.6;cursor:wait}#quiz-certificate-status{min-height:1.5em;margin-bottom:0;font-size:13px}
+</style>
 </head>
 <body>
   <header><h1>رواق بلتاجي</h1>
@@ -439,6 +441,14 @@
         <p id="quiz-feedback" class="quiz-feedback" hidden></p>
       </article>
       <div class="quiz-actions"><button id="quiz-next" type="button" disabled>السؤال التالي ←</button><button id="quiz-restart" type="button" hidden>إعادة الاختبار</button></div>
+      <div id="quiz-certificate-tools" class="quiz-certificate-tools" hidden>
+        <h3>🏅 شهادة تقدير</h3>
+        <p>أدخل الاسم الذي تريد ظهوره على الشهادة، ثم أنشئ صورة جاهزة للمشاركة.</p>
+        <label for="quiz-certificate-name">الاسم على الشهادة</label>
+        <input id="quiz-certificate-name" type="text" maxlength="40" autocomplete="name" placeholder="اكتب اسمك هنا">
+        <button id="quiz-certificate-share" type="button">إنشاء ومشاركة الشهادة كصورة</button>
+        <p id="quiz-certificate-status" aria-live="polite"></p>
+      </div>
       <p class="source-note">الأسئلة معلومات أساسية مختارة، مع الاستناد إلى القرآن الكريم والسنة الصحيحة في مواضعها. هذا الاختبار للتعلّم والمراجعة، وليس مصدرًا للفتوى.</p>
     </section>
 </main>
@@ -1314,10 +1324,38 @@
       ];
       const $=id=>document.getElementById(id);let order=[],index=0,score=0,answered=false;
       const digits=n=>String(n).replace(/\\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
-      function start(){order=questions.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}index=0;score=0;answered=false;$("quiz-restart").hidden=true;$("quiz-next").hidden=false;render();}
+      function start(){order=questions.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}index=0;score=0;answered=false;$("quiz-restart").hidden=true;$("quiz-next").hidden=false;$("quiz-certificate-tools").hidden=true;render();}
       function render(){const item=questions[order[index]];$("quiz-progress").textContent="السؤال "+digits(index+1)+" من "+digits(order.length);$("quiz-score").textContent="النقاط: "+digits(score);$("quiz-progress-fill").style.width=((index+1)/order.length*100)+"%";$("quiz-question").textContent=item.q;$("quiz-options").replaceChildren();$("quiz-feedback").hidden=true;$("quiz-next").disabled=true;$("quiz-next").textContent=index===order.length-1?"عرض النتيجة":"السؤال التالي ←";item.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=answer;b.addEventListener("click",()=>choose(i));$("quiz-options").append(b);});}
       function choose(choice){if(answered)return;answered=true;const item=questions[order[index]],buttons=[...$("quiz-options").querySelectorAll("button")];buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});if(choice===item.c)score++;$("quiz-score").textContent="النقاط: "+digits(score);$("quiz-feedback").hidden=false;$("quiz-feedback").textContent=(choice===item.c?"إجابة صحيحة! ":"الإجابة الصحيحة: "+item.a[item.c]+". ")+item.e;$("quiz-next").disabled=false;}
-      function finish(){$("quiz-question").textContent="انتهى الاختبار! نتيجتك "+digits(score)+" من "+digits(order.length);$("quiz-options").replaceChildren();$("quiz-feedback").hidden=false;$("quiz-feedback").textContent=score===10?"ممتاز! إجاباتك كلها صحيحة.":score>=7?"أحسنت! راجع التوضيحات لتثبيت المعلومات.": "واصل التعلّم، وراجع توضيح كل إجابة ثم أعد الاختبار."; $("quiz-next").hidden=true;$("quiz-restart").hidden=false;$("quiz-progress").textContent="اكتمل الاختبار";$("quiz-progress-fill").style.width="100%";}
+      function finish(){$("quiz-question").textContent="انتهى الاختبار! نتيجتك "+digits(score)+" من "+digits(order.length);$("quiz-options").replaceChildren();$("quiz-feedback").hidden=false;$("quiz-feedback").textContent=score===10?"ممتاز! إجاباتك كلها صحيحة.":score>=7?"أحسنت! راجع التوضيحات لتثبيت المعلومات.":"واصل التعلّم، وراجع توضيح كل إجابة ثم أعد الاختبار.";$("quiz-next").hidden=true;$("quiz-restart").hidden=false;$("quiz-progress").textContent="اكتمل الاختبار";$("quiz-progress-fill").style.width="100%";$("quiz-certificate-tools").hidden=false;}
+      function xmlSafe(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[ch]));}
+      async function makeCertificate(name){
+        const date=new Intl.DateTimeFormat("ar-EG",{dateStyle:"long"}).format(new Date());
+        const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100"><rect width="1600" height="1100" fill="#f3f0e6"/><rect x="35" y="35" width="1530" height="1030" rx="34" fill="#fffdf7" stroke="#c8ad70" stroke-width="12"/><rect x="65" y="65" width="1470" height="970" rx="25" fill="none" stroke="#0b3934" stroke-width="3"/><circle cx="800" cy="185" r="62" fill="#0b3934"/><path d="M800 137 L815 174 L855 177 L824 203 L834 242 L800 221 L766 242 L776 203 L745 177 L785 174 Z" fill="#c8ad70"/><text x="800" y="315" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="54" font-weight="bold" fill="#0b3934">رواق بلتاجي</text><text x="800" y="430" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="70" font-weight="bold" fill="#a17f3f">شهادة تقدير</text><text x="800" y="510" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="34" fill="#33443b">تُمنح هذه الشهادة إلى</text><text x="800" y="625" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="66" font-weight="bold" fill="#0b3934">'+xmlSafe(name)+'</text><path d="M360 665 H1240" stroke="#c8ad70" stroke-width="4"/><text x="800" y="740" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="32" fill="#33443b">لإتمام اختبار المعلومات الإسلامية</text><text x="800" y="815" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="43" font-weight="bold" fill="#0b3934">النتيجة: '+digits(score)+' من '+digits(questions.length)+'</text><text x="800" y="900" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="27" fill="#66736b">تاريخ الإصدار: '+xmlSafe(date)+'</text><text x="800" y="980" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="22" fill="#a17f3f">نسأل الله لك العلم النافع والعمل الصالح</text></svg>';
+        const blob=new Blob([svg],{type:"image/svg+xml;charset=utf-8"});
+        const bitmap=await createImageBitmap(blob);
+        const canvas=document.createElement("canvas");canvas.width=1600;canvas.height=1100;
+        const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0);bitmap.close();
+        const png=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+        if(!png)throw new Error("تعذر تجهيز الصورة");
+        return new File([png],"شهادة-رواق-بلتاجي.png",{type:"image/png"});
+      }
+      $("quiz-certificate-share").addEventListener("click",async()=>{
+        const name=$("quiz-certificate-name").value.trim(),button=$("quiz-certificate-share"),status=$("quiz-certificate-status");
+        if(!name){status.textContent="اكتب الاسم الذي تريد ظهوره على الشهادة أولًا."; $("quiz-certificate-name").focus();return;}
+        button.disabled=true;status.textContent="جارٍ تجهيز صورة الشهادة...";
+        try{
+          const file=await makeCertificate(name);
+          if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+            await navigator.share({files:[file],title:"شهادة تقدير — رواق بلتاجي",text:"شهادة إتمام اختبار المعلومات الإسلامية"});
+            status.textContent="تم فتح خيارات مشاركة صورة الشهادة.";
+          }else{
+            const url=URL.createObjectURL(file),link=document.createElement("a");link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+            status.textContent="تم تجهيز صورة الشهادة وحفظها. يمكنك مشاركتها من معرض الصور.";
+          }
+        }catch(error){status.textContent=error&&error.name==="AbortError"?"تم إلغاء المشاركة.":"تعذر إنشاء الصورة أو مشاركتها على هذا الجهاز. جرّب مرة أخرى.";}
+        finally{button.disabled=false;}
+      });
       $("quiz-next").addEventListener("click",()=>{if(!answered)return;if(index===order.length-1){finish();return;}index++;answered=false;render();});$("quiz-restart").addEventListener("click",start);start();
     })();
   </script>
