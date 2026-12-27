@@ -1167,22 +1167,42 @@
       $("audio-speed").addEventListener("change",e=>audio.playbackRate=Number(e.target.value));
       $("audio-repeat").addEventListener("change",e=>audio.loop=e.target.checked);
       $("audio-add-favorite").addEventListener("click",()=>{
-        if(!currentItem){setStatus("شغّل سورة أولًا ثم أضفها للمفضلة.");return;}
-        if(!favorites.some(x=>x.url===currentItem.url)){favorites.unshift(currentItem);saveFavorites();renderFavorites();setStatus("أُضيفت السورة إلى المفضلة.");}
-        else setStatus("هذه السورة موجودة بالفعل في المفضلة.");
+        if(!currentItem){setStatus("اختر وشغّل سورة أولًا ثم أضفها للمفضلة.");return;}
+        const added=toggleFavorite(currentItem);
+        setStatus(added?"أُضيفت إلى المفضلة.":"أُزيلت من المفضلة.");
       });
       function saveFavorites(){localStorage.setItem("rawaqAudioFavorites",JSON.stringify(favorites));}
-      function playItem(item){currentItem=item;audio.src=item.url;audio.load();audio.play().catch(()=>{});now.textContent=item.title;setTab("quran");}
+      function isFavorite(item){return favorites.some(x=>x.url===item.url);}
+      function toggleFavorite(item){
+        const index=favorites.findIndex(x=>x.url===item.url);
+        if(index>=0){favorites.splice(index,1);saveFavorites();renderFavorites();return false;}
+        favorites.unshift({...item});saveFavorites();renderFavorites();return true;
+      }
+      function syncCurrentFavoriteButton(){
+        const btn=$("audio-add-favorite");
+        btn.textContent=currentItem&&isFavorite(currentItem)?"★ إزالة من المفضلة":"☆ أضف للمفضلة";
+      }
+      function playItem(item){currentItem=item;audio.src=item.url;audio.load();audio.play().catch(()=>{});now.textContent=item.title;syncCurrentFavoriteButton();setTab("quran");}
       function itemNode(item,actionText,action){
         const row=document.createElement("div");row.className="audio-item";
-        const info=document.createElement("div"),title=document.createElement("strong"),small=document.createElement("small"),btn=document.createElement("button");
+        const info=document.createElement("div"),title=document.createElement("strong"),small=document.createElement("small"),btn=document.createElement("button"),fav=document.createElement("button");
         title.textContent=item.title;small.textContent=item.subtitle||"";
-        info.append(title,small);btn.type="button";btn.textContent=actionText;btn.addEventListener("click",()=>action(item));row.append(info,btn);return row;
+        info.append(title,small);
+        btn.type="button";btn.textContent=actionText;btn.addEventListener("click",()=>action(item));
+        fav.type="button";fav.className="audio-favorite-toggle";fav.textContent=isFavorite(item)?"★ إزالة من المفضلة":"☆ أضف للمفضلة";
+        fav.setAttribute("aria-label",isFavorite(item)?"إزالة من المفضلة":"إضافة إلى المفضلة");
+        fav.addEventListener("click",()=>{const added=toggleFavorite(item);fav.textContent=added?"★ إزالة من المفضلة":"☆ أضف للمفضلة";fav.setAttribute("aria-label",added?"إزالة من المفضلة":"إضافة إلى المفضلة");});
+        row.append(info,btn,fav);return row;
       }
       function renderFavorites(){
         const box=$("audio-favorites-list");box.replaceChildren();
         if(!favorites.length){const p=document.createElement("p");p.className="audio-empty";p.textContent="لم تضف عناصر للمفضلة بعد.";box.append(p);return;}
-        favorites.forEach(item=>box.append(itemNode(item,"▶ استمع",playItem)));
+        favorites.forEach(item=>{
+          const row=itemNode(item,"▶ استمع",playItem);
+          const remove=document.createElement("button");remove.type="button";remove.className="audio-favorite-toggle";remove.textContent="✕ إزالة";
+          remove.addEventListener("click",()=>{favorites=favorites.filter(x=>x.url!==item.url);saveFavorites();renderFavorites();});
+          row.append(remove);box.append(row);
+        });
       }
       async function loadRadios(){
         const box=$("audio-radio-list");box.innerHTML='<p class="audio-empty">جارٍ تحميل الإذاعات...</p>';
