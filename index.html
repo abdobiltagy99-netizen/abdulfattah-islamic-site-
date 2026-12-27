@@ -440,7 +440,7 @@
       <p class="intro">اختبر معلوماتك في القرآن والسيرة والعبادات بأسئلة قصيرة. اختر إجابة واحدة، وستظهر لك النتيجة والتوضيح.</p>
       <div class="quiz-settings">
         <label>عدد الأسئلة
-          <select id="quiz-count"><option value="10">١٠ أسئلة</option><option value="20">٢٠ سؤالًا</option><option value="30">٣٠ سؤالًا</option><option value="50">٥٠ سؤالًا</option><option value="40" selected>٤٠ سؤالًا</option></select>
+          <select id="quiz-count"><option value="10">١٠ أسئلة</option><option value="20">٢٠ سؤالًا</option><option value="30">٣٠ سؤالًا</option><option value="40" selected>٤٠ سؤالًا</option></select>
         </label>
         <label>مستوى الصعوبة
           <select id="quiz-difficulty"><option value="all" selected>مختلط</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select>
@@ -1329,6 +1329,17 @@
       let activeQuestions=[],lastScore=0;
       const selectedCount=() => Number($("quiz-count").value);
       function shuffle(list){const copy=[...list];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
+      function syncCountOptions(){
+        const level=$("quiz-difficulty").value;
+        const available=level==="all"?questions.length:questions.filter(q=>q.difficulty===level).length;
+        const options=[...$("quiz-count").options];
+        options.forEach(option=>{option.disabled=Number(option.value)>available;});
+        if(Number($("quiz-count").value)>available){
+          const next=options.filter(option=>!option.disabled).at(-1);
+          if(next)$("quiz-count").value=next.value;
+        }
+        $("quiz-progress").textContent="المتاح في هذا المستوى: "+digits(available)+" سؤال.";
+      }
       function start(){
         const level=$("quiz-difficulty").value;
         const filtered=level==="all"?questions:questions.filter(q=>q.difficulty===level);
@@ -1428,7 +1439,7 @@
           button.disabled=false;button.textContent="إنشاء ومشاركة الشهادة كصورة";
         }
       });
-      $("quiz-start").addEventListener("click",start);$("quiz-count").addEventListener("change",()=>{ $("quiz-progress").textContent="سيبدأ الاختبار بـ "+digits(selectedCount())+" سؤال."; });$("quiz-difficulty").addEventListener("change",()=>{const level=$("quiz-difficulty").value;const n=level==="all"?questions.length:questions.filter(q=>q.difficulty===level).length;$("quiz-progress").textContent="المتاح في هذا المستوى: "+digits(n)+" سؤال.";});
+      $("quiz-start").addEventListener("click",start);$("quiz-count").addEventListener("change",()=>{ $("quiz-progress").textContent="سيبدأ الاختبار بـ "+digits(selectedCount())+" سؤال."; });$("quiz-difficulty").addEventListener("change",syncCountOptions);syncCountOptions();
       $("quiz-next").addEventListener("click",()=>{if(!answered)return;if(index===order.length-1){finish();return;}index++;answered=false;render();});$("quiz-restart").addEventListener("click",start);start();
     })();
   </script>
