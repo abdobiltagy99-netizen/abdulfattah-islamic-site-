@@ -688,7 +688,7 @@
       let currentSurah=null;
       async function loadSurah(number){
         if(!number)return;
-        verses.replaceChildren();heading.hidden=true;shareButton.hidden=true;rangeLabel.hidden=true;audioBox.hidden=true;
+        verses.replaceChildren();heading.hidden=true;shareButton.hidden=true;textShareButton.hidden=true;rangeLabel.hidden=true;audioBox.hidden=true;
         fullAudio.pause();fullAudio.removeAttribute("src");fullAudio.load();
         setStatus("جارٍ تحميل السورة...");select.disabled=true;
         try{
@@ -703,7 +703,7 @@
           const paragraph=document.createElement("p");paragraph.className="quran-full-text";paragraph.dir="rtl";paragraph.textContent=allText;
           card.append(paragraph);verses.append(card);
           fullAudio.src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/"+data.number+".mp3";
-          fullAudio.load();audioBox.hidden=false;startAyah.max=data.ayahs.length;startAyah.value=1;endAyah.max=data.ayahs.length;endAyah.value=Math.min(20,data.ayahs.length);rangeLabel.hidden=false;shareButton.hidden=false;
+          fullAudio.load();audioBox.hidden=false;startAyah.max=data.ayahs.length;startAyah.value=1;endAyah.max=data.ayahs.length;endAyah.value=Math.min(20,data.ayahs.length);rangeLabel.hidden=false;shareButton.hidden=false;textShareButton.hidden=false;
           setStatus("تم تحميل السورة كاملة بالرسم العثماني.");
         }catch(error){
           currentSurah=null;setStatus("تعذّر تحميل السورة حاليًا. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.");
@@ -761,6 +761,28 @@
         ctx.textAlign="left";ctx.fillText("عبدالفتاح بلتاجي",pad+8,footerY+8);
         return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
       }
+      const textShareButton=document.createElement("button");
+      textShareButton.type="button";textShareButton.className="quran-share";
+      textShareButton.textContent="مشاركة الآيات كنص";
+      textShareButton.hidden=true;
+      shareButton.insertAdjacentElement("afterend",textShareButton);
+      async function sharePlainText(text,title){
+        if(navigator.share){await navigator.share({title,text});return;}
+        if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);setStatus("تم نسخ النص. يمكنك لصقه ومشاركته.");return;}
+        const field=document.createElement("textarea");field.value=text;field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();
+        const copied=document.execCommand("copy");field.remove();
+        if(!copied)throw new Error("تعذر نسخ النص");setStatus("تم نسخ النص. يمكنك لصقه ومشاركته.");
+      }
+      textShareButton.addEventListener("click",async()=>{
+        if(!currentSurah)return;
+        const total=currentSurah.ayahs.length;
+        const start=Math.max(1,Math.min(total,Math.floor(Number(startAyah.value)||1)));
+        const end=Math.min(total,start+19,Math.max(start,Math.floor(Number(endAyah.value)||start)));
+        const selected=currentSurah.ayahs.slice(start-1,end);
+        const text=selected.map(a=>a.text+" ﴿"+a.numberInSurah+"﴾").join("\n");
+        try{await sharePlainText(text,currentSurah.name+" — الآيات "+start+" إلى "+end);}
+        catch(error){if(error.name!=="AbortError")setStatus("تعذرت مشاركة النص. حاول مرة أخرى.");}
+      });
       shareButton.addEventListener("click",async()=>{
         if(!currentSurah)return;
         shareButton.disabled=true;shareButton.textContent="جارٍ تجهيز الصورة...";
@@ -1451,109 +1473,68 @@
 
   <script>
   (function(){
-    // أزرار المشاركة تضاف فقط إلى بطاقات المحتوى، وليس إلى أدوات التحكم العامة.
-    const targets=[
-      ".dhikr", ".hadith-card", ".hadith-single", ".learning-card",
-      ".ramadan-card", ".library-card", ".audio-item",
-      ".quran-full-card", ".quran-verse", ".seerah-card", ".seerah-item",
-      ".quiz-card"
-    ];
-    const selector=targets.join(",");
-    function cleanText(node){
+    const textTargets=[".dhikr",".hadith-card",".hadith-single"];
+    const imageTargets=[".quiz-card"];
+    function getText(node){
       const copy=node.cloneNode(true);
-      copy.querySelectorAll("button,.share-image-action,audio,iframe,input,select,textarea,[hidden],.share-image-actions").forEach(el=>el.remove());
+      copy.querySelectorAll("button,audio,iframe,input,select,textarea,[hidden],.share-image-actions,.share-text-actions").forEach(el=>el.remove());
       return (copy.innerText||copy.textContent||"").replace(/\\s+/g," ").trim();
     }
-    function wrapLines(ctx,text,maxWidth){
-      const result=[];
-      String(text).split("\n").forEach(paragraph=>{
-        const words=paragraph.split(/\\s+/).filter(Boolean);
-        let line="";
-        words.forEach(word=>{
-          const candidate=line?line+" "+word:word;
-          if(line&&ctx.measureText(candidate).width>maxWidth){result.push(line);line=word;}
-          else line=candidate;
-        });
-        if(line)result.push(line);
-        if(!words.length)result.push("");
+    async function shareText(text,title){
+      if(navigator.share){await navigator.share({title,text});return "shared";}
+      if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return "copied";}
+      const field=document.createElement("textarea");field.value=text;field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();
+      const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("تعذر نسخ النص");return "copied";
+    }
+    function addTextButton(card){
+      if(card.dataset.textShareReady==="1")return;
+      card.dataset.textShareReady="1";
+      const button=document.createElement("button");button.type="button";button.className="share-image-action share-text-action";button.textContent="مشاركة كنص";
+      button.addEventListener("click",async()=>{
+        const text=getText(card);if(!text)return;
+        button.disabled=true;button.textContent="جارٍ تجهيز النص...";
+        try{const result=await shareText(text,card.matches(".hadith-card,.hadith-single")?"حديث نبوي":"ذكر");button.textContent=result==="copied"?"تم نسخ النص":"تم فتح المشاركة";}
+        catch(error){if(error.name==="AbortError")button.textContent="مشاركة كنص";else button.textContent="تعذرت المشاركة";}
+        finally{button.disabled=false;setTimeout(()=>{button.textContent="مشاركة كنص";},2200);}
       });
-      return result;
+      const holder=document.createElement("div");holder.className="share-text-actions";holder.append(button);card.append(holder);
     }
-    function quizText(card){
-      const question=card.querySelector("#quiz-question");
-      const options=card.querySelector("#quiz-options");
-      if(!question||!options)return "";
-      const questionText=(question.innerText||question.textContent||"").trim();
-      const choices=[...options.children]
-        .filter(el=>!el.hidden)
-        .map(el=>(el.innerText||el.textContent||"").replace(/\\s+/g," ").trim())
-        .filter(Boolean);
-      if(!questionText||!choices.length)return "";
-      return "السؤال:\n"+questionText+"\n\n"+choices.map((choice,i)=>(["١","٢","٣","٤","٥","٦"][i]||String(i+1))+". "+choice).join("\n");
-    }
-    function addButtons(root){
-      const nodes=[];
-      if(root.nodeType===1&&root.matches(selector))nodes.push(root);
-      if(root.querySelectorAll)nodes.push(...root.querySelectorAll(selector));
-      nodes.forEach(card=>{
-        // تجنب تكرار زر المشاركة داخل بطاقة موجودة بالفعل.
-        if(card.parentElement&&card.parentElement.closest(selector))return;
-        if(card.dataset.imageShareReady==="1")return;
-        card.dataset.imageShareReady="1";
-        const action=document.createElement("button");
-        action.type="button";action.className="share-image-action";
-        action.textContent="▧ مشاركة كصورة";
-        action.setAttribute("aria-label","مشاركة هذا المحتوى كصورة");
-        action.addEventListener("click",async()=>{
-          const isQuiz=card.matches(".quiz-card");
-          const content=isQuiz?quizText(card):cleanText(card);
-          if(!content){action.textContent="لا يوجد محتوى";return;}
-          action.disabled=true;action.textContent="جارٍ تجهيز الصورة...";
-          try{
-            const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
-            const width=1200,pad=76,lineHeight=isQuiz?54:42;
-            ctx.font=isQuiz?"bold 32px Tahoma,Arial":"30px Tahoma,Arial";
-            ctx.direction="rtl";
-            const lines=wrapLines(ctx,content,width-180);
-            const height=Math.max(440,pad*2+190+lines.length*lineHeight);
-            canvas.width=width;canvas.height=height;
-            const bg=ctx.createLinearGradient(0,0,width,height);
-            bg.addColorStop(0,"#fffdf6");bg.addColorStop(1,"#f0ead8");
-            ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
-            ctx.strokeStyle="#b99b5d";ctx.lineWidth=8;ctx.strokeRect(28,28,width-56,height-56);
-            ctx.strokeStyle="#0b6253";ctx.lineWidth=2;ctx.strokeRect(45,45,width-90,height-90);
-            ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
-            ctx.fillStyle="#0b3934";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("رواق بلتاجي",width/2,105);
-            ctx.fillStyle="#a17c3c";ctx.font="bold 24px Tahoma,Arial";ctx.fillText(isQuiz?"اختبر معلوماتك":"محتوى من الرواق",width/2,157);
-            ctx.strokeStyle="#c8ad70";ctx.beginPath();ctx.moveTo(180,195);ctx.lineTo(width-180,195);ctx.stroke();
-            ctx.fillStyle="#203a31";ctx.font=isQuiz?"bold 32px Tahoma,Arial":"30px Tahoma,Arial";
-            let y=250;
-            lines.forEach(line=>{
-              if(line)ctx.fillText(line,width/2,y,width-150);
-              y+=lineHeight;
-            });
-            ctx.fillStyle="#8a7957";ctx.font="20px Tahoma,Arial";ctx.fillText("abdulfattahislamicsite.vercel.app",width/2,height-82);
-            const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
-            if(!blob)throw new Error("تعذر إنشاء ملف الصورة");
-            const file=new File([blob],isQuiz?"سؤال-رواق-بلتاجي.png":"رواق-بلتاجي.png",{type:"image/png"});
-            if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-              await navigator.share({files:[file],title:isQuiz?"سؤال من رواق بلتاجي":"رواق بلتاجي",text:isQuiz?"سؤال مع الاختيارات":"محتوى من رواق بلتاجي"});
-            }else{
-              const url=URL.createObjectURL(blob),link=document.createElement("a");
-              link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();
-              setTimeout(()=>URL.revokeObjectURL(url),60000);
-              action.textContent="تم حفظ الصورة — شاركها من المعرض";
-            }
-          }catch(error){
-            if(error&&error.name==="AbortError"){action.textContent="▧ مشاركة كصورة";}
-            else{action.textContent="تعذر إنشاء الصورة";console.error(error);}
-          }finally{action.disabled=false;if(action.textContent==="جارٍ تجهيز الصورة...")action.textContent="▧ مشاركة كصورة";}
-        });
-        const holder=document.createElement("div");holder.className="share-image-actions";holder.append(action);card.append(holder);
+    function addQuizImageButton(card){
+      if(card.dataset.imageShareReady==="1")return;
+      card.dataset.imageShareReady="1";
+      const action=document.createElement("button");action.type="button";action.className="share-image-action";action.textContent="مشاركة السؤال كصورة";
+      action.addEventListener("click",async()=>{
+        const question=card.querySelector("#quiz-question"),options=card.querySelector("#quiz-options");
+        const q=(question?.innerText||question?.textContent||"").trim();
+        const choices=options?[...options.children].filter(el=>!el.hidden).map(el=>(el.innerText||el.textContent||"").replace(/\\s+/g," ").trim()).filter(Boolean):[];
+        if(!q||!choices.length){action.textContent="لا يوجد سؤال ظاهر";return;}
+        action.disabled=true;action.textContent="جارٍ تجهيز الصورة...";
+        try{
+          const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),width=1200,pad=76,lineHeight=58;
+          ctx.font="bold 34px Tahoma,Arial";ctx.direction="rtl";
+          const paragraphs=["السؤال:",q,"",...choices.map((v,i)=>(["١","٢","٣","٤","٥","٦"][i]||String(i+1))+". "+v)];
+          const lines=[];paragraphs.forEach(p=>{let line="";p.split(/\\s+/).filter(Boolean).forEach(word=>{const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>width-180){lines.push(line);line=word;}else line=next;});lines.push(line);});
+          const height=Math.max(470,pad*2+180+lines.length*lineHeight);canvas.width=width;canvas.height=height;
+          const bg=ctx.createLinearGradient(0,0,width,height);bg.addColorStop(0,"#fffdf6");bg.addColorStop(1,"#f0ead8");ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
+          ctx.strokeStyle="#b99b5d";ctx.lineWidth=8;ctx.strokeRect(28,28,width-56,height-56);ctx.strokeStyle="#0b6253";ctx.lineWidth=2;ctx.strokeRect(45,45,width-90,height-90);
+          ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#0b3934";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("اختبر معلوماتك",width/2,110);
+          ctx.fillStyle="#203a31";ctx.font="bold 34px Tahoma,Arial";let y=210;lines.forEach(line=>{if(line)ctx.fillText(line,width/2,y,width-150);y+=lineHeight;});
+          const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء الصورة");
+          const file=new File([blob],"سؤال-رواق-بلتاجي.png",{type:"image/png"});
+          if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"سؤال مع الاختيارات"});
+          else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);action.textContent="تم حفظ الصورة";}
+        }catch(error){if(error.name!=="AbortError")action.textContent="تعذرت المشاركة";}
+        finally{action.disabled=false;setTimeout(()=>action.textContent="مشاركة السؤال كصورة",2200);}
       });
+      const holder=document.createElement("div");holder.className="share-image-actions";holder.append(action);card.append(holder);
     }
-    addButtons(document);
-    new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)addButtons(node);}))).observe(document.body,{childList:true,subtree:true});
+    function scan(root){
+      if(!root||root.nodeType!==1&&root!==document)return;
+      textTargets.forEach(sel=>{if(root.matches?.(sel))addTextButton(root);root.querySelectorAll?.(sel).forEach(addTextButton);});
+      imageTargets.forEach(sel=>{if(root.matches?.(sel))addQuizImageButton(root);root.querySelectorAll?.(sel).forEach(addQuizImageButton);});
+    }
+    scan(document);
+    new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node);}))).observe(document.body,{childList:true,subtree:true});
   })();
   </script>
 </body>
