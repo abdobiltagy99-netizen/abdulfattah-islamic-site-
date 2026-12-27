@@ -779,7 +779,7 @@
         const start=Math.max(1,Math.min(total,Math.floor(Number(startAyah.value)||1)));
         const end=Math.min(total,start+19,Math.max(start,Math.floor(Number(endAyah.value)||start)));
         const selected=currentSurah.ayahs.slice(start-1,end);
-        const text=selected.map(a=>a.text+" ﴿"+a.numberInSurah+"﴾").join("\n");
+        const text=selected.map(a=>a.text+" ﴿"+a.numberInSurah+"﴾").join(" ");
         try{await sharePlainText(text,currentSurah.name+" — الآيات "+start+" إلى "+end);}
         catch(error){if(error.name!=="AbortError")setStatus("تعذرت مشاركة النص. حاول مرة أخرى.");}
       });
