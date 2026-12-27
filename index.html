@@ -1352,7 +1352,6 @@
         render();
       }
       const digits=n=>String(n).replace(/\\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
-      function start(){order=questions.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}index=0;score=0;answered=false;$("quiz-restart").hidden=true;$("quiz-next").hidden=false;$("quiz-certificate-tools").hidden=true;render();}
       function render(){const item=activeQuestions[order[index]];$("quiz-progress").textContent="السؤال "+digits(index+1)+" من "+digits(order.length);$("quiz-score").textContent="النقاط: "+digits(score);$("quiz-progress-fill").style.width=((index+1)/order.length*100)+"%";$("quiz-question").textContent=item.q;$("quiz-options").replaceChildren();$("quiz-feedback").hidden=true;$("quiz-next").disabled=true;$("quiz-next").textContent=index===order.length-1?"عرض النتيجة":"السؤال التالي ←";item.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=answer;b.addEventListener("click",()=>choose(i));$("quiz-options").append(b);});}
       function choose(choice){if(answered)return;answered=true;const item=activeQuestions[order[index]],buttons=[...$("quiz-options").querySelectorAll("button")];buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});if(choice===item.c)score++;$("quiz-score").textContent="النقاط: "+digits(score);$("quiz-feedback").hidden=false;$("quiz-feedback").textContent=(choice===item.c?"إجابة صحيحة! ":"الإجابة الصحيحة: "+item.a[item.c]+". ")+item.e;$("quiz-next").disabled=false;}
       function finish(){lastScore=score;$("quiz-question").textContent="انتهى الاختبار! نتيجتك "+digits(score)+" من "+digits(order.length);$("quiz-options").replaceChildren();$("quiz-feedback").hidden=false;$("quiz-feedback").textContent=score===order.length?"ممتاز! إجاباتك كلها صحيحة.":score/order.length>=.7?"أحسنت! راجع التوضيحات لتثبيت المعلومات.":"واصل التعلّم، وراجع توضيح كل إجابة ثم أعد الاختبار.";$("quiz-next").hidden=true;$("quiz-restart").hidden=false;$("quiz-progress").textContent="اكتمل الاختبار";$("quiz-progress-fill").style.width="100%";$("quiz-certificate-tools").hidden=false;}
@@ -1440,7 +1439,7 @@
         }
       });
       $("quiz-start").addEventListener("click",start);$("quiz-count").addEventListener("change",()=>{ $("quiz-progress").textContent="سيبدأ الاختبار بـ "+digits(selectedCount())+" سؤال."; });$("quiz-difficulty").addEventListener("change",syncCountOptions);syncCountOptions();
-      $("quiz-next").addEventListener("click",()=>{if(!answered)return;if(index===order.length-1){finish();return;}index++;answered=false;render();});$("quiz-restart").addEventListener("click",start);start();
+      $("quiz-next").addEventListener("click",()=>{if(!answered)return;if(index===order.length-1){finish();return;}index++;answered=false;render();});$("quiz-restart").addEventListener("click",start);$("quiz-question").textContent="اختَر عدد الأسئلة ومستوى الصعوبة، ثم اضغط ابدأ الاختبار."; $("quiz-options").replaceChildren(); $("quiz-progress").textContent="في انتظار بدء الاختبار";
     })();
   </script>
 </body>
