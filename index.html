@@ -1518,18 +1518,19 @@
         action.disabled=true;action.textContent="جارٍ تجهيز الصورة...";
         try{
           const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),width=1200,pad=100;
-          canvas.width=width;ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
+          canvas.width=width;
           const wrap=(value,font,maxWidth)=>{ctx.font=font;const out=[];let line="";value.split(/\s+/).filter(Boolean).forEach(word=>{const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>maxWidth){out.push(line);line=word;}else line=next;});if(line)out.push(line);return out;};
           const quoteLines=wrap(quote,"bold 48px Tahoma,Arial",width-pad*2);
           const metaLines=attribution?wrap(attribution,"30px Tahoma,Arial",width-pad*2):[];
           const quoteHeight=quoteLines.length*88,metaHeight=metaLines.length*48;
           canvas.height=Math.max(600,250+quoteHeight+metaHeight+180);
+          ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
           const bg=ctx.createLinearGradient(0,0,width,canvas.height);bg.addColorStop(0,"#fffdf6");bg.addColorStop(1,"#f0ead8");ctx.fillStyle=bg;ctx.fillRect(0,0,width,canvas.height);
           ctx.strokeStyle="#b99b5d";ctx.lineWidth=8;ctx.strokeRect(28,28,width-56,canvas.height-56);ctx.strokeStyle="#0b6253";ctx.lineWidth=2;ctx.strokeRect(45,45,width-90,canvas.height-90);
           ctx.fillStyle="#0b6253";ctx.font="bold 38px Tahoma,Arial";ctx.fillText("رواق بلتاجي",width/2,125);
           ctx.fillStyle="#b08d45";ctx.font="bold 27px Tahoma,Arial";ctx.fillText("حديث نبوي",width/2,190);
           let y=285;ctx.fillStyle="#203a31";ctx.font="bold 48px Tahoma,Arial";
-          quoteLines.forEach(line=>{ctx.fillText(line,width/2,y,width-pad*2);y+=88;});
+          quoteLines.forEach(line=>{ctx.fillText(line,width/2,y);y+=88;});
           if(metaLines.length){y+=35;ctx.strokeStyle="#d9cfb5";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(150,y-25);ctx.lineTo(width-150,y-25);ctx.stroke();y+=30;ctx.fillStyle="#53635a";ctx.font="30px Tahoma,Arial";metaLines.forEach(line=>{ctx.fillText(line,width/2,y,width-pad*2);y+=48;});}
           const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء الصورة");
           const file=new File([blob],"حديث-رواق-بلتاجي.png",{type:"image/png"});
