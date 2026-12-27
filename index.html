@@ -205,6 +205,12 @@
     .quiz-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--emerald);font-size:14px;font-weight:700;margin:18px 0 8px}.quiz-progress{height:7px;border-radius:20px;background:#e8e1d1;overflow:hidden}.quiz-progress span{display:block;height:100%;width:10%;background:var(--gold);transition:width .2s}.quiz-card{max-width:760px;margin:18px auto;padding:clamp(18px,4vw,28px);border:1px solid #e1dac8;border-radius:16px;background:#fbfaf5}.quiz-card h3{margin:0 0 18px;color:var(--emerald);font-size:20px;line-height:1.8}.quiz-options{display:grid;gap:10px}.quiz-option{width:100%;padding:13px 15px;border:1px solid #d9d2bf;border-radius:11px;background:#fff;color:var(--ink);font:inherit;text-align:right;cursor:pointer}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{border-color:#28734c;background:#e8f3eb;color:#145b37}.quiz-option.wrong{border-color:#b45a4b;background:#f8ece8;color:#873d32}.quiz-feedback{margin:15px 0 0;padding:12px;border-radius:10px;background:#f1eee4;color:#46564d;line-height:1.8}.quiz-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}.quiz-actions button{padding:11px 20px;border:1px solid var(--emerald);border-radius:10px;background:var(--emerald);color:white;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}.quiz-actions button:disabled{opacity:.45;cursor:not-allowed}.quiz-actions #quiz-restart{background:transparent;color:var(--emerald)}
 \n  
     .quiz-certificate-tools{max-width:650px;margin:20px auto;padding:20px;border:1px solid var(--gold);border-radius:16px;background:#f8f4e8;text-align:center}.quiz-certificate-tools h3{margin:0 0 8px;color:var(--emerald)}.quiz-certificate-tools p{color:var(--muted);line-height:1.8}.quiz-certificate-tools label{display:block;margin:12px 0 6px;color:var(--emerald);font-weight:700}.quiz-certificate-tools input{width:100%;max-width:420px;padding:12px;border:1px solid #d9d2bf;border-radius:10px;background:#fff;font:inherit;text-align:center}.quiz-certificate-tools button{display:block;margin:14px auto 0;padding:12px 20px;border:0;border-radius:10px;background:var(--emerald);color:white;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}.quiz-certificate-tools button:disabled{opacity:.6;cursor:wait}#quiz-certificate-status{min-height:1.5em;margin-bottom:0;font-size:13px}
+
+    /* مشاركة المحتوى كصورة */
+    .share-image-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;padding:8px 12px;border:1px solid #b99b5d;border-radius:10px;background:#0b3934;color:#fffdf7;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}
+    .share-image-action:disabled{opacity:.6;cursor:wait}
+    .share-image-action:focus-visible{outline:3px solid #c8ad70;outline-offset:3px}
+    .share-image-actions{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
@@ -1441,6 +1447,79 @@
       $("quiz-start").addEventListener("click",start);$("quiz-count").addEventListener("change",()=>{ $("quiz-progress").textContent="سيبدأ الاختبار بـ "+digits(selectedCount())+" سؤال."; });$("quiz-difficulty").addEventListener("change",syncCountOptions);syncCountOptions();
       $("quiz-next").addEventListener("click",()=>{if(!answered)return;if(index===order.length-1){finish();return;}index++;answered=false;render();});$("quiz-restart").addEventListener("click",start);$("quiz-question").textContent="اختَر عدد الأسئلة ومستوى الصعوبة، ثم اضغط ابدأ الاختبار."; $("quiz-options").replaceChildren(); $("quiz-progress").textContent="في انتظار بدء الاختبار";
     })();
+  </script>
+
+  <script>
+  (function(){
+    const targets=[
+      ".dhikr", ".hadith-card", ".hadith-single", ".learning-card",
+      ".ramadan-card", ".library-card", ".audio-item", ".quiz-card",
+      ".quran-full-card", ".quran-verse", ".seerah-card", ".seerah-item"
+    ];
+    const selector=targets.join(",");
+    function cleanText(node){
+      const copy=node.cloneNode(true);
+      copy.querySelectorAll("button,.share-image-action,audio,iframe,input,select,textarea,[hidden]").forEach(el=>el.remove());
+      return (copy.innerText||copy.textContent||"").replace(/\\s+/g," ").trim();
+    }
+    function addButtons(root){
+      const nodes=[];
+      if(root.nodeType===1&&root.matches(selector))nodes.push(root);
+      if(root.querySelectorAll)nodes.push(...root.querySelectorAll(selector));
+      nodes.forEach(card=>{
+        if(card.dataset.imageShareReady==="1")return;
+        card.dataset.imageShareReady="1";
+        const action=document.createElement("button");
+        action.type="button";action.className="share-image-action";
+        action.textContent="▧ مشاركة كصورة";
+        action.setAttribute("aria-label","مشاركة هذا المحتوى كصورة");
+        action.addEventListener("click",async()=>{
+          const content=cleanText(card);
+          if(!content){action.textContent="لا يوجد محتوى";return;}
+          action.disabled=true;action.textContent="جارٍ تجهيز الصورة...";
+          try{
+            const lines=content.match(/.{1,42}(?:\\s|$)/g)||[content];
+            const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+            const lineHeight=42,pad=76,width=1200;
+            canvas.width=width;canvas.height=Math.max(440,pad*2+150+lines.length*lineHeight);
+            const bg=ctx.createLinearGradient(0,0,width,canvas.height);
+            bg.addColorStop(0,"#fffdf6");bg.addColorStop(1,"#f0ead8");
+            ctx.fillStyle=bg;ctx.fillRect(0,0,width,canvas.height);
+            ctx.strokeStyle="#b99b5d";ctx.lineWidth=8;ctx.strokeRect(28,28,width-56,canvas.height-56);
+            ctx.strokeStyle="#0b6253";ctx.lineWidth=2;ctx.strokeRect(45,45,width-90,canvas.height-90);
+            ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
+            ctx.fillStyle="#0b3934";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("رواق بلتاجي",width/2,105);
+            ctx.fillStyle="#a17c3c";ctx.font="bold 24px Tahoma,Arial";ctx.fillText("محتوى من الرواق",width/2,157);
+            ctx.strokeStyle="#c8ad70";ctx.beginPath();ctx.moveTo(180,195);ctx.lineTo(width-180,195);ctx.stroke();
+            ctx.fillStyle="#203a31";ctx.font="30px Tahoma,Arial";
+            let y=250;
+            lines.forEach(line=>{
+              const trimmed=line.trim();if(!trimmed)return;
+              ctx.fillText(trimmed,width/2,y,width-150);y+=lineHeight;
+            });
+            ctx.fillStyle="#8a7957";ctx.font="20px Tahoma,Arial";ctx.fillText("abdulfattahislamicsite.vercel.app",width/2,canvas.height-82);
+            const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+            if(!blob)throw new Error("تعذر إنشاء ملف الصورة");
+            const file=new File([blob],"رواق-بلتاجي.png",{type:"image/png"});
+            if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+              await navigator.share({files:[file],title:"رواق بلتاجي",text:"محتوى من رواق بلتاجي"});
+            }else{
+              const url=URL.createObjectURL(blob),link=document.createElement("a");
+              link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();
+              setTimeout(()=>URL.revokeObjectURL(url),60000);
+              action.textContent="تم حفظ الصورة — شاركها من المعرض";
+            }
+          }catch(error){
+            if(error&&error.name==="AbortError"){action.textContent="▧ مشاركة كصورة";}
+            else{action.textContent="تعذر إنشاء الصورة";console.error(error);}
+          }finally{action.disabled=false;if(action.textContent==="جارٍ تجهيز الصورة...")action.textContent="▧ مشاركة كصورة";}
+        });
+        const holder=document.createElement("div");holder.className="share-image-actions";holder.append(action);card.append(holder);
+      });
+    }
+    addButtons(document);
+    new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)addButtons(node);}))).observe(document.body,{childList:true,subtree:true});
+  })();
   </script>
 </body>
 </html>
