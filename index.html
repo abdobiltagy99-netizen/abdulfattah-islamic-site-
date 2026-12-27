@@ -1370,40 +1370,12 @@
         ctx.fillStyle="#46564e";ctx.font="26px Tahoma,Arial";ctx.fillText("تاريخ الحصول على الشهادة: "+date,w/2,790);
         ctx.strokeStyle="#b79550";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(520,850);ctx.lineTo(1016,850);ctx.stroke();
         ctx.fillStyle="#31554b";ctx.font="22px Tahoma,Arial";ctx.fillText("رواق بلتاجي",w/2,890);
-        // توقيع 2AB بخط واحد متصل: الرقم 2 ينساب إلى A ثم إلى حلقتَي B.
-        ctx.save();
-        ctx.translate(1185,858);
-        ctx.rotate(-.035);
-        ctx.scale(1.22,1.22);
-        ctx.strokeStyle="#173f37";
-        ctx.lineWidth=5.2;
-        ctx.lineCap="round";
-        ctx.lineJoin="round";
-        ctx.beginPath();
-        // 2: قوس علوي ثم نزول وانحناءة تنتهي عند قاعدة الحرف التالي.
-        ctx.moveTo(-96,-39);
-        ctx.bezierCurveTo(-77,-67,-31,-62,-28,-35);
-        ctx.bezierCurveTo(-25,-12,-70,20,-94,39);
-        ctx.bezierCurveTo(-61,42,-25,42,8,40);
-        // A: صعود إلى القمة ثم نزول، مع عارضة متصلة.
-        ctx.bezierCurveTo(19,18,26,-24,36,-46);
-        ctx.bezierCurveTo(45,-23,55,18,63,40);
-        ctx.lineTo(49,7);
-        ctx.lineTo(25,7);
-        ctx.lineTo(82,40);
-        // B: نفس الخط يصعد ليكوّن العمود ثم يرسم الحلقتين.
-        ctx.lineTo(82,-46);
-        ctx.bezierCurveTo(111,-56,132,-39,121,-19);
-        ctx.bezierCurveTo(114,-7,97,-3,82,-2);
-        ctx.bezierCurveTo(112,-2,137,11,128,31);
-        ctx.bezierCurveTo(120,49,96,48,82,40);
-        ctx.stroke();
-        // ذيل خفيف يخرج من نهاية التوقيع دون أن يقطع اتصال الحروف.
-        ctx.beginPath();
-        ctx.moveTo(83,40);
-        ctx.quadraticCurveTo(119,56,151,34);
-        ctx.stroke();
-        ctx.restore();
+        // إدراج صورة التوقيع الأصلي 2AB المستخرجة من الشهادة المرجعية، دون إعادة رسم الحروف.
+        const signatureImage=new Image();
+        signatureImage.crossOrigin="anonymous";
+        signatureImage.src="https://raw.githubusercontent.com/abdobiltagy99-netizen/abdulfattah-islamic-site-/main/signature-2AB.png";
+        await signatureImage.decode();
+        ctx.drawImage(signatureImage,1000,820,270,68);
         const png=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
         if(!png)throw new Error("تعذر تحويل الشهادة إلى صورة PNG");
         return new File([png],"شهادة-رواق-بلتاجي.png",{type:"image/png"});
