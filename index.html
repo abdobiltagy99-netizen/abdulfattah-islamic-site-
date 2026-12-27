@@ -1331,43 +1331,52 @@
       function xmlSafe(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[ch]));}
       async function makeCertificate(name){
         const date=new Intl.DateTimeFormat("ar-EG",{year:"numeric",month:"long",day:"numeric"}).format(new Date());
-        const templateUrls=["/certificate-template.png?v=1","https://raw.githubusercontent.com/abdobiltagy99-netizen/abdulfattah-islamic-site-/main/certificate-template.png"];
-        const img=new Image();
-        let templateLoaded=false;
-        for(const templateUrl of templateUrls){
-          try{
-            await new Promise((resolve,reject)=>{
-              img.onload=resolve;
-              img.onerror=()=>reject(new Error("image load failed"));
-              img.src=templateUrl;
-            });
-            templateLoaded=true;
-            break;
-          }catch(_){}
-        }
-        if(!templateLoaded)throw new Error("تعذر تحميل ملف الصورة من الموقع أو GitHub. تحقق من اكتمال نشر ملف certificate-template.png.");
         const canvas=document.createElement("canvas");
-        canvas.width=img.naturalWidth||1536;
-        canvas.height=img.naturalHeight||1024;
+        canvas.width=1536; canvas.height=1024;
         const ctx=canvas.getContext("2d");
         if(!ctx)throw new Error("المتصفح لا يدعم إنشاء صورة الشهادة");
-        ctx.drawImage(img,0,0,canvas.width,canvas.height);
-        const scale=canvas.width/1536;
-        ctx.save();
-        ctx.textAlign="center";
-        ctx.textBaseline="middle";
-        ctx.direction="rtl";
-        ctx.fillStyle="#075047";
-        ctx.font="bold "+Math.round(54*scale)+"px Tahoma, Arial, sans-serif";
-        ctx.fillText(name,768*scale,476*scale,720*scale);
+        const w=canvas.width,h=canvas.height;
+        const bg=ctx.createLinearGradient(0,0,w,h);
+        bg.addColorStop(0,"#fffdf5"); bg.addColorStop(.52,"#f7f3e5"); bg.addColorStop(1,"#fffaf0");
+        ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+        const gold=ctx.createLinearGradient(0,0,w,h);
+        gold.addColorStop(0,"#8b6a2d"); gold.addColorStop(.45,"#d8bd78"); gold.addColorStop(1,"#947238");
+        ctx.strokeStyle=gold; ctx.lineWidth=7; ctx.strokeRect(42,42,w-84,h-84);
+        ctx.lineWidth=2; ctx.strokeRect(60,60,w-120,h-120);
+        ctx.strokeStyle="#0b6253"; ctx.lineWidth=3; ctx.strokeRect(78,78,w-156,h-156);
+        function corner(x,y,sx,sy){
+          ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);
+          ctx.strokeStyle="#b79550";ctx.lineWidth=4;ctx.beginPath();
+          ctx.moveTo(0,110);ctx.bezierCurveTo(0,45,45,0,110,0);
+          ctx.moveTo(15,90);ctx.bezierCurveTo(15,48,48,15,90,15);
+          ctx.moveTo(0,55);ctx.quadraticCurveTo(28,55,28,28);
+          ctx.moveTo(55,0);ctx.quadraticCurveTo(55,28,28,28);ctx.stroke();
+          ctx.fillStyle="#0b6253";ctx.beginPath();ctx.arc(28,28,6,0,Math.PI*2);ctx.fill();
+          ctx.restore();
+        }
+        corner(88,88,1,1);corner(w-88,88,-1,1);corner(88,h-88,1,-1);corner(w-88,h-88,-1,-1);
+        ctx.save();ctx.globalAlpha=.055;ctx.strokeStyle="#0b6253";ctx.lineWidth=5;
+        for(let a=0;a<12;a++){ctx.save();ctx.translate(w/2,505);ctx.rotate(a*Math.PI/6);ctx.beginPath();ctx.ellipse(0,-120,38,120,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+        ctx.restore();
+        ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="rtl";
+        ctx.fillStyle="#0b6253";ctx.font="bold 34px Tahoma,Arial";ctx.fillText("رواق بلتاجي",w/2,170);
+        ctx.strokeStyle="#b79550";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(480,218);ctx.lineTo(1056,218);ctx.stroke();
+        ctx.fillStyle="#a17c3c";ctx.font="bold 68px Tahoma,Arial";ctx.fillText("شهادة تقدير",w/2,305);
+        ctx.fillStyle="#31554b";ctx.font="32px Tahoma,Arial";ctx.fillText("تُمنح هذه الشهادة تقديرًا لإتمام اختبار المعلومات الإسلامية",w/2,390);
+        ctx.fillStyle="#0b6253";ctx.font="bold 66px Tahoma,Arial";ctx.fillText(name,w/2,505,1050);
+        ctx.fillStyle="#46564e";ctx.font="30px Tahoma,Arial";ctx.fillText("تقديرًا للجهد والمعرفة وحسن المشاركة",w/2,590);
         const percent=Math.round((score/questions.length)*100);
-        ctx.font="bold "+Math.round(43*scale)+"px Tahoma, Arial, sans-serif";
-        ctx.fillText(digits(percent)+"٪",755*scale,641*scale,220*scale);
-        ctx.font="bold "+Math.round(31*scale)+"px Tahoma, Arial, sans-serif";
-        ctx.fillText(digits(score)+" من "+digits(questions.length),1065*scale,641*scale,260*scale);
-        ctx.font=Math.round(24*scale)+"px Tahoma, Arial, sans-serif";
-        ctx.fillStyle="#33443b";
-        ctx.fillText("تاريخ الحصول على الشهادة: "+date,640*scale,804*scale,510*scale);
+        ctx.fillStyle="#a17c3c";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("النتيجة: "+digits(score)+" من "+digits(questions.length)+"  —  "+digits(percent)+"٪",w/2,680);
+        ctx.fillStyle="#46564e";ctx.font="26px Tahoma,Arial";ctx.fillText("تاريخ الحصول على الشهادة: "+date,w/2,790);
+        ctx.strokeStyle="#b79550";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(520,850);ctx.lineTo(1016,850);ctx.stroke();
+        ctx.fillStyle="#31554b";ctx.font="22px Tahoma,Arial";ctx.fillText("رواق بلتاجي",w/2,890);
+        // توقيع مرسوم بخط متصل مستوحى من الحروف 2AB؛ لا يعتمد على ملف خارجي.
+        ctx.save();ctx.translate(1190,858);ctx.rotate(-.06);ctx.strokeStyle="#173f37";ctx.lineWidth=8;ctx.lineCap="round";ctx.lineJoin="round";
+        ctx.beginPath();ctx.moveTo(-70,5);ctx.bezierCurveTo(-105,-35,-45,-63,-20,-28);ctx.bezierCurveTo(-5,-5,-42,16,-67,26);
+        ctx.bezierCurveTo(-18,12,8,-22,30,-42);ctx.bezierCurveTo(12,-8,14,15,45,16);
+        ctx.bezierCurveTo(70,18,78,-15,57,-23);ctx.bezierCurveTo(40,-28,31,-8,48,3);
+        ctx.bezierCurveTo(70,20,95,4,105,-12);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(-88,39);ctx.quadraticCurveTo(10,56,112,28);ctx.stroke();
         ctx.restore();
         const png=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
         if(!png)throw new Error("تعذر تحويل الشهادة إلى صورة PNG");
