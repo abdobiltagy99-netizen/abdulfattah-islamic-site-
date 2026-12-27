@@ -1206,10 +1206,9 @@
         // v4 documents /tafsirs with the kind filter; language is optional.
         // Avoid sending optional query parameters that can trigger HTTP 400.
         try{
-          /* Use the documented pagination parameter; filter podcast records locally because kind may be rejected by deployed API versions. */
-          const catalogue=await get("/tafsirs?all=true");
-          const allEntries=Array.isArray(catalogue)?catalogue:(catalogue.tafsirs||catalogue.podcasts||catalogue.items||[]);
-          const entries=allEntries.filter(entry=>{const kind=String(entry.kind||entry.type||entry.category||"").toLowerCase();return !kind||kind==="podcast";});
+          /* The current v4 reference explicitly supports kind=podcast on /tafsirs. Keep this request minimal: no optional language/all parameters. */
+          const catalogue=await get("/tafsirs?kind=podcast");
+          const entries=Array.isArray(catalogue)?catalogue:(Array.isArray(catalogue.tafsirs)?catalogue.tafsirs:Array.isArray(catalogue.podcasts)?catalogue.podcasts:Array.isArray(catalogue.items)?catalogue.items:Array.isArray(catalogue.data)?catalogue.data:[]);
           if(!entries.length){
             renderPodcasts();
             label.textContent="لم يُرجع المصدر مواد صوتية في الوقت الحالي. جرّب التحديث لاحقًا.";
