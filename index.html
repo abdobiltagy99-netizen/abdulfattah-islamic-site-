@@ -949,6 +949,8 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       </div>
       <div class="creator-form-card" id="design-caption-editor" style="margin:18px 0">
         <div class="creator-section-head"><div><h3>🎬 محرر الكلام المتزامن مع الصوت</h3><p>اكتب كل جملة مع وقت ظهورها واختفائها، وستظهر على الفيديو أثناء تشغيل المقطع وتدخل في التصدير.</p></div><span class="creator-step">مزامنة النص</span></div>
+        <div class="audio-field" style="margin:12px 0"><label for="design-transcribe-file">ملف صوتي للتفريغ التلقائي</label><input id="design-transcribe-file" type="file" accept="audio/*" style="width:100%;padding:10px;border:1px solid #c8b98f;border-radius:10px;background:#fff;color:#26352c"><button type="button" id="design-transcribe-btn" style="margin-top:9px">✨ استمع للصوت واكتب الكلام تلقائيًا</button></div>
+        <p class="creator-status" id="design-transcribe-status" aria-live="polite">اختر ملفًا صوتيًا قصيرًا (حتى 3 ميجابايت). سيحاول الذكاء الاصطناعي تفريغ العربية وتحديد توقيت الجمل تلقائيًا.</p>
         <label for="design-caption-lines">التوقيت والجمل — كل سطر بالصيغة: بداية بالثواني،نهاية بالثواني،النص</label>
         <textarea id="design-caption-lines" rows="5" dir="rtl" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #c8b98f;border-radius:12px;font:inherit;line-height:1.9" placeholder="0,3,الجملة الأولى تظهر هنا\n3,6,ثم تظهر الجملة التالية مع الصوت\n6,9,اختم برسالة قصيرة"></textarea>
         <div class="creator-actions"><button type="button" id="design-caption-example" class="creator-secondary">إضافة مثال توضيحي</button><button type="button" id="design-caption-clear" class="creator-secondary">مسح التوقيتات</button></div>
@@ -3044,6 +3046,33 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       saleh:'مصدر الشيخ صالح المغامسي: <a href="https://alrasekhoon.com/" target="_blank" rel="noopener noreferrer">موقع الراسخون في العلم</a>.',
       abdulfattah:'مصدر عبدالفتاح بلتاجي: <a href="https://youtube.com/@abdobiltagy" target="_blank" rel="noopener noreferrer">القناة الشخصية</a>.'
     };
+    const transcribeFile=document.getElementById("design-transcribe-file");
+    const transcribeButton=document.getElementById("design-transcribe-btn");
+    const transcribeStatus=document.getElementById("design-transcribe-status");
+    if(transcribeFile&&transcribeButton){
+      transcribeButton.addEventListener("click",async()=>{
+        const file=transcribeFile.files?.[0];
+        if(!file){transcribeStatus.textContent="اختَر الملف الصوتي أولًا.";return;}
+        if(file.size>3*1024*1024){transcribeStatus.textContent="الملف أكبر من 3 ميجابايت حاليًا. اختر نسخة صوتية أقصر أو أقل حجمًا.";return;}
+        if(!file.type.startsWith("audio/")){transcribeStatus.textContent="الملف المختار ليس ملفًا صوتيًا معروفًا.";return;}
+        transcribeButton.disabled=true;transcribeButton.textContent="جارٍ الاستماع والتفريغ...";
+        transcribeStatus.textContent="الذكاء الاصطناعي يحلل الصوت ويستخرج الجمل والتوقيتات. قد يستغرق ذلك بعض الوقت.";
+        try{
+          const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]||"");reader.onerror=()=>reject(new Error("تعذرت قراءة الملف."));reader.readAsDataURL(file)});
+          const response=await fetch("/api/transcribe-audio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mimeType:file.type,audioBase64:base64})});
+          const result=await response.json().catch(()=>({}));
+          if(!response.ok)throw new Error(result.error||"تعذر تفريغ التسجيل.");
+          const lines=result.segments.map(s=>s.start+","+s.end+","+s.text.replace(/[\r\n,]/g," ")).join("\n");
+          captionInput.value=lines;captionInput.dispatchEvent(new Event("input"));
+          const localUrl=URL.createObjectURL(file);
+          audio.pause();audio.src=localUrl;audio.load();
+          transcribeStatus.textContent="اكتمل التفريغ: "+result.segments.length+" مقطعًا. راجع التوقيتات لأن التقدير الآلي قد يخطئ، ثم شغّل الصوت لمشاهدة النص.";
+          captionStatus.textContent="تم إدراج "+result.segments.length+" مقطعًا تلقائيًا. راجع النص والتوقيتات قبل التصدير.";
+          if(window.rwaqDesignRedraw)window.rwaqDesignRedraw();
+        }catch(error){transcribeStatus.textContent=error.message||"حدث خطأ أثناء التفريغ."}
+        finally{transcribeButton.disabled=false;transcribeButton.textContent="✨ استمع للصوت واكتب الكلام تلقائيًا";}
+      });
+    }
     const captionInput=document.getElementById("design-caption-lines");
     const captionStatus=document.getElementById("design-caption-status");
     const redrawCaption=()=>{if(window.rwaqDesignRedraw)window.rwaqDesignRedraw();};
