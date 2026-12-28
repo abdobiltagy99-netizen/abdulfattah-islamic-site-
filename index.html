@@ -2105,7 +2105,7 @@
             a.href=url;a.download="رواق-بلتاجي-"+(hasQuran?"قرآن-":"تصميم-")+ $("design-video-format").value+".webm";
             document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
           }
-          stream?.getTracks().forEach(t=>t.stop());
+          stream?.getVideoTracks().forEach(t=>t.stop());\n          stream?.getAudioTracks().forEach(t=>{if(!designAudioDestination||t!==designAudioDestination.stream.getAudioTracks()[0])t.stop()});
           $("design-record").textContent="تسجيل الحركة WebM";
           $("design-export-status").textContent=hasQuran?(blob.size?"انتهى نطاق الآيات وتم إيقاف التسجيل وتجهيز تنزيل الفيديو.":"لم ينتج التسجيل ملفًا صالحًا؛ أعد المحاولة."):"انتهى التسجيل وتم تجهيز ملف WebM.";
           if(raf){cancelAnimationFrame(raf);raf=0}draw(performance.now());
