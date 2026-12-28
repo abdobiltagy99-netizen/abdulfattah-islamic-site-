@@ -365,6 +365,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
 
     .glossary-tools{display:grid;gap:12px;margin:18px 0}.glossary-tools input{width:100%;padding:13px 15px;border:1px solid var(--gold);border-radius:12px;background:var(--card-bg,rgba(255,255,255,.06));color:inherit;font:inherit}.glossary-filters{display:flex;flex-wrap:wrap;gap:8px}.glossary-filters button{border:1px solid var(--gold);border-radius:999px;padding:8px 14px;background:transparent;color:inherit;font:inherit;cursor:pointer}.glossary-filters button.active{background:var(--gold);color:#17231d}.glossary-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.glossary-item{padding:16px;border:1px solid rgba(190,158,91,.5);border-radius:14px;background:rgba(190,158,91,.06)}.glossary-item h3{margin:0 0 8px;color:var(--gold)}.glossary-item p{margin:0;line-height:1.85}.glossary-item[hidden]{display:none!important}@media(max-width:650px){.glossary-list{grid-template-columns:1fr}}
 
+      .design-audio-library input,.design-audio-library select{width:100%;padding:11px;border:1px solid #c8b98f;border-radius:10px;background:#fff;color:#26352c;font:inherit}.design-audio-library .source-note{line-height:1.9}.design-audio-library .creator-status{color:#59675d}
   </style>
 
   <style id="rwaq-section-tiles">
@@ -799,6 +800,15 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
             <a href="https://t.me/Ahmed_Elaraby" target="_blank" rel="noopener noreferrer">قناة تيليجرام الرسمية</a>
           </div>
         </article>
+        <article class="sermon-teacher" data-sermon-teacher="سمير مصطفى samir mostafa">
+          <div class="sermon-teacher-head"><span class="sermon-teacher-icon">🎙️</span><div><h3>الشيخ سمير مصطفى</h3><p>خطب ومحاضرات ومقاطع صوتية من القنوات الرسمية</p></div></div>
+          <div class="sermon-links">
+            <a href="https://www.youtube.com/@samirmoustafa" target="_blank" rel="noopener noreferrer">قناة يوتيوب الرسمية الموثقة</a>
+            <a href="https://t.me/sh_samirmostafa" target="_blank" rel="noopener noreferrer">قناة تيليجرام الرسمية</a>
+            <a href="https://t.me/sotyaat_samir" target="_blank" rel="noopener noreferrer">قناة الصوتيات الرسمية</a>
+            <a href="https://soundcloud.com/shsamirmostafa" target="_blank" rel="noopener noreferrer">ساوند كلاود الرسمي</a>
+          </div>
+        </article>
         <article class="sermon-teacher" data-sermon-teacher="عثمان الخميس othman al khamees">
           <div class="sermon-teacher-head"><span class="sermon-teacher-icon">📖</span><div><h3>الشيخ د. عثمان الخميس</h3><p>الموقع والقنوات التي يعلنها الشيخ ضمن حساباته الرسمية</p></div></div>
           <div class="sermon-links">
@@ -923,6 +933,19 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
           <div class="creator-actions"><button type="button" id="design-hadith-download" disabled>تنزيل تصميم الحديث PNG</button></div>
           <p class="creator-status" id="design-hadith-status" aria-live="polite">النص والتخريج مرتبطان بمكتبة الأحاديث في الموقع، من غير صوت.</p>
         </div>
+      </div>
+      <div class="design-audio-library" style="margin:18px 0;padding:18px;border:1px solid #d9cfb5;border-radius:18px;background:#fffdf7;color:#26352c">
+        <div class="creator-section-head"><div><h3>🎙️ مكتبة المقاطع الصوتية للدعاة</h3><p>اختر مصدرًا صوتيًا مرخّصًا أو ملفًا مباشرًا، ثم استخدمه مع خلفية الفيديو في الاستوديو.</p></div></div>
+        <div class="audio-controls-grid">
+          <div class="audio-field"><label for="design-speaker">صاحب الصوت</label><select id="design-speaker">
+            <option value="samir">الشيخ سمير مصطفى</option><option value="amgad">الشيخ أمجد سمير</option><option value="ahmed">د. أحمد العربي</option><option value="othman">الشيخ عثمان الخميس</option><option value="mostafa">الشيخ مصطفى العدوي</option><option value="hassan">الشيخ محمد حسان</option><option value="nabil">الشيخ نبيل العوضي</option><option value="huwayni">الشيخ أبو إسحاق الحويني رحمه الله</option><option value="saleh">الشيخ صالح المغامسي</option><option value="abdulfattah">عبدالفتاح بلتاجي</option>
+          </select></div>
+          <div class="audio-field"><label for="design-clip-url">رابط ملف صوتي مباشر (MP3 أو WAV)</label><input id="design-clip-url" type="url" placeholder="الصق رابط الملف الصوتي المباشر"></div>
+        </div>
+        <div class="creator-actions"><button type="button" id="design-clip-load">تحميل المقطع</button><button type="button" class="creator-secondary" id="design-clip-play" disabled>▶ تشغيل الصوت</button><button type="button" class="creator-secondary" id="design-clip-stop" disabled>إيقاف الصوت</button></div>
+        <audio id="design-clip-audio" controls preload="none" crossorigin="anonymous" playsinline style="width:100%;margin-top:12px"></audio>
+        <p class="creator-status" id="design-clip-status" aria-live="polite">المقاطع الجاهزة تُضاف بعد مراجعة كل تسجيل ورابطه الرسمي. لا تستخدم إلا مادة تسمح شروطها بإعادة الاستخدام.</p>
+        <div class="source-note" id="design-speaker-source">مصادر الشيخ سمير مصطفى: <a href="https://www.youtube.com/@samirmoustafa" target="_blank" rel="noopener noreferrer">يوتيوب الرسمي</a> · <a href="https://t.me/sotyaat_samir" target="_blank" rel="noopener noreferrer">قناة الصوتيات</a> · <a href="https://soundcloud.com/shsamirmostafa" target="_blank" rel="noopener noreferrer">ساوند كلاود</a>.</div>
       </div>
       <div class="design-studio-grid">
         <div class="creator-form-card">
