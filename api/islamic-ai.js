@@ -38,7 +38,7 @@ const MAX_PRIMARY_ATTEMPTS = 1;
 
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_CONTEXT_CHARS = 7000;
-const MAX_HISTORY_ITEMS = 8;
+const MAX_HISTORY_ITEMS = 10;
 const MAX_HISTORY_ITEM_CHARS = 1800;
 
 const MAX_REQUESTS_PER_WINDOW = 10;
@@ -563,7 +563,7 @@ module.exports = async function handler(req, res) {
     generationConfig: {
       temperature: 0.35,
       topP: 0.9,
-      maxOutputTokens: 1000
+      maxOutputTokens: 1400
     }
   });
 
