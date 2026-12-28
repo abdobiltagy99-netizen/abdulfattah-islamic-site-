@@ -31,8 +31,8 @@ const MODELS = [
 ].filter(Boolean);
 
 // مهل أقصر حتى لا يظل المستخدم منتظراً طويلاً عند تعطل مزود الخدمة.
-const PRIMARY_TIMEOUT_MS = 20000;
-const FALLBACK_TIMEOUT_MS = 12000;
+const PRIMARY_TIMEOUT_MS = 40000;
+const FALLBACK_TIMEOUT_MS = 30000;
 const MAX_PRIMARY_ATTEMPTS = 1;
 
 const MAX_MESSAGE_CHARS = 4000;
@@ -468,6 +468,9 @@ function isRetryable(status) {
     504
   ].includes(status);
 }
+
+// امنح دالة Vercel وقتاً كافياً للردود الطويلة والبحث المباشر.
+module.exports.config = { maxDuration: 60 };
 
 module.exports = async function handler(req, res) {
   res.setHeader(
