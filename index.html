@@ -623,6 +623,135 @@
     </section>
 
 </main>
+  <script>
+  (function(){
+    const $=id=>document.getElementById(id);
+    if(!$("design-quran-panel"))return;
+    const api="https://api.mp3quran.net/v4";
+    const reciter=$("design-quran-reciter"),riwayah=$("design-quran-riwayah"),surah=$("design-quran-surah");
+    const start=$("design-quran-start"),end=$("design-quran-end"),audio=$("design-quran-audio");
+    const status=$("design-quran-status"),versesBox=$("design-quran-verses"),play=$("design-quran-play");
+    let reciters=[],recitations=[],surahs=[],timings=[],selectedAyahs=[],stopAt=0,lastActive=-1;
+    const get=async url=>{const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();return j.data??j;};
+    const fill=(el,items,label,value,placeholder)=>{el.replaceChildren();if(placeholder){const o=document.createElement("option");o.value="";o.textContent=placeholder;el.append(o);}items.forEach((x,i)=>{const o=document.createElement("option");o.value=value(x,i);o.textContent=label(x,i);el.append(o);});};
+    const say=t=>status.textContent=t;
+    async function loadRecitations(preferred=""){
+      if(!reciter.value)return;
+      riwayah.innerHTML='<option value="">جارٍ تحميل الروايات...</option>';
+      try{
+        const d=await get(api+"/recitations?reciter="+encodeURIComponent(reciter.value)+"&all=true");
+        recitations=(Array.isArray(d)?d:(d.recitations||[])).filter(x=>x.has_ayah_timings===true);
+        fill(riwayah,recitations,x=>((x.riwayahs||[]).map(r=>r.name||r.code).join(" · ")||"رواية")+(x.style?" — "+x.style:""),x=>x.code,"اختر رواية متزامنة");
+        if(preferred&&recitations.some(x=>x.code===preferred))riwayah.value=preferred;
+        if(!riwayah.value&&recitations.length)riwayah.selectedIndex=1;
+        say(recitations.length?"تم تحميل روايات هذا القارئ التي تدعم مزامنة الآيات.":"هذا القارئ لا تتوفر له حاليًا توقيتات آيات في المصدر؛ اختر قارئًا آخر يدعم المزامنة.");
+      }catch(e){riwayah.innerHTML='<option value="">تعذر تحميل الروايات</option>';say("تعذر جلب الروايات المتزامنة. حاول مرة أخرى.");}
+    }
+    async function init(){
+      try{
+        const [r,s]=await Promise.all([get(api+"/reciters?all=true"),get("https://api.alquran.cloud/v1/surah")]);
+        reciters=Array.isArray(r)?r:(r.reciters||[]);
+        surahs=Array.isArray(s)?s:(s.surahs||[]);
+        fill(reciter,reciters,x=>x.name||x.name_ar||x.name_latin,x=>x.code,"اختر القارئ");
+        fill(surah,surahs,x=>x.number+" — "+x.name,x=>x.number,"اختر السورة");
+        const sourceReciter=$("audio-reciter"),sourceRiwayah=$("audio-riwayah");
+        if(sourceReciter?.value&&reciters.some(x=>String(x.code)===String(sourceReciter.value)))reciter.value=sourceReciter.value;
+        if(!reciter.value&&reciters.length)reciter.selectedIndex=1;
+        await loadRecitations(sourceRiwayah?.value||"");
+        sourceReciter?.addEventListener("change",()=>{if(reciters.some(x=>String(x.code)===String(sourceReciter.value))){reciter.value=sourceReciter.value;loadRecitations(sourceRiwayah?.value||"");}});
+        sourceRiwayah?.addEventListener("change",()=>{if(sourceRiwayah.value&&reciter.value)loadRecitations(sourceRiwayah.value);});
+      }catch(e){say("تعذر تحميل قائمة القراء والسور. تحقق من الاتصال ثم أعد المحاولة.");}
+    }
+    reciter.addEventListener("change",()=>loadRecitations());
+    $("design-quran-tab").addEventListener("click",()=>{$("design-quran-panel").hidden=false;$("design-hadith-panel").hidden=true;$("design-quran-tab").setAttribute("aria-pressed","true");$("design-hadith-tab").setAttribute("aria-pressed","false");});
+    $("design-hadith-tab").addEventListener("click",()=>{$("design-quran-panel").hidden=true;$("design-hadith-panel").hidden=false;$("design-quran-tab").setAttribute("aria-pressed","false");$("design-hadith-tab").setAttribute("aria-pressed","true");refreshHadithPicker();});
+    function renderVerses(active=-1){
+      versesBox.replaceChildren();
+      selectedAyahs.forEach((a,i)=>{
+        const card=document.createElement("article");card.className="quran-full-card";
+        if(i===active){card.style.borderColor="#b79550";card.style.boxShadow="0 0 0 2px #b7955040";}
+        const p=document.createElement("p");p.className="quran-full-text";p.textContent=a.text+" ﴿"+a.numberInSurah+"﴾";
+        card.append(p);versesBox.append(card);
+      });
+    }
+    $("design-quran-load").addEventListener("click",async()=>{
+      const n=Number(surah.value),from=Number(start.value),to=Number(end.value),code=riwayah.value;
+      if(!n||!code||!from||!to||from>to){say("اختر القارئ والرواية والسورة وحدد نطاقًا صحيحًا للآيات.");return;}
+      const rec=recitations.find(x=>x.code===code);
+      if(rec?.coverage?.surahs&&!rec.coverage.surahs.map(Number).includes(n)){say("هذه الرواية لا تتوفر لها هذه السورة. اختر رواية أخرى.");return;}
+      play.disabled=true;audio.pause();say("جارٍ تحميل نص الآيات وملف التلاوة وتوقيتاتها...");
+      try{
+        const [textData,fileData,timeData]=await Promise.all([
+          get("https://api.alquran.cloud/v1/surah/"+n+"/quran-uthmani"),
+          get(api+"/recitations/"+encodeURIComponent(code)+"/surahs/"+n),
+          get(api+"/recitations/"+encodeURIComponent(code)+"/surahs/"+n+"/ayah-timings?ayah="+from+"-"+to)
+        ]);
+        const all=textData.ayahs||[];
+        if(to>all.length)throw new Error("range");
+        selectedAyahs=all.slice(from-1,to);
+        const raw=timeData.ayahs||timeData.timings||timeData.items||timeData;
+        timings=(Array.isArray(raw)?raw:[]).map(x=>Array.isArray(x)?{ayah:Number(x[0]),start:Number(x[1]),end:Number(x[2])}:{ayah:Number(x.ayah),start:Number(x.start_ms??x.start),end:Number(x.end_ms??x.end)}).filter(x=>x.ayah>=from&&x.ayah<=to&&Number.isFinite(x.start)&&Number.isFinite(x.end));
+        if(!selectedAyahs.length||timings.length!==selectedAyahs.length)throw new Error("timings");
+        const url=fileData.files?.original?.url||fileData.files?.mp3_64?.url;
+        if(!url)throw new Error("audio");
+        audio.src=url;audio.load();stopAt=Math.max(...timings.map(x=>x.end))/1000;lastActive=-1;renderVerses();
+        play.disabled=false;say("تم تجهيز "+selectedAyahs.length+" آية بصوت القارئ المختار. اضغط تشغيل لعرض كل آية وقت نطقها.");
+      }catch(e){selectedAyahs=[];timings=[];renderVerses();play.disabled=true;say(e.message==="timings"?"التلاوة متاحة لكن توقيتات هذا النطاق غير مكتملة؛ جرّب رواية أخرى أو نطاقًا آخر.":"تعذر تجهيز هذا النطاق من المصدر. راجع أرقام الآيات وتوفر التلاوة ثم حاول مجددًا.");}
+    });
+    play.addEventListener("click",async()=>{
+      if(!timings.length)return;
+      const first=timings[0];stopAt=timings[timings.length-1].end/1000;
+      try{
+        if(audio.readyState<1)await new Promise((resolve,reject)=>{audio.addEventListener("loadedmetadata",resolve,{once:true});audio.addEventListener("error",reject,{once:true});});
+        audio.currentTime=first.start/1000;await audio.play();say("التلاوة تعمل الآن، والآية الحالية تُبرز تلقائيًا مع الصوت.");
+      }catch(e){say("تعذر بدء التشغيل تلقائيًا. اضغط تشغيل من مشغل الصوت.");}
+    });
+    audio.addEventListener("timeupdate",()=>{
+      if(!timings.length)return;
+      const ms=audio.currentTime*1000;
+      if(ms>=stopAt){audio.pause();return;}
+      const idx=timings.findIndex(t=>ms>=t.start&&ms<t.end);
+      if(idx>=0&&idx!==lastActive){lastActive=idx;renderVerses(idx);const card=versesBox.children[idx];card?.scrollIntoView({behavior:"smooth",block:"nearest"});}
+    });
+    audio.addEventListener("ended",()=>{lastActive=-1;});
+    const hadithSelect=$("design-hadith-select");
+    function refreshHadithPicker(){
+      const items=window.rwaqHadithItems||[];
+      if(!items.length){hadithSelect.innerHTML='<option value="">جارٍ تحميل مكتبة الأحاديث...</option>';return;}
+      const previous=hadithSelect.value;
+      fill(hadithSelect,items,(x,i)=>(i+1)+" — "+(x.title||x.topic||"حديث").slice(0,70),(_,i)=>String(i),"اختر حديثًا");
+      const current=window.rwaqCurrentHadith;
+      const currentIndex=current?items.indexOf(current):-1;
+      hadithSelect.value=previous&&Number(previous)<items.length?previous:(currentIndex>=0?String(currentIndex):"0");
+      showSelectedHadith();
+    }
+    function showSelectedHadith(){
+      const item=(window.rwaqHadithItems||[])[Number(hadithSelect.value)];
+      if(!item){$("design-hadith-download").disabled=true;return;}
+      $("design-hadith-topic").textContent=item.title||item.topic||"حديث نبوي";
+      $("design-hadith-text").textContent=item.text||"";
+      $("design-hadith-meta").textContent=item.meta||"";
+      $("design-hadith-download").disabled=false;
+    }
+    hadithSelect.addEventListener("change",showSelectedHadith);
+    window.addEventListener("rwaqHadithDataReady",refreshHadithPicker);
+    $("design-hadith-download").addEventListener("click",()=>{
+      const item=(window.rwaqHadithItems||[])[Number(hadithSelect.value)];if(!item)return;
+      const c=document.createElement("canvas");c.width=1400;c.height=1400;const x=c.getContext("2d");
+      x.fillStyle="#fffdf5";x.fillRect(0,0,c.width,c.height);x.strokeStyle="#b79550";x.lineWidth=8;x.strokeRect(35,35,1330,1330);x.strokeStyle="#0b6253";x.lineWidth=3;x.strokeRect(55,55,1290,1290);
+      x.direction="rtl";x.textAlign="center";x.fillStyle="#0b6253";x.font="bold 42px Tahoma";x.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",700,150);
+      x.fillStyle="#a17d38";x.font="bold 34px Tahoma";x.fillText(item.title||item.topic||"حديث نبوي",700,245);
+      const words=String(item.text||"").split(/\s+/);let lines=[],line="";x.font="42px 'Noto Naskh Arabic','Amiri',Tahoma";
+      for(const word of words){const test=line?line+" "+word:word;if(x.measureText(test).width>1120&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);
+      const lineHeight=78;let y=Math.max(440,(1400-lines.length*lineHeight)/2+100);x.fillStyle="#203a31";lines.forEach(t=>{x.fillText(t,700,y);y+=lineHeight;});
+      x.fillStyle="#6c6a5f";x.font="26px Tahoma";const chunks=String(item.meta||"").match(/.{1,65}/gu)||[];chunks.slice(0,3).forEach((t,i)=>x.fillText(t,700,1190+i*42));
+      const a=document.createElement("a");a.download="حديث-من-رواق-بلتاجي.png";a.href=c.toDataURL("image/png");a.click();
+      $("design-hadith-status").textContent="تم إنشاء صورة الحديث مع بيانات التخريج.";
+    });
+    init();
+    refreshHadithPicker();
+  })();
+  </script>
   <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
   <section class="ai-chat" id="ai-chat" role="dialog" aria-label="المساعد الذكي" aria-modal="false">
     <div class="ai-head"><div><strong>المساعد الذكي</strong><small>۞ رِوَاقُ بِلْتَاجِي ۞ · اسأل بأدب ووضوح</small></div><button class="ai-close" id="ai-close" type="button" aria-label="إغلاق">×</button></div>
