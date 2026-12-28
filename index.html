@@ -319,6 +319,37 @@
     #achievements .ach-day small{font-size:10px;color:var(--muted)}
     @media(max-width:600px){#achievements .progress-dashboard{padding:14px}#achievements .progress-ring{width:92px;height:92px;flex-basis:92px}#achievements .progress-ring strong{font-size:21px}#achievements .achievement-tasks{grid-template-columns:1fr}#achievements .ach-week-chart{gap:5px}#achievements .ach-day-track{width:min(100%,30px)}}
   </style>
+  <style id="rwaq-home-progress-widget">
+    .welcome-layout{width:calc(100vw - 56px);max-width:1460px;margin:0 auto;padding:clamp(18px,3vw,34px) 0 30px;display:grid;grid-template-columns:minmax(250px,290px) minmax(420px,700px) minmax(250px,290px);gap:20px;align-items:center;direction:rtl}
+    .welcome-center{min-width:0}.welcome-center .welcome-button{width:100%;min-height:210px}
+    .welcome-layout .progress-widget{width:100%;min-width:0;box-sizing:border-box;padding:16px;border:1px solid #d9d2bf;border-radius:20px;background:linear-gradient(145deg,#fffefa,#f3f0e5);box-shadow:0 12px 28px #182b2410;color:var(--ink)}
+    .progress-widget-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .progress-widget-head>div:first-child>span{font-size:10px;color:#a48643;letter-spacing:.2px}
+    .progress-widget-head h2{margin:3px 0 0;color:var(--emerald);font-size:19px}
+    .progress-widget-ring{width:66px;height:66px;flex:0 0 66px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--emerald) var(--progress,0%),#e5e2d7 0);position:relative}
+    .progress-widget-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fffefa}
+    .progress-widget-ring>div{position:relative;display:grid;text-align:center;gap:0}
+    .progress-widget-ring strong{font-size:17px;color:var(--emerald)}
+    .progress-widget-ring small{font-size:9px;color:var(--muted)}
+    .progress-widget-date{font-size:10px;color:var(--muted);margin:8px 0 10px}
+    .progress-widget-tasks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .progress-widget-tasks label{display:flex;align-items:center;gap:5px;min-width:0;padding:7px 6px;border:1px solid #e7e1d2;border-radius:9px;background:#fffdf8;font-size:11px;line-height:1.35;cursor:pointer}
+    .progress-widget-tasks input{width:14px;height:14px;flex:0 0 14px;margin:0;accent-color:var(--emerald)}
+    .progress-widget-foot{display:flex;justify-content:space-between;gap:6px;margin-top:10px;padding:8px 9px;border-radius:9px;background:#edf1e9;color:var(--emerald);font-size:10px;font-weight:700}
+    .progress-widget-chart-title{margin:10px 0 2px;color:var(--emerald);font-size:11px;font-weight:700}
+    .progress-widget-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:77px;padding:4px 0 0}
+    .progress-widget-chart .ach-day{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px;min-width:0;height:72px}
+    .progress-widget-chart .ach-day-track{height:48px;width:100%;max-width:22px;display:flex;align-items:end;border-radius:6px;background:#e9e6dc;overflow:hidden}
+    .progress-widget-chart .ach-day-fill{width:100%;min-height:2px;border-radius:6px;background:linear-gradient(180deg,#d9b65d,var(--emerald));transition:height .25s}
+    .progress-widget-chart .ach-day b{font-size:8px;color:var(--muted);font-weight:600}
+    .progress-widget-chart .ach-day small{font-size:8px;color:var(--muted)}
+    .progress-widget #ach-status{margin:7px 0;color:var(--emerald);font-size:10px;line-height:1.5;font-weight:700}
+    .progress-widget-total{display:block;color:var(--muted);font-size:9px;border-top:1px solid #e7e1d2;padding-top:7px}
+    .progress-widget-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+    .progress-widget-badges span{padding:3px 6px;border-radius:99px;background:#edf1e9;color:var(--emerald);font-size:9px}
+    @media(max-width:1050px){.welcome-layout{grid-template-columns:minmax(220px,270px) minmax(0,1fr);width:calc(100% - 28px);gap:14px}.welcome-reserved{display:none}.welcome-center .welcome-button{min-height:190px}}
+    @media(max-width:680px){.welcome-layout{display:flex;flex-direction:column;width:100%;padding:8px 0 22px;gap:14px}.welcome-center{order:0;width:100%}.welcome-layout .progress-widget{order:1;max-width:390px}.welcome-center .welcome-button{min-height:160px;padding:20px 14px}.progress-widget-tasks{grid-template-columns:1fr 1fr}}
+  </style>
 </head>
 <body>
   <header><div class="site-brand"><img class="site-logo" src="data:image/webp;base64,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" alt="شعار رواق بلتاجي"><h1>۞ رِوَاقُ بِلْتَاجِي ۞</h1></div>
@@ -336,12 +367,33 @@
     </div>
   </header>
   <main>
-    <section class="welcome" aria-label="رسالة الترحيب">
-      <a class="welcome-button" href="#sections">
-        <span class="welcome-title">أهلًا بك في ۞ رِوَاقُ بِلْتَاجِي ۞</span>
-        <span class="welcome-copy">مساحة تجمع المعرفة والفائدة، صُممت لتكون رفيقك في رحلة البحث والتعلّم.</span>
-        <span class="welcome-hint">اضغط للانتقال إلى أقسام الرواق ↓</span>
-      </a>
+    <section class="welcome-layout" aria-label="لوحة التقدم والترحيب">
+      <aside class="progress-widget" id="achievements" aria-labelledby="achievements-title">
+        <div class="progress-widget-head"><div><span>۞ رِوَاقُ بِلْتَاجِي ۞</span><h2 id="achievements-title">لوحة تقدمي</h2></div><div class="progress-widget-ring" id="ach-progress-ring" role="img" aria-label="نسبة إنجاز اليوم"><div><strong id="ach-progress-percent">0%</strong><small>مكتمل</small></div></div></div>
+        <div class="progress-widget-date" id="ach-date"></div>
+        <div class="progress-widget-tasks">
+          <label><input type="checkbox" data-ach-task="prayer"> الصلوات</label>
+          <label><input type="checkbox" data-ach-task="quran"> قراءة القرآن</label>
+          <label><input type="checkbox" data-ach-task="azkar"> الأذكار</label>
+          <label><input type="checkbox" data-ach-task="dua"> الدعاء</label>
+          <label><input type="checkbox" data-ach-task="charity"> صدقة أو خير</label>
+          <label><input type="checkbox" data-ach-task="learning"> فائدة إسلامية</label>
+        </div>
+        <div class="progress-widget-foot"><span id="ach-progress-count">0 من 6</span><span>🔥 <b id="ach-streak">0</b> أيام متتالية</span></div>
+        <div class="progress-widget-chart-title">تقدم آخر 7 أيام</div>
+        <div id="ach-week-chart" class="progress-widget-chart" role="img" aria-label="رسم يوضح نسبة إنجاز كل يوم"></div>
+        <p id="ach-status" aria-live="polite">ابدأ بما تستطيع، والقليل الدائم خير.</p>
+        <span class="progress-widget-total">إجمالي الإنجازات: <b id="ach-total">0</b> · هذا الأسبوع: <b id="ach-week">0</b></span>
+        <div id="ach-badges" class="progress-widget-badges" aria-label="الشارات"></div>
+      </aside>
+      <div class="welcome-center">
+        <a class="welcome-button" href="#sections">
+          <span class="welcome-title">أهلًا بك في ۞ رِوَاقُ بِلْتَاجِي ۞</span>
+          <span class="welcome-copy">مساحة تجمع المعرفة والفائدة، صُممت لتكون رفيقك في رحلة البحث والتعلّم.</span>
+          <span class="welcome-hint">اضغط للانتقال إلى أقسام الرواق ↓</span>
+        </a>
+      </div>
+      <div class="welcome-reserved" aria-hidden="true"></div>
     </section>
 
     <section class="panel hijri-panel" id="hijri-calendar" aria-labelledby="hijri-title">
@@ -374,7 +426,6 @@
         <a class="nav-card" href="#audio-library"><span class="nav-icon">🎧</span><span><strong>الاستماع الإسلامي</strong><small>تلاوات وإذاعات ومحتوى صوتي</small></span></a>
         <a class="nav-card" href="#quiz"><span class="nav-icon">🧠</span><span><strong>اختبر معلوماتك</strong><small>أسئلة إسلامية قصيرة مع نتيجة فورية</small></span></a>
         <a class="nav-card" href="#islamic-design-studio"><span class="nav-icon">🎨</span><span><strong>استوديو التصميم الإسلامي</strong><small>صور طبيعية وخلفيات فيديو وتصميمات متحركة</small></span></a>
-        <a class="nav-card" href="#achievements"><span class="nav-icon">📊</span><span><strong>لوحة تقدمي</strong><small>تابع أعمالك اليومية وتقدمك</small></span></a>
       </nav>
     </section>
 
@@ -582,32 +633,7 @@
       </div>
       <p class="source-note">الأسئلة معلومات أساسية مختارة، مع الاستناد إلى القرآن الكريم والسنة الصحيحة في مواضعها. هذا الاختبار للتعلّم والمراجعة، وليس مصدرًا للفتوى.</p>
     </section>
-    <section class="panel" id="achievements" aria-labelledby="achievements-title" hidden>
-      <div class="section-heading"><h2 id="achievements-title">📊 لوحة تقدمي</h2><p>تابع وردك اليومي وخطواتك خلال الأسبوع بهدوء واستمرار.</p></div>
-      <div class="progress-dashboard">
-        <div class="progress-overview">
-          <div class="progress-overview-copy"><span class="progress-kicker">إنجاز اليوم</span><strong id="ach-progress-count">0 من 6</strong><p id="ach-date"></p></div>
-          <div class="progress-ring" id="ach-progress-ring" role="img" aria-label="نسبة إنجاز اليوم"><div><strong id="ach-progress-percent">0%</strong><small>مكتمل</small></div></div>
-        </div>
-        <div class="achievement-tasks">
-          <label><input type="checkbox" data-ach-task="prayer"> المحافظة على الصلوات</label>
-          <label><input type="checkbox" data-ach-task="quran"> قراءة القرآن</label>
-          <label><input type="checkbox" data-ach-task="azkar"> أذكار الصباح والمساء</label>
-          <label><input type="checkbox" data-ach-task="dua"> الدعاء</label>
-          <label><input type="checkbox" data-ach-task="charity"> صدقة أو عمل خير</label>
-          <label><input type="checkbox" data-ach-task="learning"> تعلّم فائدة إسلامية</label>
-        </div>
-        <p id="ach-status" aria-live="polite">ابدأ بما تستطيع، والقليل الدائم خير.</p>
-      </div>
-      <div class="achievement-stats">
-        <article><strong id="ach-streak">0</strong><span>أيام متتالية</span></article>
-        <article><strong id="ach-total">0</strong><span>إنجازًا كليًا</span></article>
-        <article><strong id="ach-week">0</strong><span>إنجازات آخر 7 أيام</span></article>
-      </div>
-      <div class="achievement-card weekly-progress-card"><h3>📈 تقدمك خلال آخر 7 أيام</h3><div id="ach-week-chart" class="ach-week-chart" role="img" aria-label="رسم يوضح نسبة إنجاز كل يوم"></div></div>
-      <div class="achievement-card"><h3>🎖️ شاراتك</h3><div id="ach-badges" class="achievement-badges"></div></div>
-      <p class="source-note">يُحفظ تقدمك على هذا الجهاز والمتصفح. هذه أداة تنظيم شخصية وليست حكمًا على قبول الأعمال أو مقياسًا للتقوى.</p>
-    </section>
+    
 
 
 
