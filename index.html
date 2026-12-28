@@ -1861,74 +1861,141 @@
 (function(){
  const root=document.getElementById("creator-studio");if(!root)return;
  const $=id=>document.getElementById(id);
- const storeKey="riwaqCreatorStudioV1";
+ const storeKey="riwaqCreatorStudioV2",planKey="riwaqCreatorStudioPlanV2";
  const labels={generate:"إنشاء محتوى ديني",ideas:"أفكار فيديوهات",script:"سيناريو فيديو",evidence:"مراجعة الأدلة",titles:"عناوين جذابة",description:"وصف وبيانات يوتيوب",shorts:"أفكار Shorts",thumbnail:"صورة مصغرة",planner:"مخطط النشر"};
- const descriptions={generate:"اختر نوع المساعدة المطلوبة لموضوعك.",ideas:"احصل على أفكار متنوعة قابلة للتحويل إلى حلقات.",script:"حوّل موضوعك إلى سيناريو منظم قابل للإلقاء.",evidence:"اجمع مواضع الأدلة المحتملة مع بيانات تحقق واضحة، دون اختلاق تخريج.",titles:"عناوين واضحة وجذابة بلا تهويل أو وعود مضللة.",description:"جهّز وصفًا وفصولًا وكلمات مفتاحية مناسبة للفيديو.",shorts:"استخرج زوايا متعددة لمقاطع قصيرة من الموضوع.",thumbnail:"أنشئ صورة مصغرة متناسقة مع هوية الموقع.",planner:"تابع الأفكار وحالة كل فيديو."};
- let current="generate",lastText="",lastTopic="",plan=loadPlan();
- function loadPlan(){try{const v=JSON.parse(localStorage.getItem(storeKey)||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}}
- function persist(){try{localStorage.setItem(storeKey,JSON.stringify(plan));return true}catch(_){return false}}
- function setTool(name){current=name;root.querySelectorAll("[data-creator-tool]").forEach(b=>b.classList.toggle("active",b.dataset.creatorTool===name));$("creator-tool-title").textContent=labels[name];$("creator-tool-desc").textContent=descriptions[name];$("creator-thumbnail-card").hidden=name!=="thumbnail";$("creator-planner-card").hidden=name!=="planner";$("creator-generator").hidden=name==="planner";$("creator-output-card").hidden=name==="planner";$("creator-output-label").textContent="بانتظار الإنشاء";if(name==="planner")renderPlan();if(name==="thumbnail")drawThumb();}
+ const descriptions={generate:"اختر نوع المساعدة المطلوبة لموضوعك.",ideas:"احصل على أفكار متنوعة قابلة للتحويل إلى حلقات.",script:"حوّل موضوعك إلى سيناريو منظم قابل للإلقاء.",evidence:"ابحث عن الأدلة والمراجع المحتملة مع روابط قابلة للمراجعة.",titles:"عناوين واضحة وجذابة بلا تهويل أو وعود مضللة.",description:"جهّز وصفًا وفصولًا وكلمات مفتاحية مناسبة للفيديو.",shorts:"استخرج زوايا متعددة لمقاطع قصيرة من الموضوع.",thumbnail:"أنشئ صورة مصغرة متناسقة مع هوية الموقع.",planner:"تابع الأفكار وحالة كل فيديو."};
+ const common="أنت مساعد إعداد محتوى لقناة يوتيوب دينية عربية. اكتب بالعربية الواضحة المناسبة للإلقاء. التزم بالأمانة العلمية. لا تختلق آيات أو أحاديث أو أقوال علماء أو أسباب نزول أو تخريجًا أو أرقامًا أو روابط. لا تعرض استنتاجًا على أنه نص شرعي. ميّز بين القطعي والخلاف المعتبر، ولا تصدر فتوى شخصية. لا تستخدم الإثارة المضللة أو التخويف. اجعل النتيجة عملية ومنظمة. عند البحث اذكر فقط المصادر والروابط التي ظهرت لك فعليًا، وصرّح بوضوح إذا لم تجد مصدرًا مناسبًا.";
+ const tasks={
+  generate:"جهّز حزمة محتوى متكاملة: زاوية معالجة، مخطط، افتتاحية، نقاط رئيسية، خاتمة، واقتراح دعوة تفاعل.",
+  ideas:"اقترح 12 فكرة مختلفة، ولكل فكرة عنوان مبدئي، الفكرة الأساسية، زاوية التناول، وما الذي يجعلها نافعة للمشاهد. تجنب التكرار.",
+  script:"اكتب سيناريو قابلًا للإلقاء: افتتاحية قصيرة، تمهيد، محاور مرتبة، انتقالات طبيعية، خاتمة، وأسئلة تفاعلية. ضع تقديرًا تقريبيًا للوقت.",
+  evidence:"ابحث عن أدلة الموضوع في مصادر موثوقة. أورد الآيات مع اسم السورة ورقم الآية إذا تحققت، والأحاديث مع مصدرها ودرجتها فقط إذا ظهرت موثقة. أرفق روابط المصادر التي استخدمتها. افصل بين النص المنقول والشرح، ولا تخترع تخريجًا أو درجة حديث. إذا لم تستطع التحقق فقل ذلك صراحة.",
+  titles:"اقترح 15 عنوانًا متنوعة: مباشرة، سؤال، فائدة، وقصة/زاوية تعليمية. لا تستخدم وعودًا مبالغًا فيها.",
+  description:"اكتب وصف يوتيوب منظمًا، ملخصًا، فصولًا زمنية مقترحة مع ترك التوقيتات [تُضبط بعد المونتاج]، 8-12 كلمة مفتاحية، و3 هاشتاجات مناسبة. لا تدّعِ أن الكلمات المفتاحية تضمن الانتشار.",
+  shorts:"اقترح 6 أفكار Shorts مستقلة، لكل واحدة خطاف أول ثانيتين، رسالة واحدة، نص مختصر، وخاتمة. لا تقطع نصًا شرعيًا بما يغيّر معناه.",
+  thumbnail:"اقترح 5 عبارات قصيرة للصورة المصغرة (2-5 كلمات) وزاوية بصرية واضحة دون ادعاء مضلل."
+ };
+ let current="generate",lastText="",lastTopic="",busy=false;
+ let plan=loadPlan();
+ function loadPlan(){try{const v=JSON.parse(localStorage.getItem(planKey)||localStorage.getItem("riwaqCreatorStudioV1")||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}}
+ function persistPlan(){try{localStorage.setItem(planKey,JSON.stringify(plan));return true}catch(_){return false}}
+ function saveDraft(){try{localStorage.setItem(storeKey,JSON.stringify({topic:$("creator-topic").value,notes:$("creator-notes").value,audience:$("creator-audience").value,format:$("creator-format").value,tone:$("creator-tone").value,duration:$("creator-duration").value,thumbTitle:$("creator-thumb-title").value,thumbSubtitle:$("creator-thumb-subtitle").value}))}catch(_){}}
+ function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(storeKey)||"{}");for(const [key,id] of Object.entries({topic:"creator-topic",notes:"creator-notes",audience:"creator-audience",format:"creator-format",tone:"creator-tone",duration:"creator-duration",thumbTitle:"creator-thumb-title",thumbSubtitle:"creator-thumb-subtitle"})){if(typeof d[key]==="string"&&$(id))$(id).value=d[key]}}catch(_){}}
+ function setStatus(message){$("creator-status").textContent=message}
+ function setTool(name){
+  if(busy)return;
+  current=name;
+  root.querySelectorAll("[data-creator-tool]").forEach(b=>{const active=b.dataset.creatorTool===name;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
+  $("creator-tool-title").textContent=labels[name]||labels.generate;
+  $("creator-tool-desc").textContent=descriptions[name]||descriptions.generate;
+  $("creator-thumbnail-card").hidden=name!=="thumbnail";
+  $("creator-planner-card").hidden=name!=="planner";
+  $("creator-generator").hidden=name==="planner";
+  $("creator-output-card").hidden=name==="planner"||name==="thumbnail";
+  $("creator-output-label").textContent=lastText?"آخر مسودة محفوظة":"بانتظار الإنشاء";
+  if(name==="planner")renderPlan();
+  if(name==="thumbnail")drawThumb();
+  setStatus(name==="planner"?"يمكنك إضافة الأفكار وتحديث حالة كل فيديو.":name==="thumbnail"?"اكتب عنوانًا قصيرًا لتجهيز الصورة المصغرة.":"اكتب الموضوع ثم اضغط إنشاء المحتوى.");
+ }
  root.querySelectorAll("[data-creator-tool]").forEach(b=>b.addEventListener("click",()=>setTool(b.dataset.creatorTool)));
  function promptFor(tool,topic,audience,format,tone,duration,notes){
- const common="أنت مساعد إعداد محتوى لقناة يوتيوب دينية عربية. اكتب بالعربية الواضحة المناسبة للإلقاء. التزم بالأمانة العلمية. لا تختلق آيات أو أحاديث أو أقوال علماء أو أسباب نزول أو تخريجًا أو أرقامًا أو روابط. لا تعرض استنتاجًا على أنه نص شرعي. إذا لم تكن متأكدًا من نص أو نسبة أو درجة حديث فضع علامة [يحتاج تحققًا] واطلب مراجعة مصدر أصلي. ميّز بين القطعي والخلاف المعتبر، ولا تصدر فتوى شخصية. لا تستخدم الإثارة المضللة أو التخويف. اجعل النتيجة عملية ومنظمة.";
- const task={
- generate:"جهّز حزمة محتوى متكاملة: زاوية معالجة، مخطط، افتتاحية، نقاط رئيسية، خاتمة، واقتراح دعوة تفاعل.",
- ideas:"اقترح 12 فكرة مختلفة، ولكل فكرة عنوان مبدئي، الفكرة الأساسية، زاوية التناول، وما الذي يجعلها نافعة للمشاهد. تجنب التكرار.",
- script:"اكتب سيناريو قابلًا للإلقاء: افتتاحية قصيرة، تمهيد، محاور مرتبة، انتقالات طبيعية، خاتمة، وأسئلة تفاعلية. ضع تقديرًا تقريبيًا للوقت.",
- evidence:"أنشئ جدولًا نصيًا للأدلة المحتملة: الادعاء الذي يحتاج دليلًا، نوع المصدر المطلوب، النص/المرجع فقط إذا كنت واثقًا، وما يلزم التحقق منه. لا تدّعِ إجراء بحث مباشر ولا تخترع أرقامًا أو درجات. ضع [تحقق من المصدر الأصلي] بجوار كل نص غير متيقن.",
- titles:"اقترح 15 عنوانًا متنوعة: مباشرة، سؤال، فائدة، وقصة/زاوية تعليمية. لا تستخدم وعودًا مثل (سر لن تعرفه) ولا مبالغة.",
- description:"اكتب وصف يوتيوب منظمًا، ملخصًا، فصولًا زمنية مقترحة مع ترك التوقيتات [تُضبط بعد المونتاج]، 8-12 كلمة مفتاحية، و3 هاشتاجات مناسبة. لا تدّعِ أن الكلمات المفتاحية تضمن الانتشار.",
- shorts:"اقترح 6 أفكار Shorts مستقلة، لكل واحدة خطاف أول ثانيتين، رسالة واحدة، نص مختصر، وخاتمة. لا تقطع نصًا شرعيًا بما يغيّر معناه.",
- thumbnail:"اقترح 5 عبارات قصيرة للصورة المصغرة (2-5 كلمات) وزاوية بصرية واضحة دون ادعاء مضلل.",
- }[tool]||"جهّز المحتوى المطلوب";
- return common+"\n\nالمهمة: "+task+"\nالموضوع: "+topic+"\nالجمهور: "+audience+"\nصيغة النشر: "+format+"\nالأسلوب: "+tone+"\nالمدة: "+duration+"\nتفاصيل إضافية: "+(notes||"لا توجد")+"\n\nاكتب الناتج بعناوين واضحة، واجعل النص جاهزًا للمراجعة والتحرير.";
+  return common+"\n\nالمهمة: "+(tasks[tool]||"جهّز المحتوى المطلوب")+
+  "\nالموضوع: "+topic+"\nالجمهور: "+audience+"\nصيغة النشر: "+format+
+  "\nالأسلوب: "+tone+"\nالمدة: "+duration+"\nتفاصيل إضافية: "+(notes||"لا توجد")+
+  "\n\nاكتب الناتج بعناوين واضحة، واجعل النص جاهزًا للمراجعة والتحرير.";
+ }
+ function consumeSSELine(line,state){
+  const t=line.trim();if(!t.startsWith("data:"))return;
+  let packet;try{packet=JSON.parse(t.slice(5).trim())}catch(_){return}
+  if(packet.text){state.answer+=packet.text;$("creator-output").textContent=state.answer}
+  if(Array.isArray(packet.sources)&&packet.sources.length){
+   const src=packet.sources.filter(x=>x&&typeof x.uri==="string"&&/^https?:\/\//i.test(x.uri)).slice(0,8);
+   if(src.length)state.sources=src;
+  }
+  if(packet.searchUnavailable)state.searchUnavailable=true;
+  if(packet.error)throw new Error(packet.error);
  }
  async function generate(){
- if(current==="planner"){return}
- if(current==="thumbnail"){drawThumb();$("creator-status").textContent="تم تحديث معاينة الصورة المصغرة.";return}
- const topic=$("creator-topic").value.trim();if(!topic){$("creator-status").textContent="اكتب موضوع الفيديو أولًا."; $("creator-topic").focus();return;}
- const button=$("creator-generate"),status=$("creator-status"),output=$("creator-output");
- const message=promptFor(current,topic,$("creator-audience").value,$("creator-format").value,$("creator-tone").value,$("creator-duration").value,$("creator-notes").value.trim());
- button.disabled=true;button.textContent="جارٍ إعداد المحتوى...";status.textContent="يتم إعداد مسودة؛ قد يستغرق ذلك بعض الوقت.";output.textContent="جارٍ التفكير وإعداد المسودة...";$("creator-output-label").textContent="قيد الإنشاء";
- let answer="";
- try{
- const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},body:JSON.stringify({message,history:[],stream:true})});
- if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"تعذر الاتصال بخدمة إعداد المحتوى.")}
- if(!response.body)throw new Error("المتصفح لا يدعم استقبال النتيجة.");
- const reader=response.body.getReader(),decoder=new TextDecoder();let buffer="";
- const handle=line=>{const t=line.trim();if(!t.startsWith("data:"))return;let packet;try{packet=JSON.parse(t.slice(5).trim())}catch(_){return}if(packet.text){answer+=packet.text;output.textContent=answer}if(packet.sources?.length){const src=packet.sources.filter(x=>x&&typeof x.uri==="string"&&/^https?:\/\//.test(x.uri)).slice(0,8);if(src.length)answer+="\n\nمصادر البحث التي أعادتها الخدمة:\n"+src.map((x,i)=>(i+1)+". "+(x.title||"مصدر")+" — "+x.uri).join("\n")}if(packet.error)throw new Error(packet.error)};
- while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=decoder.decode(chunk.value,{stream:true});const lines=buffer.split(/\r?\n/);buffer=lines.pop()||"";lines.forEach(handle)}
- buffer+=decoder.decode();if(buffer.trim())handle(buffer);
- if(!answer.trim())throw new Error("لم تصل نتيجة نصية. حاول مرة أخرى.");
- lastText=answer.trim();lastTopic=topic;output.textContent=lastText;$("creator-output-label").textContent="مسودة جاهزة للمراجعة";status.textContent="اكتملت المسودة. راجع كل نسبة شرعية ومصدر قبل النشر.";
- ["creator-copy","creator-save","creator-download"].forEach(id=>$(id).disabled=false);
- }catch(error){output.textContent=error.message||"حدث خطأ أثناء الإنشاء.";status.textContent="لم يكتمل الإنشاء؛ يمكنك المحاولة مرة أخرى.";$("creator-output-label").textContent="تعذر الإنشاء"}
- finally{button.disabled=false;button.textContent="✨ أنشئ المحتوى"}
+  if(busy||current==="planner")return;
+  if(current==="thumbnail"){drawThumb();setStatus("تم تحديث معاينة الصورة المصغرة.");return}
+  const topic=$("creator-topic").value.trim();
+  if(!topic){setStatus("اكتب موضوع الفيديو أولًا.");$("creator-topic").focus();return}
+  saveDraft();
+  const button=$("creator-generate"),output=$("creator-output"),status=$("creator-status");
+  const state={answer:"",sources:[],searchUnavailable:false};
+  const message=promptFor(current,topic,$("creator-audience").value,$("creator-format").value,$("creator-tone").value,$("creator-duration").value,$("creator-notes").value.trim());
+  const oldLabel=button.textContent;busy=true;button.disabled=true;button.textContent="جارٍ إعداد المحتوى...";
+  status.textContent=current==="evidence"?"جارٍ البحث عن المراجع والتحقق من المعلومات...":"يتم إعداد المسودة؛ قد يستغرق ذلك بعض الوقت.";
+  output.textContent="جارٍ إعداد المسودة...";$("creator-output-label").textContent="قيد الإنشاء";
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),58000);
+  try{
+   const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},body:JSON.stringify({message,history:[],stream:true,groundedSearch:current==="evidence"}),signal:controller.signal});
+   if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"تعذر الاتصال بخدمة إعداد المحتوى.")}
+   if(!response.body)throw new Error("المتصفح لا يدعم استقبال النتيجة.");
+   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer="";
+   while(true){
+    const part=await reader.read();if(part.done)break;
+    buffer+=decoder.decode(part.value,{stream:true});
+    const lines=buffer.split(/\r?\n/);buffer=lines.pop()||"";
+    for(const line of lines)consumeSSELine(line,state);
+   }
+   buffer+=decoder.decode();if(buffer.trim())consumeSSELine(buffer,state);
+   if(!state.answer.trim())throw new Error("لم تصل نتيجة نصية. حاول مرة أخرى.");
+   if(state.sources.length)state.answer+="\n\nمصادر وروابط البحث:\n"+state.sources.map((x,i)=>(i+1)+". "+(x.title||"مصدر")+" — "+x.uri).join("\n");
+   if(state.searchUnavailable)state.answer+="\n\nتنبيه: تعذر تشغيل البحث المباشر في هذه المحاولة؛ لا تعتبر المراجع غير المرفقة متحققة.";
+   lastText=state.answer.trim();lastTopic=topic;output.textContent=lastText;
+   $("creator-output-label").textContent="مسودة جاهزة للمراجعة";
+   status.textContent=current==="evidence"?(state.sources.length?"اكتمل البحث. افتح الروابط وراجع النصوص في مصادرها الأصلية.":"لم تُرفق روابط مصادر؛ لا تعتمد الأدلة قبل التحقق اليدوي."):"اكتملت المسودة. راجع كل نسبة شرعية ومصدر قبل النشر.";
+   ["creator-copy","creator-save","creator-download"].forEach(id=>$(id).disabled=false);
+  }catch(error){
+   const msg=error.name==="AbortError"?"انتهت مهلة الطلب. جرّب موضوعًا أقصر أو أعد المحاولة.":(error.message||"حدث خطأ أثناء الإنشاء.");
+   output.textContent=msg;status.textContent="لم يكتمل الإنشاء؛ يمكنك المحاولة مرة أخرى.";$("creator-output-label").textContent="تعذر الإنشاء";
+  }finally{clearTimeout(timeout);busy=false;button.disabled=false;button.textContent=oldLabel}
  }
  $("creator-generate").addEventListener("click",generate);
- $("creator-clear").addEventListener("click",()=>{$("creator-topic").value="";$("creator-notes").value="";$("creator-status").textContent="تم مسح الموضوع والتفاصيل."});
- $("creator-copy").addEventListener("click",async()=>{if(!lastText)return;try{await navigator.clipboard.writeText(lastText);$("creator-status").textContent="تم نسخ النص."}catch(_){$("creator-status").textContent="تعذر النسخ تلقائيًا؛ يمكنك تحديد النص ونسخه."}});
- $("creator-save").addEventListener("click",()=>{if(!lastText)return;plan.unshift({id:Date.now(),title:lastTopic,status:"فكرة",date:"",notes:lastText.slice(0,6000)});if(persist()){$("creator-status").textContent="تم حفظ الفكرة في مخطط النشر.";renderPlan()}else $("creator-status").textContent="تعذر الحفظ على هذا الجهاز."});
- $("creator-download").addEventListener("click",()=>{if(!lastText)return;const blob=new Blob([lastText],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="مسودة-"+(lastTopic||"محتوى").replace(/[\\/:*?"<>|]/g,"-")+".txt";a.click();URL.revokeObjectURL(url)});
+ $("creator-clear").addEventListener("click",()=>{if(busy)return;$("creator-topic").value="";$("creator-notes").value="";saveDraft();setStatus("تم مسح الموضوع والتفاصيل.");$("creator-topic").focus()});
+ ["creator-topic","creator-notes","creator-audience","creator-format","creator-tone","creator-duration","creator-thumb-title","creator-thumb-subtitle"].forEach(id=>$(id).addEventListener("input",saveDraft));
+ async function copyText(value){
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return}
+  const area=document.createElement("textarea");area.value=value;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();
+  const ok=document.execCommand("copy");area.remove();if(!ok)throw new Error("تعذر النسخ من هذا المتصفح.");
+ }
+ $("creator-copy").addEventListener("click",async()=>{if(!lastText)return;try{await copyText(lastText);setStatus("تم نسخ النص.")}catch(e){setStatus(e.message||"تعذر النسخ؛ حدد النص وانسخه يدويًا.")}});
+ $("creator-save").addEventListener("click",()=>{if(!lastText)return;plan.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),title:lastTopic,status:"فكرة",date:"",notes:lastText.slice(0,10000)});if(persistPlan()){setStatus("تم حفظ المسودة في مخطط النشر.");renderPlan()}else setStatus("مساحة التخزين ممتلئة أو غير متاحة؛ نزّل النص للاحتفاظ به.")});
+ function downloadText(filename,value){const blob=new Blob(["\ufeff",value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.style.display="none";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+ $("creator-download").addEventListener("click",()=>{if(lastText)downloadText("مسودة-"+(lastTopic||"محتوى").replace(/[\\/:*?"<>|]/g,"-")+".txt",lastText)});
  function drawThumb(){
- const c=$("creator-thumb-canvas"),ctx=c.getContext("2d"),title=$("creator-thumb-title").value.trim()||"عنوان الفيديو هنا",sub=$("creator-thumb-subtitle").value.trim()||"۞ رِوَاقُ بِلْتَاجِي ۞";
- const g=ctx.createLinearGradient(0,0,1280,720);g.addColorStop(0,"#061f1d");g.addColorStop(.55,"#0b5143");g.addColorStop(1,"#153b32");ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
- ctx.strokeStyle="#c8ad70";ctx.lineWidth=10;ctx.strokeRect(28,28,1224,664);ctx.lineWidth=2;ctx.strokeRect(48,48,1184,624);
- ctx.fillStyle="#c8ad70";ctx.beginPath();ctx.arc(1120,155,62,0,Math.PI*2);ctx.fill();ctx.fillStyle="#082d2a";ctx.font="bold 62px Tahoma";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("۞",1120,155);
- ctx.textAlign="right";ctx.direction="rtl";ctx.fillStyle="#f7e8bf";ctx.font="bold 64px Tahoma,Arial";wrapCanvas(ctx,title,1030,350,980,86);
- ctx.fillStyle="#e2d2a8";ctx.font="32px Tahoma,Arial";ctx.fillText(sub,1190,590);
- ctx.fillStyle="#ffffff22";ctx.fillRect(82,610,390,3);
+  const c=$("creator-thumb-canvas");if(!c)return;const ctx=c.getContext("2d");if(!ctx)return;
+  const title=$("creator-thumb-title").value.trim()||"عنوان الفيديو هنا",sub=$("creator-thumb-subtitle").value.trim()||"۞ رِوَاقُ بِلْتَاجِي ۞";
+  const g=ctx.createLinearGradient(0,0,1280,720);g.addColorStop(0,"#061f1d");g.addColorStop(.55,"#0b5143");g.addColorStop(1,"#153b32");ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
+  ctx.strokeStyle="#c8ad70";ctx.lineWidth=10;ctx.strokeRect(28,28,1224,664);ctx.lineWidth=2;ctx.strokeRect(48,48,1184,624);
+  ctx.fillStyle="#c8ad70";ctx.beginPath();ctx.arc(1120,155,62,0,Math.PI*2);ctx.fill();ctx.fillStyle="#082d2a";ctx.font="bold 62px Tahoma";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("۞",1120,155);
+  ctx.textAlign="right";ctx.direction="rtl";ctx.textBaseline="middle";ctx.fillStyle="#f7e8bf";ctx.font="bold 64px Tahoma,Arial";
+  const lines=wrapCanvas(ctx,title,980,82);const lineHeight=82,start=365-(lines.length-1)*lineHeight/2;lines.forEach((line,i)=>ctx.fillText(line,1030,start+i*lineHeight));
+  ctx.fillStyle="#e2d2a8";ctx.font="32px Tahoma,Arial";ctx.fillText(sub.slice(0,55),1190,590);
+  ctx.fillStyle="#ffffff22";ctx.fillRect(82,610,390,3);
  }
- function wrapCanvas(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(/\s+/);let line="",lines=[];words.forEach(w=>{const test=line?line+" "+w:w;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=w}else line=test});if(line)lines.push(line);const start=y-(lines.length-1)*lineHeight/2;lines.forEach((v,i)=>ctx.fillText(v,x,start+i*lineHeight))}
+ function wrapCanvas(ctx,value,maxWidth,maxLines){const words=value.split(/\s+/),lines=[];let line="";for(const word of words){const test=line?line+" "+word:word;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}else line=test}if(line)lines.push(line);if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]=lines[maxLines-1].slice(0,Math.max(1,Math.floor(lines[maxLines-1].length*.8)))+"…"}return lines}
  $("creator-thumb-title").addEventListener("input",drawThumb);$("creator-thumb-subtitle").addEventListener("input",drawThumb);
- $("creator-thumb-download").addEventListener("click",()=>{drawThumb();const a=document.createElement("a");a.download="صورة-مصغرة-رواق-بلتاجي.png";a.href=$("creator-thumb-canvas").toDataURL("image/png");a.click()});
+ $("creator-thumb-download").addEventListener("click",()=>{try{drawThumb();const c=$("creator-thumb-canvas");if(!c.toDataURL("image/png").startsWith("data:image/png"))throw new Error();const a=document.createElement("a");a.download="صورة-مصغرة-رواق-بلتاجي.png";a.href=c.toDataURL("image/png");a.click()}catch(_){setStatus("تعذر إنشاء الصورة في هذا المتصفح. جرّب Chrome.")}});
  function renderPlan(){
- const host=$("creator-plan-list");host.replaceChildren();if(!plan.length){host.innerHTML='<p class="creator-empty">لا توجد أفكار محفوظة بعد.</p>';return}
- plan.forEach(item=>{const row=document.createElement("div");row.className="creator-plan-item";const info=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("small");title.textContent=item.title;meta.textContent=item.date?"موعد مقترح: "+item.date:"دون موعد محدد";info.append(title,meta);const select=document.createElement("select");["فكرة","قيد الإعداد","جاهز للتصوير","تم النشر"].forEach(v=>{const op=document.createElement("option");op.value=v;op.textContent=v;select.append(op)});select.value=item.status||"فكرة";select.addEventListener("change",()=>{item.status=select.value;persist()});const del=document.createElement("button");del.type="button";del.textContent="حذف";del.addEventListener("click",()=>{plan=plan.filter(x=>x.id!==item.id);persist();renderPlan()});row.append(info,select,del);if(item.notes){const details=document.createElement("details");details.style.gridColumn="1/-1";const summary=document.createElement("summary");summary.textContent="عرض ملخص المسودة";const p=document.createElement("p");p.textContent=item.notes;p.style.whiteSpace="pre-wrap";details.append(summary,p);row.append(details)}host.append(row)});
+  const host=$("creator-plan-list");host.replaceChildren();
+  if(!plan.length){const p=document.createElement("p");p.className="creator-empty";p.textContent="لا توجد أفكار محفوظة بعد.";host.append(p);return}
+  plan.forEach(item=>{
+   const row=document.createElement("div");row.className="creator-plan-item";
+   const info=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("small");title.textContent=item.title||"فكرة دون عنوان";meta.textContent=item.date?"موعد مقترح: "+item.date:"دون موعد محدد";info.append(title,meta);
+   const select=document.createElement("select");select.setAttribute("aria-label","حالة "+(item.title||"الفكرة"));
+   ["فكرة","قيد الإعداد","جاهز للتصوير","تم النشر"].forEach(v=>{const op=document.createElement("option");op.value=v;op.textContent=v;select.append(op)});
+   select.value=item.status||"فكرة";select.addEventListener("change",()=>{item.status=select.value;if(!persistPlan())setStatus("تعذر حفظ تغيير الحالة على الجهاز.")});
+   const del=document.createElement("button");del.type="button";del.textContent="حذف";del.addEventListener("click",()=>{plan=plan.filter(x=>x.id!==item.id);persistPlan();renderPlan()});
+   row.append(info,select,del);
+   if(item.notes){const details=document.createElement("details");details.style.gridColumn="1/-1";const summary=document.createElement("summary");summary.textContent="عرض ملخص المسودة";const p=document.createElement("p");p.textContent=item.notes;p.style.whiteSpace="pre-wrap";details.append(summary,p);row.append(details)}
+   host.append(row);
+  });
  }
- $("creator-plan-add").addEventListener("click",()=>{const title=$("creator-plan-title").value.trim();if(!title)return;$("creator-plan-title").value="";plan.unshift({id:Date.now(),title,status:"فكرة",date:$("creator-plan-date").value,notes:""});persist();renderPlan()});
- $("creator-export-plan").addEventListener("click",()=>{const data=plan.map(x=>x.title+" | "+x.status+" | "+(x.date||"بدون موعد")+(x.notes?"\n"+x.notes:"")).join("\n\n");const blob=new Blob([data||"لا توجد عناصر"],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="مخطط-نشر-رواق-بلتاجي.txt";a.click();URL.revokeObjectURL(url)});
- setTool("generate");renderPlan();
+ $("creator-plan-add").addEventListener("click",()=>{const title=$("creator-plan-title").value.trim();if(!title){$("creator-plan-title").focus();setStatus("اكتب عنوان الفكرة قبل إضافتها.");return}plan.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),title,status:"فكرة",date:$("creator-plan-date").value,notes:""});$("creator-plan-title").value="";if(persistPlan()){renderPlan();setStatus("تمت إضافة الفكرة إلى مخطط النشر.")}else setStatus("تعذر الحفظ؛ مساحة التخزين غير متاحة.")});
+ $("creator-export-plan").addEventListener("click",()=>{const data=plan.map(x=>x.title+" | "+x.status+" | "+(x.date||"بدون موعد")+(x.notes?"\n"+x.notes:"")).join("\n\n");downloadText("مخطط-نشر-رواق-بلتاجي.txt",data||"لا توجد عناصر")});
+ restoreDraft();setTool("generate");renderPlan();
 })();
 </script>
 
