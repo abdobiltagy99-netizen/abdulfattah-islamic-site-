@@ -632,6 +632,7 @@
     const start=$("design-quran-start"),end=$("design-quran-end"),audio=$("design-quran-audio");
     const status=$("design-quran-status"),versesBox=$("design-quran-verses"),play=$("design-quran-play");
     let reciters=[],recitations=[],surahs=[],timings=[],selectedAyahs=[],stopAt=0,lastActive=-1;
+    window.rwaqDesignQuran={verses:[],activeIndex:-1};
     const get=async url=>{const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();return j.data??j;};
     const fill=(el,items,label,value,placeholder)=>{el.replaceChildren();if(placeholder){const o=document.createElement("option");o.value="";o.textContent=placeholder;el.append(o);}items.forEach((x,i)=>{const o=document.createElement("option");o.value=value(x,i);o.textContent=label(x,i);el.append(o);});};
     const say=t=>status.textContent=t;
@@ -684,6 +685,8 @@
     $("design-quran-tab").addEventListener("click",()=>{$("design-quran-panel").hidden=false;$("design-hadith-panel").hidden=true;$("design-quran-tab").setAttribute("aria-pressed","true");$("design-hadith-tab").setAttribute("aria-pressed","false");});
     $("design-hadith-tab").addEventListener("click",()=>{$("design-quran-panel").hidden=true;$("design-hadith-panel").hidden=false;$("design-quran-tab").setAttribute("aria-pressed","false");$("design-hadith-tab").setAttribute("aria-pressed","true");refreshHadithPicker();});
     function renderVerses(active=-1){
+      window.rwaqDesignQuran={verses:selectedAyahs.map(a=>({text:a.text,number:a.numberInSurah})),activeIndex:active};
+      window.rwaqDesignTimings=timings;
       versesBox.replaceChildren();
       selectedAyahs.forEach((a,i)=>{
         const card=document.createElement("article");card.className="quran-full-card";
@@ -2026,9 +2029,26 @@
       ctx.fillStyle="rgba(3,18,16,"+Number($("design-overlay").value||.45)+")";ctx.fillRect(0,0,w,h);
       const motion=$("design-motion").value,phase=(time%2400)/2400;let alpha=1,offset=0;if(motion==="fade")alpha=Math.min(1,phase*4);if(motion==="rise"){alpha=Math.min(1,phase*4);offset=(1-alpha)*35}if(motion==="glow")alpha=.82+.18*Math.sin(time/450);
       ctx.save();ctx.globalAlpha=alpha;ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="rtl";ctx.strokeStyle="#e7c982";ctx.lineWidth=5;ctx.strokeRect(34,34,w-68,h-68);ctx.strokeStyle="rgba(231,201,130,.55)";ctx.lineWidth=2;ctx.strokeRect(51,51,w-102,h-102);
-      const title=$("design-title").value.trim()||"عنوان التصميم هنا",sub=$("design-subtitle").value.trim()||"۞ رِوَاقُ بِلْتَاجِي ۞";ctx.shadowColor=motion==="glow"?"#f4d98c":"rgba(0,0,0,.65)";ctx.shadowBlur=motion==="glow"?25:12;ctx.fillStyle="#fff4d6";ctx.font="bold 68px Tahoma,Arial";
-      const words=title.split(/\s+/),lines=[];let line="";for(const word of words){const t=line?line+" "+word:word;if(line&&ctx.measureText(t).width>1040){lines.push(line);line=word}else line=t}if(line)lines.push(line);const shown=lines.slice(0,3),lh=88,sy=360-(shown.length-1)*lh/2+offset;shown.forEach((x,i)=>ctx.fillText(x,w/2,sy+i*lh));
-      ctx.shadowBlur=0;ctx.fillStyle="#f1d99e";ctx.font="30px Tahoma,Arial";ctx.fillText(sub.slice(0,75),w/2,610+offset);ctx.fillStyle="#e7c982";ctx.font="bold 24px Tahoma,Arial";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,105);ctx.restore();raf=requestAnimationFrame(draw)}
+      const title=$("design-title").value.trim()||"عنوان التصميم هنا",sub=$("design-subtitle").value.trim()||"۞ رِوَاقُ بِلْتَاجِي ۞";
+      ctx.fillStyle="#e7c982";ctx.font="bold 24px Tahoma,Arial";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,105);
+      const q=window.rwaqDesignQuran,active=q&&q.activeIndex>=0&&q.verses?.[q.activeIndex];
+      if(active){
+        const verse=active.text+" ﴿"+active.number+"﴾",maxWidth=1040;
+        ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;ctx.fillStyle="rgba(4,28,24,.82)";
+        ctx.beginPath();ctx.roundRect(75,220,w-150,300,24);ctx.fill();
+        ctx.shadowBlur=0;ctx.fillStyle="#fff4d6";ctx.font="bold 48px Tahoma,Arial";
+        const words=verse.split(/\s+/),lines=[];let line="";
+        for(const word of words){const test=line?line+" "+word:word;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}else line=test}
+        if(line)lines.push(line);
+        const shown=lines.slice(0,4),lh=66,sy=360-(shown.length-1)*lh/2;
+        shown.forEach((x,i)=>ctx.fillText(x,w/2,sy+i*lh));
+        ctx.fillStyle="#f1d99e";ctx.font="24px Tahoma,Arial";ctx.fillText("تلاوة متزامنة · ۞ رِوَاقُ بِلْتَاجِي ۞",w/2,570);
+      }else{
+        ctx.shadowColor=motion==="glow"?"#f4d98c":"rgba(0,0,0,.65)";ctx.shadowBlur=motion==="glow"?25:12;ctx.fillStyle="#fff4d6";ctx.font="bold 68px Tahoma,Arial";
+        const words=title.split(/\s+/),lines=[];let line="";for(const word of words){const t=line?line+" "+word:word;if(line&&ctx.measureText(t).width>1040){lines.push(line);line=word}else line=t}if(line)lines.push(line);const shown=lines.slice(0,3),lh=88,sy=360-(shown.length-1)*lh/2+offset;shown.forEach((x,i)=>ctx.fillText(x,w/2,sy+i*lh));
+        ctx.shadowBlur=0;ctx.fillStyle="#f1d99e";ctx.font="30px Tahoma,Arial";ctx.fillText(sub.slice(0,75),w/2,610+offset);
+      }
+      ctx.restore();raf=requestAnimationFrame(draw)}
     function selectMedia(item){selected=item;image=null;video.pause();video.removeAttribute("src");video.load();video.hidden=true;
       if(item.mime.startsWith("video/")){video.crossOrigin="anonymous";video.src=item.url;video.hidden=false;video.load();video.play().catch(()=>{});$("design-preview-label").textContent="خلفية فيديو متحركة"}
       else{image=new Image();image.crossOrigin="anonymous";image.onload=()=>$("design-preview-label").textContent="خلفية صورة";image.onerror=()=>status("تعذر تحميل الصورة من المصدر؛ اختر نتيجة أخرى.");image.src=item.thumb;$("design-preview-label").textContent="جارٍ تحميل الصورة"}
@@ -2040,7 +2060,18 @@
     $("design-search-btn").addEventListener("click",search);$("design-search").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
     $("design-play").addEventListener("click",()=>{if(video.src)video.play().catch(()=>{});if(!raf)raf=requestAnimationFrame(draw)});$("design-pause").addEventListener("click",()=>{video.pause();if(raf){cancelAnimationFrame(raf);raf=0}draw(performance.now())});
     $("design-download-image").addEventListener("click",()=>{try{draw(performance.now());const a=document.createElement("a");a.download="تصميم-رواق-بلتاجي.png";a.href=canvas.toDataURL("image/png");a.click();$("design-export-status").textContent="تم تجهيز صورة PNG."}catch(e){$("design-export-status").textContent="تعذر التصدير بسبب قيود المصدر على Canvas. اختر ملفًا آخر من كومنز."}});
-    $("design-record").addEventListener("click",()=>{if(recorder&&recorder.state==="recording"){recorder.stop();return}if(!canvas.captureStream||!window.MediaRecorder){$("design-export-status").textContent="تسجيل الفيديو غير مدعوم في هذا المتصفح؛ استخدم تنزيل PNG.";return}try{const stream=canvas.captureStream(30),chunks=[];const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";recorder=new MediaRecorder(stream,{mimeType:mime});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="تصميم-متحرك-رواق-بلتاجي.webm";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);stream.getTracks().forEach(t=>t.stop());$("design-record").textContent="تسجيل الحركة WebM";$("design-export-status").textContent="انتهى التسجيل وتم تجهيز ملف WebM."};recorder.start();$("design-record").textContent="إيقاف التسجيل وتنزيله";$("design-export-status").textContent="التسجيل جارٍ... اضغط الزر مرة أخرى لإنهائه وتنزيل الفيديو."}catch(e){$("design-export-status").textContent="تعذر بدء تسجيل الفيديو في هذا المتصفح."}});
+    $("design-record").addEventListener("click",async()=>{if(recorder&&recorder.state==="recording"){recorder.stop();return}if(!canvas.captureStream||!window.MediaRecorder){$("design-export-status").textContent="تسجيل الفيديو غير مدعوم في هذا المتصفح؛ استخدم تنزيل PNG.";return}try{
+      const stream=canvas.captureStream(30),chunks=[],q=window.rwaqDesignQuran,hasQuran=!!(q?.verses?.length&&$("design-quran-audio")?.src),qAudio=$("design-quran-audio");
+      if(hasQuran){
+        if(typeof qAudio.captureStream!=="function"){stream.getTracks().forEach(t=>t.stop());$("design-export-status").textContent="المتصفح لا يدعم إدخال صوت التلاوة في التسجيل. جرّب Chrome أو حدّث المتصفح.";return}
+        const audioStream=qAudio.captureStream();audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
+      }
+      const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";recorder=new MediaRecorder(stream,{mimeType:mime});
+      recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      recorder.onstop=()=>{const blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="تصميم-قرآن-رواق-بلتاجي.webm";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);stream.getTracks().forEach(t=>t.stop());$("design-record").textContent="تسجيل الحركة WebM";$("design-export-status").textContent=hasQuran?"انتهى التسجيل بالصورة والآيات وصوت التلاوة.":"انتهى التسجيل وتم تجهيز ملف WebM."};
+      if(hasQuran){const timing=window.rwaqDesignTimings?.[0];if(timing)qAudio.currentTime=timing.start/1000;try{await qAudio.play()}catch(e){throw new Error("تعذر تشغيل صوت القرآن؛ شغّل التلاوة أولًا ثم ابدأ التسجيل.")}}
+      recorder.start();$("design-record").textContent="إيقاف التسجيل وتنزيله";$("design-export-status").textContent=hasQuran?"التسجيل جارٍ مع الآيات وصوت القرآن. اضغط الزر مرة أخرى لإنهائه.":"التسجيل جارٍ... اضغط الزر مرة أخرى لإنهائه وتنزيله.";
+    }catch(e){$("design-export-status").textContent=e.message||"تعذر بدء تسجيل الفيديو في هذا المتصفح."}});
     raf=requestAnimationFrame(draw);
   })();
   </script>
