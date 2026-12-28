@@ -918,6 +918,7 @@
     };
     function render(lang){
       const d=copy[lang]||copy.ar,rtl=lang==="ar";
+      const quizData=d.items[5].slice(4);
       document.documentElement.lang=lang;
       grid.dir=rtl?"rtl":"ltr";
       document.getElementById("islamic-sciences-title").textContent=d.title;
@@ -925,9 +926,9 @@
       document.getElementById("science-map-note").textContent=d.note;
       document.getElementById("science-map-footer").textContent=d.footer;
       document.querySelectorAll("[data-science-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scienceLang===lang)));
-      grid.innerHTML=d.items.map((item,i)=>'<article class="science-map-card"><button type="button" aria-expanded="false" aria-controls="science-detail-'+i+'"><span class="science-map-icon">'+item[0]+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span></button><div class="science-map-detail" id="science-detail-'+i+'" hidden><strong>'+d.topics+'</strong><ul>'+item[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="science-quiz"><h4>'+d.quizTitle+'</h4><p>'+item[4][0]+'</p><div class="science-quiz-options">'+item[4][1].map((x,j)=>'<button type="button" data-answer="'+j+'">'+x+'</button>').join("")+'</div><p class="science-quiz-feedback" aria-live="polite"></p><button type="button" class="science-quiz-reset" hidden>'+d.retry+'</button></div></div></article>').join("");
+      grid.innerHTML=d.items.map((item,i)=>'<article class="science-map-card"><button type="button" aria-expanded="false" aria-controls="science-detail-'+i+'"><span class="science-map-icon">'+item[0]+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span></button><div class="science-map-detail" id="science-detail-'+i+'" hidden><strong>'+d.topics+'</strong><ul>'+item[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="science-quiz"><h4>'+d.quizTitle+'</h4><p>'+quizData[i][0]+'</p><div class="science-quiz-options">'+quizData[i][1].map((x,j)=>'<button type="button" data-answer="'+j+'">'+x+'</button>').join("")+'</div><p class="science-quiz-feedback" aria-live="polite"></p><button type="button" class="science-quiz-reset" hidden>'+d.retry+'</button></div></div></article>').join("");
       grid.querySelectorAll(".science-quiz").forEach((quiz,i)=>{
-        const question=d.items[i][4],options=[...quiz.querySelectorAll("[data-answer]")],feedback=quiz.querySelector(".science-quiz-feedback"),retry=quiz.querySelector(".science-quiz-reset");
+        const question=quizData[i],options=[...quiz.querySelectorAll("[data-answer]")],feedback=quiz.querySelector(".science-quiz-feedback"),retry=quiz.querySelector(".science-quiz-reset");
         options.forEach(option=>option.addEventListener("click",()=>{
           if(options[0].disabled)return;
           const selected=Number(option.dataset.answer),correct=question[2];
