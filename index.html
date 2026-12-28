@@ -2051,7 +2051,7 @@
         wrap();while(lines.length>3&&fontSize>20){fontSize-=2;wrap()}
         ctx.fillStyle="#fff4d6";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=12;const lh=fontSize*1.35;lines.slice(0,3).forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-(Math.min(lines.length,3)-1)/2)*lh,w*.84));
       }
-      ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#f3dfb0";ctx.font="bold "+Math.max(13,Math.round(w*.018))+"px Tahoma,Arial";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w-24,h-18);
+      ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#f3dfb0";ctx.font="bold "+Math.max(16,Math.round(w*.024))+"px Tahoma,Arial";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w-24,h-18);
       ctx.restore()}
     window.rwaqDesignRedraw=()=>draw(performance.now());
     video.addEventListener("play",scheduleDraw);video.addEventListener("playing",scheduleDraw);video.addEventListener("pause",()=>{if(raf){cancelAnimationFrame(raf);raf=0}if(videoFrame&&video.cancelVideoFrameCallback){video.cancelVideoFrameCallback(videoFrame);videoFrame=0}});
