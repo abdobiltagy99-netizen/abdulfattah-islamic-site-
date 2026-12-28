@@ -2023,8 +2023,9 @@
     const ctx=canvas.getContext("2d"),video=$("design-video");let image=null,selected=null,raf=0,recorder=null,designAudioContext=null,designAudioSource=null,designAudioDestination=null;
     const commons="https://commons.wikimedia.org/w/api.php";
     function status(t){$("design-search-status").textContent=t}
-    function shouldAnimate(){return (!video.hidden&&!video.paused&&!video.ended)||(recorder&&recorder.state==="recording")}
-    function scheduleDraw(){if(!raf&&shouldAnimate())raf=requestAnimationFrame(t=>{raf=0;draw(t);scheduleDraw()})}
+    function shouldAnimate(){return !video.hidden&&!video.paused&&!video.ended}
+    let videoFrame=0;
+    function scheduleDraw(){if(!shouldAnimate())return;if(typeof video.requestVideoFrameCallback==="function"){if(!videoFrame)videoFrame=video.requestVideoFrameCallback(t=>{videoFrame=0;draw(t);scheduleDraw()})}else if(!raf)raf=requestAnimationFrame(t=>{raf=0;draw(t);scheduleDraw()})}
     function draw(time=0){const w=canvas.width,h=canvas.height;
       // لا نمسح آخر إطار سليم أثناء انتظار إطار الفيديو التالي؛ يمنع الوميض الأخضر.
       if(!video.hidden&&video.readyState<2)return;
@@ -2053,7 +2054,7 @@
       ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#f3dfb0";ctx.font="bold "+Math.max(13,Math.round(w*.018))+"px Tahoma,Arial";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w-24,h-18);
       ctx.restore()}
     window.rwaqDesignRedraw=()=>draw(performance.now());
-    video.addEventListener("play",scheduleDraw);video.addEventListener("playing",scheduleDraw);video.addEventListener("pause",()=>{if(raf&&!shouldAnimate()){cancelAnimationFrame(raf);raf=0}});
+    video.addEventListener("play",scheduleDraw);video.addEventListener("playing",scheduleDraw);video.addEventListener("pause",()=>{if(raf){cancelAnimationFrame(raf);raf=0}if(videoFrame&&video.cancelVideoFrameCallback){video.cancelVideoFrameCallback(videoFrame);videoFrame=0}});
     function setVideoFormat(){const format=$("design-video-format")?.value||"wide";const sizes={shorts:[720,1280],wide:[1280,720],square:[900,900]};const size=sizes[format]||sizes.wide;canvas.width=size[0];canvas.height=size[1];canvas.style.aspectRatio=size[0]+"/"+size[1];draw(performance.now())}
     $("design-video-format")?.addEventListener("change",setVideoFormat);
     ["design-overlay","design-title","design-subtitle"].forEach(id=>$(id)?.addEventListener("input",()=>draw(performance.now())));
@@ -2067,7 +2068,7 @@
         if(!items.length){status("لا توجد نتائج من النوع المطلوب. جرّب كلمات مثل nature أو ocean أو forest أو sunset.");return}status("تم العثور على "+items.length+" نتيجة. اختر الخلفية.");items.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="design-result";const img=document.createElement("img");img.loading="lazy";img.src=item.thumb;img.alt=item.name;const name=document.createElement("span");name.textContent=item.name.slice(0,68);const small=document.createElement("small");small.textContent=(item.mime.startsWith("video/")?"فيديو متحرك · ":"صورة · ")+item.license;b.append(img,name,small);b.addEventListener("click",()=>selectMedia(item));$("design-results").append(b)})}
       catch(e){status("تعذر البحث حاليًا. تحقق من الاتصال وحاول مرة أخرى.")}}
     $("design-search-btn").addEventListener("click",search);$("design-search").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
-    $("design-play").addEventListener("click",()=>{if(video.src)video.play().then(scheduleDraw).catch(()=>{});else draw(performance.now())});$("design-pause").addEventListener("click",()=>{video.pause();if(raf){cancelAnimationFrame(raf);raf=0}draw(performance.now())});
+    $("design-play").addEventListener("click",()=>{if(video.src)video.play().then(scheduleDraw).catch(()=>{});else draw(performance.now())});$("design-pause").addEventListener("click",()=>{video.pause();if(raf){cancelAnimationFrame(raf);raf=0}if(videoFrame&&video.cancelVideoFrameCallback){video.cancelVideoFrameCallback(videoFrame);videoFrame=0}draw(performance.now())});
     $("design-download-image").addEventListener("click",()=>{try{draw(performance.now());const a=document.createElement("a");a.download="تصميم-رواق-بلتاجي.png";a.href=canvas.toDataURL("image/png");a.click();$("design-export-status").textContent="تم تجهيز صورة PNG."}catch(e){$("design-export-status").textContent="تعذر التصدير بسبب قيود المصدر على Canvas. اختر ملفًا آخر من كومنز."}});
     $("design-record").addEventListener("click",async()=>{
       if(recorder&&recorder.state==="recording"){recorder.stop();return}
@@ -2113,7 +2114,7 @@
           stream?.getAudioTracks().forEach(t=>{if(!designAudioDestination||t!==designAudioDestination.stream.getAudioTracks()[0])t.stop()});
           $("design-record").textContent="تسجيل الحركة WebM";
           $("design-export-status").textContent=hasQuran?(blob.size?"انتهى نطاق الآيات وتم إيقاف التسجيل وتجهيز تنزيل الفيديو.":"لم ينتج التسجيل ملفًا صالحًا؛ أعد المحاولة."):"انتهى التسجيل وتم تجهيز ملف WebM.";
-          if(raf){cancelAnimationFrame(raf);raf=0}draw(performance.now());
+          if(raf){cancelAnimationFrame(raf);raf=0}if(videoFrame&&video.cancelVideoFrameCallback){video.cancelVideoFrameCallback(videoFrame);videoFrame=0}draw(performance.now());
         };
         if(hasQuran){
           if(!ts.length||!first||!last||!Number.isFinite(first.start)||!Number.isFinite(last.end)||last.end<=first.start)throw new Error("توقيتات الآيات غير مكتملة؛ أعد تحميل نطاق الآيات.");
@@ -2132,7 +2133,7 @@
           await qAudio.play();
           rangeTimer=setInterval(onRangeEnd,100);
           // شبكة أمان إذا لم تُطلق بعض المتصفحات timeupdate/ended في موعدها.
-          rangeTimeout=setTimeout(finish,Math.max(1500,(last.end-first.start)/1+2500));
+          rangeTimeout=setTimeout(()=>{if(hasQuran&&qAudio.currentTime*1000>=last.end-100)finish();else if(hasQuran&&qAudio.ended)finish();},Math.max(10000,(last.end-first.start)*2+10000));
         }
       }catch(e){
         if(recorder&&recorder.state==="recording")recorder.stop();
