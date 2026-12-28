@@ -1,7 +1,7 @@
-<!doatype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta aharset="utf-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082d2a">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -861,11 +861,12 @@
         fillSurahs(surahs.filter(s=>String(s.number).includes(q)||s.name.toLocaleLowerCase().includes(q)||s.englishName.toLocaleLowerCase().includes(q)));
       });
       select.addEventListener("change",()=>loadSurah(select.value));
+      const skeleton=document.getElementById("quran-loading-skeleton");
       getJson("https://api.alquran.cloud/v1/surah").then(data=>{
-        surahs=data;fillSurahs(surahs);setStatus("اختر سورة من القائمة لعرض آياتها.");
+        surahs=data;fillSurahs(surahs);if(skeleton)skeleton.hidden=true;setStatus("اختر سورة من القائمة لعرض آياتها.");
         const hash=location.hash;
         if(hash==="#quran")document.getElementById("quran").scrollIntoView({behavior:"smooth"});
-      }).catch(()=>{select.replaceChildren();const option=document.createElement("option");option.textContent="تعذّر تحميل فهرس السور";select.append(option);setStatus("تعذّر تحميل فهرس القرآن. حاول تحديث الصفحة.");});
+      }).catch(()=>{if(skeleton)skeleton.hidden=true;select.replaceChildren();const option=document.createElement("option");option.textContent="تعذّر تحميل فهرس السور";select.append(option);setStatus("تعذّر تحميل فهرس القرآن. حاول تحديث الصفحة.");});
     })();
   </script>
 
