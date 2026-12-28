@@ -1,7 +1,7 @@
-<!doctype html>
+<!doatype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
+  <meta aharset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082d2a">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -245,6 +245,17 @@
     .share-image-action:disabled{opacity:.6;cursor:wait}
     .share-image-action:focus-visible{outline:3px solid #c8ad70;outline-offset:3px}
     .share-image-actions{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+
+    .loading-skeleton{display:grid;gap:10px;margin:12px 0;}
+    .loading-skeleton span{display:block;height:13px;border-radius:999px;background:linear-gradient(90deg,rgba(25,112,82,.08) 25%,rgba(25,112,82,.18) 45%,rgba(25,112,82,.08) 65%);background-size:220% 100%;animation:rawaq-shimmer 1.35s ease-in-out infinite;}
+    .loading-skeleton span:nth-child(1){width:100%;}
+    .loading-skeleton span:nth-child(2){width:82%;}
+    .loading-skeleton span:nth-child(3){width:58%;}
+    .quran-loading-skeleton{max-width:560px;}
+    .audio-loading-skeleton{max-width:720px;}
+    .loading-skeleton[hidden]{display:none;}
+    @keyframes rawaq-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
+    @media(prefers-reduced-motion:reduce){.loading-skeleton span{animation:none;}}
 </style>
 </head>
 <body>
@@ -346,6 +357,7 @@
         <select id="surah-select"><option value="">جارٍ تحميل فهرس السور...</option></select>
       </div>
       <div id="quran-status" class="quran-status" role="status" aria-live="polite">جارٍ تحميل فهرس القرآن الكريم...</div>
+      <div id="quran-loading-skeleton" class="loading-skeleton quran-loading-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
       <div id="quran-heading" class="quran-heading" hidden></div>
       <div id="quran-verses" class="quran-verses" aria-live="polite"></div>
       <div class="quran-actions" dir="rtl"><label id="quran-range-label" class="quran-count-label" hidden>من الآية <input id="quran-start-ayah" class="quran-count-input" type="number" min="1" value="1" inputmode="numeric"> إلى الآية <input id="quran-end-ayah" class="quran-count-input" type="number" min="1" max="20" value="20" inputmode="numeric"> (حد أقصى 20 آية)</label><button type="button" id="quran-share" class="quran-share" hidden>مشاركة الآيات كصورة</button></div>
@@ -449,6 +461,7 @@
           <div class="audio-field"><label for="audio-surah">السورة</label><select id="audio-surah"><option value="">جارٍ تحميل السور...</option></select></div>
           <div class="audio-field"><label for="audio-search">ابحث عن قارئ أو سورة</label><input id="audio-search" type="search" placeholder="اكتب اسم القارئ أو السورة"></div>
         </div>
+        <div id="audio-loading-skeleton" class="loading-skeleton audio-loading-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="audio-player">
           <div class="audio-now" id="audio-now">اختر قارئًا وسورة لبدء الاستماع</div>
           <audio id="audio-element" controls preload="none" playsinline></audio>
@@ -1379,7 +1392,8 @@
         [...reciter.options].forEach(o=>{o.hidden=!!q&&!norm(o.textContent).includes(q);});
         [...surah.options].forEach(o=>{o.hidden=!!q&&!norm(o.textContent).includes(q);});
       });
-      loadSurahs();loadReciters();
+      const audioSkeleton=$("audio-loading-skeleton");
+      Promise.allSettled([loadSurahs(),loadReciters()]).then(()=>{if(audioSkeleton)audioSkeleton.hidden=true;});
     })();
   </script>
 
