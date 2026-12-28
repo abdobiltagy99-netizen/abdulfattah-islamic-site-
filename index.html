@@ -1884,9 +1884,9 @@
  return common+"\n\nالمهمة: "+task+"\nالموضوع: "+topic+"\nالجمهور: "+audience+"\nصيغة النشر: "+format+"\nالأسلوب: "+tone+"\nالمدة: "+duration+"\nتفاصيل إضافية: "+(notes||"لا توجد")+"\n\nاكتب الناتج بعناوين واضحة، واجعل النص جاهزًا للمراجعة والتحرير.";
  }
  async function generate(){
- const topic=$("creator-topic").value.trim();if(!topic){$("creator-status").textContent="اكتب موضوع الفيديو أولًا."; $("creator-topic").focus();return;}
  if(current==="planner"){return}
- if(current==="thumbnail"){drawThumb();return}
+ if(current==="thumbnail"){drawThumb();$("creator-status").textContent="تم تحديث معاينة الصورة المصغرة.";return}
+ const topic=$("creator-topic").value.trim();if(!topic){$("creator-status").textContent="اكتب موضوع الفيديو أولًا."; $("creator-topic").focus();return;}
  const button=$("creator-generate"),status=$("creator-status"),output=$("creator-output");
  const message=promptFor(current,topic,$("creator-audience").value,$("creator-format").value,$("creator-tone").value,$("creator-duration").value,$("creator-notes").value.trim());
  button.disabled=true;button.textContent="جارٍ إعداد المحتوى...";status.textContent="يتم إعداد مسودة؛ قد يستغرق ذلك بعض الوقت.";output.textContent="جارٍ التفكير وإعداد المسودة...";$("creator-output-label").textContent="قيد الإنشاء";
