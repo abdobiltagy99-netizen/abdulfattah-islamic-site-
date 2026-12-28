@@ -586,7 +586,7 @@ module.exports = async function handler(req, res) {
   };
 
   // فعّل البحث المؤسَّس بالمصادر للأسئلة الإسلامية فقط لتقليل البحث غير الضروري.
-  const useGroundedSearch = isIslamicQuestion(message);
+  const useGroundedSearch = isIslamicQuestion(message) || body.groundedSearch === true;
   if (useGroundedSearch) {
     requestConfig.tools = [{ google_search: {} }];
   }
