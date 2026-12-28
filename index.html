@@ -570,6 +570,37 @@
     <section class="panel" id="islamic-design-studio" aria-labelledby="islamic-design-title" hidden>
       <div class="creator-hero"><div><span class="creator-kicker">۞ رِوَاقُ بِلْتَاجِي ۞ · مساحة التصميم</span><h2 id="islamic-design-title">🎨 استوديو التصميم الإسلامي</h2><p>اصنع تصاميم دعوية بخلفيات طبيعية وصور وفيديوهات متحركة من مصادر خارجية.</p></div><div class="creator-hero-mark">✦</div></div>
       <div class="creator-notice">استخدم المواد وفق الترخيص الموضح بجانب كل نتيجة، وراجع شروط المصدر قبل إعادة النشر. يمكنك معاينة الفيديو المتحرك وتصدير لقطة منه كصورة PNG أو تسجيل الحركة كفيديو WebM إذا كان المتصفح يدعم ذلك.</div>
+      <div class="design-linked-tools" style="margin:22px 0;padding:18px;border:1px solid #d9cfb5;border-radius:18px;background:#fffdf7">
+        <div class="creator-section-head"><div><h3>أدوات المحتوى الإسلامي</h3><p>القرآن مع التلاوة المتزامنة في مساحة واحدة، والأحاديث في مساحة مستقلة.</p></div></div>
+        <div class="audio-tabs" role="group" aria-label="أقسام أدوات التصميم">
+          <button class="audio-tab" type="button" id="design-quran-tab" aria-pressed="true">📖 القرآن الكريم والصوت</button>
+          <button class="audio-tab" type="button" id="design-hadith-tab" aria-pressed="false">📜 الأحاديث النبوية</button>
+        </div>
+        <div id="design-quran-panel">
+          <div class="audio-controls-grid">
+            <div class="audio-field"><label for="design-quran-reciter">القارئ</label><select id="design-quran-reciter"><option value="">جارٍ تحميل القراء...</option></select></div>
+            <div class="audio-field"><label for="design-quran-riwayah">الرواية / نمط التلاوة</label><select id="design-quran-riwayah"><option value="">اختر القارئ</option></select></div>
+            <div class="audio-field"><label for="design-quran-surah">السورة</label><select id="design-quran-surah"><option value="">جارٍ تحميل السور...</option></select></div>
+            <div class="audio-field"><label for="design-quran-start">من الآية</label><input id="design-quran-start" type="number" min="1" value="1"></div>
+            <div class="audio-field"><label for="design-quran-end">إلى الآية</label><input id="design-quran-end" type="number" min="1" value="7"></div>
+          </div>
+          <div class="creator-actions"><button type="button" id="design-quran-load">تحميل الآيات والتلاوة</button><button type="button" class="creator-secondary" id="design-quran-play" disabled>▶ تشغيل من الآية المحددة</button></div>
+          <p class="creator-status" id="design-quran-status" aria-live="polite">اختر القارئ والسورة وحدد نطاق الآيات. ستظهر الآية الحالية مميزة أثناء التلاوة.</p>
+          <div id="design-quran-verses" class="quran-verses" dir="rtl" style="margin-top:14px"></div>
+          <audio id="design-quran-audio" controls preload="none" playsinline style="width:100%;margin-top:12px"></audio>
+          <p class="source-note">التلاوة وتوقيتات الآيات من MP3Quran API، والنص العثماني من AlQuran Cloud. المزامنة متاحة للتلاوات التي توفر توقيتات موثقة.</p>
+        </div>
+        <div id="design-hadith-panel" hidden>
+          <div class="audio-field"><label for="design-hadith-select">اختر حديثًا من قسم الأحاديث النبوية</label><select id="design-hadith-select"><option value="">جارٍ ربط مكتبة الأحاديث...</option></select></div>
+          <div style="margin-top:14px;padding:20px;border:1px solid #d9cfb5;border-radius:15px;background:#fff">
+            <p class="hadith-topic" id="design-hadith-topic">الحديث المختار</p>
+            <p class="hadith-text" id="design-hadith-text">اختر حديثًا لعرضه هنا.</p>
+            <div class="hadith-meta" id="design-hadith-meta"></div>
+          </div>
+          <div class="creator-actions"><button type="button" id="design-hadith-download" disabled>تنزيل تصميم الحديث PNG</button></div>
+          <p class="creator-status" id="design-hadith-status" aria-live="polite">النص والتخريج مرتبطان بمكتبة الأحاديث في الموقع، من غير صوت.</p>
+        </div>
+      </div>
       <div class="design-studio-grid">
         <div class="creator-form-card">
           <div class="creator-section-head"><div><h3>1. اختر الخلفية</h3><p>ابحث في ملفات ويكيميديا كومنز المفتوحة.</p></div><span class="creator-step">الخلفيات</span></div>
@@ -1151,6 +1182,9 @@
           return;
         }
         const item=hadithItems[hadithMatches[hadithIndex]];
+        window.rwaqHadithItems=hadithItems;
+        window.rwaqCurrentHadith=item;
+        window.dispatchEvent(new Event("rwaqHadithDataReady"));
         topic.textContent=item.title||item.topic;
         body.textContent=item.text;
         meta.textContent=item.meta;
@@ -1173,7 +1207,7 @@
       search?.addEventListener("input",applyHadithSearch);
       showHadith();
       fetch("data/hadith-extra.json").then(response=>{if(!response.ok)throw new Error("تعذر تحميل مكتبة الأحاديث");return response.json();}).then(extra=>{
-        if(Array.isArray(extra)&&extra.length){hadithItems=hadithItems.concat(extra);applyHadithSearch();}
+        if(Array.isArray(extra)&&extra.length){hadithItems=hadithItems.concat(extra);window.rwaqHadithItems=hadithItems;applyHadithSearch();window.dispatchEvent(new Event("rwaqHadithDataReady"));}
       }).catch(error=>console.warn("Hadith library:",error));
     })();
   </script>
