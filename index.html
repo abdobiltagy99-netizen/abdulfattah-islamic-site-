@@ -333,7 +333,6 @@
         <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
         <a class="nav-card" href="#audio-library"><span class="nav-icon">🎧</span><span><strong>الاستماع الإسلامي</strong><small>تلاوات وإذاعات ومحتوى صوتي</small></span></a>
         <a class="nav-card" href="#quiz"><span class="nav-icon">🧠</span><span><strong>اختبر معلوماتك</strong><small>أسئلة إسلامية قصيرة مع نتيجة فورية</small></span></a>
-        <a class="nav-card" id="creator-studio-nav" href="#creator-studio" hidden><span class="nav-icon">🎬</span><span><strong>استوديو صانع المحتوى</strong><small>أفكار وسيناريوهات وأدلة وعناوين للمحتوى</small></span></a>
         <a class="nav-card" href="#islamic-design-studio"><span class="nav-icon">🎨</span><span><strong>استوديو التصميم الإسلامي</strong><small>صور طبيعية وخلفيات فيديو وتصميمات متحركة</small></span></a>
         <a class="nav-card" href="#achievements"><span class="nav-icon">🏆</span><span><strong>إنجازاتي الإسلامية</strong><small>تابع أعمالك اليومية وتقدمك</small></span></a>
       </nav>
@@ -568,55 +567,7 @@
 
     <section class="panel" id="creator-studio" aria-labelledby="creator-studio-title" hidden>
       <div class="creator-hero">
-        <div><span class="creator-kicker">۞ رِوَاقُ بِلْتَاجِي ۞ · مساحة صناعة المحتوى</span><h2 id="creator-studio-title">🎬 استوديو صانع المحتوى</h2><p>من الفكرة إلى النشر؛ جهّز محتواك الديني في مساحة واحدة منظمة.</p></div>
-        <div class="creator-hero-mark">✦</div>
-      </div>
-      <div class="creator-notice">تنبيه علمي: مخرجات الذكاء الاصطناعي مسودات مساعدة وليست توثيقًا شرعيًا نهائيًا. راجع نصوص الآيات والأحاديث والتخريج والأحكام من مصادرها قبل النشر، ولا تنشر دليلًا لم يتم التحقق منه.</div>
-      <div class="creator-layout">
-        <aside class="creator-sidebar">
-          <h3>أدوات الاستوديو</h3>
-          <button type="button" class="creator-tool active" data-creator-tool="generate">✨ إنشاء محتوى</button>
-          <button type="button" class="creator-tool" data-creator-tool="ideas">💡 أفكار فيديوهات</button>
-          <button type="button" class="creator-tool" data-creator-tool="script">📝 سيناريو فيديو</button>
-          <button type="button" class="creator-tool" data-creator-tool="evidence">📚 مراجعة الأدلة</button>
-          <button type="button" class="creator-tool" data-creator-tool="titles">🎯 عناوين جذابة</button>
-          <button type="button" class="creator-tool" data-creator-tool="description">🔎 وصف وبيانات يوتيوب</button>
-          <button type="button" class="creator-tool" data-creator-tool="shorts">📱 أفكار Shorts</button>
-          <button type="button" class="creator-tool" data-creator-tool="planner">📅 مخطط النشر</button>
-        </aside>
-        <div class="creator-workspace">
-          <div class="creator-form-card" id="creator-generator">
-            <div class="creator-section-head"><div><h3 id="creator-tool-title">إنشاء محتوى ديني</h3><p id="creator-tool-desc">اكتب موضوعك وحدد نوع المساعدة المطلوبة.</p></div><span class="creator-step">01 / 02</span></div>
-            <label for="creator-topic">موضوع الفيديو أو الفكرة</label>
-            <input id="creator-topic" type="text" maxlength="220" placeholder="مثال: فضل المحافظة على الصلاة">
-            <div class="creator-fields">
-              <div><label for="creator-audience">الجمهور المستهدف</label><select id="creator-audience"><option>جمهور عام</option><option>الشباب</option><option>الأطفال والناشئة</option><option>المبتدئون في طلب العلم</option></select></div>
-              <div><label for="creator-format">نوع المحتوى</label><select id="creator-format"><option>فيديو يوتيوب طويل</option><option>YouTube Shorts</option><option>منشور مجتمعي</option><option>مقطع تعليمي قصير</option></select></div>
-              <div><label for="creator-tone">أسلوب التقديم</label><select id="creator-tone"><option>بسيط وقريب من الناس</option><option>علمي ومنظم</option><option>قصصي مشوّق دون اختلاق أحداث</option><option>هادئ وتأملي</option></select></div>
-              <div><label for="creator-duration">المدة التقريبية</label><select id="creator-duration"><option>30–60 ثانية</option><option>3–5 دقائق</option><option>5–10 دقائق</option><option>10–15 دقيقة</option><option>أكثر من 15 دقيقة</option></select></div>
-            </div>
-            <label for="creator-notes">تفاصيل أو نقاط تريد تضمينها (اختياري)</label>
-            <textarea id="creator-notes" rows="4" maxlength="1800" placeholder="اكتب النقاط الأساسية أو زاوية تناول الموضوع..."></textarea>
-            <div class="creator-actions"><button type="button" id="creator-generate">✨ أنشئ المحتوى</button><button type="button" class="creator-secondary" id="creator-clear">مسح الحقول</button></div>
-            <p class="creator-status" id="creator-status" aria-live="polite">اكتب موضوعًا ثم اختر الأداة التي تريدها.</p>
-          </div>
-          <div class="creator-output-card">
-            <div class="creator-section-head"><div><h3>مساحة النتيجة</h3><p>راجع النص وعدّله قبل استخدامه.</p></div><span class="creator-output-label" id="creator-output-label">بانتظار الإنشاء</span></div>
-            <div id="creator-output" class="creator-output" aria-live="polite"><div class="creator-empty"><span>✦</span><strong>مساحتك الإبداعية جاهزة</strong><p>اختر أداة، واكتب الموضوع، ثم اضغط «أنشئ المحتوى» لتظهر النتيجة هنا.</p></div></div>
-            <div class="creator-output-actions"><button type="button" id="creator-copy" disabled>نسخ النص</button><button type="button" id="creator-save" disabled>حفظ في مخطط النشر</button><button type="button" id="creator-download" disabled>تنزيل TXT</button></div>
-          </div>
-          <div class="creator-planner-card" id="creator-planner-card" hidden>
-            <div class="creator-section-head"><div><h3>مخطط النشر</h3><p>أفكارك محفوظة على هذا الجهاز والمتصفح.</p></div><button type="button" class="creator-secondary" id="creator-export-plan">تصدير القائمة</button></div>
-            <div class="creator-plan-add"><input id="creator-plan-title" maxlength="180" placeholder="عنوان فكرة أو فيديو جديد"><input id="creator-plan-date" type="date" aria-label="تاريخ النشر المقترح"><button type="button" id="creator-plan-add">إضافة</button></div>
-            <div id="creator-plan-list" class="creator-plan-list"><p class="creator-empty">لا توجد أفكار محفوظة بعد.</p></div>
-            <p class="creator-storage-note">الحفظ محلي على الجهاز؛ لا تتم مزامنة الخطة تلقائيًا بين الأجهزة أو الحسابات.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" id="islamic-design-studio" aria-labelledby="islamic-design-title" hidden>
-      <div class="creator-hero"><div><span class="creator-kicker">۞ رِوَاقُ بِلْتَاجِي ۞ · مساحة التصميم</span><h2 id="islamic-design-title">🎨 استوديو التصميم الإسلامي</h2><p>اصنع تصاميم دعوية بخلفيات طبيعية وصور وفيديوهات متحركة من مصادر خارجية.</p></div><div class="creator-hero-mark">✦</div></div>
+        <div><span class="creator-kicker">۞ رِوَاقُ بِلْتَاجِي ۞ · مساحة صناعة المحتوى</span><h2slamic-design-title">🎨 استوديو التصميم الإسلامي</h2><p>اصنع تصاميم دعوية بخلفيات طبيعية وصور وفيديوهات متحركة من مصادر خارجية.</p></div><div class="creator-hero-mark">✦</div></div>
       <div class="creator-notice">استخدم المواد وفق الترخيص الموضح بجانب كل نتيجة، وراجع شروط المصدر قبل إعادة النشر. يمكنك معاينة الفيديو المتحرك وتصدير لقطة منه كصورة PNG أو تسجيل الحركة كفيديو WebM إذا كان المتصفح يدعم ذلك.</div>
       <div class="design-studio-grid">
         <div class="creator-form-card">
@@ -1129,11 +1080,6 @@
         finally{event.target.value="";}
       });
       auth.onAuthStateChanged(async user=>{
-        const creatorNav=document.getElementById("creator-studio-nav");
-        const creatorPanel=document.getElementById("creator-studio");
-        const isCreatorOwner=!!user&&String(user.email||"").toLowerCase()==="abdobiltagy99@gmail.com";
-        if(creatorNav)creatorNav.hidden=!isCreatorOwner;
-        if(!isCreatorOwner&&creatorPanel){creatorPanel.hidden=true;if(location.hash==="#creator-studio")history.replaceState(null,"",location.pathname+location.search);}
         if(!user){
           loginBtn.style.display="inline-block";profile.style.display="none";photo.style.display="none";
           photo.removeAttribute("src");name.textContent="";oldBackupButton.hidden=true;legacyBackupJson=null;status.textContent="";
@@ -1879,134 +1825,7 @@
     }
   </script>
 
-<script>
-(function(){
- const root=document.getElementById("creator-studio");if(!root)return;
- const $=id=>document.getElementById(id);
- const storeKey="riwaqCreatorStudioV2",planKey="riwaqCreatorStudioPlanV2";
- const labels={generate:"إنشاء محتوى ديني",ideas:"أفكار فيديوهات",script:"سيناريو فيديو",evidence:"مراجعة الأدلة",titles:"عناوين جذابة",description:"وصف وبيانات يوتيوب",shorts:"أفكار Shorts",thumbnail:"صورة مصغرة",planner:"مخطط النشر"};
- const descriptions={generate:"اختر نوع المساعدة المطلوبة لموضوعك.",ideas:"احصل على أفكار متنوعة قابلة للتحويل إلى حلقات.",script:"حوّل موضوعك إلى سيناريو منظم قابل للإلقاء.",evidence:"ابحث عن الأدلة والمراجع المحتملة مع روابط قابلة للمراجعة.",titles:"عناوين واضحة وجذابة بلا تهويل أو وعود مضللة.",description:"جهّز وصفًا وفصولًا وكلمات مفتاحية مناسبة للفيديو.",shorts:"استخرج زوايا متعددة لمقاطع قصيرة من الموضوع.",thumbnail:"أنشئ صورة مصغرة متناسقة مع هوية الموقع.",planner:"تابع الأفكار وحالة كل فيديو."};
- const common="أنت مساعد إعداد محتوى لقناة يوتيوب دينية عربية. اكتب بالعربية الواضحة المناسبة للإلقاء. التزم بالأمانة العلمية. لا تختلق آيات أو أحاديث أو أقوال علماء أو أسباب نزول أو تخريجًا أو أرقامًا أو روابط. لا تعرض استنتاجًا على أنه نص شرعي. ميّز بين القطعي والخلاف المعتبر، ولا تصدر فتوى شخصية. لا تستخدم الإثارة المضللة أو التخويف. اجعل النتيجة عملية ومنظمة. عند البحث اذكر فقط المصادر والروابط التي ظهرت لك فعليًا، وصرّح بوضوح إذا لم تجد مصدرًا مناسبًا.";
- const tasks={
-  generate:"جهّز حزمة محتوى متكاملة: زاوية معالجة، مخطط، افتتاحية، نقاط رئيسية، خاتمة، واقتراح دعوة تفاعل.",
-  ideas:"اقترح 12 فكرة مختلفة، ولكل فكرة عنوان مبدئي، الفكرة الأساسية، زاوية التناول، وما الذي يجعلها نافعة للمشاهد. تجنب التكرار.",
-  script:"اكتب سيناريو قابلًا للإلقاء: افتتاحية قصيرة، تمهيد، محاور مرتبة، انتقالات طبيعية، خاتمة، وأسئلة تفاعلية. ضع تقديرًا تقريبيًا للوقت.",
-  evidence:"ابحث عن أدلة الموضوع في مصادر موثوقة. أورد الآيات مع اسم السورة ورقم الآية إذا تحققت، والأحاديث مع مصدرها ودرجتها فقط إذا ظهرت موثقة. أرفق روابط المصادر التي استخدمتها. افصل بين النص المنقول والشرح، ولا تخترع تخريجًا أو درجة حديث. إذا لم تستطع التحقق فقل ذلك صراحة.",
-  titles:"اقترح 15 عنوانًا متنوعة: مباشرة، سؤال، فائدة، وقصة/زاوية تعليمية. لا تستخدم وعودًا مبالغًا فيها.",
-  description:"اكتب وصف يوتيوب منظمًا، ملخصًا، فصولًا زمنية مقترحة مع ترك التوقيتات [تُضبط بعد المونتاج]، 8-12 كلمة مفتاحية، و3 هاشتاجات مناسبة. لا تدّعِ أن الكلمات المفتاحية تضمن الانتشار.",
-  shorts:"اقترح 6 أفكار Shorts مستقلة، لكل واحدة خطاف أول ثانيتين، رسالة واحدة، نص مختصر، وخاتمة. لا تقطع نصًا شرعيًا بما يغيّر معناه.",
-  thumbnail:"اقترح 5 عبارات قصيرة للصورة المصغرة (2-5 كلمات) وزاوية بصرية واضحة دون ادعاء مضلل."
- };
- let current="generate",lastText="",lastTopic="",busy=false;
- let plan=loadPlan();
- function loadPlan(){try{const v=JSON.parse(localStorage.getItem(planKey)||localStorage.getItem("riwaqCreatorStudioV1")||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}}
- function persistPlan(){try{localStorage.setItem(planKey,JSON.stringify(plan));return true}catch(_){return false}}
- function saveDraft(){try{localStorage.setItem(storeKey,JSON.stringify({topic:$("creator-topic").value,notes:$("creator-notes").value,audience:$("creator-audience").value,format:$("creator-format").value,tone:$("creator-tone").value,duration:$("creator-duration").value}))}catch(_){}}
- function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(storeKey)||"{}");for(const [key,id] of Object.entries({topic:"creator-topic",notes:"creator-notes",audience:"creator-audience",format:"creator-format",tone:"creator-tone",duration:"creator-duration"})){if(typeof d[key]==="string"&&$(id))$(id).value=d[key]}}catch(_){}}
- function setStatus(message){$("creator-status").textContent=message}
- function setTool(name){
-  if(busy)return;
-  current=name;
-  root.querySelectorAll("[data-creator-tool]").forEach(b=>{const active=b.dataset.creatorTool===name;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
-  $("creator-tool-title").textContent=labels[name]||labels.generate;
-  $("creator-tool-desc").textContent=descriptions[name]||descriptions.generate;
-  $("creator-planner-card").hidden=name!=="planner";
-  $("creator-generator").hidden=name==="planner";
-  $("creator-output-card").hidden=name==="planner";
-  $("creator-output-label").textContent=lastText?"آخر مسودة محفوظة":"بانتظار الإنشاء";
-  if(name==="planner")renderPlan();
-  setStatus(name==="planner"?"يمكنك إضافة الأفكار وتحديث حالة كل فيديو.":"اكتب الموضوع ثم اضغط إنشاء المحتوى.");
- }
- root.querySelectorAll("[data-creator-tool]").forEach(b=>b.addEventListener("click",()=>setTool(b.dataset.creatorTool)));
- function promptFor(tool,topic,audience,format,tone,duration,notes){
-  return common+"\n\nالمهمة: "+(tasks[tool]||"جهّز المحتوى المطلوب")+
-  "\nالموضوع: "+topic+"\nالجمهور: "+audience+"\nصيغة النشر: "+format+
-  "\nالأسلوب: "+tone+"\nالمدة: "+duration+"\nتفاصيل إضافية: "+(notes||"لا توجد")+
-  "\n\nاكتب الناتج بعناوين واضحة، واجعل النص جاهزًا للمراجعة والتحرير.";
- }
- function consumeSSELine(line,state){
-  const t=line.trim();if(!t.startsWith("data:"))return;
-  let packet;try{packet=JSON.parse(t.slice(5).trim())}catch(_){return}
-  if(packet.text){state.answer+=packet.text;$("creator-output").textContent=state.answer}
-  if(Array.isArray(packet.sources)&&packet.sources.length){
-   const src=packet.sources.filter(x=>x&&typeof x.uri==="string"&&/^https?:\/\//i.test(x.uri)).slice(0,8);
-   if(src.length)state.sources=src;
-  }
-  if(packet.searchUnavailable)state.searchUnavailable=true;
-  if(packet.error)throw new Error(packet.error);
- }
- async function generate(){
-  if(busy||current==="planner")return;
-  if(current==="thumbnail"){drawThumb();setStatus("تم تحديث معاينة الصورة المصغرة.");return}
-  const topic=$("creator-topic").value.trim();
-  if(!topic){setStatus("اكتب موضوع الفيديو أولًا.");$("creator-topic").focus();return}
-  saveDraft();
-  const button=$("creator-generate"),output=$("creator-output"),status=$("creator-status");
-  const state={answer:"",sources:[],searchUnavailable:false};
-  const message=promptFor(current,topic,$("creator-audience").value,$("creator-format").value,$("creator-tone").value,$("creator-duration").value,$("creator-notes").value.trim());
-  const oldLabel=button.textContent;busy=true;button.disabled=true;button.textContent="جارٍ إعداد المحتوى...";
-  status.textContent=current==="evidence"?"جارٍ البحث عن المراجع والتحقق من المعلومات...":"يتم إعداد المسودة؛ قد يستغرق ذلك بعض الوقت.";
-  output.textContent="جارٍ إعداد المسودة...";$("creator-output-label").textContent="قيد الإنشاء";
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),58000);
-  try{
-   const signedInUser=window.auth&&window.auth.currentUser;
-   if(!signedInUser||String(signedInUser.email||"").toLowerCase()!=="abdobiltagy99@gmail.com")throw new Error("استوديو صانع المحتوى متاح للحساب المصرح به فقط.");
-   const idToken=await signedInUser.getIdToken();
-   const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream","Authorization":"Bearer "+idToken},body:JSON.stringify({message,history:[],stream:true,creatorStudio:true,groundedSearch:current==="evidence"}),signal:controller.signal});
-   if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"تعذر الاتصال بخدمة إعداد المحتوى.")}
-   if(!response.body)throw new Error("المتصفح لا يدعم استقبال النتيجة.");
-   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer="";
-   while(true){
-    const part=await reader.read();if(part.done)break;
-    buffer+=decoder.decode(part.value,{stream:true});
-    const lines=buffer.split(/\r?\n/);buffer=lines.pop()||"";
-    for(const line of lines)consumeSSELine(line,state);
-   }
-   buffer+=decoder.decode();if(buffer.trim())consumeSSELine(buffer,state);
-   if(!state.answer.trim())throw new Error("لم تصل نتيجة نصية. حاول مرة أخرى.");
-   if(state.sources.length)state.answer+="\n\nمصادر وروابط البحث:\n"+state.sources.map((x,i)=>(i+1)+". "+(x.title||"مصدر")+" — "+x.uri).join("\n");
-   if(state.searchUnavailable)state.answer+="\n\nتنبيه: تعذر تشغيل البحث المباشر في هذه المحاولة؛ لا تعتبر المراجع غير المرفقة متحققة.";
-   lastText=state.answer.trim();lastTopic=topic;output.textContent=lastText;
-   $("creator-output-label").textContent="مسودة جاهزة للمراجعة";
-   status.textContent=current==="evidence"?(state.sources.length?"اكتمل البحث. افتح الروابط وراجع النصوص في مصادرها الأصلية.":"لم تُرفق روابط مصادر؛ لا تعتمد الأدلة قبل التحقق اليدوي."):"اكتملت المسودة. راجع كل نسبة شرعية ومصدر قبل النشر.";
-   ["creator-copy","creator-save","creator-download"].forEach(id=>$(id).disabled=false);
-  }catch(error){
-   const msg=error.name==="AbortError"?"انتهت مهلة الطلب. جرّب موضوعًا أقصر أو أعد المحاولة.":(error.message||"حدث خطأ أثناء الإنشاء.");
-   output.textContent=msg;status.textContent="لم يكتمل الإنشاء؛ يمكنك المحاولة مرة أخرى.";$("creator-output-label").textContent="تعذر الإنشاء";
-  }finally{clearTimeout(timeout);busy=false;button.disabled=false;button.textContent=oldLabel}
- }
- $("creator-generate").addEventListener("click",generate);
- $("creator-clear").addEventListener("click",()=>{if(busy)return;$("creator-topic").value="";$("creator-notes").value="";saveDraft();setStatus("تم مسح الموضوع والتفاصيل.");$("creator-topic").focus()});
- ["creator-topic","creator-notes","creator-audience","creator-format","creator-tone","creator-duration"].forEach(id=>$(id).addEventListener("input",saveDraft));
- async function copyText(value){
-  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return}
-  const area=document.createElement("textarea");area.value=value;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();
-  const ok=document.execCommand("copy");area.remove();if(!ok)throw new Error("تعذر النسخ من هذا المتصفح.");
- }
- $("creator-copy").addEventListener("click",async()=>{if(!lastText)return;try{await copyText(lastText);setStatus("تم نسخ النص.")}catch(e){setStatus(e.message||"تعذر النسخ؛ حدد النص وانسخه يدويًا.")}});
- $("creator-save").addEventListener("click",()=>{if(!lastText)return;plan.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),title:lastTopic,status:"فكرة",date:"",notes:lastText.slice(0,10000)});if(persistPlan()){setStatus("تم حفظ المسودة في مخطط النشر.");renderPlan()}else setStatus("مساحة التخزين ممتلئة أو غير متاحة؛ نزّل النص للاحتفاظ به.")});
- function downloadText(filename,value){const blob=new Blob(["\ufeff",value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.style.display="none";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
- $("creator-download").addEventListener("click",()=>{if(lastText)downloadText("مسودة-"+(lastTopic||"محتوى").replace(/[\\/:*?"<>|]/g,"-")+".txt",lastText)});
- function renderPlan(){
-  const host=$("creator-plan-list");host.replaceChildren();
-  if(!plan.length){const p=document.createElement("p");p.className="creator-empty";p.textContent="لا توجد أفكار محفوظة بعد.";host.append(p);return}
-  plan.forEach(item=>{
-   const row=document.createElement("div");row.className="creator-plan-item";
-   const info=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("small");title.textContent=item.title||"فكرة دون عنوان";meta.textContent=item.date?"موعد مقترح: "+item.date:"دون موعد محدد";info.append(title,meta);
-   const select=document.createElement("select");select.setAttribute("aria-label","حالة "+(item.title||"الفكرة"));
-   ["فكرة","قيد الإعداد","جاهز للتصوير","تم النشر"].forEach(v=>{const op=document.createElement("option");op.value=v;op.textContent=v;select.append(op)});
-   select.value=item.status||"فكرة";select.addEventListener("change",()=>{item.status=select.value;if(!persistPlan())setStatus("تعذر حفظ تغيير الحالة على الجهاز.")});
-   const del=document.createElement("button");del.type="button";del.textContent="حذف";del.addEventListener("click",()=>{plan=plan.filter(x=>x.id!==item.id);persistPlan();renderPlan()});
-   row.append(info,select,del);
-   if(item.notes){const details=document.createElement("details");details.style.gridColumn="1/-1";const summary=document.createElement("summary");summary.textContent="عرض ملخص المسودة";const p=document.createElement("p");p.textContent=item.notes;p.style.whiteSpace="pre-wrap";details.append(summary,p);row.append(details)}
-   host.append(row);
-  });
- }
- $("creator-plan-add").addEventListener("click",()=>{const title=$("creator-plan-title").value.trim();if(!title){$("creator-plan-title").focus();setStatus("اكتب عنوان الفكرة قبل إضافتها.");return}plan.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),title,status:"فكرة",date:$("creator-plan-date").value,notes:""});$("creator-plan-title").value="";if(persistPlan()){renderPlan();setStatus("تمت إضافة الفكرة إلى مخطط النشر.")}else setStatus("تعذر الحفظ؛ مساحة التخزين غير متاحة.")});
- $("creator-export-plan").addEventListener("click",()=>{const data=plan.map(x=>x.title+" | "+x.status+" | "+(x.date||"بدون موعد")+(x.notes?"\n"+x.notes:"")).join("\n\n");downloadText("مخطط-نشر-رواق-بلتاجي.txt",data||"لا توجد عناصر")});
- restoreDraft();setTool("generate");renderPlan();
-})();
-</script>
+
 
 
   <style>
