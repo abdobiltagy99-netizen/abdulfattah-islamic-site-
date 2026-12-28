@@ -796,7 +796,6 @@
         const ctx=canvas.getContext("2d");
         const width=1400,pad=112,maxWidth=width-pad*2;
         canvas.width=width;
-        const title=surah.name;
         const text=selectedAyahs.map(a=>a.text+" ﴿"+a.numberInSurah+"﴾").join(" ");
         const words=text.trim().split(/\s+/);
         const fontSize=40,lineHeight=82,headerHeight=290,footerHeight=150;
@@ -825,10 +824,8 @@
         ctx.beginPath();ctx.moveTo(width/2-110,pad+22);ctx.lineTo(width/2-25,pad+22);
         ctx.moveTo(width/2+25,pad+22);ctx.lineTo(width/2+110,pad+22);ctx.stroke();
         ctx.fillStyle="#073b35";ctx.textAlign="center";ctx.direction="rtl";
-        ctx.font="bold 66px 'Noto Naskh Arabic','Amiri',Tahoma,serif";
-        ctx.fillText(title,width/2,pad+120);
-        ctx.fillStyle="#8d7138";ctx.font="26px Tahoma,Arial,sans-serif";
-        ctx.fillText("الآيات "+selectedAyahs[0].numberInSurah+"–"+selectedAyahs[selectedAyahs.length-1].numberInSurah+" من "+surah.ayahs.length,width/2,pad+174);
+        ctx.font="bold 58px 'Noto Naskh Arabic','Amiri',Tahoma,serif";
+        ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",width/2,pad+135);
         ctx.strokeStyle="#d7c18e";ctx.lineWidth=2;
         ctx.beginPath();ctx.moveTo(pad+45,pad+220);ctx.lineTo(width-pad-45,pad+220);ctx.stroke();
         ctx.textAlign=selectedAyahs.length===1?"center":"right";ctx.direction="rtl";ctx.fillStyle="#1c342d";
