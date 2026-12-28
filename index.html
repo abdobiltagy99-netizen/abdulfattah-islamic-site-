@@ -929,7 +929,7 @@
       ar:{
         heading:"مسار تعلّم مقترح",
         stage:["المرحلة الأولى","المرحلة الثانية","المرحلة الثالثة"],
-        sources:"مراجع وأدوات للقراءة",
+        sourcesHeading:"مراجع وأدوات للقراءة",
         caution:"ابدأ بالمداخل التمهيدية، ولا تستقلّ بفهم المسائل المتخصصة أو استخراج الأحكام من النصوص دون معلّم مؤهل.",
         paths:[
           ["التعرّف إلى بنية المصحف، وآداب التلاوة، ومعاني المفردات الأساسية.","قراءة تفسير ميسر لسور قصيرة، مع ملاحظة سياق الآيات وأسباب النزول عند ثبوتها.","التدرّج في مبادئ علوم القرآن، مثل المكي والمدني وأسباب النزول ومناهج التفسير."],
@@ -939,7 +939,7 @@
           ["تكوين خط زمني عام لمراحل السيرة قبل البعثة وبعدها.","دراسة العهد المكي ثم الهجرة والعهد المدني بترتيب الأحداث.","قراءة مصدر موسّع ومقارنة الروايات مع الانتباه إلى درجات ثبوتها وسياقها."],
           ["إتقان أقسام الكلمة والجملة والتمييز بين الاسم والفعل والحرف.","دراسة أساسيات النحو والصرف والتطبيق على جمل عربية واضحة.","التدرّب على الإعراب والقراءة في نصوص مختارة، ثم الانتقال تدريجيًا إلى النصوص التراثية."]
         ],
-        sources:[
+        references:[
           [["قرآن.com — التفسير والتعلّم","https://quran.com/ar/learning-plans/how-to-explore-the-quran/lessons/tafsir-and-lessons"],["مدوّنة الإعراب القرآني","https://corpus.quran.com/"]],
           [["موسوعة السنة النبوية","https://sunnah.com/"],["المكتبة الإسلامية — إسلام ويب","https://islamweb.net/ar/library/index.php"]],
           [["المكتبة الإسلامية — إسلام ويب","https://islamweb.net/ar/library/index.php"],["المكتبة الشاملة","https://shamela.ws/"]],
@@ -951,7 +951,7 @@
       en:{
         heading:"Suggested learning path",
         stage:["Stage 1","Stage 2","Stage 3"],
-        sources:"Reading and study resources",
+        sourcesHeading:"Reading and study resources",
         caution:"Begin with introductory material. Do not independently derive rulings or tackle specialized questions without a qualified teacher.",
         paths:[
           ["Learn the structure of the Qur’an, etiquettes of recitation, and basic vocabulary.","Read an accessible tafsir of short surahs, noting context and established occasions of revelation.","Progress to introductory Qur’anic sciences, including Makkan and Madinan passages and principles of tafsir."],
@@ -961,7 +961,7 @@
           ["Build a broad timeline of the Prophet’s life before and after the beginning of revelation.","Study the Makkan period, the Hijrah, and the Madinan period in sequence.","Consult a fuller source and compare reports with attention to reliability and historical context."],
           ["Learn the basic categories of Arabic words and sentences.","Study foundational grammar and morphology using clear examples.","Practice parsing and reading selected texts before gradually approaching classical works."]
         ],
-        sources:[
+        references:[
           [["Quran.com — Tafsir and lessons","https://quran.com/learning-plans/how-to-explore-the-quran/lessons/tafsir-and-lessons"],["Quranic Arabic Corpus","https://corpus.quran.com/"]],
           [["Sunnah.com","https://sunnah.com/"],["Islamweb digital library","https://islamweb.net/ar/library/index.php"]],
           [["Islamweb digital library","https://islamweb.net/ar/library/index.php"],["Al-Maktaba al-Shamela","https://shamela.ws/"]],
@@ -973,7 +973,7 @@
       fr:{
         heading:"Parcours d’apprentissage proposé",
         stage:["Étape 1","Étape 2","Étape 3"],
-        sources:"Ressources de lecture et d’étude",
+        sourcesHeading:"Ressources de lecture et d’étude",
         caution:"Commencez par les notions introductives. N’établissez pas vous-même des avis juridiques et étudiez les questions spécialisées avec un enseignant qualifié.",
         paths:[
           ["Découvrir la structure du Coran, les règles de bienséance de la récitation et le vocabulaire essentiel.","Lire un tafsir accessible de courtes sourates en observant le contexte et les causes de révélation établies.","Aborder progressivement les sciences du Coran : passages mecquois et médinois et principes de l’exégèse."],
@@ -983,7 +983,7 @@
           ["Établir une chronologie générale de la vie du Prophète avant et après le début de la révélation.","Étudier successivement la période mecquoise, l’Hégire et la période médinoise.","Consulter une source plus détaillée et comparer les récits selon leur fiabilité et leur contexte historique."],
           ["Apprendre les catégories de base des mots et des phrases arabes.","Étudier les bases de la grammaire et de la morphologie à l’aide d’exemples clairs.","S’exercer à l’analyse grammaticale et à la lecture de textes choisis avant d’aborder les ouvrages classiques."]
         ],
-        sources:[
+        references:[
           [["Quran.com — Tafsir et leçons","https://quran.com/learning-plans/how-to-explore-the-quran/lessons/tafsir-and-lessons"],["Corpus linguistique coranique","https://corpus.quran.com/"]],
           [["Sunnah.com","https://sunnah.com/"],["Bibliothèque Islamweb","https://islamweb.net/ar/library/index.php"]],
           [["Bibliothèque Islamweb","https://islamweb.net/ar/library/index.php"],["Al-Maktaba al-Shamela","https://shamela.ws/"]],
@@ -1004,7 +1004,7 @@
       document.getElementById("science-map-note").textContent=d.note;
       document.getElementById("science-map-footer").textContent=d.footer;
       document.querySelectorAll("[data-science-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scienceLang===lang)));
-      grid.innerHTML=d.items.map((item,i)=>'<article class="science-map-card"><button type="button" aria-expanded="false" aria-controls="science-detail-'+i+'"><span class="science-map-icon">'+item[0]+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span></button><div class="science-map-detail" id="science-detail-'+i+'" hidden><strong>'+d.topics+'</strong><ul>'+item[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><section class="science-learning-path"><h4>'+pathData.heading+'</h4><ol class="science-learning-steps">'+pathData.paths[i].map((step,j)=>'<li><strong>'+pathData.stage[j]+'</strong><span>'+step+'</span></li>').join("")+'</ol><h4 style="margin-top:13px">'+pathData.sources+'</h4><div class="science-learning-sources">'+pathData.sources[i].map(source=>'<a href="'+source[1]+'" target="_blank" rel="noopener noreferrer">'+source[0]+' ↗</a>').join("")+'</div><p class="science-learning-caution">'+pathData.caution+'</p></section><div class="science-quiz"><h4>'+d.quizTitle+'</h4><p>'+quizData[i][0]+'</p><div class="science-quiz-options">'+quizData[i][1].map((x,j)=>'<button type="button" data-answer="'+j+'">'+x+'</button>').join("")+'</div><p class="science-quiz-feedback" aria-live="polite"></p><button type="button" class="science-quiz-reset" hidden>'+d.retry+'</button></div></div></article>').join("");
+      grid.innerHTML=d.items.map((item,i)=>'<article class="science-map-card"><button type="button" aria-expanded="false" aria-controls="science-detail-'+i+'"><span class="science-map-icon">'+item[0]+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span></button><div class="science-map-detail" id="science-detail-'+i+'" hidden><strong>'+d.topics+'</strong><ul>'+item[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><section class="science-learning-path"><h4>'+pathData.heading+'</h4><ol class="science-learning-steps">'+pathData.paths[i].map((step,j)=>'<li><strong>'+pathData.stage[j]+'</strong><span>'+step+'</span></li>').join("")+'</ol><h4 style="margin-top:13px">'+pathData.sourcesHeading+'</h4><div class="science-learning-sources">'+pathData.references[i].map(source=>'<a href="'+source[1]+'" target="_blank" rel="noopener noreferrer">'+source[0]+' ↗</a>').join("")+'</div><p class="science-learning-caution">'+pathData.caution+'</p></section><div class="science-quiz"><h4>'+d.quizTitle+'</h4><p>'+quizData[i][0]+'</p><div class="science-quiz-options">'+quizData[i][1].map((x,j)=>'<button type="button" data-answer="'+j+'">'+x+'</button>').join("")+'</div><p class="science-quiz-feedback" aria-live="polite"></p><button type="button" class="science-quiz-reset" hidden>'+d.retry+'</button></div></div></article>').join("");
       grid.querySelectorAll(".science-quiz").forEach((quiz,i)=>{
         const question=quizData[i],options=[...quiz.querySelectorAll("[data-answer]")],feedback=quiz.querySelector(".science-quiz-feedback"),retry=quiz.querySelector(".science-quiz-reset");
         options.forEach(option=>option.addEventListener("click",()=>{
