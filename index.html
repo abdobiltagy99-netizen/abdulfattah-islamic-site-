@@ -380,7 +380,7 @@
     .welcome-center .welcome-button{width:100%;max-width:700px;margin:0}
     #sections{width:100%;max-width:var(--rwaq-page-width);margin-left:auto;margin-right:auto}
     #sections .cards{grid-template-columns:repeat(auto-fit,minmax(125px,145px));justify-content:center}
-    .site-footer{width:calc(100% - 2 * var(--rwaq-page-gutter));max-width:var(--rwaq-page-width);margin-left:auto;margin-right:auto}
+    .site-footer{width:100%;max-width:none;margin-left:0;margin-right:0;box-sizing:border-box}
     .ai-launcher,.ai-chat{left:max(14px,calc((100vw - var(--rwaq-page-width))/2 + var(--rwaq-page-gutter)))}
     @media(max-width:1050px){
       .welcome-layout{grid-template-columns:minmax(210px,260px) minmax(0,1fr) minmax(210px,260px);gap:12px}
@@ -389,7 +389,7 @@
       .welcome-layout{display:flex;flex-direction:column;align-items:center;gap:14px}
       .welcome-center{order:0;width:100%;min-height:0}
       .welcome-layout .progress-widget,.welcome-layout .prayer-widget{width:100%;max-width:420px}
-      .site-footer{width:calc(100% - 24px)}
+      .site-footer{width:100%;max-width:none;margin-left:0;margin-right:0}
     }
   </style>
 </head>
