@@ -82,7 +82,24 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     .dhikr-list{display:grid;gap:10px;max-width:760px;margin:0 auto}.dhikr{padding:clamp(14px,3vw,20px);border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5}.dhikr h3{margin:0 0 9px;color:var(--emerald);font-size:16px}.dhikr-text{margin:0;color:#253a32;font-family:Tahoma,Arial,sans-serif;font-size:clamp(17px,2.7vw,21px);line-height:2;text-align:center}.dhikr-meta{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
     .counter-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #e8e1d1}.count{font-weight:700;color:var(--emerald)}.counter-actions{display:flex;gap:8px}.count-btn,.reset-btn{padding:8px 12px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer}.count-btn{border:1px solid var(--emerald);background:var(--emerald);color:white}.count-btn:disabled{opacity:.55;cursor:default}.reset-btn{border:1px solid #c9c1af;background:transparent;color:var(--muted)}
     .progress{height:5px;margin-top:10px;border-radius:9px;background:#e6e1d5;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
-    .session-progress{max-width:760px;margin:0 auto 12px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}\n    .source-note{margin:18px 0 0;padding:13px 15px;border-right:3px solid var(--gold);background:#f4f1e8;color:#5c665e;font-size:13px;line-height:1.9}.source-note a{color:var(--emerald);font-weight:700}
+    .session-progress{max-width:760px;margin:0 auto 12px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}\n
+    .interactive-quiz{margin:24px 0 8px;padding:18px;border:1px solid #d8c69a;border-radius:16px;background:linear-gradient(145deg,#fbfaf5,#f1eddf)}
+    .interactive-quiz h3{margin:0 0 7px;color:var(--emerald);font-size:20px}
+    .quiz-intro,.quiz-progress{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.8}
+    .quiz-question{margin:12px 0;color:var(--ink);font-weight:700;line-height:1.9}
+    .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .quiz-option{padding:11px 13px;border:1px solid #d9d2bf;border-radius:11px;background:#fff;color:var(--ink);font:inherit;text-align:right;line-height:1.7;cursor:pointer}
+    .quiz-option:hover:not(:disabled){border-color:var(--gold);background:#fffdf7}
+    .quiz-option:disabled{cursor:default;opacity:1}
+    .quiz-option.correct{border-color:#397b50;background:#e7f2e7;color:#205b35}
+    .quiz-option.wrong{border-color:#b86b58;background:#f8eae5;color:#823d2e}
+    .quiz-feedback{min-height:46px;margin:12px 0;padding:10px 12px;border-radius:10px;background:#eeeade;color:#43534a;font-size:13px;line-height:1.8}
+    .quiz-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .quiz-actions button{padding:10px 15px;border:1px solid var(--emerald);border-radius:10px;background:var(--emerald);color:white;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
+    .quiz-actions button:disabled{opacity:.45;cursor:not-allowed}
+    .quiz-result{margin:12px 0 0;color:var(--emerald);font-weight:700;line-height:1.8}
+    @media(max-width:600px){.quiz-options{grid-template-columns:1fr}.interactive-quiz{padding:14px}}
+    .source-note{margin:18px 0 0;padding:13px 15px;border-right:3px solid var(--gold);background:#f4f1e8;color:#5c665e;font-size:13px;line-height:1.9}.source-note a{color:var(--emerald);font-weight:700}
     .coming{padding:22px;text-align:center;border:1px dashed #c8bd9f;border-radius:14px;color:var(--muted);line-height:2;background:#fbfaf5}.coming strong{display:block;color:var(--emerald);font-size:18px}
     .ai-launcher{position:fixed;left:18px;bottom:18px;z-index:2147483000;pointer-events:auto;touch-action:manipulation;display:flex;align-items:center;gap:9px;padding:13px 17px;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(135deg,var(--emerald),var(--deep));color:#fff8e8;font:700 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 25px #061f1d45;cursor:pointer}
     .ai-launcher .ai-bot{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#ffffff20;font-size:18px}
@@ -919,6 +936,17 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         <article class="library-card" data-companion="سعد بن أبي وقاص الدعاء المسؤولية"><button class="library-toggle" type="button" aria-expanded="false"><span>سعد بن أبي وقاص رضي الله عنه</span><span>＋</span></button><div class="library-content" hidden><p>من السابقين إلى الإسلام، ومن العشرة المبشرين بالجنة، وله مواقف معروفة في نصرة الإسلام. نتأمل في الثبات وتحمل المسؤولية.</p><p><strong>سؤال للتأمل:</strong> كيف نوازن بين الشجاعة والتروي؟</p></div></article>
         <article class="library-card" data-companion="زيد بن ثابت القرآن الكتابة"><button class="library-toggle" type="button" aria-expanded="false"><span>زيد بن ثابت رضي الله عنه</span><span>＋</span></button><div class="library-content" hidden><p>من كتّاب الوحي، وكان له دور في جمع القرآن في عهد أبي بكر ثم نسخ المصاحف في عهد عثمان رضي الله عنهما. نتأمل في الدقة وخدمة العلم.</p><p><strong>سؤال للتأمل:</strong> ما أهمية الدقة والأمانة عند نقل المعلومات؟</p></div></article>
       </div>
+
+      <div class="interactive-quiz" data-quiz="companions">
+        <h3>🎯 اختبر فهمك من سير الصحابة</h3>
+        <p class="quiz-intro">خمسة أسئلة قصيرة تساعدك تراجع المعاني المستفادة من المواقف. اختَر إجابة واحدة لكل سؤال.</p>
+        <p class="quiz-progress" data-quiz-progress>السؤال 1 من 5</p>
+        <div class="quiz-question" data-quiz-question></div>
+        <div class="quiz-options" data-quiz-options></div>
+        <div class="quiz-feedback" data-quiz-feedback aria-live="polite">اختَر الإجابة التي تراها صحيحة.</div>
+        <div class="quiz-actions"><button type="button" data-quiz-next disabled>السؤال التالي</button><span class="quiz-result" data-quiz-result></span></div>
+      </div>
+
       <p class="source-note">للتوسع والتحقق: <a href="https://www.islamweb.net/ar/" target="_blank" rel="noopener noreferrer">موقع إسلام ويب</a>، و<a href="https://www.dorar.net/" target="_blank" rel="noopener noreferrer">الموسوعة الحديثية بالدرر السنية</a>. تُراجع تفاصيل الروايات وألفاظها في مصادرها قبل نقلها.</p>
     </section>
 
@@ -942,6 +970,17 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         <article class="library-card" data-mistake="القصص الوعظية الروايات التاريخية"><button class="library-toggle" type="button" aria-expanded="false"><span>نشر قصة وعظية لمجرد أن معناها مؤثر</span><span>＋</span></button><div class="library-content" hidden><p>جمال العبرة لا يثبت صحة القصة. تحقق من أصل الرواية ومصدرها، وميّز بين القصة الثابتة والمثال الأدبي أو الحكاية غير الموثقة.</p></div></article>
         <article class="library-card" data-mistake="المقاطع القصيرة الفتاوى المونتاج"><button class="library-toggle" type="button" aria-expanded="false"><span>الاعتماد على مقطع قصير مبتور في فهم فتوى</span><span>＋</span></button><div class="library-content" hidden><p>قد يحذف المونتاج السؤال أو الاستثناء أو تتمة الإجابة. ارجع إلى التسجيل الكامل أو النص المنشور من المصدر الأصلي قبل نقل الحكم.</p></div></article>
       </div>
+
+      <div class="interactive-quiz" data-quiz="mistakes">
+        <h3>🧭 تحدّي التثبّت قبل النشر</h3>
+        <p class="quiz-intro">مواقف عملية: اختَر التصرف الأدق، وشاهد سبب صحة الإجابة.</p>
+        <p class="quiz-progress" data-quiz-progress>السؤال 1 من 5</p>
+        <div class="quiz-question" data-quiz-question></div>
+        <div class="quiz-options" data-quiz-options></div>
+        <div class="quiz-feedback" data-quiz-feedback aria-live="polite">اختَر الإجابة التي تراها صحيحة.</div>
+        <div class="quiz-actions"><button type="button" data-quiz-next disabled>السؤال التالي</button><span class="quiz-result" data-quiz-result></span></div>
+      </div>
+
       <div class="source-note">مصادر للتحقق والبحث: <a href="https://dorar.net/" target="_blank" rel="noopener noreferrer">الدرر السنية</a>، <a href="https://www.islamweb.net/ar/" target="_blank" rel="noopener noreferrer">إسلام ويب</a>، <a href="https://binbaz.org.sa/" target="_blank" rel="noopener noreferrer">موقع الشيخ ابن باز</a>. هذا القسم للتوعية والتعلم، وليس لإصدار الفتاوى أو الحكم على الأشخاص.</div>
     </section>
 </main>
@@ -2726,5 +2765,53 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       });
     })();
   </script>
+
+  <script>
+    (function(){
+      const banks={
+        companions:[
+          {q:"ما المعنى الأبرز الذي نتعلمه من صحبة أبي بكر رضي الله عنه للنبي ﷺ في الهجرة؟",a:["الوفاء والثبات","طلب الشهرة","ترك المسؤولية"],c:0,e:"تُظهر سيرته معنى الصدق والوفاء والثبات في المواقف الصعبة."},
+          {q:"بأي قيمة اشتهر عمر بن الخطاب رضي الله عنه في سيرته؟",a:["العدل وتحمل المسؤولية","كثرة المزاح فقط","الابتعاد عن شؤون الناس"],c:0,e:"العدل وتحمل المسؤولية من المعاني البارزة في سيرته."},
+          {q:"ما الصفة التي تبرز في سيرة عثمان بن عفان رضي الله عنه؟",a:["الحياء والبذل","التسرع في الحكم","حب الخصومة"],c:0,e:"تُذكر سيرته بالحياء والسخاء وخدمة الناس."},
+          {q:"ماذا نتعلم من عناية زيد بن ثابت رضي الله عنه بكتابة الوحي وجمع القرآن؟",a:["الدقة والأمانة في نقل العلم","الاكتفاء بالتخمين","إهمال المراجعة"],c:0,e:"خدمة العلم تحتاج إلى الدقة والأمانة والتحقق."},
+          {q:"كيف نستفيد من دراسة سير الصحابة؟",a:["نستخرج القيم ونتعلم من المواقف","نكتفي بحفظ الأسماء","ننقل كل قصة بلا تحقق"],c:0,e:"المقصود فهم المعاني والاقتداء بالخير، مع التثبت من الروايات."}
+        ],
+        mistakes:[
+          {q:"وصلتك صورة فيها حديث منتشر بلا مصدر. ماذا تفعل؟",a:["أتحقق من النص والمصدر والدرجة","أنشره لأنه منتشر","أنسبه للنبي ﷺ احتياطًا"],c:0,e:"الانتشار لا يثبت صحة الحديث؛ راجع مصدرًا حديثيًا موثوقًا."},
+          {q:"وجدت منشورًا يحدد عبادة بعدد ووقت وثواب مخصوص. ما التصرف الأدق؟",a:["أطلب الدليل قبل نشر التخصيص","أعتبره صحيحًا لجمال عبارته","أضيف إليه أعدادًا أخرى"],c:0,e:"التفاصيل التعبدية تحتاج إلى دليل، ولا تثبت بمجرد التداول."},
+          {q:"شاهدت مقطعًا قصيرًا لفتوى دون السؤال كاملًا. ماذا تفعل؟",a:["أبحث عن السؤال والإجابة كاملين","أحكم من المقطع وحده","أعيد نشره بعنوان قاطع"],c:0,e:"قد يغيّر السياق أو الاستثناء فهم الجواب؛ ارجع للمصدر الكامل."},
+          {q:"قرأت قولًا منسوبًا لعالم دون مرجع. ما الخطوة المناسبة؟",a:["أتحقق من نسبته ومصدره","أنشره مع اسمه فورًا","أغيّر صياغته وأنسبه إليه"],c:0,e:"لا تنسب قولًا لشخص حتى تتأكد من وجوده في مصدر معتبر."},
+          {q:"اختلف العلماء في مسألة فقهية. هل يصح وصف كل مخالف بأنه مخطئ؟",a:["لا؛ أفهم محل الخلاف وأرجع لأهل العلم","نعم في كل مسألة","أختار رأيًا وأنكر على الجميع"],c:0,e:"المسائل تحتاج إلى تفصيل، ولا يصح تحويل كل خلاف معتبر إلى تبديع أو تخطئة عامة."}
+        ]
+      };
+      document.querySelectorAll("[data-quiz]").forEach(box=>{
+        const data=banks[box.dataset.quiz];if(!data)return;
+        let index=0,score=0,answered=false;
+        const progress=box.querySelector("[data-quiz-progress]"),question=box.querySelector("[data-quiz-question]"),options=box.querySelector("[data-quiz-options]"),feedback=box.querySelector("[data-quiz-feedback]"),next=box.querySelector("[data-quiz-next]"),result=box.querySelector("[data-quiz-result]");
+        function render(){
+          answered=false;const item=data[index];
+          progress.textContent="السؤال "+(index+1)+" من "+data.length+" · نتيجتك "+score;
+          question.textContent=item.q;feedback.textContent="اختَر الإجابة التي تراها صحيحة.";options.replaceChildren();next.disabled=true;next.textContent=index===data.length-1?"عرض النتيجة":"السؤال التالي";result.textContent="";
+          item.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=answer;b.addEventListener("click",()=>{
+            if(answered)return;answered=true;const correct=i===item.c;if(correct)score++;
+            [...options.children].forEach((button,j)=>{button.disabled=true;if(j===item.c)button.classList.add("correct");else if(j===i)button.classList.add("wrong")});
+            feedback.textContent=(correct?"إجابة صحيحة. ":"مش هي دي الإجابة الصحيحة. ")+item.e;
+            progress.textContent="السؤال "+(index+1)+" من "+data.length+" · نتيجتك "+score;
+            next.disabled=false;
+          });options.append(b)});
+        }
+        next.addEventListener("click",()=>{
+          if(!answered)return;
+          if(index<data.length-1){index++;render();return}
+          progress.textContent="اكتمل الاختبار";question.textContent="أحسنت! انتهيت من الاختبار.";options.replaceChildren();feedback.textContent="راجع الإجابات والتفسيرات، وارجع للموضوعات التي تريد فهمها أكثر.";next.textContent="إعادة الاختبار";next.disabled=false;result.textContent="نتيجتك: "+score+" من "+data.length;
+          next.onclick=null;
+          next.addEventListener("click",()=>{index=0;score=0;render()},{once:true});
+          next.disabled=false;
+        });
+        render();
+      });
+    })();
+  </script>
+
 </body>
 </html>
