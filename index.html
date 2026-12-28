@@ -831,9 +831,9 @@
         ctx.fillText("الآيات "+selectedAyahs[0].numberInSurah+"–"+selectedAyahs[selectedAyahs.length-1].numberInSurah+" من "+surah.ayahs.length,width/2,pad+174);
         ctx.strokeStyle="#d7c18e";ctx.lineWidth=2;
         ctx.beginPath();ctx.moveTo(pad+45,pad+220);ctx.lineTo(width-pad-45,pad+220);ctx.stroke();
-        ctx.textAlign="right";ctx.direction="rtl";ctx.fillStyle="#1c342d";
+        ctx.textAlign=selectedAyahs.length===1?"center":"right";ctx.direction="rtl";ctx.fillStyle="#1c342d";
         ctx.font=fontSize+"px 'Noto Naskh Arabic','Amiri',Tahoma,serif";
-        lines.forEach((item,index)=>window.drawFattahHighlight(ctx,item,width-pad,pad+headerHeight+index*lineHeight));
+        lines.forEach((item,index)=>window.drawFattahHighlight(ctx,item,selectedAyahs.length===1?width/2:width-pad,pad+headerHeight+index*lineHeight));
         const footerY=canvas.height-pad-92;
         ctx.strokeStyle="#d7c18e";ctx.lineWidth=2;
         ctx.beginPath();ctx.moveTo(pad+35,footerY-34);ctx.lineTo(width-pad-35,footerY-34);ctx.stroke();
@@ -1573,20 +1573,23 @@
   (function(){
     const textTargets=[".dhikr",".hadith-card",".hadith-single"];
     const imageTargets=[".quiz-card"];
-    // تمييز كل ظهور لكلمة «الفتاح» واسم «عبدالفتاح» بالذهبي داخل صور المشاركة.
+    // تمييز كلمة «الفتاح» واسم «عبدالفتاح» بالذهبي في صور المشاركة.
     window.drawFattahHighlight=function(ctx,value,x,y){
       const text=String(value??"");
-      const pattern=/ال[\u064B-\u065F\u0670]*ف[\u064B-\u065F\u0670]*ت[\u064B-\u065F\u0670]*ا[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*/gu;
-      const matches=[...text.matchAll(pattern)];
-      if(!matches.length){ctx.fillText(text,x,y);return;}
-      const parts=[];let last=0;
-      matches.forEach(match=>{if(match.index>last)parts.push({text:text.slice(last,match.index),gold:false});parts.push({text:match[0],gold:true});last=match.index+match[0].length;});
-      if(last<text.length)parts.push({text:text.slice(last),gold:false});
-      const widths=parts.map(part=>ctx.measureText(part.text).width);
-      const oldAlign=ctx.textAlign,baseColor=ctx.fillStyle,totalWidth=widths.reduce((sum,width)=>sum+width,0);ctx.textAlign="right";
-      let cursor=oldAlign==="right"?x:oldAlign==="left"?x+totalWidth:x+totalWidth/2;
-      parts.forEach((part,index)=>{ctx.fillStyle=part.gold?"#b18432":baseColor;ctx.fillText(part.text,cursor,y);cursor-=widths[index];});
-      ctx.fillStyle=baseColor;ctx.textAlign=oldAlign;
+      const tokens=text.match(/\S+|\s+/gu)||[];
+      const isTarget=token=>token.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/gu,"").includes("الفتاح");
+      const widths=tokens.map(token=>ctx.measureText(token).width);
+      const totalWidth=widths.reduce((sum,width)=>sum+width,0);
+      const align=ctx.textAlign,baseColor=ctx.fillStyle;
+      let cursor=align==="right"?x:align==="left"?x+totalWidth:x+totalWidth/2;
+      tokens.forEach((token,index)=>{
+        if(!/^\s+$/u.test(token)){
+          ctx.fillStyle=isTarget(token)?"#b18432":baseColor;
+          ctx.textAlign="right";ctx.fillText(token,cursor,y);
+        }
+        cursor-=widths[index];
+      });
+      ctx.fillStyle=baseColor;ctx.textAlign=align;
     };
     function getText(node){
       if(node.matches(".hadith-card,.hadith-single")){
