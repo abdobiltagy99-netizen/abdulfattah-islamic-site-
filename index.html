@@ -257,6 +257,15 @@
     @keyframes rawaq-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
     @media(prefers-reduced-motion:reduce){.loading-skeleton span{animation:none;}}
 
+    .achievement-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+    .achievement-stats article,.achievement-card{padding:18px;border:1px solid #d9d2bf;border-radius:16px;background:var(--white)}
+    .achievement-stats article{text-align:center}.achievement-stats strong{display:block;color:var(--emerald);font-size:28px}.achievement-stats span{font-size:13px;color:var(--muted)}
+    .achievement-card{margin:16px 0}.achievement-card h3{margin:0 0 12px;color:var(--emerald)}
+    .achievement-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .achievement-tasks label{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#f6f4ec;cursor:pointer}
+    .achievement-tasks input{width:18px;height:18px;accent-color:var(--emerald)}
+    .achievement-badges{display:flex;flex-wrap:wrap;gap:10px}.achievement-badges span{padding:9px 12px;border-radius:999px;background:#f6f4ec;color:var(--emerald);font-size:13px}
+    @media(max-width:600px){.achievement-stats{gap:7px}.achievement-stats article{padding:12px 5px}.achievement-stats strong{font-size:23px}.achievement-stats span{font-size:11px}.achievement-tasks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -312,6 +321,7 @@
         <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
         <a class="nav-card" href="#audio-library"><span class="nav-icon">🎧</span><span><strong>الاستماع الإسلامي</strong><small>تلاوات وإذاعات ومحتوى صوتي</small></span></a>
         <a class="nav-card" href="#quiz"><span class="nav-icon">🧠</span><span><strong>اختبر معلوماتك</strong><small>أسئلة إسلامية قصيرة مع نتيجة فورية</small></span></a>
+        <a class="nav-card" href="#achievements"><span class="nav-icon">🏆</span><span><strong>إنجازاتي الإسلامية</strong><small>تابع أعمالك اليومية وتقدمك</small></span></a>
       </nav>
     </section>
 
@@ -518,6 +528,28 @@
         <p id="quiz-certificate-status" aria-live="polite"></p>
       </div>
       <p class="source-note">الأسئلة معلومات أساسية مختارة، مع الاستناد إلى القرآن الكريم والسنة الصحيحة في مواضعها. هذا الاختبار للتعلّم والمراجعة، وليس مصدرًا للفتوى.</p>
+    </section>
+    <section class="panel" id="achievements" aria-labelledby="achievements-title" hidden>
+      <div class="section-heading"><h2 id="achievements-title">🏆 إنجازاتي الإسلامية</h2><p>أعمال يسيرة تتابع بها مواظبتك، دون ضغط أو مقارنة بالآخرين.</p></div>
+      <div class="achievement-stats">
+        <article><strong id="ach-streak">0</strong><span>أيام متتالية</span></article>
+        <article><strong id="ach-total">0</strong><span>إنجازًا كليًا</span></article>
+        <article><strong id="ach-week">0</strong><span>إنجازات هذا الأسبوع</span></article>
+      </div>
+      <div class="achievement-card">
+        <h3>🌿 ورد اليوم</h3>
+        <p id="ach-date"></p>
+        <div class="achievement-tasks">
+          <label><input type="checkbox" data-ach-task="quran"> قراءة شيء من القرآن</label>
+          <label><input type="checkbox" data-ach-task="azkar"> أذكار الصباح والمساء</label>
+          <label><input type="checkbox" data-ach-task="prayer"> المحافظة على الصلوات</label>
+          <label><input type="checkbox" data-ach-task="charity"> صدقة أو عمل خير</label>
+          <label><input type="checkbox" data-ach-task="learning"> تعلّم فائدة إسلامية</label>
+        </div>
+        <p id="ach-status" aria-live="polite">ابدأ بما تستطيع، والقليل الدائم خير.</p>
+      </div>
+      <div class="achievement-card"><h3>🎖️ شاراتك</h3><div id="ach-badges" class="achievement-badges"></div></div>
+      <p class="source-note">يُحفظ تقدمك على هذا الجهاز والمتصفح. هذه أداة تنظيم شخصية وليست حكمًا على قبول الأعمال أو مقياسًا للتقوى.</p>
     </section>
 </main>
   <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
@@ -1185,6 +1217,49 @@
 
 
 
+  <script>
+    (function(){
+      const panel=document.getElementById("achievements");
+      if(!panel)return;
+      const key="riwaqIslamicAchievementsV1";
+      const today=new Date().toLocaleDateString("en-CA");
+      const boxes=[...panel.querySelectorAll("[data-ach-task]")];
+      let history={};
+      try{history=JSON.parse(localStorage.getItem(key)||"{}");if(!history||typeof history!=="object"||Array.isArray(history))history={};}catch(_){history={};}
+      const current=history[today]||{};
+      boxes.forEach(box=>box.checked=!!current[box.dataset.achTask]);
+      const dateEl=document.getElementById("ach-date");
+      dateEl.textContent=new Date().toLocaleDateString("ar-EG",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+      const dateKey=d=>{const x=new Date(d+"T12:00:00");return x.toLocaleDateString("en-CA");};
+      function update(){
+        const done={};boxes.forEach(box=>done[box.dataset.achTask]=box.checked);
+        history[today]=done;
+        try{localStorage.setItem(key,JSON.stringify(history));}catch(_){}
+        const dates=Object.keys(history).filter(d=>Object.values(history[d]||{}).some(Boolean)).sort();
+        const total=dates.reduce((sum,d)=>sum+Object.values(history[d]).filter(Boolean).length,0);
+        const weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);weekStart.setHours(0,0,0,0);
+        const week=dates.filter(d=>new Date(d+"T12:00:00")>=weekStart).reduce((sum,d)=>sum+Object.values(history[d]).filter(Boolean).length,0);
+        let streak=0,day=new Date();day.setHours(12,0,0,0);
+        const todayDone=Object.values(history[today]||{}).some(Boolean);
+        if(!todayDone)day.setDate(day.getDate()-1);
+        while(true){const k=day.toLocaleDateString("en-CA");if(!history[k]||!Object.values(history[k]).some(Boolean))break;streak++;day.setDate(day.getDate()-1);}
+        document.getElementById("ach-streak").textContent=streak;
+        document.getElementById("ach-total").textContent=total;
+        document.getElementById("ach-week").textContent=week;
+        const count=boxes.filter(b=>b.checked).length;
+        document.getElementById("ach-status").textContent=count===boxes.length?"ما شاء الله! أتممت ورد اليوم.": "أنجزت "+count+" من "+boxes.length+" أعمال اليوم.";
+        const badges=[];
+        if(total>=1)badges.push("🌱 أول خطوة");
+        if(total>=10)badges.push("🌿 عشر خطوات");
+        if(streak>=3)badges.push("🔥 مواظبة 3 أيام");
+        if(streak>=7)badges.push("🏅 مواظبة أسبوع");
+        if(total>=50)badges.push("⭐ خمسون إنجازًا");
+        document.getElementById("ach-badges").innerHTML=badges.length?badges.map(x=>"<span>"+x+"</span>").join(""):"<span>أكمل أول إنجاز لتظهر شارتك هنا</span>";
+      }
+      boxes.forEach(box=>box.addEventListener("change",update));
+      update();
+    })();
+  </script>
   <script>
     // لا يظهر أي محتوى قسم عند فتح الموقع؛ تبقى بطاقات الأقسام هي واجهة الاختيار.
     (function(){
