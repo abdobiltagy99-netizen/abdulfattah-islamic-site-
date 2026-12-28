@@ -121,31 +121,36 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     @media(max-width:600px){.quiz-options{grid-template-columns:1fr}.interactive-quiz{padding:14px}}
     .source-note{margin:18px 0 0;padding:13px 15px;border-right:3px solid var(--gold);background:#f4f1e8;color:#5c665e;font-size:13px;line-height:1.9}.source-note a{color:var(--emerald);font-weight:700}
     .coming{padding:22px;text-align:center;border:1px dashed #c8bd9f;border-radius:14px;color:var(--muted);line-height:2;background:#fbfaf5}.coming strong{display:block;color:var(--emerald);font-size:18px}
-    .ai-launcher{position:fixed;left:18px;bottom:18px;z-index:2147483000;pointer-events:auto;touch-action:manipulation;display:flex;align-items:center;gap:9px;padding:13px 17px;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(135deg,var(--emerald),var(--deep));color:#fff8e8;font:700 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 25px #061f1d45;cursor:pointer}
-    .ai-launcher .ai-bot{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#ffffff20;font-size:18px}
-    .ai-chat{position:fixed;left:18px;bottom:82px;z-index:1001;display:none;flex-direction:column;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 115px));overflow:hidden;border:1px solid #c8ad70;border-radius:18px;background:#fffdf7;box-shadow:0 18px 55px #061f1d40;direction:rtl}
-    .ai-chat.open{display:flex}.ai-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:var(--emerald);color:#fff3d7}
-    .ai-head strong{font-size:16px}.ai-head small{display:block;margin-top:4px;color:#e5d7b5;font-size:11px}
-    .ai-close{width:32px;height:32px;border:1px solid #ffffff55;border-radius:50%;background:transparent;color:white;font-size:20px;cursor:pointer}
-    .ai-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:13px;background:#f6f3e9}
-    .ai-msg{max-width:90%;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
-    .ai-msg.bot{align-self:flex-start;background:white;border:1px solid #e2dac8;color:#253a32;border-top-right-radius:4px}
-    .ai-msg.user{align-self:flex-end;background:#e5eee6;color:#173c34;border:1px solid #d0dfd2;border-top-left-radius:4px}
-    .ai-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3dccb;background:white}
-    .ai-input{min-width:0;flex:1;padding:11px;border:1px solid #d8d0bd;border-radius:11px;font:14px Tahoma,Arial,sans-serif;outline-color:var(--gold)}
-    .ai-send{padding:0 15px;border:0;border-radius:11px;background:var(--emerald);color:white;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}.ai-send:disabled{opacity:.55;cursor:wait}
-    .ai-footnote{padding:0 12px 9px;background:white;color:#7b8178;font-size:10px;line-height:1.6}
-    .ai-tools,.ai-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:7px 10px;background:#fffdf7}
-    .ai-tools{border-top:1px solid #eee7d8}
-    .ai-tools button,.ai-suggestions button{border:1px solid #d9cfb5;border-radius:9px;background:#fbfaf5;color:#31534a;padding:6px 8px;font:11px Tahoma,Arial,sans-serif;cursor:pointer}
-    .ai-suggestions{padding-top:0}
+    .ai-launcher{position:fixed;left:18px;bottom:18px;z-index:2147483000;display:flex;align-items:center;gap:11px;min-height:58px;padding:8px 17px 8px 10px;border:1px solid #d8bd7b;border-radius:20px;background:linear-gradient(135deg,#0b5145 0%,#07352f 100%);color:#fff8e8;font:700 14px Tahoma,Arial,sans-serif;box-shadow:0 10px 30px #061f1d45,0 0 0 4px #c8ad7018;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+    .ai-launcher:hover{transform:translateY(-3px);box-shadow:0 15px 34px #061f1d55,0 0 0 5px #c8ad7028}
+    .ai-launcher .ai-bot{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1px solid #d9c17e;border-radius:14px;background:linear-gradient(145deg,#f1dfae,#c6a45d);color:#0b453a}
+    .ai-bot-mark{font-family:Georgia,serif;font-size:27px;line-height:1}
+    .ai-launcher-copy{display:grid;gap:3px;text-align:right}.ai-launcher-copy strong{font-size:13px}.ai-launcher-copy small{color:#e2d3ad;font-size:10px;font-weight:400}
+    .ai-online{position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border:2px solid #0b5145;border-radius:50%;background:#9bd6a9}
+    .ai-chat{position:fixed;left:18px;bottom:88px;z-index:2147482999;display:none;flex-direction:column;width:min(420px,calc(100vw - 28px));height:min(620px,calc(100dvh - 112px));overflow:hidden;border:1px solid #c8ad70;border-radius:24px;background:#fffdf7;box-shadow:0 22px 65px #061f1d50;direction:rtl}
+    .ai-chat.open{display:flex}
+    .ai-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;background:radial-gradient(circle at 12% 0%,#28715d 0,transparent 38%),linear-gradient(125deg,#073a33,#0c5949);color:#fff3d7;border-bottom:2px solid #c8ad70}
+    .ai-head-brand{display:flex;align-items:center;gap:11px;min-width:0}.ai-head-mark{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border:1px solid #d8bd7b;border-radius:15px;background:#ffffff12;color:#e7cf91;font:27px Georgia,serif}
+    .ai-head strong{font-size:16px;letter-spacing:.1px}.ai-head small{display:block;margin-top:5px;color:#e5d7b5;font-size:11px}
+    .ai-close{width:35px;height:35px;flex:0 0 35px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff12;color:white;font-size:21px;cursor:pointer}
+    .ai-messages{display:flex;flex:1;flex-direction:column;gap:12px;overflow:auto;padding:17px 14px;background:linear-gradient(180deg,#f7f5ed,#f1eee3)}
+    .ai-msg{max-width:91%;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 3px 10px #152c2410}
+    .ai-msg.bot{align-self:flex-start;background:#fffefa;border:1px solid #e5dcc8;color:#253a32;border-top-right-radius:5px}
+    .ai-msg.user{align-self:flex-end;background:#e1eee5;color:#173c34;border:1px solid #cbded0;border-top-left-radius:5px}
+    .ai-tools,.ai-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#fffdf7}
+    .ai-tools{border-top:1px solid #eee7d8}.ai-tools button,.ai-suggestions button{border:1px solid #ded3b9;border-radius:11px;background:#fbfaf5;color:#31534a;padding:8px 10px;font:11px Tahoma,Arial,sans-serif;cursor:pointer;transition:background .18s,border-color .18s}
+    .ai-tools button:hover,.ai-suggestions button:hover{border-color:#b99a58;background:#f3efdf}.ai-suggestions{padding-top:2px}
     .ai-tools button:disabled{opacity:.45;cursor:not-allowed}
-    .ai-chat.ai-dark{background:#172522;border-color:#9d8754}
-    .ai-chat.ai-dark .ai-messages{background:#172522}
-    .ai-chat.ai-dark .ai-msg.bot{background:#263b35;border-color:#40584e;color:#f3f0e6}
+    .ai-form{display:flex;gap:9px;padding:12px;border-top:1px solid #e3dccb;background:#fffefa}
+    .ai-input{min-width:0;flex:1;padding:12px 14px;border:1px solid #d8d0bd;border-radius:13px;background:#fbfaf6;font:14px Tahoma,Arial,sans-serif;outline-color:var(--gold)}
+    .ai-send{min-width:66px;padding:0 15px;border:0;border-radius:13px;background:linear-gradient(135deg,#0b5949,#073a33);color:white;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}.ai-send:disabled{opacity:.55;cursor:wait}
+    .ai-footnote{padding:0 13px 11px;background:#fffefa;color:#7b8178;font-size:10px;line-height:1.7}
+    .ai-chat.ai-dark{background:#172522;border-color:#b99a58}.ai-chat.ai-dark .ai-head{background:linear-gradient(125deg,#102b26,#17483b)}
+    .ai-chat.ai-dark .ai-messages{background:#172522}.ai-chat.ai-dark .ai-msg.bot{background:#263b35;border-color:#40584e;color:#f3f0e6}
+    .ai-chat.ai-dark .ai-msg.user{background:#24483b;border-color:#456b59;color:#f3f0e6}
     .ai-chat.ai-dark .ai-form,.ai-chat.ai-dark .ai-footnote,.ai-chat.ai-dark .ai-tools,.ai-chat.ai-dark .ai-suggestions{background:#20342e;border-color:#40584e;color:#e8e2d2}
-    .ai-chat.ai-dark .ai-tools button,.ai-chat.ai-dark .ai-suggestions button{background:#2b443c;border-color:#587064;color:#f3ead5}
-    @media(max-width:480px){.ai-launcher{left:12px;bottom:12px}.ai-chat{left:10px;bottom:72px;width:calc(100vw - 20px);height:min(500px,calc(100dvh - 95px))}}
+    .ai-chat.ai-dark .ai-input{background:#172b25;border-color:#496356;color:#f3f0e6}.ai-chat.ai-dark .ai-tools button,.ai-chat.ai-dark .ai-suggestions button{background:#2b443c;border-color:#587064;color:#f3ead5}
+    @media(max-width:480px){.ai-launcher{left:12px;bottom:12px;min-height:54px;padding:7px 13px 7px 8px}.ai-chat{left:10px;bottom:76px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 92px));border-radius:20px}}
 
     /* استوديو صانع المحتوى */
     .creator-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,4vw,34px);border-radius:20px;background:linear-gradient(125deg,#082d2a,#12614d);color:#fff8e8;border:1px solid #c8ad70}
@@ -1373,9 +1378,9 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     refreshHadithPicker();
   })();
   </script>
-  <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot">🤖</span> اسأل المساعد</button>
+  <button class="ai-launcher" id="ai-launcher" type="button" aria-controls="ai-chat" aria-expanded="false" onclick="var p=document.getElementById('ai-chat');var opened=p.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')"><span class="ai-bot"><span class="ai-bot-mark">۞</span><span class="ai-online" aria-hidden="true"></span></span><span class="ai-launcher-copy"><strong>اسأل المساعد</strong><small>مساعد رِواق بلتاجي</small></span></button>
   <section class="ai-chat" id="ai-chat" role="dialog" aria-label="المساعد الذكي" aria-modal="false">
-    <div class="ai-head"><div><strong>المساعد الذكي</strong><small>۞ رِوَاقُ بِلْتَاجِي ۞ · اسأل بأدب ووضوح</small></div><button class="ai-close" id="ai-close" type="button" aria-label="إغلاق">×</button></div>
+    <div class="ai-head"><div class="ai-head-brand"><span class="ai-head-mark" aria-hidden="true">۞</span><div><strong>المساعد الذكي</strong><small>۞ رِوَاقُ بِلْتَاجِي ۞ · معك في طلب العلم</small></div></div><button class="ai-close" id="ai-close" type="button" aria-label="إغلاق">×</button></div>
     <div class="ai-messages" id="ai-messages" aria-live="polite"><div class="ai-msg bot">السلام عليكم! أنا مساعد ۞ رِوَاقُ بِلْتَاجِي ۞. اكتب سؤالك، وسأحاول الإجابة مع مراعاة التثبت من المصادر.</div></div>
     <div class="ai-tools" aria-label="أدوات المساعد"><button type="button" id="ai-new-chat">محادثة جديدة</button><button type="button" id="ai-copy-last">نسخ آخر إجابة</button><button type="button" id="ai-share-last">مشاركة الإجابة</button><button type="button" id="ai-voice" hidden>🎙️ إملاء صوتي</button><button type="button" id="ai-theme">الوضع الداكن</button><button type="button" id="ai-stop" hidden>إيقاف الرد</button></div>
     <div class="ai-suggestions" aria-label="أسئلة مقترحة"><button type="button">اشرح لي آية من القرآن</button><button type="button">ما الفرق بين الحديث الصحيح والحسن؟</button><button type="button">ساعدني في فهم مسألة علمية</button><button type="button">🛡️ ناقش شبهة حول الإسلام</button></div>
