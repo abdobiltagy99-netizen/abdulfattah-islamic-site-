@@ -73,7 +73,7 @@
     .sermon-links a{display:block;padding:10px 12px;border:1px solid #e2dbc9;border-radius:10px;background:#fff;color:var(--emerald);font-weight:700;text-decoration:none;line-height:1.6}
     .sermon-links a:hover{border-color:var(--gold);background:#fffdf7}
     @media(max-width:600px){.sermons-grid{grid-template-columns:1fr}}
-    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{display:block;margin-bottom:7px;color:var(--emerald);font-weight:700}.library-tools input{width:100%;padding:12px 14px;border:1px solid #d9d2bf;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+    .abd-profile-hero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px;padding:clamp(20px,4vw,32px);border:1px solid var(--gold);border-radius:20px;background:linear-gradient(135deg,#082d2a,#12614d);color:#fff8e8}.abd-profile-mark{display:grid;place-items:center;width:88px;height:88px;border:1px solid #d8c18b;border-radius:50%;background:#ffffff10;color:#f1d99e;font-size:42px}.abd-profile-hero h3{margin:0 0 8px;color:#f4e5bd;font-size:clamp(22px,4vw,30px)}.abd-profile-hero p{margin:0;color:#f0ead9;line-height:1.9}.abd-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.abd-profile-card{padding:18px;border:1px solid #ded6c4;border-radius:15px;background:#fbfaf5}.abd-profile-card h3{margin:0 0 8px;color:var(--emerald);font-size:18px}.abd-profile-card p{margin:0;color:var(--muted);line-height:1.9}.abd-profile-back{margin-top:18px;padding:10px 16px;border:1px solid var(--emerald);border-radius:10px;background:var(--emerald);color:white;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}@media(max-width:600px){.abd-profile-hero{grid-template-columns:1fr;text-align:center}.abd-profile-mark{margin:auto}.abd-profile-grid{grid-template-columns:1fr}}\n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{display:block;margin-bottom:7px;color:var(--emerald);font-weight:700}.library-tools input{width:100%;padding:12px 14px;border:1px solid #d9d2bf;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
     .library-read-btn{border:0;background:transparent;padding:0;color:var(--emerald);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.library-card{border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5;overflow:hidden}.library-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:15px;border:0;background:transparent;color:var(--emerald);font:inherit;font-weight:700;text-align:right;cursor:pointer}.library-toggle span:last-child{font-size:20px}.library-content{padding:0 15px 15px;color:var(--ink);line-height:1.9}.library-content p{margin:0 0 8px}.library-content a{color:var(--emerald);font-weight:700}.library-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:18px}
     @media(max-width:600px){.library-grid{grid-template-columns:1fr}.library-toggle{padding:13px}}
 
@@ -532,6 +532,7 @@
         <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
         <a class="nav-card" href="#audio-library"><span class="nav-icon">🎧</span><span><strong>الاستماع الإسلامي</strong><small>تلاوات وإذاعات ومحتوى صوتي</small></span></a>
         <a class="nav-card" href="#sermons-library"><span class="nav-icon">🎙️</span><span><strong>الخطب والدروس</strong><small>دروس ومحاضرات من مصادر الشيوخ الرسمية</small></span></a>
+        <a class="nav-card" href="#abdulfattah-profile"><span class="nav-icon">🌟</span><span><strong>الداعية عبد الفتاح بلتاجي</strong><small>صفحة صاحب الرواق وصانع المحتوى</small></span></a>
         <a class="nav-card" href="#quiz"><span class="nav-icon">🧠</span><span><strong>اختبر معلوماتك</strong><small>أسئلة إسلامية قصيرة مع نتيجة فورية</small></span></a>
         <a class="nav-card" href="#islamic-design-studio"><span class="nav-icon">🎨</span><span><strong>استوديو التصميم الإسلامي</strong><small>صور طبيعية وخلفيات فيديو وتصميمات متحركة</small></span></a>
       </nav>
@@ -804,6 +805,21 @@
       </div>
       <p class="audio-status" id="sermons-empty" hidden>لا توجد نتائج مطابقة لبحثك.</p>
       <div class="source-note">تضم المكتبة صفحات الشيخ أمجد سمير ود. أحمد العربي، إلى جانب الشيوخ المضافين بروابطهم الرسمية أو الموثقة. ويمكن توسيعها لاحقًا بعد التحقق من المصادر. تفتح الروابط منصات أصحاب المحتوى مباشرة، وقد تختلف طريقة تشغيل الصوت أو الفيديو بحسب المنصة.</div>
+    </section>
+
+    <section class="panel" id="abdulfattah-profile" aria-labelledby="abd-profile-title" hidden>
+      <div class="abd-profile-hero">
+        <div class="abd-profile-mark" aria-hidden="true">۞</div>
+        <div><p class="creator-kicker">صاحب الرواق · صانع محتوى ديني</p><h2 id="abd-profile-title">عبد الفتاح بلتاجي</h2><p>صاحب فكرة ومؤسس رواق بلتاجي، وصانع محتوى ديني يسعى إلى نشر الفائدة والتعلّم من المصادر الموثوقة.</p></div>
+      </div>
+      <div class="abd-profile-grid">
+        <article class="abd-profile-card"><h3>عن الصفحة</h3><p>هذه مساحة تعريفية بصاحب الرواق ورحلته في صناعة المحتوى وطلب العلم، وتتطور مع إضافة الأعمال والمشروعات المنشورة.</p></article>
+        <article class="abd-profile-card"><h3>رسالة الرواق</h3><p>تقديم محتوى إسلامي نافع، وتنظيم مصادر التعلّم، والدلالة على المراجع وأصحاب العلم، مع تحرّي الدقة ونسبة المواد إلى مصادرها.</p></article>
+        <article class="abd-profile-card"><h3>المحتوى والدروس</h3><p>ستُضاف هنا روابط الفيديوهات والسلاسل والمقالات المنشورة بعد إدخال روابطها الرسمية.</p></article>
+        <article class="abd-profile-card"><h3>طلب العلم والتأهيل</h3><p>الدعوة مسؤولية وأمانة؛ وتُعرض المؤهلات العلمية والإجازات والتزكيات هنا عند توافرها وتوثيقها، دون ادعاء ألقاب أو درجات غير مثبتة.</p></article>
+      </div>
+      <p class="source-note">هذه صفحة تعريفية بصاحب الموقع وصانع المحتوى، وليست توثيقًا لمؤهلات شرعية أو تزكية علمية.</p>
+      <button class="abd-profile-back" id="abd-profile-back" type="button">← العودة إلى أقسام الرواق</button>
     </section>
 
     <section class="panel" id="quiz" aria-labelledby="quiz-title" hidden>
@@ -2634,6 +2650,28 @@
         empty.hidden=shown!==0;
       });
     })();
+  </script>
+  <script>
+  (function(){
+    const panel=document.getElementById("abdulfattah-profile");
+    const back=document.getElementById("abd-profile-back");
+    if(!panel||!back)return;
+    const enter=()=>{
+      document.querySelectorAll("main > .panel").forEach(section=>{if(section!==panel)section.hidden=true;});
+      panel.hidden=false;
+      document.body.classList.remove("ramadan-view");
+      history.replaceState(null,"","#abdulfattah-profile");
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+    const leave=()=>{
+      panel.hidden=true;
+      history.replaceState(null,"","#sections");
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+    document.querySelectorAll('.nav-card[href="#abdulfattah-profile"]').forEach(link=>link.addEventListener("click",event=>{event.preventDefault();enter();}));
+    back.addEventListener("click",leave);
+    if(location.hash==="#abdulfattah-profile")enter();
+  })();
   </script>
 </body>
 </html>
