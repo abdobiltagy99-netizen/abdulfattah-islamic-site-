@@ -2023,8 +2023,9 @@
     const ctx=canvas.getContext("2d"),video=$("design-video");let image=null,selected=null,raf=0,recorder=null,designAudioContext=null,designAudioSource=null,designAudioDestination=null;
     const commons="https://commons.wikimedia.org/w/api.php";
     function status(t){$("design-search-status").textContent=t}
+    let lastDrawAt=0;
     function shouldAnimate(){return (!video.hidden&&!video.paused&&!video.ended)||(recorder&&recorder.state==="recording")}
-    function scheduleDraw(){if(!raf&&shouldAnimate())raf=requestAnimationFrame(t=>{raf=0;draw(t);scheduleDraw()})}
+    function scheduleDraw(){if(!raf&&shouldAnimate())raf=requestAnimationFrame(t=>{raf=0;if(t-lastDrawAt>=40){draw(t);lastDrawAt=t}scheduleDraw()})}
     function draw(time=0){const w=canvas.width,h=canvas.height;
       // لا نمسح آخر إطار سليم أثناء انتظار إطار الفيديو التالي؛ يمنع الوميض الأخضر.
       if(!video.hidden&&video.readyState<2)return;
