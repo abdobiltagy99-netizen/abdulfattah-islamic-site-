@@ -600,7 +600,7 @@
         event.preventDefault();const message=input.value.trim();if(!message||send.disabled)return;
         addMessage(message,"user");input.value="";busy(true);const waiting=addMessage("جارٍ بدء الإجابة…","bot");controller=new AbortController();let answer="";
         try{
-          const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},body:JSON.stringify({message,history:history.slice(-6),stream:true}),signal:controller.signal});
+          const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},body:JSON.stringify({message,history:history.slice(-10),stream:true}),signal:controller.signal});
           if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"تعذر الاتصال بالمساعد. حاول مرة أخرى.")}
           if(!response.body)throw new Error("المتصفح لا يدعم عرض الرد المباشر.");
           const reader=response.body.getReader(),decoder=new TextDecoder();let buffer="";
