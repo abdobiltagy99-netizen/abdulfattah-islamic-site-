@@ -1576,22 +1576,23 @@
       const mark=/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/u;
       let normalized="",map=[];
       for(let i=0;i<text.length;i++){
-        if(!mark.test(text[i])){normalized+=text[i];map.push(i);}
+        if(!mark.test(text[i])){
+          const ch=/[\\u0671\\u0622-\\u0623\\u0625]/u.test(text[i])?"ا":text[i];
+          normalized+=ch;map.push(i);
+        }
       }
-      const target=normalized.indexOf("الفتاح");
+      // Match the stable letters «لفتاح» so Quranic alif variants and tashkeel are handled.
+      const suffix=normalized.indexOf("لفتاح");
       ctx.fillText(text,x,y);
-      if(target<0)return;
-      const startIndex=map[target],endIndex=map[target+5]+1;
-      const prefix=text.slice(0,startIndex),throughWord=text.slice(0,endIndex);
+      if(suffix<1)return;
+      const startIndex=map[suffix-1],endIndex=map[suffix+4]+1;
       const total=ctx.measureText(text).width;
-      const before=ctx.measureText(prefix).width;
-      const through=ctx.measureText(throughWord).width;
-      const align=ctx.textAlign;
-      const rightEdge=align==="right"?x:align==="left"?x+total:x+total/2;
-      const left=rightEdge-through;
-      const right=rightEdge-before;
+      const prefix=ctx.measureText(text.slice(0,startIndex)).width;
+      const through=ctx.measureText(text.slice(0,endIndex)).width;
+      const rightEdge=ctx.textAlign==="right"?x:ctx.textAlign==="left"?x+total:x+total/2;
+      const left=rightEdge-through,right=rightEdge-prefix;
       ctx.save();
-      ctx.beginPath();ctx.rect(left-2,y-ctx.measureText(text).actualBoundingBoxAscent-4,(right-left)+4,ctx.measureText(text).actualBoundingBoxAscent+ctx.measureText(text).actualBoundingBoxDescent+8);ctx.clip();
+      ctx.beginPath();ctx.rect(left-3,y-70,right-left+6,140);ctx.clip();
       ctx.fillStyle="#b18432";
       ctx.fillText(text,x,y);
       ctx.restore();
