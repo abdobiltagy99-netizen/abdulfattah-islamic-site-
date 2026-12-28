@@ -137,6 +137,15 @@
     .science-map-card .science-map-detail{padding:0 17px 17px;line-height:1.8;color:var(--ink)}
     .science-map-detail p{margin:5px 0 10px}
     .science-map-detail ul{margin:7px 0;padding-inline-start:22px}
+    .science-learning-path{margin:15px 0;padding:13px;border:1px solid #e4dcc9;border-radius:12px;background:#fbfaf6}
+    .science-learning-path h4{margin:0 0 9px;color:var(--emerald);font-size:15px}
+    .science-learning-steps{display:grid;gap:9px;list-style:none;padding:0!important;margin:0!important}
+    .science-learning-steps li{padding:9px 11px;border-radius:9px;background:#fff;border:1px solid #eee7d8}
+    .science-learning-steps strong{display:block;color:var(--emerald);margin-bottom:3px}
+    .science-learning-steps span{display:block;font-size:13px;color:var(--muted)}
+    .science-learning-sources{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .science-learning-sources a{display:inline-block;padding:8px 11px;border:1px solid #d8cba9;border-radius:9px;background:#fff;color:var(--emerald);font-size:13px;font-weight:700;text-decoration:none}
+    .science-learning-caution{font-size:12px;color:var(--muted);margin:9px 0 0!important;line-height:1.7}
     .science-map-detail[hidden]{display:none}
     .science-quiz{margin-top:16px;padding:14px;border-radius:13px;background:#f7f5ef;border:1px solid #e5dece}
     .science-quiz h4{margin:0 0 9px;color:var(--emerald);font-size:15px}
@@ -916,8 +925,77 @@
         ["🗣️","Langue arabe","Développer des compétences linguistiques pour mieux comprendre les textes islamiques et lire les ouvrages classiques.",["Grammaire et morphologie","Vocabulaire et expression arabe","Rhétorique et compétences de lecture"],["Quelle source aide à comprendre les sens du Coran ?",["Les ouvrages reconnus de tafsir","Les légendes populaires","Les récits non vérifiés"],0,"L’exégèse s’appuie sur le Coran, la Sunna et les commentaires savants reconnus."],["Que désigne la terminologie du hadith ?",["Les règles d’évaluation des transmissions","Les règles d’orthographe","La chronologie de la biographie"],0,"La terminologie du hadith fournit des critères pour classer et évaluer les récits."],["Quel sujet relève du fiqh ?",["Les règles de la prière","La métrique poétique","L’orthographe"],0,"Le fiqh étudie les règles pratiques, notamment celles de la prière et des actes cultuels."],["Combien de piliers de la foi sont généralement enseignés ?",["Six","Quatre","Huit"],0,"Les six piliers de la foi sont mentionnés dans le célèbre hadith de Gabriel."],["Quel événement correspond à la migration du Prophète vers Médine ?",["L’Hégire","Le traité de Hudaybiyya","La conquête de La Mecque"],0,"L’Hégire désigne la migration du Prophète ﷺ et de ses compagnons de La Mecque à Médine."],["Quelle discipline arabe étudie les fonctions grammaticales et les désinences ?",["La grammaire (nahw)","La rhétorique","La métrique"],0,"Le nahw étudie les fonctions grammaticales, les désinences et la structure des phrases."]]
       ]}
     };
+    const learningPaths={
+      ar:{
+        heading:"مسار تعلّم مقترح",
+        stage:["المرحلة الأولى","المرحلة الثانية","المرحلة الثالثة"],
+        sources:"مراجع وأدوات للقراءة",
+        caution:"ابدأ بالمداخل التمهيدية، ولا تستقلّ بفهم المسائل المتخصصة أو استخراج الأحكام من النصوص دون معلّم مؤهل.",
+        paths:[
+          ["التعرّف إلى بنية المصحف، وآداب التلاوة، ومعاني المفردات الأساسية.","قراءة تفسير ميسر لسور قصيرة، مع ملاحظة سياق الآيات وأسباب النزول عند ثبوتها.","التدرّج في مبادئ علوم القرآن، مثل المكي والمدني وأسباب النزول ومناهج التفسير."],
+          ["التعرّف إلى دواوين السنة وطريقة ترتيب الكتب والأبواب.","فهم مبادئ الإسناد والمتن ومصطلحات الصحيح والحسن والضعيف بصورة أولية.","قراءة شرح ميسر لأحاديث مختارة، والتدرّب على التثبت من التخريج والشرح."],
+          ["دراسة أساسيات العبادات من متن تمهيدي واضح وفق منهج تعليمي محدد.","التعرّف إلى معنى الدليل والاستدلال وأبواب الفقه وأصول الفقه.","مقارنة المسائل التي يقع فيها خلاف معتبر من خلال شرح مؤهل، دون إصدار أحكام ذاتية."],
+          ["التعرّف إلى أركان الإيمان ومعاني المصطلحات الأساسية.","قراءة شرح تمهيدي يجمع النصوص ويشرح دلالاتها وسياقاتها.","دراسة المسائل العقدية بتدرّج مع معلّم مؤهل والرجوع إلى الشروح المعتمدة."],
+          ["تكوين خط زمني عام لمراحل السيرة قبل البعثة وبعدها.","دراسة العهد المكي ثم الهجرة والعهد المدني بترتيب الأحداث.","قراءة مصدر موسّع ومقارنة الروايات مع الانتباه إلى درجات ثبوتها وسياقها."],
+          ["إتقان أقسام الكلمة والجملة والتمييز بين الاسم والفعل والحرف.","دراسة أساسيات النحو والصرف والتطبيق على جمل عربية واضحة.","التدرّب على الإعراب والقراءة في نصوص مختارة، ثم الانتقال تدريجيًا إلى النصوص التراثية."]
+        ],
+        sources:[
+          [["قرآن.com — التفسير والتعلّم","https://quran.com/ar/learning-plans/how-to-explore-the-quran/lessons/tafsir-and-lessons"],["مدوّنة الإعراب القرآني","https://corpus.quran.com/"]],
+          [["موسوعة السنة النبوية","https://sunnah.com/"],["المكتبة الإسلامية — إسلام ويب","https://islamweb.net/ar/library/index.php"]],
+          [["المكتبة الإسلامية — إسلام ويب","https://islamweb.net/ar/library/index.php"],["المكتبة الشاملة","https://shamela.ws/"]],
+          [["المكتبة الإسلامية — إسلام ويب","https://islamweb.net/ar/library/index.php"],["المكتبة الشاملة","https://shamela.ws/"]],
+          [["السيرة النبوية — ابن هشام (إسلام ويب)","https://islamweb.net/ar/library/index.php?ID=3091&page=listing"],["المكتبة الشاملة","https://shamela.ws/"]],
+          [["مدوّنة الإعراب القرآني","https://corpus.quran.com/"],["موارد النحو — معهد القلم","https://www.alqalaminstitute.org/resources/nahw-resources"]]
+        ]
+      },
+      en:{
+        heading:"Suggested learning path",
+        stage:["Stage 1","Stage 2","Stage 3"],
+        sources:"Reading and study resources",
+        caution:"Begin with introductory material. Do not independently derive rulings or tackle specialized questions without a qualified teacher.",
+        paths:[
+          ["Learn the structure of the Qur’an, etiquettes of recitation, and basic vocabulary.","Read an accessible tafsir of short surahs, noting context and established occasions of revelation.","Progress to introductory Qur’anic sciences, including Makkan and Madinan passages and principles of tafsir."],
+          ["Explore the major hadith collections and how their books and chapters are organized.","Learn introductory concepts of chains, texts, and classifications such as sahih, hasan, and da‘if.","Read an accessible commentary and practice checking references and scholarly explanations."],
+          ["Study the basics of worship through a clear introductory text and guided course.","Learn what evidence and legal reasoning mean, and how fiqh differs from legal theory.","Study recognized areas of scholarly disagreement with a qualified teacher; do not issue personal rulings."],
+          ["Learn the pillars of faith and essential terminology.","Read an introductory explanation that brings relevant texts together and explains their context.","Study advanced creed topics gradually with a qualified teacher and recognized commentaries."],
+          ["Build a broad timeline of the Prophet’s life before and after the beginning of revelation.","Study the Makkan period, the Hijrah, and the Madinan period in sequence.","Consult a fuller source and compare reports with attention to reliability and historical context."],
+          ["Learn the basic categories of Arabic words and sentences.","Study foundational grammar and morphology using clear examples.","Practice parsing and reading selected texts before gradually approaching classical works."]
+        ],
+        sources:[
+          [["Quran.com — Tafsir and lessons","https://quran.com/learning-plans/how-to-explore-the-quran/lessons/tafsir-and-lessons"],["Quranic Arabic Corpus","https://corpus.quran.com/"]],
+          [["Sunnah.com","https://sunnah.com/"],["Islamweb digital library","https://islamweb.net/ar/library/index.php"]],
+          [["Islamweb digital library","https://islamweb.net/ar/library/index.php"],["Al-Maktaba al-Shamela","https://shamela.ws/"]],
+          [["Islamweb digital library","https://islamweb.net/ar/library/index.php"],["Al-Maktaba al-Shamela","https://shamela.ws/"]],
+          [["Ibn Hisham’s Seerah — Islamweb","https://islamweb.net/ar/library/index.php?ID=3091&page=listing"],["Al-Maktaba al-Shamela","https://shamela.ws/"]],
+          [["Quranic Arabic Corpus","https://corpus.quran.com/"],["Al-Qalam Institute — Nahw resources","https://www.alqalaminstitute.org/resources/nahw-resources"]]
+        ]
+      },
+      fr:{
+        heading:"Parcours d’apprentissage proposé",
+        stage:["Étape 1","Étape 2","Étape 3"],
+        sources:"Ressources de lecture et d’étude",
+        caution:"Commencez par les notions introductives. N’établissez pas vous-même des avis juridiques et étudiez les questions spécialisées avec un enseignant qualifié.",
+        paths:[
+          ["Découvrir la structure du Coran, les règles de bienséance de la récitation et le vocabulaire essentiel.","Lire un tafsir accessible de courtes sourates en observant le contexte et les causes de révélation établies.","Aborder progressivement les sciences du Coran : passages mecquois et médinois et principes de l’exégèse."],
+          ["Découvrir les principaux recueils de hadiths et l’organisation de leurs livres et chapitres.","Comprendre les notions introductives de chaîne de transmission, de texte et les catégories de hadith.","Lire un commentaire accessible et apprendre à vérifier les références et les explications savantes."],
+          ["Étudier les bases du culte à partir d’un ouvrage introductif clair et d’un enseignement guidé.","Découvrir les notions de preuve et de raisonnement juridique, ainsi que les fondements du fiqh.","Étudier les divergences reconnues avec un enseignant qualifié, sans formuler soi-même des avis juridiques."],
+          ["Découvrir les piliers de la foi et le vocabulaire essentiel.","Lire une explication introductive qui rassemble les textes pertinents et éclaire leur contexte.","Approfondir progressivement les questions de croyance avec un enseignant qualifié et des commentaires reconnus."],
+          ["Établir une chronologie générale de la vie du Prophète avant et après le début de la révélation.","Étudier successivement la période mecquoise, l’Hégire et la période médinoise.","Consulter une source plus détaillée et comparer les récits selon leur fiabilité et leur contexte historique."],
+          ["Apprendre les catégories de base des mots et des phrases arabes.","Étudier les bases de la grammaire et de la morphologie à l’aide d’exemples clairs.","S’exercer à l’analyse grammaticale et à la lecture de textes choisis avant d’aborder les ouvrages classiques."]
+        ],
+        sources:[
+          [["Quran.com — Tafsir et leçons","https://quran.com/learning-plans/how-to-explore-the-quran/lessons/tafsir-and-lessons"],["Corpus linguistique coranique","https://corpus.quran.com/"]],
+          [["Sunnah.com","https://sunnah.com/"],["Bibliothèque Islamweb","https://islamweb.net/ar/library/index.php"]],
+          [["Bibliothèque Islamweb","https://islamweb.net/ar/library/index.php"],["Al-Maktaba al-Shamela","https://shamela.ws/"]],
+          [["Bibliothèque Islamweb","https://islamweb.net/ar/library/index.php"],["Al-Maktaba al-Shamela","https://shamela.ws/"]],
+          [["La biographie d’Ibn Hicham — Islamweb","https://islamweb.net/ar/library/index.php?ID=3091&page=listing"],["Al-Maktaba al-Shamela","https://shamela.ws/"]],
+          [["Corpus linguistique coranique","https://corpus.quran.com/"],["Institut Al-Qalam — ressources de grammaire","https://www.alqalaminstitute.org/resources/nahw-resources"]]
+        ]
+      }
+    };
     function render(lang){
       const d=copy[lang]||copy.ar,rtl=lang==="ar";
+      const pathData=learningPaths[lang]||learningPaths.ar;
       const quizData=d.items[5].slice(4);
       document.documentElement.lang=lang;
       grid.dir=rtl?"rtl":"ltr";
@@ -926,7 +1004,7 @@
       document.getElementById("science-map-note").textContent=d.note;
       document.getElementById("science-map-footer").textContent=d.footer;
       document.querySelectorAll("[data-science-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scienceLang===lang)));
-      grid.innerHTML=d.items.map((item,i)=>'<article class="science-map-card"><button type="button" aria-expanded="false" aria-controls="science-detail-'+i+'"><span class="science-map-icon">'+item[0]+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span></button><div class="science-map-detail" id="science-detail-'+i+'" hidden><strong>'+d.topics+'</strong><ul>'+item[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="science-quiz"><h4>'+d.quizTitle+'</h4><p>'+quizData[i][0]+'</p><div class="science-quiz-options">'+quizData[i][1].map((x,j)=>'<button type="button" data-answer="'+j+'">'+x+'</button>').join("")+'</div><p class="science-quiz-feedback" aria-live="polite"></p><button type="button" class="science-quiz-reset" hidden>'+d.retry+'</button></div></div></article>').join("");
+      grid.innerHTML=d.items.map((item,i)=>'<article class="science-map-card"><button type="button" aria-expanded="false" aria-controls="science-detail-'+i+'"><span class="science-map-icon">'+item[0]+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span></button><div class="science-map-detail" id="science-detail-'+i+'" hidden><strong>'+d.topics+'</strong><ul>'+item[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><section class="science-learning-path"><h4>'+pathData.heading+'</h4><ol class="science-learning-steps">'+pathData.paths[i].map((step,j)=>'<li><strong>'+pathData.stage[j]+'</strong><span>'+step+'</span></li>').join("")+'</ol><h4 style="margin-top:13px">'+pathData.sources+'</h4><div class="science-learning-sources">'+pathData.sources[i].map(source=>'<a href="'+source[1]+'" target="_blank" rel="noopener noreferrer">'+source[0]+' ↗</a>').join("")+'</div><p class="science-learning-caution">'+pathData.caution+'</p></section><div class="science-quiz"><h4>'+d.quizTitle+'</h4><p>'+quizData[i][0]+'</p><div class="science-quiz-options">'+quizData[i][1].map((x,j)=>'<button type="button" data-answer="'+j+'">'+x+'</button>').join("")+'</div><p class="science-quiz-feedback" aria-live="polite"></p><button type="button" class="science-quiz-reset" hidden>'+d.retry+'</button></div></div></article>').join("");
       grid.querySelectorAll(".science-quiz").forEach((quiz,i)=>{
         const question=quizData[i],options=[...quiz.querySelectorAll("[data-answer]")],feedback=quiz.querySelector(".science-quiz-feedback"),retry=quiz.querySelector(".science-quiz-reset");
         options.forEach(option=>option.addEventListener("click",()=>{
