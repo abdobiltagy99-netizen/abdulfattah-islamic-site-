@@ -74,6 +74,26 @@
     .sermon-links a:hover{border-color:var(--gold);background:#fffdf7}
     @media(max-width:600px){.sermons-grid{grid-template-columns:1fr}}
 n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{display:block;margin-bottom:7px;color:var(--emerald);font-weight:700}.library-tools input{width:100%;padding:12px 14px;border:1px solid #d9d2bf;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+
+    .companions-controls{max-width:900px;margin:-5px auto 22px}
+    .companions-filter-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+    .companion-filter{padding:9px 13px;border:1px solid #cfc5ad;border-radius:999px;background:#fffdf7;color:#315449;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer;transition:.18s}
+    .companion-filter.active{background:var(--emerald);border-color:var(--emerald);color:#f7e9c4}
+    .companions-discover-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:12px}
+    #companion-surprise{padding:9px 13px;border:1px solid var(--gold);border-radius:10px;background:#f4ecd7;color:#315449;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}
+    #companions-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    #companions-grid .library-card{position:relative;border:1px solid #dcd3bf;border-radius:17px;background:linear-gradient(180deg,#fffefa,#f8f5eb);box-shadow:0 7px 18px #182b240b;transition:transform .18s,box-shadow .18s,border-color .18s}
+    #companions-grid .library-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 24px #182b2414}
+    #companions-grid .library-toggle{position:relative;min-height:92px;padding:17px 16px 17px 48px;text-align:right;line-height:1.8;background:linear-gradient(135deg,#fffefa,#f2eee1);border-bottom:1px solid #e8e0ce}
+    #companions-grid .library-toggle:before{content:"۞";position:absolute;left:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e9eddf;color:#987d43;font-size:18px}
+    #companions-grid .library-toggle span:first-child{display:block;font-size:15px;color:var(--emerald)}
+    #companions-grid .library-toggle span:last-child{position:absolute;right:14px;bottom:8px;font-size:15px;color:#987d43;opacity:.0}
+    #companions-grid .library-content{padding:15px 16px 17px;font-size:13px;line-height:2}
+    #companions-grid .library-content p:first-child{padding-right:10px;border-right:2px solid var(--gold)}
+    #companions-grid .library-content p:last-child{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#edf0e7;color:#365247}
+    #companions-grid .library-card[hidden]{display:none}
+    @media(max-width:850px){#companions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){#companions-grid{grid-template-columns:1fr}.companions-filter-row{justify-content:flex-start}.companion-filter{font-size:11px;padding:8px 10px}.companions-discover-row{align-items:flex-start}}
     .library-read-btn{border:0;background:transparent;padding:0;color:var(--emerald);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.library-card{border:1px solid #e1dac8;border-radius:14px;background:#fbfaf5;overflow:hidden}.library-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:15px;border:0;background:transparent;color:var(--emerald);font:inherit;font-weight:700;text-align:right;cursor:pointer}.library-toggle span:last-child{font-size:20px}.library-content{padding:0 15px 15px;color:var(--ink);line-height:1.9}.library-content p{margin:0 0 8px}.library-content a{color:var(--emerald);font-weight:700}.library-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:18px}
     @media(max-width:600px){.library-grid{grid-template-columns:1fr}.library-toggle{padding:13px}}
 
@@ -919,6 +939,15 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       <h2 id="companions-stories-title">🌟 مواقف من حياة الصحابة</h2>
       <p class="intro">نتعرّف إلى نماذج من حياة الصحابة والصحابيات، ونستخرج من سيرتهم معاني الإيمان والصدق والرحمة والشجاعة والصبر. هذه لمحات تمهيدية، وليست بديلًا عن قراءة كتب السيرة والتراجم المحققة.</p>
       <div class="library-tools"><label for="companions-search">ابحث عن صحابي أو صفة</label><input id="companions-search" type="search" placeholder="مثال: أبو بكر، خديجة، الصبر..."></div>
+      <div class="companions-controls" aria-label="تصفية الصحابة">
+        <div class="companions-filter-row">
+          <button type="button" class="companion-filter active" data-companion-filter="all" aria-pressed="true">الكل</button>
+          <button type="button" class="companion-filter" data-companion-filter="caliphs" aria-pressed="false">الخلفاء الراشدون</button>
+          <button type="button" class="companion-filter" data-companion-filter="women" aria-pressed="false">الصحابيات</button>
+          <button type="button" class="companion-filter" data-companion-filter="others" aria-pressed="false">صحابة آخرون</button>
+        </div>
+        <div class="companions-discover-row"><span id="companions-count" aria-live="polite">15 ترجمة</span><button type="button" id="companion-surprise">🎲 اختَر لي صحابي</button></div>
+      </div>
       <div class="library-grid" id="companions-grid">
         <article class="library-card" data-companion="أبو بكر الصديق الصدق الصحبة"><button class="library-toggle" type="button" aria-expanded="false"><span>أبو بكر الصديق رضي الله عنه</span><span>＋</span></button><div class="library-content" hidden><p>من السابقين إلى الإسلام، وصاحب النبي ﷺ في الهجرة، وأول الخلفاء الراشدين. نتأمل في سيرته معنى الصدق والثبات والوفاء.</p><p><strong>سؤال للتأمل:</strong> كيف يظهر الصدق في مواقفنا اليومية؟</p></div></article>
         <article class="library-card" data-companion="عمر بن الخطاب العدل المسؤولية"><button class="library-toggle" type="button" aria-expanded="false"><span>عمر بن الخطاب رضي الله عنه</span><span>＋</span></button><div class="library-content" hidden><p>ثاني الخلفاء الراشدين، عُرف بالحزم والعدل وتحمل المسؤولية. وتُقرأ سيرته لفهم أثر العدل ومحاسبة النفس.</p><p><strong>سؤال للتأمل:</strong> كيف نكون منصفين عند الاختلاف؟</p></div></article>
@@ -2810,6 +2839,56 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         });
         render();
       });
+    })();
+  </script>
+
+
+  <script>
+    (function(){
+      const grid=document.getElementById("companions-grid");
+      const search=document.getElementById("companions-search");
+      const count=document.getElementById("companions-count");
+      const surprise=document.getElementById("companion-surprise");
+      if(!grid||!search||!count||!surprise)return;
+      const caliphs=["أبو بكر الصديق","عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب"];
+      const women=["خديجة بنت خويلد","أسماء بنت أبي بكر","عائشة أم المؤمنين"];
+      const cards=[...grid.querySelectorAll(".library-card")];
+      cards.forEach(card=>{
+        const title=card.querySelector(".library-toggle span")?.textContent||"";
+        card.dataset.group=caliphs.some(n=>title.includes(n))?"caliphs":women.some(n=>title.includes(n))?"women":"others";
+      });
+      let group="all";
+      function apply(){
+        const q=search.value.trim().toLocaleLowerCase("ar");
+        let shown=0;
+        cards.forEach(card=>{
+          const text=(card.dataset.companion+" "+card.textContent).toLocaleLowerCase("ar");
+          const visible=(group==="all"||card.dataset.group===group)&&text.includes(q);
+          card.hidden=!visible;if(visible)shown++;
+        });
+        count.textContent=shown+" من "+cards.length+" ترجمة";
+      }
+      document.querySelectorAll("[data-companion-filter]").forEach(button=>{
+        button.addEventListener("click",()=>{
+          group=button.dataset.companionFilter;
+          document.querySelectorAll("[data-companion-filter]").forEach(b=>{
+            const active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));
+          });
+          apply();
+        });
+      });
+      search.addEventListener("input",apply);
+      surprise.addEventListener("click",()=>{
+        const visible=cards.filter(card=>!card.hidden);
+        if(!visible.length){count.textContent="لا توجد نتائج للاختيار منها.";return}
+        const card=visible[Math.floor(Math.random()*visible.length)];
+        const button=card.querySelector(".library-toggle");
+        if(button.getAttribute("aria-expanded")!=="true")button.click();
+        card.scrollIntoView({behavior:"smooth",block:"center"});
+        card.style.outline="2px solid var(--gold)";
+        setTimeout(()=>card.style.outline="",1800);
+      });
+      apply();
     })();
   </script>
 
