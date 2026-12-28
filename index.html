@@ -614,7 +614,7 @@
           <div class="creator-actions"><button type="button" id="design-download-image">تنزيل PNG</button><button type="button" class="creator-secondary" id="design-record">تسجيل الحركة WebM</button></div>
           <p class="creator-status" id="design-export-status" aria-live="polite">اختر خلفية أولًا. يمكن تنزيل لقطة ثابتة أو تسجيل حركة المعاينة.</p>
         </div>
-        <div class="creator-output-card design-preview-card"><div class="creator-section-head"><div><h3>معاينة التصميم</h3><p>المعاينة بنسبة 16:9 وتتحدث أثناء التشغيل.</p></div><span class="creator-output-label" id="design-preview-label">بانتظار الخلفية</span></div>
+        <div class="creator-output-card design-preview-card"><div class="creator-section-head"><div><h3>معاينة التصميم</h3><p>اختر المقاس المناسب قبل تنزيل الفيديو.</p></div><span class="creator-output-label" id="design-preview-label">بانتظار الخلفية</span></div><div class="audio-field" style="margin:10px 0"><label for="design-video-format">مقاس الفيديو</label><select id="design-video-format"><option value="shorts">شورتس عمودي 9:16</option><option value="wide" selected>فيديو طويل أفقي 16:9</option><option value="square">مربع 1:1</option></select></div>
           <div class="design-preview-wrap"><video id="design-video" muted loop playsinline crossorigin="anonymous" hidden></video><canvas id="design-canvas" width="1280" height="720" aria-label="معاينة التصميم"></canvas></div>
           <div class="creator-actions"><button type="button" class="creator-secondary" id="design-play">تشغيل الحركة</button><button type="button" class="creator-secondary" id="design-pause">إيقاف الحركة</button></div>
           <p class="creator-status" id="design-source-credit">سيظهر اسم الملف وترخيصه ورابط المصدر هنا بعد اختيار الخلفية.</p>
@@ -2014,7 +2014,7 @@
 
 
   <style>
-    .design-studio-grid{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:16px;margin-top:16px;align-items:start}.design-search-row{display:grid;grid-template-columns:minmax(0,1fr) 135px auto;gap:8px}.design-search-row input,.design-search-row select{min-width:0;padding:11px;border:1px solid #d9d2bf;border-radius:10px;background:#fff;color:#20312d;font:14px Tahoma,Arial}.design-search-row button{padding:10px 13px;border:1px solid #0b3934;border-radius:10px;background:#0b3934;color:#fff;font-weight:700;cursor:pointer}.design-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:390px;overflow:auto}.design-result{padding:7px;border:1px solid #ded6c4;border-radius:11px;background:#fffefa;text-align:right;cursor:pointer;color:#315449;font:12px Tahoma}.design-result img{width:100%;height:105px;object-fit:cover;border-radius:7px;display:block;margin-bottom:6px}.design-preview-wrap{overflow:hidden;border:1px solid #d8cfb9;border-radius:12px;background:#101b18}.design-preview-wrap canvas{display:block;width:100%;height:auto}.design-preview-card{min-width:0}.design-result small{display:block;color:#7b857e;margin-top:3px;line-height:1.5}@media(max-width:760px){.design-studio-grid{grid-template-columns:1fr}.design-search-row{grid-template-columns:minmax(0,1fr) 115px}.design-search-row button{grid-column:1/-1}.design-results{max-height:300px}}
+    .design-studio-grid{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:16px;margin-top:16px;align-items:start}.design-search-row{display:grid;grid-template-columns:minmax(0,1fr) 135px auto;gap:8px}.design-search-row input,.design-search-row select{min-width:0;padding:11px;border:1px solid #d9d2bf;border-radius:10px;background:#fff;color:#20312d;font:14px Tahoma,Arial}.design-search-row button{padding:10px 13px;border:1px solid #0b3934;border-radius:10px;background:#0b3934;color:#fff;font-weight:700;cursor:pointer}.design-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:390px;overflow:auto}.design-result{padding:7px;border:1px solid #ded6c4;border-radius:11px;background:#fffefa;text-align:right;cursor:pointer;color:#315449;font:12px Tahoma}.design-result img{width:100%;height:105px;object-fit:cover;border-radius:7px;display:block;margin-bottom:6px}.design-preview-wrap{overflow:hidden;border:1px solid #d8cfb9;border-radius:12px;background:#101b18}.design-preview-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}.design-preview-card{min-width:0}.design-result small{display:block;color:#7b857e;margin-top:3px;line-height:1.5}@media(max-width:760px){.design-studio-grid{grid-template-columns:1fr}.design-search-row{grid-template-columns:minmax(0,1fr) 115px}.design-search-row button{grid-column:1/-1}.design-results{max-height:300px}}
   </style>
   <script>
   (function(){
@@ -2023,32 +2023,30 @@
     const commons="https://commons.wikimedia.org/w/api.php";
     function status(t){$("design-search-status").textContent=t}
     function draw(time=0){const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
-      if(!video.hidden&&video.readyState>=2){try{const scale=Math.max(w/video.videoWidth,h/video.videoHeight),dw=video.videoWidth*scale,dh=video.videoHeight*scale;ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh)}catch(e){}}
-      else if(image&&image.complete){const scale=Math.max(w/image.width,h/image.height),dw=image.width*scale,dh=image.height*scale;ctx.drawImage(image,(w-dw)/2,(h-dh)/2,dw,dh)}
+      if(!video.hidden&&video.readyState>=2&&video.videoWidth){const scale=Math.max(w/video.videoWidth,h/video.videoHeight),dw=video.videoWidth*scale,dh=video.videoHeight*scale;ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh)}
+      else if(image&&image.complete&&image.naturalWidth){const scale=Math.max(w/image.width,h/image.height),dw=image.width*scale,dh=image.height*scale;ctx.drawImage(image,(w-dw)/2,(h-dh)/2,dw,dh)}
       else{const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#092e29");g.addColorStop(1,"#17624e");ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
       ctx.fillStyle="rgba(3,18,16,"+Number($("design-overlay").value||.45)+")";ctx.fillRect(0,0,w,h);
-      const motion=$("design-motion").value,phase=(time%2400)/2400;let alpha=1,offset=0;if(motion==="fade")alpha=Math.min(1,phase*4);if(motion==="rise"){alpha=Math.min(1,phase*4);offset=(1-alpha)*35}if(motion==="glow")alpha=.82+.18*Math.sin(time/450);
-      ctx.save();ctx.globalAlpha=alpha;ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="rtl";ctx.strokeStyle="#e7c982";ctx.lineWidth=5;ctx.strokeRect(34,34,w-68,h-68);ctx.strokeStyle="rgba(231,201,130,.55)";ctx.lineWidth=2;ctx.strokeRect(51,51,w-102,h-102);
-      const title=$("design-title").value.trim()||"عنوان التصميم هنا",sub=$("design-subtitle").value.trim()||"۞ رِوَاقُ بِلْتَاجِي ۞";
-      ctx.fillStyle="#e7c982";ctx.font="bold 24px Tahoma,Arial";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,105);
       const q=window.rwaqDesignQuran,active=q&&q.verses?.[Math.max(0,q.activeIndex)];
+      ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="rtl";
       if(active){
-        const verse=active.text+" ﴿"+active.number+"﴾",maxWidth=1040;
-        ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;ctx.fillStyle="rgba(4,28,24,.82)";
-        ctx.beginPath();if(typeof ctx.roundRect==="function")ctx.roundRect(75,220,w-150,300,24);else ctx.rect(75,220,w-150,300);ctx.fill();
-        ctx.shadowBlur=0;ctx.fillStyle="#fff4d6";ctx.font="bold 48px Tahoma,Arial";
-        const words=verse.split(/\s+/),lines=[];let line="";
-        for(const word of words){const test=line?line+" "+word:word;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}else line=test}
-        if(line)lines.push(line);
-        const shown=lines.slice(0,4),lh=66,sy=360-(shown.length-1)*lh/2;
-        shown.forEach((x,i)=>ctx.fillText(x,w/2,sy+i*lh));
-        ctx.fillStyle="#f1d99e";ctx.font="24px Tahoma,Arial";ctx.fillText("تلاوة متزامنة · ۞ رِوَاقُ بِلْتَاجِي ۞",w/2,570);
+        const verse=active.text+" ﴿"+active.number+"﴾",maxWidth=w*.84,maxHeight=h*.58;
+        let fontSize=Math.min(w*.055,h*.095,active.text.length>120?w*.039:w*.052),lines=[];
+        const wrap=()=>{ctx.font="bold "+fontSize+"px Tahoma,Arial";lines=[];let line="";for(const word of verse.split(/\s+/)){const test=line?line+" "+word:word;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}else line=test}if(line)lines.push(line)};
+        wrap();while((lines.length*fontSize*1.65>maxHeight||lines.some(x=>ctx.measureText(x).width>maxWidth))&&fontSize>18){fontSize-=2;wrap()}
+        const lineHeight=fontSize*1.65,startY=h/2-(lines.length-1)*lineHeight/2;
+        ctx.shadowColor="rgba(0,0,0,.82)";ctx.shadowBlur=Math.max(8,w*.012);ctx.fillStyle="#fff7df";
+        lines.forEach((line,i)=>ctx.fillText(line,w/2,startY+i*lineHeight,maxWidth));
       }else{
-        ctx.shadowColor=motion==="glow"?"#f4d98c":"rgba(0,0,0,.65)";ctx.shadowBlur=motion==="glow"?25:12;ctx.fillStyle="#fff4d6";ctx.font="bold 68px Tahoma,Arial";
-        const words=title.split(/\s+/),lines=[];let line="";for(const word of words){const t=line?line+" "+word:word;if(line&&ctx.measureText(t).width>1040){lines.push(line);line=word}else line=t}if(line)lines.push(line);const shown=lines.slice(0,3),lh=88,sy=360-(shown.length-1)*lh/2+offset;shown.forEach((x,i)=>ctx.fillText(x,w/2,sy+i*lh));
-        ctx.shadowBlur=0;ctx.fillStyle="#f1d99e";ctx.font="30px Tahoma,Arial";ctx.fillText(sub.slice(0,75),w/2,610+offset);
+        const title=$("design-title").value.trim()||"عنوان التصميم هنا";
+        let fontSize=Math.min(w*.07,h*.12),lines=[];const wrap=()=>{ctx.font="bold "+fontSize+"px Tahoma,Arial";lines=[];let line="";for(const word of title.split(/\s+/)){const test=line?line+" "+word:word;if(line&&ctx.measureText(test).width>w*.82){lines.push(line);line=word}else line=test}if(line)lines.push(line)};
+        wrap();while(lines.length>3&&fontSize>20){fontSize-=2;wrap()}
+        ctx.fillStyle="#fff4d6";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=12;const lh=fontSize*1.35;lines.slice(0,3).forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-(Math.min(lines.length,3)-1)/2)*lh,w*.84));
       }
+      ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#f3dfb0";ctx.font="bold "+Math.max(13,Math.round(w*.018))+"px Tahoma,Arial";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w-24,h-18);
       ctx.restore();raf=requestAnimationFrame(draw)}
+    function setVideoFormat(){const format=$("design-video-format")?.value||"wide";const sizes={shorts:[1080,1920],wide:[1920,1080],square:[1080,1080]};const size=sizes[format]||sizes.wide;canvas.width=size[0];canvas.height=size[1];canvas.style.aspectRatio=size[0]+"/"+size[1];draw(performance.now())}
+    $("design-video-format")?.addEventListener("change",setVideoFormat);setVideoFormat();
     function selectMedia(item){selected=item;image=null;video.pause();video.removeAttribute("src");video.load();video.hidden=true;
       if(item.mime.startsWith("video/")){video.crossOrigin="anonymous";video.src=item.url;video.hidden=false;video.load();video.play().catch(()=>{});$("design-preview-label").textContent="خلفية فيديو متحركة"}
       else{image=new Image();image.crossOrigin="anonymous";image.onload=()=>$("design-preview-label").textContent="خلفية صورة";image.onerror=()=>status("تعذر تحميل الصورة من المصدر؛ اختر نتيجة أخرى.");image.src=item.thumb;$("design-preview-label").textContent="جارٍ تحميل الصورة"}
@@ -2062,16 +2060,16 @@
     $("design-download-image").addEventListener("click",()=>{try{draw(performance.now());const a=document.createElement("a");a.download="تصميم-رواق-بلتاجي.png";a.href=canvas.toDataURL("image/png");a.click();$("design-export-status").textContent="تم تجهيز صورة PNG."}catch(e){$("design-export-status").textContent="تعذر التصدير بسبب قيود المصدر على Canvas. اختر ملفًا آخر من كومنز."}});
     $("design-record").addEventListener("click",async()=>{if(recorder&&recorder.state==="recording"){recorder.stop();return}if(!canvas.captureStream||!window.MediaRecorder){$("design-export-status").textContent="تسجيل الفيديو غير مدعوم في هذا المتصفح؛ استخدم تنزيل PNG.";return}try{
       const stream=canvas.captureStream(30),chunks=[],q=window.rwaqDesignQuran,hasQuran=!!(q?.verses?.length&&$("design-quran-audio")?.src),qAudio=$("design-quran-audio");
-      if(hasQuran){
-        if(typeof qAudio.captureStream!=="function"){stream.getTracks().forEach(t=>t.stop());$("design-export-status").textContent="المتصفح لا يدعم إدخال صوت التلاوة في التسجيل. جرّب Chrome أو حدّث المتصفح.";return}
-        const audioStream=qAudio.captureStream();audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
-      }
+      if(hasQuran){if(typeof qAudio.captureStream!=="function"){stream.getTracks().forEach(t=>t.stop());$("design-export-status").textContent="المتصفح لا يدعم إدخال صوت التلاوة في التسجيل. جرّب Chrome أو حدّث المتصفح.";return}const audioStream=qAudio.captureStream();audioStream.getAudioTracks().forEach(t=>stream.addTrack(t))}
       const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";recorder=new MediaRecorder(stream,{mimeType:mime});
+      let finished=false;const finish=()=>{if(finished)return;finished=true;if(qAudio&&hasQuran)qAudio.pause();if(recorder&&recorder.state==="recording")recorder.stop()};
+      const onRangeEnd=()=>{const ts=window.rwaqDesignTimings||[];if(hasQuran&&ts.length&&qAudio.currentTime*1000>=ts[ts.length-1].end)finish()};
       recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-      recorder.onstop=()=>{const blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="تصميم-قرآن-رواق-بلتاجي.webm";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);stream.getTracks().forEach(t=>t.stop());$("design-record").textContent="تسجيل الحركة WebM";$("design-export-status").textContent=hasQuran?"انتهى التسجيل بالصورة والآيات وصوت التلاوة.":"انتهى التسجيل وتم تجهيز ملف WebM."};
-      if(hasQuran){const timing=window.rwaqDesignTimings?.[0];if(timing)qAudio.currentTime=timing.start/1000;try{await qAudio.play()}catch(e){throw new Error("تعذر تشغيل صوت القرآن؛ شغّل التلاوة أولًا ثم ابدأ التسجيل.")}}
-      recorder.start();$("design-record").textContent="إيقاف التسجيل وتنزيله";$("design-export-status").textContent=hasQuran?"التسجيل جارٍ مع الآيات وصوت القرآن. اضغط الزر مرة أخرى لإنهائه.":"التسجيل جارٍ... اضغط الزر مرة أخرى لإنهائه وتنزيله.";
-    }catch(e){$("design-export-status").textContent=e.message||"تعذر بدء تسجيل الفيديو في هذا المتصفح."}});
+      recorder.onstop=()=>{qAudio?.removeEventListener("timeupdate",onRangeEnd);const blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="رواق-بلتاجي-قرآن-"+$("design-video-format").value+".webm";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);stream.getTracks().forEach(t=>t.stop());$("design-record").textContent="تسجيل الحركة WebM";$("design-export-status").textContent=hasQuran?"انتهى نطاق الآيات وتم إيقاف التسجيل وحفظ الفيديو تلقائيًا.":"انتهى التسجيل وتم تجهيز ملف WebM."};
+      if(hasQuran){const timing=window.rwaqDesignTimings?.[0];if(!timing)throw new Error("لا توجد توقيتات للآيات المحددة.");qAudio.pause();qAudio.currentTime=timing.start/1000;await new Promise((resolve,reject)=>{if(qAudio.readyState>=1)return resolve();qAudio.addEventListener("loadedmetadata",resolve,{once:true});qAudio.addEventListener("error",reject,{once:true})});}
+      recorder.start(250);$("design-record").textContent="التسجيل جارٍ...";$("design-export-status").textContent=hasQuran?"التسجيل يعمل، وسيتوقف ويحفظ تلقائيًا بعد آخر آية اخترتها.":"التسجيل جارٍ... اضغط الزر مرة أخرى لإنهائه وتنزيله.";
+      if(hasQuran){qAudio.addEventListener("timeupdate",onRangeEnd);await qAudio.play()}
+    }catch(e){if(recorder&&recorder.state==="recording")recorder.stop();$("design-export-status").textContent=e.message||"تعذر بدء تسجيل الفيديو في هذا المتصفح."}});
     raf=requestAnimationFrame(draw);
   })();
   </script>
