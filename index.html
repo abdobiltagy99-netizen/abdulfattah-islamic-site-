@@ -2679,32 +2679,34 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     $("design-record").addEventListener("click",async()=>{
       if(recorder&&recorder.state==="recording"){recorder.stop();return}
       if(!canvas.captureStream||!window.MediaRecorder){$("design-export-status").textContent="تسجيل الفيديو غير مدعوم في هذا المتصفح؛ استخدم تنزيل PNG.";return}
-      let stream=null,qAudio=$("design-quran-audio"),hasQuran=!!(window.rwaqDesignQuran?.verses?.length&&qAudio?.src),rangeTimer=0,rangeTimeout=0,finished=false,chunks=[];
+      let stream=null,qAudio=$("design-quran-audio"),clipAudio=$("design-clip-audio"),hasQuran=!!(window.rwaqDesignQuran?.verses?.length&&qAudio?.src),hasClip=!!clipAudio?.src,rangeTimer=0,rangeTimeout=0,finished=false,chunks=[];
       try{
         stream=canvas.captureStream(60);
-        if(hasQuran){
+        if(hasQuran||hasClip){
           const AudioContextClass=window.AudioContext||window.webkitAudioContext;
           if(AudioContextClass){
-            if(!designAudioContext){
-              designAudioContext=new AudioContextClass();
+            if(!designAudioContext)designAudioContext=new AudioContextClass();
+            if(!designAudioDestination)designAudioDestination=designAudioContext.createMediaStreamDestination();
+            if(hasQuran&&!designAudioSource){
               designAudioSource=designAudioContext.createMediaElementSource(qAudio);
-              designAudioDestination=designAudioContext.createMediaStreamDestination();
               designAudioSource.connect(designAudioDestination);
               designAudioSource.connect(designAudioContext.destination);
             }
+            if(hasClip&&!window.rwaqDesignClipAudioSource){
+              window.rwaqDesignClipAudioSource=designAudioContext.createMediaElementSource(clipAudio);
+              window.rwaqDesignClipAudioSource.connect(designAudioDestination);
+              window.rwaqDesignClipAudioSource.connect(designAudioContext.destination);
+            }
             await designAudioContext.resume();
-            designAudioDestination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
-          }else if(typeof qAudio.captureStream==="function"){
-            const audioStream=qAudio.captureStream();
-            audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
-          }else throw new Error("المتصفح لا يدعم تسجيل صوت التلاوة؛ جرّب Chrome أو حدّث المتصفح.");
+            designAudioDestination.stream.getAudioTracks().forEach(t=>{if(!stream.getAudioTracks().includes(t))stream.addTrack(t)});
+          }else throw new Error("المتصفح لا يدعم دمج الصوت في الفيديو؛ جرّب متصفحًا حديثًا.");
         }
         const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
         recorder=new MediaRecorder(stream,{mimeType:mime});
         const ts=window.rwaqDesignTimings||[];
         const first=ts[0],last=ts[ts.length-1];
-        const cleanup=()=>{if(rangeTimer)clearInterval(rangeTimer);if(rangeTimeout)clearTimeout(rangeTimeout);qAudio?.removeEventListener("timeupdate",onRangeEnd);qAudio?.removeEventListener("ended",finish);};
-        const finish=()=>{if(finished)return;finished=true;cleanup();if(hasQuran)qAudio.pause();if(recorder&&recorder.state==="recording")recorder.stop()};
+        const cleanup=()=>{if(rangeTimer)clearInterval(rangeTimer);if(rangeTimeout)clearTimeout(rangeTimeout);qAudio?.removeEventListener("timeupdate",onRangeEnd);qAudio?.removeEventListener("ended",finish);clipAudio?.removeEventListener("ended",finish);};
+        const finish=()=>{if(finished)return;finished=true;cleanup();if(hasQuran)qAudio.pause();if(hasClip)clipAudio.pause();if(recorder&&recorder.state==="recording")recorder.stop()};
         const onRangeEnd=()=>{if(hasQuran&&last&&Number.isFinite(last.end)&&qAudio.currentTime*1000>=last.end-100)finish()};
         recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
         recorder.onerror=()=>{cleanup();$("design-export-status").textContent="حدث خطأ أثناء تسجيل الفيديو. جرّب تقليل حركة الخلفية أو إعادة المحاولة."};
@@ -2719,7 +2721,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
           stream?.getVideoTracks().forEach(t=>t.stop());
           stream?.getAudioTracks().forEach(t=>{if(!designAudioDestination||t!==designAudioDestination.stream.getAudioTracks()[0])t.stop()});
           $("design-record").textContent="تسجيل الحركة WebM";
-          $("design-export-status").textContent=hasQuran?(blob.size?"انتهى نطاق الآيات وتم إيقاف التسجيل وتجهيز تنزيل الفيديو.":"لم ينتج التسجيل ملفًا صالحًا؛ أعد المحاولة."):"انتهى التسجيل وتم تجهيز ملف WebM.";
+          $("design-export-status").textContent=(hasQuran||hasClip)?(blob.size?"انتهى الصوت وتم تجهيز الفيديو بالصوت المختار.":"لم ينتج التسجيل ملفًا صالحًا؛ أعد المحاولة."):"انتهى التسجيل وتم تجهيز ملف WebM.";
           if(raf){cancelAnimationFrame(raf);raf=0}if(videoFrame&&video.cancelVideoFrameCallback){video.cancelVideoFrameCallback(videoFrame);videoFrame=0}draw(performance.now());
         };
         if(hasQuran){
@@ -2733,6 +2735,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         $("design-record").textContent="التسجيل جارٍ...";
         $("design-export-status").textContent=hasQuran?"التسجيل يعمل؛ سيتوقف تلقائيًا عند نهاية آخر آية ويحفظ الفيديو.":"التسجيل جارٍ... اضغط الزر مرة أخرى لإنهائه وتنزيله.";
         scheduleDraw();
+        if(hasClip){clipAudio.addEventListener("ended",finish,{once:true});await clipAudio.play();}
         if(hasQuran){
           qAudio.addEventListener("timeupdate",onRangeEnd);
           qAudio.addEventListener("ended",finish,{once:true});
