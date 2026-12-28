@@ -684,7 +684,7 @@
     reciter.addEventListener("change",()=>loadRecitations());
     $("design-quran-tab").addEventListener("click",()=>{$("design-quran-panel").hidden=false;$("design-hadith-panel").hidden=true;$("design-quran-tab").setAttribute("aria-pressed","true");$("design-hadith-tab").setAttribute("aria-pressed","false");});
     $("design-hadith-tab").addEventListener("click",()=>{$("design-quran-panel").hidden=true;$("design-hadith-panel").hidden=false;$("design-quran-tab").setAttribute("aria-pressed","false");$("design-hadith-tab").setAttribute("aria-pressed","true");refreshHadithPicker();});
-    function renderVerses(active=-1){
+    function renderVerses(active=0){
       window.rwaqDesignQuran={verses:selectedAyahs.map(a=>({text:a.text,number:a.numberInSurah})),activeIndex:active};
       window.rwaqDesignTimings=timings;
       versesBox.replaceChildren();
@@ -2031,11 +2031,11 @@
       ctx.save();ctx.globalAlpha=alpha;ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="rtl";ctx.strokeStyle="#e7c982";ctx.lineWidth=5;ctx.strokeRect(34,34,w-68,h-68);ctx.strokeStyle="rgba(231,201,130,.55)";ctx.lineWidth=2;ctx.strokeRect(51,51,w-102,h-102);
       const title=$("design-title").value.trim()||"عنوان التصميم هنا",sub=$("design-subtitle").value.trim()||"۞ رِوَاقُ بِلْتَاجِي ۞";
       ctx.fillStyle="#e7c982";ctx.font="bold 24px Tahoma,Arial";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,105);
-      const q=window.rwaqDesignQuran,active=q&&q.activeIndex>=0&&q.verses?.[q.activeIndex];
+      const q=window.rwaqDesignQuran,active=q&&q.verses?.[Math.max(0,q.activeIndex)];
       if(active){
         const verse=active.text+" ﴿"+active.number+"﴾",maxWidth=1040;
         ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;ctx.fillStyle="rgba(4,28,24,.82)";
-        ctx.beginPath();ctx.roundRect(75,220,w-150,300,24);ctx.fill();
+        ctx.beginPath();if(typeof ctx.roundRect==="function")ctx.roundRect(75,220,w-150,300,24);else ctx.rect(75,220,w-150,300);ctx.fill();
         ctx.shadowBlur=0;ctx.fillStyle="#fff4d6";ctx.font="bold 48px Tahoma,Arial";
         const words=verse.split(/\s+/),lines=[];let line="";
         for(const word of words){const test=line?line+" "+word:word;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}else line=test}
