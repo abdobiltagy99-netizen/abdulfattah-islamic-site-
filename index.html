@@ -732,7 +732,7 @@
       const ms=audio.currentTime*1000;
       if(ms>=stopAt){audio.pause();return;}
       const idx=timings.findIndex(t=>ms>=t.start&&ms<t.end);
-      if(idx>=0&&idx!==lastActive){lastActive=idx;renderVerses(idx);const card=versesBox.children[idx];card?.scrollIntoView({behavior:"smooth",block:"nearest"});}
+      if(idx>=0&&idx!==lastActive){lastActive=idx;renderVerses(idx);const card=versesBox.children[idx];card?.scrollIntoView({behavior:"auto",block:"nearest"});}
     });
     audio.addEventListener("ended",()=>{lastActive=-1;});
     const hadithSelect=$("design-hadith-select");
@@ -2022,8 +2022,14 @@
     const ctx=canvas.getContext("2d"),video=$("design-video");let image=null,selected=null,raf=0,recorder=null;
     const commons="https://commons.wikimedia.org/w/api.php";
     function status(t){$("design-search-status").textContent=t}
-    function draw(time=0){const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
-      if(!video.hidden&&video.readyState>=2&&video.videoWidth){const scale=Math.max(w/video.videoWidth,h/video.videoHeight),dw=video.videoWidth*scale,dh=video.videoHeight*scale;ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh)}
+    function shouldAnimate(){return (!video.hidden&&!video.paused&&!video.ended)||(recorder&&recorder.state==="recording")}
+    function scheduleDraw(){if(!raf&&shouldAnimate())raf=requestAnimationFrame(t=>{raf=0;draw(t);scheduleDraw()})}
+    function draw(time=0){const w=canvas.width,h=canvas.height;
+      // لا نمسح آخر إطار سليم أثناء انتظار إطار الفيديو التالي؛ يمنع الوميض الأخضر.
+      if(!video.hidden&&video.readyState<2)return;
+      if(image&&(!image.complete||!image.naturalWidth))return;
+      ctx.clearRect(0,0,w,h);
+      if(!video.hidden&&video.videoWidth){const scale=Math.max(w/video.videoWidth,h/video.videoHeight),dw=video.videoWidth*scale,dh=video.videoHeight*scale;ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh)}
       else if(image&&image.complete&&image.naturalWidth){const scale=Math.max(w/image.width,h/image.height),dw=image.width*scale,dh=image.height*scale;ctx.drawImage(image,(w-dw)/2,(h-dh)/2,dw,dh)}
       else{const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#092e29");g.addColorStop(1,"#17624e");ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
       ctx.fillStyle="rgba(3,18,16,"+Number($("design-overlay").value||.45)+")";ctx.fillRect(0,0,w,h);
@@ -2044,11 +2050,11 @@
         ctx.fillStyle="#fff4d6";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=12;const lh=fontSize*1.35;lines.slice(0,3).forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-(Math.min(lines.length,3)-1)/2)*lh,w*.84));
       }
       ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#f3dfb0";ctx.font="bold "+Math.max(13,Math.round(w*.018))+"px Tahoma,Arial";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w-24,h-18);
-      ctx.restore();raf=requestAnimationFrame(draw)}
+      ctx.restore()}\n    window.rwaqDesignRedraw=()=>draw(performance.now());\n    video.addEventListener("play",scheduleDraw);video.addEventListener("playing",scheduleDraw);video.addEventListener("pause",()=>{if(raf&&!shouldAnimate()){cancelAnimationFrame(raf);raf=0}});
     function setVideoFormat(){const format=$("design-video-format")?.value||"wide";const sizes={shorts:[720,1280],wide:[1280,720],square:[900,900]};const size=sizes[format]||sizes.wide;canvas.width=size[0];canvas.height=size[1];canvas.style.aspectRatio=size[0]+"/"+size[1];draw(performance.now())}
     $("design-video-format")?.addEventListener("change",setVideoFormat);setVideoFormat();
     function selectMedia(item){selected=item;image=null;video.pause();video.removeAttribute("src");video.load();video.hidden=true;
-      if(item.mime.startsWith("video/")){video.crossOrigin="anonymous";video.src=item.url;video.hidden=false;video.load();video.play().catch(()=>{});$("design-preview-label").textContent="خلفية فيديو متحركة"}
+      if(item.mime.startsWith("video/")){video.crossOrigin="anonymous";video.src=item.url;video.hidden=false;video.load();video.play().then(scheduleDraw).catch(()=>{});$("design-preview-label").textContent="خلفية فيديو متحركة"}
       else{image=new Image();image.crossOrigin="anonymous";image.onload=()=>$("design-preview-label").textContent="خلفية صورة";image.onerror=()=>status("تعذر تحميل الصورة من المصدر؛ اختر نتيجة أخرى.");image.src=item.thumb;$("design-preview-label").textContent="جارٍ تحميل الصورة"}
       const link=document.createElement("a");link.href=item.page;link.target="_blank";link.rel="noopener";link.textContent="ويكيميديا كومنز — "+item.name;const credit=$("design-source-credit");credit.replaceChildren("المصدر: ",link,document.createElement("br"),"الترخيص: "+item.license+". راجع صفحة الملف لشروط النسبة وإعادة الاستخدام.")}
     async function search(){const q=$("design-search").value.trim();if(!q){status("اكتب كلمة البحث أولًا.");return}const type=$("design-media-type").value;status("جارٍ البحث في مكتبة الملفات المفتوحة...");$("design-results").replaceChildren();
@@ -2056,21 +2062,66 @@
         if(!items.length){status("لا توجد نتائج من النوع المطلوب. جرّب كلمات مثل nature أو ocean أو forest أو sunset.");return}status("تم العثور على "+items.length+" نتيجة. اختر الخلفية.");items.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="design-result";const img=document.createElement("img");img.loading="lazy";img.src=item.thumb;img.alt=item.name;const name=document.createElement("span");name.textContent=item.name.slice(0,68);const small=document.createElement("small");small.textContent=(item.mime.startsWith("video/")?"فيديو متحرك · ":"صورة · ")+item.license;b.append(img,name,small);b.addEventListener("click",()=>selectMedia(item));$("design-results").append(b)})}
       catch(e){status("تعذر البحث حاليًا. تحقق من الاتصال وحاول مرة أخرى.")}}
     $("design-search-btn").addEventListener("click",search);$("design-search").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
-    $("design-play").addEventListener("click",()=>{if(video.src)video.play().catch(()=>{});if(!raf)raf=requestAnimationFrame(draw)});$("design-pause").addEventListener("click",()=>{video.pause();if(raf){cancelAnimationFrame(raf);raf=0}draw(performance.now())});
+    $("design-play").addEventListener("click",()=>{if(video.src)video.play().then(scheduleDraw).catch(()=>{});else draw(performance.now())});$("design-pause").addEventListener("click",()=>{video.pause();if(raf){cancelAnimationFrame(raf);raf=0}draw(performance.now())});
     $("design-download-image").addEventListener("click",()=>{try{draw(performance.now());const a=document.createElement("a");a.download="تصميم-رواق-بلتاجي.png";a.href=canvas.toDataURL("image/png");a.click();$("design-export-status").textContent="تم تجهيز صورة PNG."}catch(e){$("design-export-status").textContent="تعذر التصدير بسبب قيود المصدر على Canvas. اختر ملفًا آخر من كومنز."}});
-    $("design-record").addEventListener("click",async()=>{if(recorder&&recorder.state==="recording"){recorder.stop();return}if(!canvas.captureStream||!window.MediaRecorder){$("design-export-status").textContent="تسجيل الفيديو غير مدعوم في هذا المتصفح؛ استخدم تنزيل PNG.";return}try{
-      const stream=canvas.captureStream(24),chunks=[],q=window.rwaqDesignQuran,hasQuran=!!(q?.verses?.length&&$("design-quran-audio")?.src),qAudio=$("design-quran-audio");
-      if(hasQuran){if(typeof qAudio.captureStream!=="function"){stream.getTracks().forEach(t=>t.stop());$("design-export-status").textContent="المتصفح لا يدعم إدخال صوت التلاوة في التسجيل. جرّب Chrome أو حدّث المتصفح.";return}const audioStream=qAudio.captureStream();audioStream.getAudioTracks().forEach(t=>stream.addTrack(t))}
-      const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";recorder=new MediaRecorder(stream,{mimeType:mime});
-      let finished=false,rangeTimer=0;const finish=()=>{if(finished)return;finished=true;if(rangeTimer)clearInterval(rangeTimer);if(qAudio&&hasQuran)qAudio.pause();if(recorder&&recorder.state==="recording")recorder.stop()};
-      const onRangeEnd=()=>{const ts=window.rwaqDesignTimings||[];if(hasQuran&&ts.length&&qAudio.currentTime*1000>=ts[ts.length-1].end)finish()};
-      recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-      recorder.onstop=()=>{if(rangeTimer)clearInterval(rangeTimer);qAudio?.removeEventListener("timeupdate",onRangeEnd);const blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="رواق-بلتاجي-قرآن-"+$("design-video-format").value+".webm";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);stream.getTracks().forEach(t=>t.stop());$("design-record").textContent="تسجيل الحركة WebM";$("design-export-status").textContent=hasQuran?"انتهى نطاق الآيات وتم إيقاف التسجيل وحفظ الفيديو تلقائيًا.":"انتهى التسجيل وتم تجهيز ملف WebM."};
-      if(hasQuran){const timing=window.rwaqDesignTimings?.[0];if(!timing)throw new Error("لا توجد توقيتات للآيات المحددة.");qAudio.pause();qAudio.currentTime=timing.start/1000;await new Promise((resolve,reject)=>{if(qAudio.readyState>=1)return resolve();qAudio.addEventListener("loadedmetadata",resolve,{once:true});qAudio.addEventListener("error",reject,{once:true})});}
-      recorder.start();$("design-record").textContent="التسجيل جارٍ...";$("design-export-status").textContent=hasQuran?"التسجيل يعمل، وسيتوقف ويحفظ تلقائيًا بعد آخر آية اخترتها.":"التسجيل جارٍ... اضغط الزر مرة أخرى لإنهائه وتنزيله.";
-      if(hasQuran){qAudio.addEventListener("timeupdate",onRangeEnd);rangeTimer=setInterval(onRangeEnd,50);await qAudio.play()}
-    }catch(e){if(recorder&&recorder.state==="recording")recorder.stop();$("design-export-status").textContent=e.message||"تعذر بدء تسجيل الفيديو في هذا المتصفح."}});
-    raf=requestAnimationFrame(draw);
+    $("design-record").addEventListener("click",async()=>{
+      if(recorder&&recorder.state==="recording"){recorder.stop();return}
+      if(!canvas.captureStream||!window.MediaRecorder){$("design-export-status").textContent="تسجيل الفيديو غير مدعوم في هذا المتصفح؛ استخدم تنزيل PNG.";return}
+      let stream=null,qAudio=$("design-quran-audio"),hasQuran=!!(window.rwaqDesignQuran?.verses?.length&&qAudio?.src),rangeTimer=0,rangeTimeout=0,finished=false,chunks=[];
+      try{
+        stream=canvas.captureStream(24);
+        if(hasQuran){
+          if(typeof qAudio.captureStream!=="function")throw new Error("المتصفح لا يدعم إدخال صوت التلاوة في التسجيل. جرّب Chrome أو حدّث المتصفح.");
+          const audioStream=qAudio.captureStream();
+          audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
+        }
+        const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
+        recorder=new MediaRecorder(stream,{mimeType:mime});
+        const ts=window.rwaqDesignTimings||[];
+        const first=ts[0],last=ts[ts.length-1];
+        const cleanup=()=>{if(rangeTimer)clearInterval(rangeTimer);if(rangeTimeout)clearTimeout(rangeTimeout);qAudio?.removeEventListener("timeupdate",onRangeEnd);qAudio?.removeEventListener("ended",finish);};
+        const finish=()=>{if(finished)return;finished=true;cleanup();if(hasQuran)qAudio.pause();if(recorder&&recorder.state==="recording")recorder.stop()};
+        const onRangeEnd=()=>{if(hasQuran&&last&&Number.isFinite(last.end)&&qAudio.currentTime*1000>=last.end-100)finish()};
+        recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+        recorder.onerror=()=>{cleanup();$("design-export-status").textContent="حدث خطأ أثناء تسجيل الفيديو. جرّب تقليل حركة الخلفية أو إعادة المحاولة."};
+        recorder.onstop=()=>{
+          cleanup();
+          const blob=new Blob(chunks,{type:recorder.mimeType||"video/webm"});
+          if(blob.size){
+            const url=URL.createObjectURL(blob),a=document.createElement("a");
+            a.href=url;a.download="رواق-بلتاجي-"+(hasQuran?"قرآن-":"تصميم-")+ $("design-video-format").value+".webm";
+            document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+          }
+          stream?.getTracks().forEach(t=>t.stop());
+          $("design-record").textContent="تسجيل الحركة WebM";
+          $("design-export-status").textContent=hasQuran?(blob.size?"انتهى نطاق الآيات وتم إيقاف التسجيل وتجهيز تنزيل الفيديو.":"لم ينتج التسجيل ملفًا صالحًا؛ أعد المحاولة."):"انتهى التسجيل وتم تجهيز ملف WebM.";
+          if(raf){cancelAnimationFrame(raf);raf=0}draw(performance.now());
+        };
+        if(hasQuran){
+          if(!ts.length||!first||!last||!Number.isFinite(first.start)||!Number.isFinite(last.end)||last.end<=first.start)throw new Error("توقيتات الآيات غير مكتملة؛ أعد تحميل نطاق الآيات.");
+          qAudio.pause();
+          if(qAudio.readyState<1)await new Promise((resolve,reject)=>{qAudio.addEventListener("loadedmetadata",resolve,{once:true});qAudio.addEventListener("error",reject,{once:true})});
+          qAudio.currentTime=Math.max(0,first.start/1000);
+          await new Promise((resolve,reject)=>{if(Math.abs(qAudio.currentTime-first.start/1000)<0.08)return resolve();const done=()=>{qAudio.removeEventListener("seeked",done);resolve()};qAudio.addEventListener("seeked",done,{once:true});setTimeout(()=>{qAudio.removeEventListener("seeked",done);resolve()},1500)});
+        }
+        recorder.start();
+        $("design-record").textContent="التسجيل جارٍ...";
+        $("design-export-status").textContent=hasQuran?"التسجيل يعمل؛ سيتوقف تلقائيًا عند نهاية آخر آية ويحفظ الفيديو.":"التسجيل جارٍ... اضغط الزر مرة أخرى لإنهائه وتنزيله.";
+        scheduleDraw();
+        if(hasQuran){
+          qAudio.addEventListener("timeupdate",onRangeEnd);
+          qAudio.addEventListener("ended",finish,{once:true});
+          await qAudio.play();
+          rangeTimer=setInterval(onRangeEnd,100);
+          // شبكة أمان إذا لم تُطلق بعض المتصفحات timeupdate/ended في موعدها.
+          rangeTimeout=setTimeout(finish,Math.max(1500,(last.end-first.start)/1+2500));
+        }
+      }catch(e){
+        if(recorder&&recorder.state==="recording")recorder.stop();
+        else{stream?.getTracks().forEach(t=>t.stop());$("design-record").textContent="تسجيل الحركة WebM"}
+        $("design-export-status").textContent=e.message||"تعذر بدء تسجيل الفيديو في هذا المتصفح.";
+      }
+    });
   })();
   </script>
 </body>
