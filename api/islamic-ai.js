@@ -398,7 +398,7 @@ function extractAnswer(data) {
 }
 
 
-async function streamGemini(model, apiKey, requestBody, timeoutMs, res) {
+async function streamGemini(model, apiKey, requestBody, timeoutMs, res, searchUnavailable = false) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let headersSent = false, answerLength = 0, buffer = '';
@@ -449,7 +449,7 @@ async function streamGemini(model, apiKey, requestBody, timeoutMs, res) {
     buffer+=decoder.decode();if(buffer.trim())lineHandler(buffer);
     const uniqueSources=[...new Map(groundingChunks.map(item=>[item.uri,item])).values()].slice(0,8);
     const uniqueQueries=[...new Set(searchQueries)].slice(0,6);
-    if(answerLength)send({done:true,sources:uniqueSources,searchQueries:uniqueQueries});
+    if(answerLength)send({done:true,sources:uniqueSources,searchQueries:uniqueQueries,searchUnavailable});
     else send({error:'لم يصل رد نصي قابل للعرض. حاول إعادة صياغة السؤال.'});
     res.end();return {started:true,answerLength};
   } catch(error) {
@@ -614,7 +614,7 @@ module.exports = async function handler(req, res) {
             })()
           : requestBody;
 
-        const result = await streamGemini(model, apiKey, payload, timeout, res);
+        const result = await streamGemini(model, apiKey, payload, timeout, res, disableSearch && useGroundedSearch);
 
         if (result.started) return;
 
