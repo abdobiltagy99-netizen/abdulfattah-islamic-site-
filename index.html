@@ -1573,20 +1573,23 @@
     // تمييز كلمة «الفتاح» واسم «عبدالفتاح» بالذهبي في صور المشاركة.
     window.drawFattahHighlight=function(ctx,value,x,y){
       const text=String(value??"");
-      const tokens=text.match(/\S+|\s+/gu)||[];
-      const isTarget=token=>token.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/gu,"").includes("الفتاح");
-      const widths=tokens.map(token=>ctx.measureText(token).width);
-      const totalWidth=widths.reduce((sum,width)=>sum+width,0);
-      const align=ctx.textAlign,baseColor=ctx.fillStyle;
-      let cursor=align==="right"?x:align==="left"?x+totalWidth:x+totalWidth/2;
-      tokens.forEach((token,index)=>{
-        if(!/^\s+$/u.test(token)){
-          ctx.fillStyle=isTarget(token)?"#b18432":baseColor;
-          ctx.textAlign="right";ctx.fillText(token,cursor,y);
-        }
-        cursor-=widths[index];
-      });
-      ctx.fillStyle=baseColor;ctx.textAlign=align;
+      const normalizeChar=/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/u;
+      let normalized="",map=[];
+      for(let i=0;i<text.length;i++){
+        if(!normalizeChar.test(text[i])){normalized+=text[i];map.push(i);}
+      }
+      const target=normalized.indexOf("الفتاح");
+      const baseColor=ctx.fillStyle,align=ctx.textAlign,direction=ctx.direction;
+      ctx.fillText(text,x,y);
+      if(target<0)return;
+      const startIndex=map[target],endIndex=map[target+5]+1;
+      const prefix=text.slice(0,startIndex),word=text.slice(startIndex,endIndex);
+      const totalWidth=ctx.measureText(text).width,prefixWidth=ctx.measureText(prefix).width;
+      const rightEdge=align==="right"?x:align==="left"?x+totalWidth:x+totalWidth/2;
+      const wordRight=rightEdge-prefixWidth;
+      ctx.fillStyle="#b18432";ctx.textAlign="right";ctx.direction="rtl";
+      ctx.fillText(word,wordRight,y);
+      ctx.fillStyle=baseColor;ctx.textAlign=align;ctx.direction=direction;
     };
     function getText(node){
       if(node.matches(".hadith-card,.hadith-single")){
