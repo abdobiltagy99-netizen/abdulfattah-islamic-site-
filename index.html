@@ -52,6 +52,7 @@
     .welcome-button:hover{transform:translateY(-3px);box-shadow:0 20px 42px #061f1d30}.welcome-button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
     .welcome-title{font-size:clamp(26px,5vw,38px);font-weight:700;line-height:1.5}.welcome-copy{max-width:540px;color:#f3ead5;font-size:17px;line-height:2}.welcome-hint{font-size:14px}
     .section-heading{text-align:center;margin:22px 0 24px}.section-heading h2{margin:0 0 8px;color:var(--emerald);font-size:clamp(25px,4vw,32px)}.section-heading p{margin:0;color:var(--muted);line-height:1.9}
+    .profile-feature{display:flex;align-items:center;gap:16px;width:min(760px,100%);min-height:94px;margin:8px auto 30px;padding:18px 22px;border:2px solid var(--gold);border-radius:20px;background:linear-gradient(110deg,#082d2a,#145744);color:#fff8e8;text-decoration:none;box-shadow:0 12px 30px #061f1d20;transition:transform .2s,box-shadow .2s}.profile-feature:hover{transform:translateY(-3px);box-shadow:0 16px 34px #061f1d30}.profile-feature-icon{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;border:1px solid #d8c18b;border-radius:16px;background:#ffffff12;color:#f4dfac;font-size:30px}.profile-feature-copy{display:grid;gap:6px;flex:1}.profile-feature-copy strong{color:#f4e5bd;font-size:20px}.profile-feature-copy small{color:#f0ead9;font-size:13px;line-height:1.6}.profile-feature-arrow{color:#f4dfac;font-size:25px}@media(max-width:600px){.profile-feature{min-height:82px;padding:14px 16px}.profile-feature-copy strong{font-size:17px}}
     .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .nav-card{display:flex;align-items:center;gap:16px;min-height:112px;padding:20px;color:var(--ink);text-decoration:none;background:var(--white);border:1px solid #d9d2bf;border-radius:18px;box-shadow:0 8px 22px #182b2410;transition:transform .18s,border-color .18s}
     .nav-card:hover{transform:translateY(-3px);border-color:var(--gold)}.nav-icon{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:16px;background:#e9eee7;font-size:27px}.nav-card strong{display:block;color:var(--emerald);font-size:19px;margin-bottom:6px}.nav-card small{color:var(--muted);font-size:13px;line-height:1.7}
@@ -510,7 +511,8 @@
         <span class="hijri-summary-hint" id="hijri-expand-hint">اضغط لعرض التقويم والمناسبات ＋</span>
       </button>
       <div id="hijri-details" hidden>
-        <div class="section-heading"><h2 id="hijri-title">🗓️ التقويم الهجري والإسلامي</h2><p>تابع الشهر الهجري والمناسبات الإسلامية القادمة.</p></div>
+        <a class="profile-feature" href="#abdulfattah-profile"><span class="profile-feature-icon" aria-hidden="true">🕌</span><span class="profile-feature-copy"><strong>الداعية عبد الفتاح بلتاجي</strong><small>الصفحة الشخصية · صاحب رواق بلتاجي</small></span><span class="profile-feature-arrow" aria-hidden="true">←</span></a>
+    <div class="section-heading"><h2 id="hijri-title">🗓️ التقويم الهجري والإسلامي</h2><p>تابع الشهر الهجري والمناسبات الإسلامية القادمة.</p></div>
         <div class="hijri-month-head"><button type="button" id="hijri-prev" aria-label="الشهر الهجري السابق">‹</button><h3 id="hijri-month-title">الشهر الهجري</h3><button type="button" id="hijri-next" aria-label="الشهر الهجري التالي">›</button></div>
         <div class="hijri-calendar-grid" id="hijri-calendar-grid" role="grid" aria-label="أيام الشهر الهجري"></div>
         <div class="hijri-upcoming"><h3>المناسبات الإسلامية القادمة</h3><div id="hijri-events" class="hijri-events" aria-live="polite"></div></div>
@@ -532,7 +534,6 @@
         <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
         <a class="nav-card" href="#audio-library"><span class="nav-icon">🎧</span><span><strong>الاستماع الإسلامي</strong><small>تلاوات وإذاعات ومحتوى صوتي</small></span></a>
         <a class="nav-card" href="#sermons-library"><span class="nav-icon">🎙️</span><span><strong>الخطب والدروس</strong><small>دروس ومحاضرات من مصادر الشيوخ الرسمية</small></span></a>
-        <a class="nav-card" href="#abdulfattah-profile"><span class="nav-icon">🌟</span><span><strong>الداعية عبد الفتاح بلتاجي</strong><small>صفحة صاحب الرواق وصانع المحتوى</small></span></a>
         <a class="nav-card" href="#quiz"><span class="nav-icon">🧠</span><span><strong>اختبر معلوماتك</strong><small>أسئلة إسلامية قصيرة مع نتيجة فورية</small></span></a>
         <a class="nav-card" href="#islamic-design-studio"><span class="nav-icon">🎨</span><span><strong>استوديو التصميم الإسلامي</strong><small>صور طبيعية وخلفيات فيديو وتصميمات متحركة</small></span></a>
       </nav>
