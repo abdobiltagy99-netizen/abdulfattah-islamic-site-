@@ -2052,9 +2052,13 @@
         ctx.fillStyle="#fff4d6";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=12;const lh=fontSize*1.35;lines.slice(0,3).forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-(Math.min(lines.length,3)-1)/2)*lh,w*.84));
       }
       ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#f3dfb0";ctx.font="bold "+Math.max(13,Math.round(w*.018))+"px Tahoma,Arial";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w-24,h-18);
-      ctx.restore()}\n    window.rwaqDesignRedraw=()=>draw(performance.now());\n    video.addEventListener("play",scheduleDraw);video.addEventListener("playing",scheduleDraw);video.addEventListener("pause",()=>{if(raf&&!shouldAnimate()){cancelAnimationFrame(raf);raf=0}});
+      ctx.restore()}
+    window.rwaqDesignRedraw=()=>draw(performance.now());
+    video.addEventListener("play",scheduleDraw);video.addEventListener("playing",scheduleDraw);video.addEventListener("pause",()=>{if(raf&&!shouldAnimate()){cancelAnimationFrame(raf);raf=0}});
     function setVideoFormat(){const format=$("design-video-format")?.value||"wide";const sizes={shorts:[720,1280],wide:[1280,720],square:[900,900]};const size=sizes[format]||sizes.wide;canvas.width=size[0];canvas.height=size[1];canvas.style.aspectRatio=size[0]+"/"+size[1];draw(performance.now())}
-    $("design-video-format")?.addEventListener("change",setVideoFormat);\n    ["design-overlay","design-title","design-subtitle"].forEach(id=>$(id)?.addEventListener("input",()=>draw(performance.now())));\n    setVideoFormat();
+    $("design-video-format")?.addEventListener("change",setVideoFormat);
+    ["design-overlay","design-title","design-subtitle"].forEach(id=>$(id)?.addEventListener("input",()=>draw(performance.now())));
+    setVideoFormat();
     function selectMedia(item){selected=item;image=null;video.pause();video.removeAttribute("src");video.load();video.hidden=true;
       if(item.mime.startsWith("video/")){video.crossOrigin="anonymous";video.src=item.url;video.hidden=false;video.load();video.play().then(scheduleDraw).catch(()=>{});$("design-preview-label").textContent="خلفية فيديو متحركة"}
       else{image=new Image();image.crossOrigin="anonymous";image.onload=()=>{$("design-preview-label").textContent="خلفية صورة";draw(performance.now())};image.onerror=()=>status("تعذر تحميل الصورة من المصدر؛ اختر نتيجة أخرى.");image.src=item.thumb;$("design-preview-label").textContent="جارٍ تحميل الصورة"}
@@ -2106,7 +2110,8 @@
             a.href=url;a.download="رواق-بلتاجي-"+(hasQuran?"قرآن-":"تصميم-")+ $("design-video-format").value+".webm";
             document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
           }
-          stream?.getVideoTracks().forEach(t=>t.stop());\n          stream?.getAudioTracks().forEach(t=>{if(!designAudioDestination||t!==designAudioDestination.stream.getAudioTracks()[0])t.stop()});
+          stream?.getVideoTracks().forEach(t=>t.stop());
+          stream?.getAudioTracks().forEach(t=>{if(!designAudioDestination||t!==designAudioDestination.stream.getAudioTracks()[0])t.stop()});
           $("design-record").textContent="تسجيل الحركة WebM";
           $("design-export-status").textContent=hasQuran?(blob.size?"انتهى نطاق الآيات وتم إيقاف التسجيل وتجهيز تنزيل الفيديو.":"لم ينتج التسجيل ملفًا صالحًا؛ أعد المحاولة."):"انتهى التسجيل وتم تجهيز ملف WebM.";
           if(raf){cancelAnimationFrame(raf);raf=0}draw(performance.now());
