@@ -535,6 +535,33 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  // حماية أدوات استوديو صانع المحتوى بالتحقق من Firebase ID token على الخادم.
+  if (body.creatorStudio === true) {
+    const authorization = req.headers?.authorization || req.headers?.Authorization || '';
+    const tokenMatch = /^Bearer\s+(.+)$/i.exec(String(authorization));
+    if (!tokenMatch) {
+      return json(res, 401, { error: 'سجّل الدخول بالحساب المصرح به لاستخدام الاستوديو.' });
+    }
+
+    try {
+      const firebaseLookup = await fetch(
+        'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyC-vcmyQn-dH_NfdCMI3-_NRM2-Ab3-eO4',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken: tokenMatch[1] })
+        }
+      );
+      const identity = await firebaseLookup.json().catch(() => ({}));
+      const verifiedEmail = String(identity?.users?.[0]?.email || '').toLowerCase();
+      if (!firebaseLookup.ok || verifiedEmail !== 'abdobiltagy99@gmail.com') {
+        return json(res, 403, { error: 'هذا الاستوديو خاص بالحساب المصرح به فقط.' });
+      }
+    } catch (_) {
+      return json(res, 503, { error: 'تعذر التحقق من الحساب الآن. حاول مرة أخرى.' });
+    }
+  }
+
   const message =
     typeof body.message === 'string'
       ? body.message.trim().slice(0, MAX_MESSAGE_CHARS)
