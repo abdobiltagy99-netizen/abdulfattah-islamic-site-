@@ -362,7 +362,10 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     .achievement-tasks input{width:18px;height:18px;accent-color:var(--emerald)}
     .achievement-badges{display:flex;flex-wrap:wrap;gap:10px}.achievement-badges span{padding:9px 12px;border-radius:999px;background:#f6f4ec;color:var(--emerald);font-size:13px}
     @media(max-width:600px){.achievement-stats{gap:7px}.achievement-stats article{padding:12px 5px}.achievement-stats strong{font-size:23px}.achievement-stats span{font-size:11px}.achievement-tasks{grid-template-columns:1fr}}
-</style>
+
+    .glossary-tools{display:grid;gap:12px;margin:18px 0}.glossary-tools input{width:100%;padding:13px 15px;border:1px solid var(--gold);border-radius:12px;background:var(--card-bg,rgba(255,255,255,.06));color:inherit;font:inherit}.glossary-filters{display:flex;flex-wrap:wrap;gap:8px}.glossary-filters button{border:1px solid var(--gold);border-radius:999px;padding:8px 14px;background:transparent;color:inherit;font:inherit;cursor:pointer}.glossary-filters button.active{background:var(--gold);color:#17231d}.glossary-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.glossary-item{padding:16px;border:1px solid rgba(190,158,91,.5);border-radius:14px;background:rgba(190,158,91,.06)}.glossary-item h3{margin:0 0 8px;color:var(--gold)}.glossary-item p{margin:0;line-height:1.85}.glossary-item[hidden]{display:none!important}@media(max-width:650px){.glossary-list{grid-template-columns:1fr}}
+
+  </style>
 
   <style id="rwaq-section-tiles">
     /* بطاقات الأقسام: مربعات صغيرة والأسماء أسفل الأيقونات */
@@ -573,6 +576,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         <a class="nav-card" href="#companions-stories"><span class="nav-icon">🌟</span><span><strong>مواقف من حياة الصحابة</strong><small>سير ومواقف تربوية من حياة الصحابة والصحابيات</small></span></a>
         <a class="nav-card" href="#common-mistakes"><span class="nav-icon">🔎</span><span><strong>أخطاء شائعة</strong><small>التثبت من المعلومات والممارسات الدينية وتصحيح المفاهيم</small></span></a>
         <a class="nav-card" href="#islamic-design-studio"><span class="nav-icon">🎨</span><span><strong>استوديو التصميم الإسلامي</strong><small>صور طبيعية وخلفيات فيديو وتصميمات متحركة</small></span></a>
+        <a class="nav-card" href="#islamic-glossary"><span class="nav-icon">📖</span><span><strong>معجم المصطلحات الإسلامية</strong><small>مصطلحات شرعية مبسطة مع بحث وتصنيفات</small></span></a>
       </nav>
     </section>
 
@@ -1019,6 +1023,40 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
 
       <div class="source-note">مصادر للتحقق والبحث: <a href="https://dorar.net/" target="_blank" rel="noopener noreferrer">الدرر السنية</a>، <a href="https://www.islamweb.net/ar/" target="_blank" rel="noopener noreferrer">إسلام ويب</a>، <a href="https://binbaz.org.sa/" target="_blank" rel="noopener noreferrer">موقع الشيخ ابن باز</a>. هذا القسم للتوعية والتعلم، وليس لإصدار الفتاوى أو الحكم على الأشخاص.</div>
     </section>
+
+    <section class="panel" id="islamic-glossary" aria-labelledby="islamic-glossary-title" hidden>
+      <div class="section-heading"><h2 id="islamic-glossary-title">📖 معجم المصطلحات الإسلامية</h2><p>تعرّف إلى المصطلحات الأساسية بلغة واضحة، وابحث حسب الكلمة أو المجال.</p></div>
+      <div class="glossary-tools">
+        <input id="glossary-search" type="search" placeholder="ابحث عن مصطلح أو معناه..." aria-label="البحث في المصطلحات">
+        <div class="glossary-filters" role="group" aria-label="تصنيف المصطلحات">
+          <button type="button" data-glossary-filter="all" class="active" aria-pressed="true">الكل</button>
+          <button type="button" data-glossary-filter="aqeedah" aria-pressed="false">العقيدة</button>
+          <button type="button" data-glossary-filter="fiqh" aria-pressed="false">الفقه والعبادات</button>
+          <button type="button" data-glossary-filter="hadith" aria-pressed="false">الحديث</button>
+          <button type="button" data-glossary-filter="quran" aria-pressed="false">علوم القرآن</button>
+        </div>
+      </div>
+      <p id="glossary-count" class="source-note" aria-live="polite"></p>
+      <div id="glossary-list" class="glossary-list">
+        <article class="glossary-item" data-category="aqeedah"><h3>العقيدة</h3><p>ما يعقد عليه القلب ويؤمن به المسلم من أصول الإيمان، كالإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر.</p></article>
+        <article class="glossary-item" data-category="aqeedah"><h3>التوحيد</h3><p>إفراد الله تعالى بما يختص به من الربوبية والألوهية والأسماء والصفات، وفق ما دل عليه الوحي.</p></article>
+        <article class="glossary-item" data-category="aqeedah"><h3>الإيمان</h3><p>أصل جامع يشمل التصديق والاعتقاد، وما يتصل بهما من قول وعمل؛ وتفصيل تعريفه من مباحث العقيدة.</p></article>
+        <article class="glossary-item" data-category="fiqh"><h3>الفقه</h3><p>معرفة الأحكام الشرعية العملية من أدلتها التفصيلية، مثل أحكام الصلاة والمعاملات.</p></article>
+        <article class="glossary-item" data-category="fiqh"><h3>الفرض والواجب</h3><p>ما طلب الشرع فعله طلبًا جازمًا. وقد يفرّق بعض الفقهاء بين الفرض والواجب في اصطلاح مذاهبهم.</p></article>
+        <article class="glossary-item" data-category="fiqh"><h3>السُّنّة</h3><p>لفظ له استعمالات متعددة؛ فيُطلق في الحديث على ما أُثر عن النبي ﷺ من قول أو فعل أو تقرير أو صفة، وله معنى اصطلاحي في أبواب الفقه.</p></article>
+        <article class="glossary-item" data-category="fiqh"><h3>المباح</h3><p>ما خيّر الشرع المكلف بين فعله وتركه من حيث الأصل، دون طلب جازم بالفعل أو الترك.</p></article>
+        <article class="glossary-item" data-category="hadith"><h3>الحديث</h3><p>ما أضيف إلى النبي ﷺ من قول أو فعل أو تقرير أو صفة، ويبحث علم الحديث في روايته ودرايته.</p></article>
+        <article class="glossary-item" data-category="hadith"><h3>الإسناد</h3><p>سلسلة الرواة الذين نقلوا الحديث بعضهم عن بعض حتى يصل إلى مصدره.</p></article>
+        <article class="glossary-item" data-category="hadith"><h3>المتن</h3><p>نص الحديث الذي ينتهي إليه الإسناد، ويُدرس مع النظر في ثبوته ومعناه.</p></article>
+        <article class="glossary-item" data-category="hadith"><h3>الحديث الصحيح</h3><p>ما اتصل إسناده بنقل الرواة العدول الضابطين، من غير شذوذ ولا علة قادحة، وفق اصطلاح أهل الحديث.</p></article>
+        <article class="glossary-item" data-category="quran"><h3>التفسير</h3><p>علم يعتني ببيان معاني القرآن الكريم وما يتعلق بفهم آياته، بالاعتماد على أصول التفسير ومصادره.</p></article>
+        <article class="glossary-item" data-category="quran"><h3>أسباب النزول</h3><p>الوقائع أو الأسئلة التي نزلت آيات أو سور بسببها، ولا يُثبت سبب نزول إلا بدليل معتبر.</p></article>
+        <article class="glossary-item" data-category="quran"><h3>المحكم والمتشابه</h3><p>من أوصاف آيات القرآن؛ وللعلماء تفصيلات في تحديد المراد بالمتشابه ووجوه علاقته بالمحكم.</p></article>
+      </div>
+      <p id="glossary-empty" class="source-note" hidden>لا توجد مصطلحات مطابقة. جرّب كلمة أخرى أو اختر تصنيفًا مختلفًا.</p>
+      <div class="source-note">هذا المعجم مدخل تعريفي مختصر، وقد يختلف استعمال المصطلح باختلاف الفن والسياق والمذهب العلمي. لا يُغني عن دراسة المراجع المعتمدة وسؤال أهل العلم فيما يحتاج إلى فتوى. للاستزادة: <a href="https://shamela.ws/" target="_blank" rel="noopener noreferrer">المكتبة الشاملة</a> و<a href="https://dorar.net/" target="_blank" rel="noopener noreferrer">الدرر السنية</a>.</div>
+    </section>
+
 </main>
   <script>
   (function(){
@@ -2898,6 +2936,40 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       apply();
     })();
   </script>
+
+
+<script>
+(function(){
+ const root=document.getElementById("islamic-glossary");
+ if(!root)return;
+ const search=root.querySelector("#glossary-search");
+ const items=[...root.querySelectorAll(".glossary-item")];
+ const count=root.querySelector("#glossary-count");
+ const empty=root.querySelector("#glossary-empty");
+ let category="all";
+ function apply(){
+  const q=search.value.trim().toLocaleLowerCase("ar");
+  let shown=0;
+  items.forEach(item=>{
+   const matchCategory=category==="all"||item.dataset.category===category;
+   const matchText=item.textContent.toLocaleLowerCase("ar").includes(q);
+   item.hidden=!(matchCategory&&matchText);
+   if(!item.hidden)shown++;
+  });
+  count.textContent="المعروض: "+shown+" من "+items.length+" مصطلحًا";
+  empty.hidden=shown!==0;
+ }
+ search.addEventListener("input",apply);
+ root.querySelectorAll("[data-glossary-filter]").forEach(button=>button.addEventListener("click",()=>{
+  category=button.dataset.glossaryFilter;
+  root.querySelectorAll("[data-glossary-filter]").forEach(b=>{
+   const active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));
+  });
+  apply();
+ }));
+ apply();
+})();
+</script>
 
 </body>
 </html>
