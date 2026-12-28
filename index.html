@@ -715,7 +715,7 @@
         if(!selectedAyahs.length||timings.length!==selectedAyahs.length)throw new Error("timings");
         const url=fileData.files?.original?.url||fileData.files?.mp3_64?.url;
         if(!url)throw new Error("audio");
-        audio.src=url;audio.load();stopAt=Math.max(...timings.map(x=>x.end))/1000;lastActive=-1;renderVerses();
+        audio.crossOrigin="anonymous";audio.src=url;audio.load();stopAt=Math.max(...timings.map(x=>x.end))/1000;lastActive=-1;renderVerses();
         play.disabled=false;say("تم تجهيز "+selectedAyahs.length+" آية بصوت القارئ المختار. اضغط تشغيل لعرض كل آية وقت نطقها.");
       }catch(e){selectedAyahs=[];timings=[];renderVerses();play.disabled=true;say(e.message==="timings"?"التلاوة متاحة لكن توقيتات هذا النطاق غير مكتملة؛ جرّب رواية أخرى أو نطاقًا آخر.":"تعذر تجهيز هذا النطاق من المصدر. راجع أرقام الآيات وتوفر التلاوة ثم حاول مجددًا.");}
     });
