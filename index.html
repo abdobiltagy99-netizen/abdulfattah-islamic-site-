@@ -833,14 +833,14 @@
         ctx.beginPath();ctx.moveTo(pad+45,pad+220);ctx.lineTo(width-pad-45,pad+220);ctx.stroke();
         ctx.textAlign="right";ctx.direction="rtl";ctx.fillStyle="#1c342d";
         ctx.font=fontSize+"px 'Noto Naskh Arabic','Amiri',Tahoma,serif";
-        lines.forEach((item,index)=>ctx.fillText(item,width-pad,pad+headerHeight+index*lineHeight));
+        lines.forEach((item,index)=>window.drawFattahHighlight(ctx,item,width-pad,pad+headerHeight+index*lineHeight));
         const footerY=canvas.height-pad-92;
         ctx.strokeStyle="#d7c18e";ctx.lineWidth=2;
         ctx.beginPath();ctx.moveTo(pad+35,footerY-34);ctx.lineTo(width-pad-35,footerY-34);ctx.stroke();
         ctx.fillStyle="#073b35";ctx.font="15px Tahoma,Arial,sans-serif";
         ctx.direction="rtl";ctx.textAlign="right";
         ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",width-pad-8,footerY+8);
-        ctx.textAlign="left";ctx.fillText("عبدالفتاح بلتاجي",pad+8,footerY+8);
+        ctx.textAlign="left";window.drawFattahHighlight(ctx,"عبدالفتاح بلتاجي",pad+8,footerY+8);
         return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
       }
       const textShareButton=document.createElement("button");
@@ -1523,7 +1523,7 @@
         verseParts.forEach((part,i)=>{ctx.fillStyle=i===1?"#b18432":"#31554b";ctx.fillText(part,verseX,365);verseX-=verseWidths[i];});
         ctx.textAlign="center";
         ctx.fillStyle="#31554b";ctx.font="32px Tahoma,Arial";ctx.fillText("تُمنح هذه الشهادة تقديرًا لإتمام اختبار المعلومات الإسلامية",w/2,430);
-        ctx.fillStyle="#0b6253";ctx.font="bold 66px Tahoma,Arial";ctx.fillText(name,w/2,530,1050);
+        ctx.fillStyle="#0b6253";ctx.font="bold 66px Tahoma,Arial";window.drawFattahHighlight(ctx,name,w/2,530);
         ctx.fillStyle="#46564e";ctx.font="30px Tahoma,Arial";ctx.fillText("تقديرًا للجهد والمعرفة وحسن المشاركة",w/2,610);
         const percent=Math.round((score/order.length)*100);
         ctx.fillStyle="#a17c3c";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("النتيجة: "+digits(score)+" من "+digits(order.length)+"  —  "+digits(percent)+"٪",w/2,700);
@@ -1573,6 +1573,21 @@
   (function(){
     const textTargets=[".dhikr",".hadith-card",".hadith-single"];
     const imageTargets=[".quiz-card"];
+    // تمييز كل ظهور لكلمة «الفتاح» واسم «عبدالفتاح» بالذهبي داخل صور المشاركة.
+    window.drawFattahHighlight=function(ctx,value,x,y){
+      const text=String(value??"");
+      const pattern=/ال[\\u064B-\\u065F\\u0670]*ف[\\u064B-\\u065F\\u0670]*ت[\\u064B-\\u065F\\u0670]*ا[\\u064B-\\u065F\\u0670]*ح[\\u064B-\\u065F\\u0670]*/gu;
+      const matches=[...text.matchAll(pattern)];
+      if(!matches.length){ctx.fillText(text,x,y);return;}
+      const parts=[];let last=0;
+      matches.forEach(match=>{if(match.index>last)parts.push({text:text.slice(last,match.index),gold:false});parts.push({text:match[0],gold:true});last=match.index+match[0].length;});
+      if(last<text.length)parts.push({text:text.slice(last),gold:false});
+      const widths=parts.map(part=>ctx.measureText(part.text).width);
+      const oldAlign=ctx.textAlign;ctx.textAlign="right";
+      let cursor=x+widths.reduce((sum,width)=>sum+width,0)/2;
+      parts.forEach((part,index)=>{ctx.fillStyle=part.gold?"#b18432":(window.getComputedStyle?ctx.fillStyle:ctx.fillStyle);ctx.fillText(part.text,cursor,y);cursor-=widths[index];});
+      ctx.textAlign=oldAlign;
+    };
     function getText(node){
       if(node.matches(".hadith-card,.hadith-single")){
         const hadith=node.querySelector(".hadith-text");
@@ -1628,8 +1643,8 @@
           ctx.fillStyle="#0b6253";ctx.font="bold 42px \"Noto Naskh Arabic\",\"Amiri\",Tahoma,serif";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",width/2,125);
           ctx.fillStyle="#b08d45";ctx.font="bold 27px Tahoma,Arial";ctx.fillText("حديث نبوي",width/2,190);
           let y=285;ctx.fillStyle="#203a31";ctx.font="bold 48px Tahoma,Arial";
-          quoteLines.forEach(line=>{ctx.fillText(line,width/2,y);y+=88;});
-          if(metaLines.length){y+=35;ctx.strokeStyle="#d9cfb5";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(150,y-25);ctx.lineTo(width-150,y-25);ctx.stroke();y+=30;ctx.fillStyle="#53635a";ctx.font="30px Tahoma,Arial";metaLines.forEach(line=>{ctx.fillText(line,width/2,y,width-pad*2);y+=48;});}
+          quoteLines.forEach(line=>{window.drawFattahHighlight(ctx,line,width/2,y);y+=88;});
+          if(metaLines.length){y+=35;ctx.strokeStyle="#d9cfb5";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(150,y-25);ctx.lineTo(width-150,y-25);ctx.stroke();y+=30;ctx.fillStyle="#53635a";ctx.font="30px Tahoma,Arial";metaLines.forEach(line=>{window.drawFattahHighlight(ctx,line,width/2,y);y+=48;});}
           const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء الصورة");
           const file=new File([blob],"حديث-رواق-بلتاجي.png",{type:"image/png"});
           if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"حديث نبوي — ۞ رِوَاقُ بِلْتَاجِي ۞"});
@@ -1658,7 +1673,7 @@
           const bg=ctx.createLinearGradient(0,0,width,height);bg.addColorStop(0,"#fffdf6");bg.addColorStop(1,"#f0ead8");ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
           ctx.strokeStyle="#b99b5d";ctx.lineWidth=8;ctx.strokeRect(28,28,width-56,height-56);ctx.strokeStyle="#0b6253";ctx.lineWidth=2;ctx.strokeRect(45,45,width-90,height-90);
           ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#0b3934";ctx.font="bold 42px Tahoma,Arial";ctx.fillText("اختبر معلوماتك",width/2,110);
-          ctx.fillStyle="#203a31";ctx.font="bold 38px \"Noto Naskh Arabic\",\"Amiri\",Tahoma,serif";let y=210;lines.forEach(line=>{if(line)ctx.fillText(line,width/2,y,width-150);y+=lineHeight;});
+          ctx.fillStyle="#203a31";ctx.font="bold 38px \"Noto Naskh Arabic\",\"Amiri\",Tahoma,serif";let y=210;lines.forEach(line=>{if(line)window.drawFattahHighlight(ctx,line,width/2,y);y+=lineHeight;});
           const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء الصورة");
           const file=new File([blob],"سؤال-رواق-بلتاجي.png",{type:"image/png"});
           if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"سؤال مع الاختيارات"});
