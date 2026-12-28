@@ -256,6 +256,17 @@
     .loading-skeleton[hidden]{display:none;}
     @keyframes rawaq-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
     @media(prefers-reduced-motion:reduce){.loading-skeleton span{animation:none;}}
+    /* تصغير بطاقات الأقسام الرئيسية مع الحفاظ على وضوحها */
+    .cards .nav-card{min-height:84px;padding:13px 15px;gap:12px;border-radius:15px}
+    .cards .nav-icon{flex-basis:44px;height:44px;border-radius:13px;font-size:23px}
+    .cards .nav-card strong{font-size:16px;margin-bottom:3px}
+    .cards .nav-card small{font-size:12px;line-height:1.5}
+    @media(max-width:650px){
+      .cards .nav-card{min-height:76px;padding:11px 13px;gap:10px}
+      .cards .nav-icon{flex-basis:40px;height:40px;font-size:21px}
+      .cards .nav-card strong{font-size:15px}
+      .cards .nav-card small{font-size:11px}
+    }
 </style>
 </head>
 <body>
