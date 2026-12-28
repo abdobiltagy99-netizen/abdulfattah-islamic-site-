@@ -15,6 +15,8 @@ const PRIMARY_MODEL =
   (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
 
 const DEFAULT_FALLBACKS = [
+  'gemini-helium',
+  'gemini-3.5-flash-lite',
   'gemini-3.5-flash'
 ];
 
