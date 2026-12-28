@@ -2038,10 +2038,10 @@
       const q=window.rwaqDesignQuran,active=q&&q.verses?.[Math.max(0,q.activeIndex)];
       ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="rtl";
       if(active){
-        const verse=active.text+" ﴿"+active.number+"﴾",maxWidth=w*.84,maxHeight=h*.58;
-        let fontSize=Math.min(w*.055,h*.095,active.text.length>120?w*.039:w*.052),lines=[];
+        const verse=active.text+" ﴿"+active.number+"﴾",maxWidth=w*.88,maxHeight=h*.72;
+        let fontSize=Math.min(w*.075,h*.13,active.text.length>120?w*.052:w*.07),lines=[];
         const wrap=()=>{ctx.font="bold "+fontSize+"px Tahoma,Arial";lines=[];let line="";for(const word of verse.split(/\s+/)){const test=line?line+" "+word:word;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}else line=test}if(line)lines.push(line)};
-        wrap();while((lines.length*fontSize*1.65>maxHeight||lines.some(x=>ctx.measureText(x).width>maxWidth))&&fontSize>18){fontSize-=2;wrap()}
+        wrap();while((lines.length*fontSize*1.55>maxHeight||lines.some(x=>ctx.measureText(x).width>maxWidth))&&fontSize>22){fontSize-=2;wrap()}
         const lineHeight=fontSize*1.65,startY=h/2-(lines.length-1)*lineHeight/2;
         ctx.shadowColor="rgba(0,0,0,.82)";ctx.shadowBlur=Math.max(8,w*.012);ctx.fillStyle="#fff7df";
         lines.forEach((line,i)=>ctx.fillText(line,w/2,startY+i*lineHeight,maxWidth));
@@ -2051,7 +2051,7 @@
         wrap();while(lines.length>3&&fontSize>20){fontSize-=2;wrap()}
         ctx.fillStyle="#fff4d6";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=12;const lh=fontSize*1.35;lines.slice(0,3).forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-(Math.min(lines.length,3)-1)/2)*lh,w*.84));
       }
-      ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#f3dfb0";ctx.font="bold "+Math.max(16,Math.round(w*.024))+"px Tahoma,Arial";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w-24,h-18);
+      ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#f3dfb0";ctx.font="bold "+Math.max(22,Math.round(w*.035))+"px Tahoma,Arial";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w-24,h-18);
       ctx.restore()}
     window.rwaqDesignRedraw=()=>draw(performance.now());
     video.addEventListener("play",scheduleDraw);video.addEventListener("playing",scheduleDraw);video.addEventListener("pause",()=>{if(raf){cancelAnimationFrame(raf);raf=0}if(videoFrame&&video.cancelVideoFrameCallback){video.cancelVideoFrameCallback(videoFrame);videoFrame=0}});
