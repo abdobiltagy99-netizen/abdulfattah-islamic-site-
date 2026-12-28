@@ -472,8 +472,6 @@ function isRetryable(status) {
 }
 
 // امنح دالة Vercel وقتاً كافياً للردود الطويلة والبحث المباشر.
-module.exports.config = { maxDuration: 60 };
-
 module.exports = async function handler(req, res) {
   res.setHeader(
     'Content-Type',
@@ -588,7 +586,9 @@ module.exports = async function handler(req, res) {
   };
 
   // فعّل البحث المؤسَّس بالمصادر للأسئلة الإسلامية فقط لتقليل البحث غير الضروري.
-  const useGroundedSearch = isIslamicQuestion(message) || body.groundedSearch === true;
+  const useGroundedSearch = body.creatorStudio === true
+    ? body.groundedSearch === true
+    : (isIslamicQuestion(message) || body.groundedSearch === true);
   if (useGroundedSearch) {
     requestConfig.tools = [{ google_search: {} }];
   }
@@ -909,3 +909,6 @@ module.exports = async function handler(req, res) {
       'تعذر الاتصال بخدمة الذكاء الاصطناعي حالياً. حاول مرة أخرى بعد قليل.'
   });
 };
+
+// Attach Vercel runtime configuration after assigning the handler.
+module.exports.config = { maxDuration: 60 };
