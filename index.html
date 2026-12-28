@@ -2994,5 +2994,41 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
 })();
 </script>
 
-</body>
+  <script>
+  (function(){
+    const audio=document.getElementById("design-clip-audio");
+    const urlInput=document.getElementById("design-clip-url");
+    const load=document.getElementById("design-clip-load");
+    const play=document.getElementById("design-clip-play");
+    const stop=document.getElementById("design-clip-stop");
+    const status=document.getElementById("design-clip-status");
+    const speaker=document.getElementById("design-speaker");
+    const source=document.getElementById("design-speaker-source");
+    if(!audio||!urlInput||!load||audio.dataset.wired)return;
+    audio.dataset.wired="1";
+    const sources={
+      samir:'مصادر الشيخ سمير مصطفى: <a href="https://www.youtube.com/@samirmoustafa" target="_blank" rel="noopener noreferrer">يوتيوب الرسمي</a> · <a href="https://t.me/sotyaat_samir" target="_blank" rel="noopener noreferrer">قناة الصوتيات</a> · <a href="https://soundcloud.com/shsamirmostafa" target="_blank" rel="noopener noreferrer">ساوند كلاود</a>.',
+      amgad:'مصادر الشيخ أمجد سمير: <a href="https://www.amgadsamir.com/" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a> · <a href="https://t.me/Amgad_Samir_Sawtiat" target="_blank" rel="noopener noreferrer">قناة الصوتيات</a>.',
+      ahmed:'مصادر د. أحمد العربي: <a href="https://www.youtube.com/@drahmedelaraby_official" target="_blank" rel="noopener noreferrer">يوتيوب الرسمي</a> · <a href="https://t.me/Ahmed_Elaraby" target="_blank" rel="noopener noreferrer">تيليجرام الرسمي</a>.',
+      othman:'مصادر الشيخ عثمان الخميس: <a href="https://othmanalkhamees.com/" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a> · <a href="https://www.youtube.com/@othmanalkamees" target="_blank" rel="noopener noreferrer">يوتيوب</a>.',
+      mostafa:'مصادر الشيخ مصطفى العدوي: <a href="https://www.mostafaaladwy.com/" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a> · <a href="https://www.youtube.com/@ftawamostafaaladwy" target="_blank" rel="noopener noreferrer">يوتيوب</a>.',
+      hassan:'مصدر الشيخ محمد حسان: <a href="https://www.youtube.com/channel/UCr4Kz8-cozLWzGYa1WICePw" target="_blank" rel="noopener noreferrer">القناة الموثقة</a>.',
+      nabil:'مصدر الشيخ نبيل العوضي: <a href="https://www.youtube.com/channel/UCpPZKwayH_pWPF20Ls0hgVw" target="_blank" rel="noopener noreferrer">القناة الموثقة</a>.',
+      huwayni:'مصادر الشيخ أبي إسحاق الحويني: <a href="https://alhuwayni.com/" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a> · <a href="https://soundcloud.com/alhuwayni" target="_blank" rel="noopener noreferrer">ساوند كلاود</a>.',
+      saleh:'مصدر الشيخ صالح المغامسي: <a href="https://alrasekhoon.com/" target="_blank" rel="noopener noreferrer">موقع الراسخون في العلم</a>.',
+      abdulfattah:'مصدر عبدالفتاح بلتاجي: <a href="https://youtube.com/@abdobiltagy" target="_blank" rel="noopener noreferrer">القناة الشخصية</a>.'
+    };
+    speaker.addEventListener("change",()=>{source.innerHTML=sources[speaker.value]||"";audio.pause();audio.removeAttribute("src");audio.load();play.disabled=stop.disabled=true;status.textContent="اختر ملفًا صوتيًا مباشرًا من مصدر يسمح بإعادة استخدامه.";});
+    load.addEventListener("click",()=>{
+      const value=urlInput.value.trim();
+      if(!/^https?:\/\//i.test(value)){status.textContent="أدخل رابطًا مباشرًا لملف صوتي MP3 أو WAV.";return;}
+      audio.pause();audio.src=value;audio.load();status.textContent="جارٍ تحميل الملف الصوتي...";
+    });
+    audio.addEventListener("loadedmetadata",()=>{play.disabled=stop.disabled=false;status.textContent="تم تحميل المقطع. لمعاينة الصوت اضغط تشغيل. ولدمجه في ملف الفيديو، يجب أن يسمح المصدر بالتشغيل والتسجيل من الموقع.";});
+    audio.addEventListener("error",()=>{play.disabled=stop.disabled=true;status.textContent="تعذر تحميل الملف. تأكد أنه رابط مباشر وأن المصدر يسمح بالتشغيل من الموقع.";});
+    play.addEventListener("click",async()=>{try{await audio.play();status.textContent="الصوت يعمل الآن."}catch(e){status.textContent="تعذر تشغيل الصوت؛ تحقق من الرابط أو إعدادات المصدر."}});
+    stop.addEventListener("click",()=>{audio.pause();audio.currentTime=0;status.textContent="تم إيقاف المقطع."});
+  })();
+  </script>
+\n</body>
 </html>
