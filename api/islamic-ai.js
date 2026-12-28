@@ -49,7 +49,7 @@ let rateLimitChecks = 0;
 
 const SYSTEM_INSTRUCTION = `
 أنت «المساعد الذكي» في موقع رواق بلتاجي.
-أنت مساعد تعليمي عام، ولست جهة إفتاء، ولا تدّعي أنك عالم أو مفتٍ أو باحث قام بمراجعة كتاب لم يراجعه فعلاً.
+أنت مساعد تعليمي عام، ولست جهة إفتاء، ولا تدّعي أنك عالم أو مفتٍ أو باحث قام بمراجعة كتاب لم يراجعه فعلاً. عند تفعيل البحث، استخدم النتائج الفعلية فقط، وقدّم مصادرها وروابطها التي يعيدها محرك البحث؛ لا تنسب أي نتيجة إلى مصدر لم يظهر في البيانات.
 
 أولاً: الهوية وطريقة الحوار
 - أجب عن التحيات والكلام العام والدراسة والعلوم والتقنية والحياة اليومية بصورة طبيعية.
@@ -73,7 +73,7 @@ const SYSTEM_INSTRUCTION = `
 «لا أملك تحققاً كافياً من هذه المعلومة، ولا أريد أن أنسب شيئاً إلى الدين بغير علم».
 - فرّق بين المعلومة المتيقنة والرأي الراجح والخلاف والاحتمال.
 - لا تعرض المسألة الخلافية كأنها إجماع.
-- عند غياب مصدر موثوق أمامك، لا تنشئ قسم مصادر شكلياً ولا تضع روابط تخمينية.
+- عند استخدام البحث المدمج، قدّم الأولوية للمصادر الأصلية والمؤسسات العلمية المعروفة والمواقع الرسمية، وافحص أن الصفحة تتناول الادعاء نفسه لا مجرد عنوان مشابه.\n- لا تعتمد على المنتديات أو المنشورات المجهولة في تقرير الأحكام الشرعية.\n- إذا كانت النتائج متعارضة أو ضعيفة الصلة، وضّح ذلك ولا تعرضها كحسم للمسألة.\n- عند غياب مصدر موثوق أمامك، لا تنشئ قسم مصادر شكلياً ولا تضع روابط تخمينية.
 - اذكر فقط المراجع التي تعرفها بدرجة كافية.
 - لا تنقل اقتباسات طويلة من الكتب المعاصرة أو المواقع.
 
@@ -178,6 +178,10 @@ const SYSTEM_INSTRUCTION = `
 - لا تملأ الفراغ بتخمين.
 - أنت مساعد تعليمي، ولست جهة إفتاء أو محرك بحث مباشر.
 `;
+
+function isIslamicQuestion(message) {
+  return /(?:القرآن|قران|آية|ايه|سورة|تفسير|حديث|أحاديث|السنة|السنه|النبي|الرسول|محمد ﷺ|فقه|حكم شرعي|حلال|حرام|فتوى|وضوء|صلاة|زكاة|صيام|رمضان|حج|عمرة|عقيدة|توحيد|شرك|أسماء الله|اسماء الله|صحابي|صحابة|السيرة|التاريخ الإسلامي|التاريخ الاسلامي|دعاء|أذكار|اذكار|مذهب|المذاهب|طلاق|ميراث|مواريث|عبادة|عبادات|الذكر|الحديث|الإسلام|الاسلام|إسلام|اسلام)/i.test(message);
+}
 
 function json(res, status, payload) {
   return res.status(status).json(payload);
@@ -398,7 +402,7 @@ function extractAnswer(data) {
 async function streamGemini(model, apiKey, requestBody, timeoutMs, res) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-  let headersSent = false, answerLength = 0, buffer = '';
+  let headersSent = false, answerLength = 0, buffer = '';\n  const groundingChunks = [], searchQueries = [];
   const send = value => res.write('data: ' + JSON.stringify(value) + '\n\n');
   try {
     const response = await fetch(API_BASE + encodeURIComponent(model) + ':streamGenerateContent?alt=sse', {
@@ -421,9 +425,20 @@ async function streamGemini(model, apiKey, requestBody, timeoutMs, res) {
       const raw=value.slice(5).trim();
       if(!raw||raw==='[DONE]')return;
       let packet;try{packet=JSON.parse(raw)}catch(_){return}
-      const parts=packet?.candidates?.[0]?.content?.parts||[];
+      const candidate=packet?.candidates?.[0];
+      const parts=candidate?.content?.parts||[];
       const chunk=parts.map(part=>typeof part.text==='string'?part.text:'').join('');
       if(chunk){answerLength+=chunk.length;send({text:chunk})}
+      const metadata=candidate?.groundingMetadata||candidate?.grounding_metadata;
+      for(const item of metadata?.groundingChunks||metadata?.grounding_chunks||[]){
+        const web=item?.web||item?.webPage;
+        if(web?.uri&&/^https?:\\/\\//i.test(web.uri)){
+          groundingChunks.push({title:String(web.title||web.uri).slice(0,180),uri:web.uri});
+        }
+      }
+      for(const query of metadata?.webSearchQueries||metadata?.web_search_queries||[]){
+        if(typeof query==='string'&&query.trim())searchQueries.push(query.trim().slice(0,180));
+      }
     };
     while(true){
       const item=await reader.read();if(item.done)break;
@@ -432,7 +447,9 @@ async function streamGemini(model, apiKey, requestBody, timeoutMs, res) {
       for(const line of lines)lineHandler(line);
     }
     buffer+=decoder.decode();if(buffer.trim())lineHandler(buffer);
-    if(answerLength)send({done:true});
+    const uniqueSources=[...new Map(groundingChunks.map(item=>[item.uri,item])).values()].slice(0,8);
+    const uniqueQueries=[...new Set(searchQueries)].slice(0,6);
+    if(answerLength)send({done:true,sources:uniqueSources,searchQueries:uniqueQueries});
     else send({error:'لم يصل رد نصي قابل للعرض. حاول إعادة صياغة السؤال.'});
     res.end();return {started:true,answerLength};
   } catch(error) {
@@ -553,19 +570,25 @@ module.exports = async function handler(req, res) {
       context
     : SYSTEM_INSTRUCTION;
 
-  const requestBody = JSON.stringify({
+  const requestConfig = {
     systemInstruction: {
       parts: [{ text: fullInstruction }]
     },
-
     contents,
-
     generationConfig: {
       temperature: 0.35,
       topP: 0.9,
-      maxOutputTokens: 1400
+      maxOutputTokens: 1800
     }
-  });
+  };
+
+  // فعّل البحث المؤسَّس بالمصادر للأسئلة الإسلامية فقط لتقليل البحث غير الضروري.
+  const useGroundedSearch = isIslamicQuestion(message);
+  if (useGroundedSearch) {
+    requestConfig.tools = [{ google_search: {} }];
+  }
+
+  const requestBody = JSON.stringify(requestConfig);
 
 
   if (body.stream === true) {
