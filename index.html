@@ -333,7 +333,7 @@
         <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
         <a class="nav-card" href="#audio-library"><span class="nav-icon">🎧</span><span><strong>الاستماع الإسلامي</strong><small>تلاوات وإذاعات ومحتوى صوتي</small></span></a>
         <a class="nav-card" href="#quiz"><span class="nav-icon">🧠</span><span><strong>اختبر معلوماتك</strong><small>أسئلة إسلامية قصيرة مع نتيجة فورية</small></span></a>
-        <a class="nav-card" href="#creator-studio"><span class="nav-icon">🎬</span><span><strong>استوديو صانع المحتوى</strong><small>أفكار وسيناريوهات وأدلة وعناوين وصور مصغرة</small></span></a>
+        <a class="nav-card" id="creator-studio-nav" href="#creator-studio" hidden><span class="nav-icon">🎬</span><span><strong>استوديو صانع المحتوى</strong><small>أفكار وسيناريوهات وأدلة وعناوين وصور مصغرة</small></span></a>
         <a class="nav-card" href="#achievements"><span class="nav-icon">🏆</span><span><strong>إنجازاتي الإسلامية</strong><small>تابع أعمالك اليومية وتقدمك</small></span></a>
       </nav>
     </section>
@@ -1112,6 +1112,11 @@
         finally{event.target.value="";}
       });
       auth.onAuthStateChanged(async user=>{
+        const creatorNav=document.getElementById("creator-studio-nav");
+        const creatorPanel=document.getElementById("creator-studio");
+        const isCreatorOwner=!!user&&String(user.email||"").toLowerCase()==="abdobiltagy99@gmail.com";
+        if(creatorNav)creatorNav.hidden=!isCreatorOwner;
+        if(!isCreatorOwner&&creatorPanel){creatorPanel.hidden=true;if(location.hash==="#creator-studio")history.replaceState(null,"",location.pathname+location.search);}
         if(!user){
           loginBtn.style.display="inline-block";profile.style.display="none";photo.style.display="none";
           photo.removeAttribute("src");name.textContent="";oldBackupButton.hidden=true;legacyBackupJson=null;status.textContent="";
@@ -1929,7 +1934,10 @@
   output.textContent="جارٍ إعداد المسودة...";$("creator-output-label").textContent="قيد الإنشاء";
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),58000);
   try{
-   const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},body:JSON.stringify({message,history:[],stream:true,creatorStudio:true,groundedSearch:current==="evidence"}),signal:controller.signal});
+   const signedInUser=window.auth&&window.auth.currentUser;
+   if(!signedInUser||String(signedInUser.email||"").toLowerCase()!=="abdobiltagy99@gmail.com")throw new Error("استوديو صانع المحتوى متاح للحساب المصرح به فقط.");
+   const idToken=await signedInUser.getIdToken();
+   const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream","Authorization":"Bearer "+idToken},body:JSON.stringify({message,history:[],stream:true,creatorStudio:true,groundedSearch:current==="evidence"}),signal:controller.signal});
    if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"تعذر الاتصال بخدمة إعداد المحتوى.")}
    if(!response.body)throw new Error("المتصفح لا يدعم استقبال النتيجة.");
    const reader=response.body.getReader(),decoder=new TextDecoder();let buffer="";
