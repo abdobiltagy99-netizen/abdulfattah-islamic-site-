@@ -1583,10 +1583,10 @@
       matches.forEach(match=>{if(match.index>last)parts.push({text:text.slice(last,match.index),gold:false});parts.push({text:match[0],gold:true});last=match.index+match[0].length;});
       if(last<text.length)parts.push({text:text.slice(last),gold:false});
       const widths=parts.map(part=>ctx.measureText(part.text).width);
-      const oldAlign=ctx.textAlign;ctx.textAlign="right";
+      const oldAlign=ctx.textAlign,baseColor=ctx.fillStyle;ctx.textAlign="right";
       let cursor=x+widths.reduce((sum,width)=>sum+width,0)/2;
-      parts.forEach((part,index)=>{ctx.fillStyle=part.gold?"#b18432":(window.getComputedStyle?ctx.fillStyle:ctx.fillStyle);ctx.fillText(part.text,cursor,y);cursor-=widths[index];});
-      ctx.textAlign=oldAlign;
+      parts.forEach((part,index)=>{ctx.fillStyle=part.gold?"#b18432":baseColor;ctx.fillText(part.text,cursor,y);cursor-=widths[index];});
+      ctx.fillStyle=baseColor;ctx.textAlign=oldAlign;
     };
     function getText(node){
       if(node.matches(".hadith-card,.hadith-single")){
