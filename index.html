@@ -122,6 +122,23 @@
     @media(max-width:520px){.creator-fields{grid-template-columns:1fr}.creator-plan-add{grid-template-columns:1fr 1fr}.creator-plan-add input:first-child{grid-column:1/-1}.creator-plan-add button{grid-column:1/-1}.creator-plan-item{grid-template-columns:1fr 1fr}.creator-plan-item button{grid-column:1/-1}.creator-hero{align-items:flex-start}.creator-sidebar{gap:6px;padding:12px}.creator-tool{padding:10px 8px}}
 
     footer{padding:24px;text-align:center;color:#69756e;font-size:13px}
+    .science-map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+    .science-map-kicker{color:var(--gold);font-weight:800;margin:0 0 5px}
+    .science-map-languages{display:flex;gap:7px;flex-wrap:wrap}
+    .science-map-languages button{border:1px solid #d9d2bf;background:#fff;color:var(--emerald);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+    .science-map-languages button[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+    .science-map-note{padding:13px 16px;border-radius:13px;background:#f3f0e7;color:var(--ink);margin:14px 0 18px}
+    .science-map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .science-map-card{border:1px solid #ded7c6;border-radius:16px;background:#fff;overflow:hidden}
+    .science-map-card button{width:100%;display:flex;align-items:center;gap:12px;text-align:start;border:0;background:transparent;padding:17px;color:var(--ink);cursor:pointer}
+    .science-map-card button strong{display:block;color:var(--emerald);font-size:17px}
+    .science-map-card button small{display:block;color:var(--muted);margin-top:4px;line-height:1.6}
+    .science-map-icon{font-size:28px}
+    .science-map-card .science-map-detail{padding:0 17px 17px;line-height:1.8;color:var(--ink)}
+    .science-map-detail p{margin:5px 0 10px}
+    .science-map-detail ul{margin:7px 0;padding-inline-start:22px}
+    .science-map-detail[hidden]{display:none}
+    @media(max-width:650px){.science-map-languages{width:100%}.science-map-languages button{flex:1;padding:8px 9px}.science-map-grid{grid-template-columns:1fr}}
     @media(max-width:650px){.cards{grid-template-columns:1fr}.nav-card{min-height:94px}.counter-row{align-items:flex-start}.counter-actions{width:100%}.count-btn,.reset-btn{flex:1}}
     @media(prefers-reduced-motion:no-preference){.welcome-button{animation:appear .65s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
   
@@ -489,6 +506,7 @@
         <a class="nav-card" href="#hadith"><span class="nav-icon">📚</span><span><strong>الأحاديث النبوية</strong><small>مع بيان المصدر ودرجة الحديث</small></span></a>
         <a class="nav-card" href="#seerah"><span class="nav-icon">🌙</span><span><strong>السيرة النبوية</strong><small>محطات من حياة الرسول ﷺ بترتيب زمني</small></span></a>
         <a class="nav-card" href="#learn"><span class="nav-icon">🧭</span><span><strong>تعلّم الإسلام</strong><small>موضوعات أساسية ومراجع للتعلّم</small></span></a>
+        <a class="nav-card" href="#islamic-sciences-map"><span class="nav-icon">🗺️</span><span><strong>خريطة العلوم الإسلامية</strong><small>مسارات مترابطة للتعرّف إلى العلوم الإسلامية</small></span></a>
         <a class="nav-card" href="#ramadan"><span class="nav-icon">🌙</span><span><strong>رمضان</strong><small>عبادات وخطة يومية وفوائد الشهر</small></span></a>
         <a class="nav-card" href="#hijri-calendar"><span class="nav-icon">🗓️</span><span><strong>التقويم الهجري</strong><small>التاريخ الهجري والشهر والمناسبات الإسلامية</small></span></a>
         <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
@@ -607,6 +625,20 @@
 
 
   
+    <section class="panel" id="islamic-sciences-map" aria-labelledby="islamic-sciences-title" hidden>
+      <div class="science-map-head">
+        <div><p class="science-map-kicker">۞ رِوَاقُ بِلْتَاجِي ۞</p><h2 id="islamic-sciences-title">🗺️ خريطة العلوم الإسلامية</h2><p id="science-map-intro">استكشف العلوم الإسلامية عبر مسارات مترابطة، وتعرّف إلى موضوعات كل علم ومداخل دراسته.</p></div>
+        <div class="science-map-languages" role="group" aria-label="اختر اللغة">
+          <button type="button" data-science-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" data-science-lang="en" aria-pressed="false">English</button>
+          <button type="button" data-science-lang="fr" aria-pressed="false">Français</button>
+        </div>
+      </div>
+      <div class="science-map-note" id="science-map-note">ابدأ بالعلم الذي تريد التعرّف إليه، ثم افتح البطاقة لاستكشاف مساره.</div>
+      <div class="science-map-grid" id="science-map-grid"></div>
+      <p class="source-note" id="science-map-footer">هذه خريطة تعريفية تمهيدية وليست منهجًا للإفتاء. تُدرس المسائل المتخصصة على أيدي أهل العلم وبالرجوع إلى المصادر المعتمدة.</p>
+    </section>
+
     <section class="panel" id="library" aria-labelledby="library-title">
       <h2 id="library-title">📚 المكتبة الإسلامية</h2>
       <p class="intro">بوابة مختصرة لكتب نافعة في التفسير والحديث والسيرة والعقيدة والفقه. افتح عنوان الكتاب لمعرفة نبذة عنه والوصول إلى منصة القراءة أو البحث.</p>
@@ -844,6 +876,57 @@
     </section>
 
 </main>
+  <script>
+  (function(){
+    const grid=document.getElementById("science-map-grid");
+    if(!grid)return;
+    const copy={
+      ar:{title:"🗺️ خريطة العلوم الإسلامية",intro:"استكشف العلوم الإسلامية عبر مسارات مترابطة، وتعرّف إلى موضوعات كل علم ومداخل دراسته.",note:"ابدأ بالعلم الذي تريد التعرّف إليه، ثم افتح البطاقة لاستكشاف مساره.",footer:"هذه خريطة تعريفية تمهيدية وليست منهجًا للإفتاء. تُدرس المسائل المتخصصة على أيدي أهل العلم وبالرجوع إلى المصادر المعتمدة.",open:"عرض المسار",close:"إخفاء المسار",topics:"محاور للتعلّم",items:[
+        ["📖","القرآن وعلومه","التعرّف إلى الوحي وقراءة القرآن وفهم معانيه بالرجوع إلى التفاسير المعتمدة.",["التلاوة وآدابها","أسباب النزول ومكيّ القرآن ومدنيّه","مبادئ التفسير والتدبّر"]],
+        ["🧾","الحديث وعلومه","دراسة السنة النبوية والتعرّف إلى طرق نقل الحديث ومصطلحاته ومصادره.",["مصادر السنة وكتب الحديث","مبادئ مصطلح الحديث","التثبت من الروايات وفهم الشروح"]],
+        ["⚖️","الفقه وأصوله","فهم أحكام العبادات والمعاملات ومبادئ الاستدلال الفقهي مع مراعاة اختلاف المذاهب.",["الطهارة والصلاة والصيام","مبادئ أصول الفقه","آداب الخلاف والرجوع لأهل الاختصاص"]],
+        ["🕋","العقيدة","مدخل إلى أصول الإيمان ومفاهيم العقيدة الإسلامية من خلال النصوص والشروح المعتبرة.",["أركان الإيمان","معاني التوحيد","مصادر التلقي وفهم النصوص"]],
+        ["🌙","السيرة والتاريخ","التعرّف إلى سيرة النبي ﷺ والسياق التاريخي لنشأة المجتمع الإسلامي.",["مراحل السيرة النبوية","الهجرة وبناء المجتمع","محطات من التاريخ الإسلامي"]],
+        ["🗣️","اللغة العربية","اكتساب أدوات لغوية تساعد على فهم النصوص الشرعية وقراءة التراث.",["النحو والصرف","المفردات وأساليب العربية","البلاغة ومهارات القراءة"]]
+      ]},
+      en:{title:"🗺️ Map of Islamic Sciences",intro:"Explore interconnected fields of Islamic knowledge and discover introductory topics and learning paths for each field.",note:"Choose a field, then open its card to explore a suggested introductory path.",footer:"This is an introductory learning map, not a guide for issuing religious rulings. Specialized questions should be studied with qualified scholars and reliable references.",open:"View learning path",close:"Hide learning path",topics:"Topics to explore",items:[
+        ["📖","Qur’an & Its Sciences","An introduction to revelation, Qur’an recitation, and understanding meanings through recognized tafsir works.",["Recitation and its etiquettes","Reasons for revelation; Makkan and Madinan passages","Foundations of tafsir and reflection"]],
+        ["🧾","Hadith & Its Sciences","Study of the Prophetic Sunnah, hadith transmission, terminology, and primary collections.",["Major hadith collections","Introductory hadith terminology","Verifying reports and reading commentaries"]],
+        ["⚖️","Fiqh & Legal Theory","An introduction to worship, transactions, and principles of legal reasoning, while recognizing differences among schools.",["Purification, prayer, and fasting","Foundations of usul al-fiqh","Scholarly disagreement and qualified guidance"]],
+        ["🕋","Islamic Creed","An introduction to the foundations of faith through the Qur’an, Sunnah, and recognized scholarly explanations.",["The pillars of faith","Core concepts of tawhid","Sources of knowledge and textual understanding"]],
+        ["🌙","Prophetic Biography & History","Explore the life of Prophet Muhammad ﷺ and the historical context of early Muslim society.",["Stages of the Prophetic biography","The Hijrah and community-building","Key periods in Islamic history"]],
+        ["🗣️","Arabic Language","Build language skills that support understanding Islamic texts and reading classical works.",["Grammar and morphology","Vocabulary and Arabic expression","Rhetoric and reading skills"]]
+      ]},
+      fr:{title:"🗺️ Carte des sciences islamiques",intro:"Explorez les disciplines du savoir islamique et découvrez des thèmes introductifs ainsi que des parcours d’apprentissage.",note:"Choisissez une discipline, puis ouvrez sa carte pour découvrir un parcours d’initiation.",footer:"Cette carte est une introduction pédagogique et ne constitue pas un guide de fatwas. Les questions spécialisées doivent être étudiées auprès de savants qualifiés et à partir de références fiables.",open:"Voir le parcours",close:"Masquer le parcours",topics:"Thèmes à découvrir",items:[
+        ["📖","Coran et ses sciences","Une introduction à la révélation, à la récitation du Coran et à la compréhension de ses sens à travers des tafsirs reconnus.",["Récitation et règles de bienséance","Causes de révélation ; passages mecquois et médinois","Bases de l’exégèse et de la méditation"]],
+        ["🧾","Hadith et ses sciences","Étude de la Sunna prophétique, de la transmission des hadiths, de leur terminologie et de leurs recueils.",["Principaux recueils de hadiths","Introduction à la terminologie du hadith","Vérification des récits et lecture des commentaires"]],
+        ["⚖️","Jurisprudence et ses fondements","Introduction aux actes cultuels, aux transactions et aux principes du raisonnement juridique, en tenant compte des écoles.",["Purification, prière et jeûne","Principes des fondements du fiqh","Divergences savantes et recours aux spécialistes"]],
+        ["🕋","Croyance islamique","Introduction aux fondements de la foi à travers le Coran, la Sunna et les explications savantes reconnues.",["Les piliers de la foi","Notions essentielles du tawhid","Sources du savoir et compréhension des textes"]],
+        ["🌙","Biographie prophétique et histoire","Découvrir la vie du Prophète Muhammad ﷺ et le contexte historique de la première communauté musulmane.",["Étapes de la biographie prophétique","L’Hégire et la construction de la communauté","Repères de l’histoire islamique"]],
+        ["🗣️","Langue arabe","Développer des compétences linguistiques pour mieux comprendre les textes islamiques et lire les ouvrages classiques.",["Grammaire et morphologie","Vocabulaire et expression arabe","Rhétorique et compétences de lecture"]]
+      ]}
+    };
+    function render(lang){
+      const d=copy[lang]||copy.ar,rtl=lang==="ar";
+      document.documentElement.lang=lang;
+      grid.dir=rtl?"rtl":"ltr";
+      document.getElementById("islamic-sciences-title").textContent=d.title;
+      document.getElementById("science-map-intro").textContent=d.intro;
+      document.getElementById("science-map-note").textContent=d.note;
+      document.getElementById("science-map-footer").textContent=d.footer;
+      document.querySelectorAll("[data-science-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scienceLang===lang)));
+      grid.innerHTML=d.items.map((item,i)=>'<article class="science-map-card"><button type="button" aria-expanded="false" aria-controls="science-detail-'+i+'"><span class="science-map-icon">'+item[0]+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span></button><div class="science-map-detail" id="science-detail-'+i+'" hidden><strong>'+d.topics+'</strong><ul>'+item[3].map(x=>'<li>'+x+'</li>').join("")+'</ul></div></article>').join("");
+      grid.querySelectorAll(".science-map-card>button").forEach(btn=>btn.addEventListener("click",()=>{
+        const detail=btn.nextElementSibling,opening=detail.hidden;
+        grid.querySelectorAll(".science-map-detail").forEach(x=>x.hidden=true);
+        grid.querySelectorAll(".science-map-card>button").forEach(x=>{x.setAttribute("aria-expanded","false");});
+        detail.hidden=!opening;btn.setAttribute("aria-expanded",String(opening));
+      }));
+    }
+    document.querySelectorAll("[data-science-lang]").forEach(b=>b.addEventListener("click",()=>render(b.dataset.scienceLang)));
+    render("ar");
+  })();
+  </script>
   <script>
   (function(){
     const $=id=>document.getElementById(id);
