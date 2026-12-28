@@ -1576,15 +1576,15 @@
     // تمييز كل ظهور لكلمة «الفتاح» واسم «عبدالفتاح» بالذهبي داخل صور المشاركة.
     window.drawFattahHighlight=function(ctx,value,x,y){
       const text=String(value??"");
-      const pattern=/ال[\\u064B-\\u065F\\u0670]*ف[\\u064B-\\u065F\\u0670]*ت[\\u064B-\\u065F\\u0670]*ا[\\u064B-\\u065F\\u0670]*ح[\\u064B-\\u065F\\u0670]*/gu;
+      const pattern=/ال[\u064B-\u065F\u0670]*ف[\u064B-\u065F\u0670]*ت[\u064B-\u065F\u0670]*ا[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*/gu;
       const matches=[...text.matchAll(pattern)];
       if(!matches.length){ctx.fillText(text,x,y);return;}
       const parts=[];let last=0;
       matches.forEach(match=>{if(match.index>last)parts.push({text:text.slice(last,match.index),gold:false});parts.push({text:match[0],gold:true});last=match.index+match[0].length;});
       if(last<text.length)parts.push({text:text.slice(last),gold:false});
       const widths=parts.map(part=>ctx.measureText(part.text).width);
-      const oldAlign=ctx.textAlign,baseColor=ctx.fillStyle;ctx.textAlign="right";
-      let cursor=x+widths.reduce((sum,width)=>sum+width,0)/2;
+      const oldAlign=ctx.textAlign,baseColor=ctx.fillStyle,totalWidth=widths.reduce((sum,width)=>sum+width,0);ctx.textAlign="right";
+      let cursor=oldAlign==="right"?x:oldAlign==="left"?x+totalWidth:x+totalWidth/2;
       parts.forEach((part,index)=>{ctx.fillStyle=part.gold?"#b18432":baseColor;ctx.fillText(part.text,cursor,y);cursor-=widths[index];});
       ctx.fillStyle=baseColor;ctx.textAlign=oldAlign;
     };
