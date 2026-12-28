@@ -142,6 +142,7 @@
     .science-learning-steps{display:grid;gap:9px;list-style:none;padding:0!important;margin:0!important}
     .science-learning-steps li{padding:9px 11px;border-radius:9px;background:#fff;border:1px solid #eee7d8}
     .science-learning-steps strong{display:block;color:var(--emerald);margin-bottom:3px}
+    .science-learning-progress{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 9px;color:var(--emerald);font-size:13px}.science-progress-track{height:7px;border-radius:99px;background:#e9e4d8;overflow:hidden;margin:0 0 10px}.science-progress-track span{display:block;height:100%;width:0;background:var(--emerald);transition:width .2s}.science-stage-toggle{margin-top:7px;border:1px solid #cbbd99;border-radius:8px;padding:6px 10px;background:#fff;color:var(--emerald);font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}.science-stage-toggle.is-complete{background:#eaf5ee;border-color:#32835b;color:#246642}
     .science-learning-steps span{display:block;font-size:13px;color:var(--muted)}
     .science-learning-sources{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .science-learning-sources a{display:inline-block;padding:8px 11px;border:1px solid #d8cba9;border-radius:9px;background:#fff;color:var(--emerald);font-size:13px;font-weight:700;text-decoration:none}
@@ -928,7 +929,7 @@
     const learningPaths={
       ar:{
         heading:"مسار تعلّم مقترح",
-        stage:["المرحلة الأولى","المرحلة الثانية","المرحلة الثالثة"],
+        stage:["المرحلة الأولى","المرحلة الثانية","المرحلة الثالثة"],progressLabel:"تقدّمك في هذا المسار",markDone:"علّمتها كمكتملة",done:"مكتملة",
         sourcesHeading:"مراجع وأدوات للقراءة",
         caution:"ابدأ بالمداخل التمهيدية، ولا تستقلّ بفهم المسائل المتخصصة أو استخراج الأحكام من النصوص دون معلّم مؤهل.",
         paths:[
@@ -950,7 +951,7 @@
       },
       en:{
         heading:"Suggested learning path",
-        stage:["Stage 1","Stage 2","Stage 3"],
+        stage:["Stage 1","Stage 2","Stage 3"],progressLabel:"Your progress in this path",markDone:"Mark as complete",done:"Completed",
         sourcesHeading:"Reading and study resources",
         caution:"Begin with introductory material. Do not independently derive rulings or tackle specialized questions without a qualified teacher.",
         paths:[
@@ -972,7 +973,7 @@
       },
       fr:{
         heading:"Parcours d’apprentissage proposé",
-        stage:["Étape 1","Étape 2","Étape 3"],
+        stage:["Étape 1","Étape 2","Étape 3"],progressLabel:"Votre progression dans ce parcours",markDone:"Marquer comme terminée",done:"Terminée",
         sourcesHeading:"Ressources de lecture et d’étude",
         caution:"Commencez par les notions introductives. N’établissez pas vous-même des avis juridiques et étudiez les questions spécialisées avec un enseignant qualifié.",
         paths:[
@@ -1004,7 +1005,8 @@
       document.getElementById("science-map-note").textContent=d.note;
       document.getElementById("science-map-footer").textContent=d.footer;
       document.querySelectorAll("[data-science-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scienceLang===lang)));
-      grid.innerHTML=d.items.map((item,i)=>'<article class="science-map-card"><button type="button" aria-expanded="false" aria-controls="science-detail-'+i+'"><span class="science-map-icon">'+item[0]+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span></button><div class="science-map-detail" id="science-detail-'+i+'" hidden><strong>'+d.topics+'</strong><ul>'+item[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><section class="science-learning-path"><h4>'+pathData.heading+'</h4><ol class="science-learning-steps">'+pathData.paths[i].map((step,j)=>'<li><strong>'+pathData.stage[j]+'</strong><span>'+step+'</span></li>').join("")+'</ol><h4 style="margin-top:13px">'+pathData.sourcesHeading+'</h4><div class="science-learning-sources">'+pathData.references[i].map(source=>'<a href="'+source[1]+'" target="_blank" rel="noopener noreferrer">'+source[0]+' ↗</a>').join("")+'</div><p class="science-learning-caution">'+pathData.caution+'</p></section><div class="science-quiz"><h4>'+d.quizTitle+'</h4><p>'+quizData[i][0]+'</p><div class="science-quiz-options">'+quizData[i][1].map((x,j)=>'<button type="button" data-answer="'+j+'">'+x+'</button>').join("")+'</div><p class="science-quiz-feedback" aria-live="polite"></p><button type="button" class="science-quiz-reset" hidden>'+d.retry+'</button></div></div></article>').join("");
+      grid.innerHTML=d.items.map((item,i)=>'<article class="science-map-card"><button type="button" aria-expanded="false" aria-controls="science-detail-'+i+'"><span class="science-map-icon">'+item[0]+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span></button><div class="science-map-detail" id="science-detail-'+i+'" hidden><strong>'+d.topics+'</strong><ul>'+item[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><section class="science-learning-path"><h4>'+pathData.heading+'</h4><div class="science-learning-progress"><strong>'+pathData.progressLabel+'</strong><span data-progress-count>0 / 3</span></div><div class="science-progress-track"><span data-progress-bar></span></div><ol class="science-learning-steps">'+pathData.paths[i].map((step,j)=>'<li><strong>'+pathData.stage[j]+'</strong><span>'+step+'</span><button type="button" class="science-stage-toggle" data-stage="'+j+'">'+pathData.markDone+'</button></li>').join("")+'</ol><h4 style="margin-top:13px">'+pathData.sourcesHeading+'</h4><div class="science-learning-sources">'+pathData.references[i].map(source=>'<a href="'+source[1]+'" target="_blank" rel="noopener noreferrer">'+source[0]+' ↗</a>').join("")+'</div><p class="science-learning-caution">'+pathData.caution+'</p></section><div class="science-quiz"><h4>'+d.quizTitle+'</h4><p>'+quizData[i][0]+'</p><div class="science-quiz-options">'+quizData[i][1].map((x,j)=>'<button type="button" data-answer="'+j+'">'+x+'</button>').join("")+'</div><p class="science-quiz-feedback" aria-live="polite"></p><button type="button" class="science-quiz-reset" hidden>'+d.retry+'</button></div></div></article>').join("");
+      grid.querySelectorAll(".science-learning-path").forEach((path,i)=>{const key="rwaq-science-progress-v1-"+i;let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){}const buttons=[...path.querySelectorAll(".science-stage-toggle")];const update=()=>{const count=buttons.filter(b=>b.dataset.completed==="true").length;path.querySelector("[data-progress-count]").textContent=count+" / 3";path.querySelector("[data-progress-bar]").style.width=(count/3*100)+"%";};buttons.forEach(btn=>{const stage=Number(btn.dataset.stage);if(saved.includes(stage)){btn.dataset.completed="true";btn.textContent=pathData.done;btn.classList.add("is-complete");}btn.addEventListener("click",()=>{let next=[];try{next=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){}if(btn.dataset.completed==="true"){next=next.filter(x=>x!==stage);btn.dataset.completed="false";btn.textContent=pathData.markDone;btn.classList.remove("is-complete");}else{if(!next.includes(stage))next.push(stage);btn.dataset.completed="true";btn.textContent=pathData.done;btn.classList.add("is-complete");}try{localStorage.setItem(key,JSON.stringify(next));}catch(e){}update();});});update();});
       grid.querySelectorAll(".science-quiz").forEach((quiz,i)=>{
         const question=quizData[i],options=[...quiz.querySelectorAll("[data-answer]")],feedback=quiz.querySelector(".science-quiz-feedback"),retry=quiz.querySelector(".science-quiz-reset");
         options.forEach(option=>option.addEventListener("click",()=>{
