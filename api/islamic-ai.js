@@ -402,7 +402,8 @@ function extractAnswer(data) {
 async function streamGemini(model, apiKey, requestBody, timeoutMs, res) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-  let headersSent = false, answerLength = 0, buffer = '';\n  const groundingChunks = [], searchQueries = [];
+  let headersSent = false, answerLength = 0, buffer = '';
+  const groundingChunks = [], searchQueries = [];
   const send = value => res.write('data: ' + JSON.stringify(value) + '\n\n');
   try {
     const response = await fetch(API_BASE + encodeURIComponent(model) + ':streamGenerateContent?alt=sse', {
