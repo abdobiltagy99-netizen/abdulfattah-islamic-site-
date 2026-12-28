@@ -1019,30 +1019,44 @@
         loginBtn.style.display="none";profile.style.display="flex";
         name.textContent=user.displayName||(user.email||"").split("@")[0]||"عضو";
         status.textContent="";oldBackupButton.hidden=true;legacyBackupJson=null;
-        try{
-          const [playerDoc,backupDoc]=await Promise.all([
-            db.collection("players").doc(user.uid).get(),
-            db.collection("userBackups").doc(user.uid).get()
-          ]);
-          if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
+        const reads=await Promise.allSettled([
+          db.collection("players").doc(user.uid).get(),
+          db.collection("userBackups").doc(user.uid).get()
+        ]);
+        if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
+        let loadFailed=false;
+        const playerResult=reads[0];
+        const backupResult=reads[1];
+        let stats=[];
+        if(playerResult.status==="fulfilled"){
+          const playerDoc=playerResult.value;
           const player=playerDoc.exists?playerDoc.data():{};
           if(!user.displayName&&player.name)name.textContent=player.name;
           if(player.profilePhotoData){photo.src=player.profilePhotoData;photo.style.display="block";}
-          const stats=[];
           if(Number.isFinite(Number(player.totalPoints)))stats.push("النقاط السابقة: "+Number(player.totalPoints));
           if(Number.isFinite(Number(player.gamesPlayed)))stats.push("مرات اللعب السابقة: "+Number(player.gamesPlayed));
           if(Number.isFinite(Number(player.bestScorePercent)))stats.push("أفضل نتيجة سابقة: "+Number(player.bestScorePercent)+"٪");
-          if(stats.length)status.textContent="بياناتك السابقة محفوظة — "+stats.join(" · ");
+        }else{
+          loadFailed=true;
+          console.warn("تعذر تحميل بيانات players:",playerResult.reason);
+        }
+        if(backupResult.status==="fulfilled"){
+          const backupDoc=backupResult.value;
           if(backupDoc.exists&&typeof backupDoc.data().data==="string"){
             try{
               const parsed=JSON.parse(backupDoc.data().data);
               if(parsed&&parsed.app==="abdulfattah-islamic"&&parsed.data&&typeof parsed.data==="object"){
                 legacyBackupJson=JSON.stringify(parsed);oldBackupButton.hidden=false;
-                if(!stats.length)status.textContent="وجدنا نسخة احتياطية قديمة مرتبطة بحسابك.";
               }
-            }catch(_){}
+            }catch(error){console.warn("النسخة الاحتياطية القديمة غير صالحة:",error);}
           }
-        }catch(error){status.textContent="تم تسجيل الدخول، لكن تعذر تحميل بعض بيانات الحساب القديمة.";}
+        }else{
+          loadFailed=true;
+          console.warn("تعذر تحميل النسخة الاحتياطية:",backupResult.reason);
+        }
+        if(stats.length)status.textContent="بياناتك السابقة محفوظة — "+stats.join(" · ");
+        else if(legacyBackupJson)status.textContent="وجدنا نسخة احتياطية قديمة مرتبطة بحسابك.";
+        if(loadFailed)status.textContent+=(status.textContent?" ":"")+"تم تسجيل الدخول، لكن تعذر تحميل جزء من بيانات الحساب القديمة. يمكنك استخدام الموقع، وقد تكون قواعد Firestore بحاجة إلى مراجعة.";
       });
       window.rwaqFirebaseReady=true;
     })();
