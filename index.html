@@ -1929,7 +1929,7 @@
   output.textContent="جارٍ إعداد المسودة...";$("creator-output-label").textContent="قيد الإنشاء";
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),58000);
   try{
-   const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},body:JSON.stringify({message,history:[],stream:true,groundedSearch:current==="evidence"}),signal:controller.signal});
+   const response=await fetch("/api/islamic-ai",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},body:JSON.stringify({message,history:[],stream:true,creatorStudio:true,groundedSearch:current==="evidence"}),signal:controller.signal});
    if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"تعذر الاتصال بخدمة إعداد المحتوى.")}
    if(!response.body)throw new Error("المتصفح لا يدعم استقبال النتيجة.");
    const reader=response.body.getReader(),decoder=new TextDecoder();let buffer="";
