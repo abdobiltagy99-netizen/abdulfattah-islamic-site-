@@ -642,9 +642,11 @@
         const d=await get(api+"/recitations?reciter="+encodeURIComponent(reciter.value)+"&all=true");
         recitations=(Array.isArray(d)?d:(d.recitations||[])).filter(x=>x.has_ayah_timings===true);
         fill(riwayah,recitations,x=>((x.riwayahs||[]).map(r=>r.name||r.code).join(" · ")||"رواية")+(x.style?" — "+x.style:""),x=>x.code,"اختر رواية متزامنة");
-        if(preferred&&recitations.some(x=>x.code===preferred))riwayah.value=preferred;
-        if(!riwayah.value&&recitations.length)riwayah.selectedIndex=1;
-        say(recitations.length?"تم تحميل روايات هذا القارئ التي تدعم مزامنة الآيات.":"هذا القارئ لا تتوفر له حاليًا توقيتات آيات في المصدر؛ اختر قارئًا آخر يدعم المزامنة.");
+        if(preferred){
+          if(recitations.some(x=>x.code===preferred))riwayah.value=preferred;
+          else say("الرواية المختارة في قسم الاستماع لا توفر توقيتات مزامنة. لم نغيّرها تلقائيًا؛ اختر رواية متزامنة من القائمة أو اختر رواية أخرى في قسم الاستماع.");
+        }else if(recitations.length)riwayah.selectedIndex=1;
+        if(!preferred||recitations.some(x=>x.code===preferred))say(recitations.length?"تم تحميل روايات هذا القارئ التي تدعم مزامنة الآيات.":"هذا القارئ لا تتوفر له حاليًا توقيتات آيات في المصدر؛ اختر قارئًا آخر يدعم المزامنة.");
       }catch(e){riwayah.innerHTML='<option value="">تعذر تحميل الروايات</option>';say("تعذر جلب الروايات المتزامنة. حاول مرة أخرى.");}
     }
     async function init(){
