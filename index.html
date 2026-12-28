@@ -658,8 +658,24 @@
         if(sourceReciter?.value&&reciters.some(x=>String(x.code)===String(sourceReciter.value)))reciter.value=sourceReciter.value;
         if(!reciter.value&&reciters.length)reciter.selectedIndex=1;
         await loadRecitations(sourceRiwayah?.value||"");
-        sourceReciter?.addEventListener("change",()=>{if(reciters.some(x=>String(x.code)===String(sourceReciter.value))){reciter.value=sourceReciter.value;loadRecitations(sourceRiwayah?.value||"");}});
-        sourceRiwayah?.addEventListener("change",()=>{if(sourceRiwayah.value&&reciter.value)loadRecitations(sourceRiwayah.value);});
+        let syncedReciter=reciter.value,syncedRead=riwayah.value;
+        const syncFromAudioSection=()=>{
+          if(sourceReciter?.value&&reciters.some(x=>String(x.code)===String(sourceReciter.value))&&sourceReciter.value!==syncedReciter){
+            reciter.value=sourceReciter.value;syncedReciter=reciter.value;
+            const wanted=sourceRiwayah?.value||"";syncedRead=wanted;loadRecitations(wanted);return;
+          }
+          if(sourceRiwayah?.value&&sourceRiwayah.value!==syncedRead&&reciter.value){
+            syncedRead=sourceRiwayah.value;loadRecitations(syncedRead);
+          }
+        };
+        sourceReciter?.addEventListener("change",syncFromAudioSection);
+        sourceRiwayah?.addEventListener("change",syncFromAudioSection);
+        if(window.MutationObserver){
+          const observer=new MutationObserver(syncFromAudioSection);
+          if(sourceReciter)observer.observe(sourceReciter,{childList:true,subtree:true});
+          if(sourceRiwayah)observer.observe(sourceRiwayah,{childList:true,subtree:true});
+        }
+        setTimeout(syncFromAudioSection,800);
       }catch(e){say("تعذر تحميل قائمة القراء والسور. تحقق من الاتصال ثم أعد المحاولة.");}
     }
     reciter.addEventListener("change",()=>loadRecitations());
