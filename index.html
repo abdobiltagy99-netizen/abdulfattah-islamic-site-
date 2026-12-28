@@ -694,6 +694,7 @@
         const p=document.createElement("p");p.className="quran-full-text";p.textContent=a.text+" ﴿"+a.numberInSurah+"﴾";
         card.append(p);versesBox.append(card);
       });
+      window.rwaqDesignRedraw?.();
     }
     $("design-quran-load").addEventListener("click",async()=>{
       const n=Number(surah.value),from=Number(start.value),to=Number(end.value),code=riwayah.value;
