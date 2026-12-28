@@ -432,7 +432,7 @@ async function streamGemini(model, apiKey, requestBody, timeoutMs, res) {
       const metadata=candidate?.groundingMetadata||candidate?.grounding_metadata;
       for(const item of metadata?.groundingChunks||metadata?.grounding_chunks||[]){
         const web=item?.web||item?.webPage;
-        if(web?.uri&&/^https?:\\/\\//i.test(web.uri)){
+        if(web?.uri&&(web.uri.startsWith('https://')||web.uri.startsWith('http://'))){
           groundingChunks.push({title:String(web.title||web.uri).slice(0,180),uri:web.uri});
         }
       }
