@@ -12,10 +12,9 @@ const API_BASE =
   'https://generativelanguage.googleapis.com/v1beta/models/';
 
 const PRIMARY_MODEL =
-  (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+  (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
 
 const DEFAULT_FALLBACKS = [
-  'gemini-3.8-flash',
   'gemini-3.5-flash'
 ];
 
@@ -593,28 +592,94 @@ module.exports = async function handler(req, res) {
 
 
   if (body.stream === true) {
-    let streamFailure = null, quota = false;
-    for (let i=0;i<MODELS.length;i+=1) {
-      const model=MODELS[i], timeout=i===0?PRIMARY_TIMEOUT_MS:FALLBACK_TIMEOUT_MS;
-      const result=await streamGemini(model,apiKey,requestBody,timeout,res);
-      if(result.started)return;
-      streamFailure={status:result.status,model};
-      console.error('Gemini stream attempt failed:', {
-        model,
-        status: result.status || null,
-        message: String(result.data?.error?.message || result.data?.message || '').slice(0, 240)
-      });
-      if(result.status===429)quota=true;
-      if(result.status===401||result.status===403)return json(res,503,{error:'مفتاح Gemini أو صلاحيات المشروع تحتاج إلى مراجعة في إعدادات الخادم.'});
-      if(result.status===400)return json(res,400,{error:'رفضت خدمة الذكاء الاصطناعي صيغة الطلب. راجع السؤال أو إعدادات النموذج.'});
-      if(![404,408,429,500,502,503,504].includes(result.status))break;
+    let streamFailure = null;
+    let quota = false;
+    let searchFallback = false;
+
+    for (let i = 0; i < MODELS.length; i += 1) {
+      const model = MODELS[i];
+      const timeout = i === 0 ? PRIMARY_TIMEOUT_MS : FALLBACK_TIMEOUT_MS;
+
+      // إذا نفدت حصة بحث Google، نعيد المحاولة دون أداة البحث
+      // حتى يظل المساعد قادراً على تقديم إجابة عامة دون ادعاء التحقق من المصادر.
+      const attemptsForModel = useGroundedSearch && !searchFallback ? 2 : 1;
+
+      for (let attempt = 0; attempt < attemptsForModel; attempt += 1) {
+        const disableSearch = searchFallback || (attempt === 1);
+        const payload = disableSearch && useGroundedSearch
+          ? (() => {
+              const copy = { ...requestConfig };
+              delete copy.tools;
+              return JSON.stringify(copy);
+            })()
+          : requestBody;
+
+        const result = await streamGemini(model, apiKey, payload, timeout, res);
+
+        if (result.started) return;
+
+        streamFailure = { status: result.status, model };
+        console.error('Gemini stream attempt failed:', {
+          model,
+          status: result.status || null,
+          searchEnabled: !disableSearch && useGroundedSearch,
+          message: String(result.data?.error?.message || result.data?.message || '').slice(0, 350)
+        });
+
+        if (result.status === 429) {
+          quota = true;
+          if (useGroundedSearch && !disableSearch) {
+            searchFallback = true;
+            continue;
+          }
+          break;
+        }
+
+        if (result.status === 401 || result.status === 403) {
+          return json(res, 503, {
+            error: 'مفتاح Gemini أو صلاحيات المشروع تحتاج إلى مراجعة في إعدادات الخادم.'
+          });
+        }
+
+        if (result.status === 400) {
+          return json(res, 400, {
+            error: 'رفضت خدمة الذكاء الاصطناعي صيغة الطلب. راجع السؤال أو إعدادات النموذج.'
+          });
+        }
+
+        if (![404, 408, 500, 502, 503, 504].includes(result.status)) break;
+        break;
+      }
     }
-    if(quota)return json(res,429,{error:'تعذر الحصول على رد بسبب حدود الاستخدام الحالية في نماذج Gemini المتاحة. حاول لاحقاً.'});
-    if(streamFailure?.status===404)return json(res,503,{error:'النماذج المحددة غير متاحة لمفتاح المشروع الحالي. راجع إعدادات Gemini.'});
-    if(streamFailure?.status===504)return json(res,504,{error:'تأخر اتصال Gemini عن المهلة المحددة. حاول مرة أخرى بعد قليل.'});
-    if(streamFailure?.status===502)return json(res,502,{error:'تعذر الوصول إلى خدمة Gemini من الخادم. قد تكون مشكلة اتصال مؤقتة.'});
-    if([500,503,408].includes(streamFailure?.status))return json(res,503,{error:'خدمة Gemini مشغولة أو تواجه عطلاً مؤقتاً. حاول مرة أخرى بعد قليل.'});
-    return json(res,503,{error:'تعذر بدء الرد المباشر حالياً. راجع سجل أخطاء الخدمة لمعرفة السبب.'});
+
+    if (quota) {
+      return json(res, 429, {
+        error: 'وصلنا إلى حدود الاستخدام المتاحة حاليًا حتى بعد تجربة البدائل. انتظر تجدد الحصة أو راجع حدود المشروع.'
+      });
+    }
+    if (streamFailure?.status === 404) {
+      return json(res, 503, {
+        error: 'النماذج المحددة غير متاحة لمفتاح المشروع الحالي. راجع أسماء النماذج وإتاحتها في إعدادات Gemini.'
+      });
+    }
+    if (streamFailure?.status === 504) {
+      return json(res, 504, {
+        error: 'تأخر اتصال Gemini عن المهلة المحددة. حاول مرة أخرى بعد قليل.'
+      });
+    }
+    if (streamFailure?.status === 502) {
+      return json(res, 502, {
+        error: 'تعذر الوصول إلى خدمة Gemini من الخادم. قد تكون مشكلة اتصال مؤقتة.'
+      });
+    }
+    if ([500, 503, 408].includes(streamFailure?.status)) {
+      return json(res, 503, {
+        error: 'خدمة Gemini مشغولة أو تواجه عطلاً مؤقتاً. حاول مرة أخرى بعد قليل.'
+      });
+    }
+    return json(res, 503, {
+      error: 'تعذر بدء الرد المباشر حاليًا. راجع سجل أخطاء الخدمة لمعرفة السبب.'
+    });
   }
 
   let lastFailure = null;
