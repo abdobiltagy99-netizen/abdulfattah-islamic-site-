@@ -2020,7 +2020,7 @@
   <script>
   (function(){
     const $=id=>document.getElementById(id),canvas=$("design-canvas");if(!canvas)return;
-    const ctx=canvas.getContext("2d"),video=$("design-video");let image=null,selected=null,raf=0,recorder=null;
+    const ctx=canvas.getContext("2d"),video=$("design-video");let image=null,selected=null,raf=0,recorder=null,designAudioContext=null,designAudioSource=null,designAudioDestination=null;
     const commons="https://commons.wikimedia.org/w/api.php";
     function status(t){$("design-search-status").textContent=t}
     function shouldAnimate(){return (!video.hidden&&!video.paused&&!video.ended)||(recorder&&recorder.state==="recording")}
@@ -2072,9 +2072,21 @@
       try{
         stream=canvas.captureStream(24);
         if(hasQuran){
-          if(typeof qAudio.captureStream!=="function")throw new Error("المتصفح لا يدعم إدخال صوت التلاوة في التسجيل. جرّب Chrome أو حدّث المتصفح.");
-          const audioStream=qAudio.captureStream();
-          audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
+          const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+          if(AudioContextClass){
+            if(!designAudioContext){
+              designAudioContext=new AudioContextClass();
+              designAudioSource=designAudioContext.createMediaElementSource(qAudio);
+              designAudioDestination=designAudioContext.createMediaStreamDestination();
+              designAudioSource.connect(designAudioDestination);
+              designAudioSource.connect(designAudioContext.destination);
+            }
+            await designAudioContext.resume();
+            designAudioDestination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+          }else if(typeof qAudio.captureStream==="function"){
+            const audioStream=qAudio.captureStream();
+            audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
+          }else throw new Error("المتصفح لا يدعم تسجيل صوت التلاوة؛ جرّب Chrome أو حدّث المتصفح.");
         }
         const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
         recorder=new MediaRecorder(stream,{mimeType:mime});
@@ -2119,7 +2131,7 @@
         }
       }catch(e){
         if(recorder&&recorder.state==="recording")recorder.stop();
-        else{stream?.getTracks().forEach(t=>t.stop());$("design-record").textContent="تسجيل الحركة WebM"}
+        else{stream?.getVideoTracks().forEach(t=>t.stop());stream?.getAudioTracks().forEach(t=>{if(!designAudioDestination||t!==designAudioDestination.stream.getAudioTracks()[0])t.stop()});$("design-record").textContent="تسجيل الحركة WebM"}
         $("design-export-status").textContent=e.message||"تعذر بدء تسجيل الفيديو في هذا المتصفح.";
       }
     });
