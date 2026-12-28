@@ -947,6 +947,13 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         <p class="creator-status" id="design-clip-status" aria-live="polite">المقاطع الجاهزة تُضاف بعد مراجعة كل تسجيل ورابطه الرسمي. لا تستخدم إلا مادة تسمح شروطها بإعادة الاستخدام.</p>
         <div class="source-note" id="design-speaker-source">مصادر الشيخ سمير مصطفى: <a href="https://www.youtube.com/@samirmoustafa" target="_blank" rel="noopener noreferrer">يوتيوب الرسمي</a> · <a href="https://t.me/sotyaat_samir" target="_blank" rel="noopener noreferrer">قناة الصوتيات</a> · <a href="https://soundcloud.com/shsamirmostafa" target="_blank" rel="noopener noreferrer">ساوند كلاود</a>.</div>
       </div>
+      <div class="creator-form-card" id="design-caption-editor" style="margin:18px 0">
+        <div class="creator-section-head"><div><h3>🎬 محرر الكلام المتزامن مع الصوت</h3><p>اكتب كل جملة مع وقت ظهورها واختفائها، وستظهر على الفيديو أثناء تشغيل المقطع وتدخل في التصدير.</p></div><span class="creator-step">مزامنة النص</span></div>
+        <label for="design-caption-lines">التوقيت والجمل — كل سطر بالصيغة: بداية بالثواني،نهاية بالثواني،النص</label>
+        <textarea id="design-caption-lines" rows="5" dir="rtl" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #c8b98f;border-radius:12px;font:inherit;line-height:1.9" placeholder="0,3,الجملة الأولى تظهر هنا\n3,6,ثم تظهر الجملة التالية مع الصوت\n6,9,اختم برسالة قصيرة"></textarea>
+        <div class="creator-actions"><button type="button" id="design-caption-example" class="creator-secondary">إضافة مثال توضيحي</button><button type="button" id="design-caption-clear" class="creator-secondary">مسح التوقيتات</button></div>
+        <p class="creator-status" id="design-caption-status" aria-live="polite">شغّل المقطع الصوتي لمعاينة تتابع الجمل. راجع التوقيتات يدويًا لتطابق النطق بدقة.</p>
+      </div>
       <div class="design-studio-grid">
         <div class="creator-form-card">
           <div class="creator-section-head"><div><h3>1. اختر الخلفية</h3><p>ابحث في ملفات ويكيميديا كومنز المفتوحة.</p></div><span class="creator-step">الخلفيات</span></div>
@@ -2657,6 +2664,22 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         wrap();while(lines.length>3&&fontSize>20){fontSize-=2;wrap()}
         ctx.fillStyle="#fff4d6";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=12;const lh=fontSize*1.35;lines.slice(0,3).forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-(Math.min(lines.length,3)-1)/2)*lh,w*.84));
       }
+      const captionAudio=$("design-clip-audio");
+      const captionTime=captionAudio&&!captionAudio.paused?captionAudio.currentTime:0;
+      const captionRaw=$("design-caption-lines")?.value||"";
+      const captionRows=captionRaw.split(/\n/).map(row=>{const parts=row.split(",");if(parts.length<3)return null;const start=Number(parts[0].trim()),end=Number(parts[1].trim()),text=parts.slice(2).join(",").trim();return Number.isFinite(start)&&Number.isFinite(end)&&end>start&&text?{start,end,text}:null}).filter(Boolean);
+      const activeCaption=captionRows.find(row=>captionTime>=row.start&&captionTime<row.end);
+      if(activeCaption){
+        ctx.save();ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
+        const maxW=w*.88;let fs=Math.min(w*.055,h*.09),captionLines=[];
+        const wrapCaption=()=>{ctx.font="bold "+fs+"px Tahoma,Arial";captionLines=[];let line="";for(const word of activeCaption.text.split(/\s+/)){const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>maxW){captionLines.push(line);line=word}else line=next}if(line)captionLines.push(line)};
+        wrapCaption();while(captionLines.length>3&&fs>20){fs-=2;wrapCaption()}
+        const lineH=fs*1.45,boxH=captionLines.length*lineH+30,baseY=h*.77;
+        ctx.fillStyle="rgba(4,25,21,.78)";ctx.beginPath();const bx=w*.06,by=baseY-boxH/2,bw=w*.88,br=18;ctx.roundRect(bx,by,bw,boxH,br);ctx.fill();
+        ctx.fillStyle="#fff7df";ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=5;
+        captionLines.forEach((line,i)=>ctx.fillText(line,w/2,baseY-(captionLines.length-1)*lineH/2+i*lineH,maxW-24));
+        ctx.restore();
+      }
       ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#f3dfb0";ctx.font="bold "+Math.max(22,Math.round(w*.035))+"px Tahoma,Arial";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w-24,h-18);
       ctx.restore()}
     window.rwaqDesignRedraw=()=>draw(performance.now());
@@ -3021,6 +3044,15 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       saleh:'مصدر الشيخ صالح المغامسي: <a href="https://alrasekhoon.com/" target="_blank" rel="noopener noreferrer">موقع الراسخون في العلم</a>.',
       abdulfattah:'مصدر عبدالفتاح بلتاجي: <a href="https://youtube.com/@abdobiltagy" target="_blank" rel="noopener noreferrer">القناة الشخصية</a>.'
     };
+    const captionInput=document.getElementById("design-caption-lines");
+    const captionStatus=document.getElementById("design-caption-status");
+    const redrawCaption=()=>{if(window.rwaqDesignRedraw)window.rwaqDesignRedraw();};
+    if(captionInput){
+      captionInput.addEventListener("input",()=>{const count=captionInput.value.split(/\n/).filter(Boolean).length;captionStatus.textContent="تم تحديث التوقيتات المدخلة ("+count+" سطر). شغّل الصوت لمراجعة المزامنة.";redrawCaption();});
+      document.getElementById("design-caption-example")?.addEventListener("click",()=>{captionInput.value="0,3,الجملة الأولى تظهر هنا\n3,6,ثم تظهر الجملة التالية مع الصوت\n6,9,اختم برسالة قصيرة";captionInput.dispatchEvent(new Event("input"));});
+      document.getElementById("design-caption-clear")?.addEventListener("click",()=>{captionInput.value="";captionInput.dispatchEvent(new Event("input"));});
+      audio.addEventListener("timeupdate",redrawCaption);audio.addEventListener("seeked",redrawCaption);audio.addEventListener("play",redrawCaption);audio.addEventListener("pause",redrawCaption);
+    }
     speaker.addEventListener("change",()=>{source.innerHTML=sources[speaker.value]||"";audio.pause();audio.removeAttribute("src");audio.load();play.disabled=stop.disabled=true;status.textContent="اختر ملفًا صوتيًا مباشرًا من مصدر يسمح بإعادة استخدامه.";});
     load.addEventListener("click",()=>{
       const value=urlInput.value.trim();
