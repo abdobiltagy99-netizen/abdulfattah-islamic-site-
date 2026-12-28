@@ -614,7 +614,7 @@
               if(sources.length)answer+="\n\nالمصادر التي استُخدمت:\n"+sources.map((x,i)=>(i+1)+". "+(x.title||"المصدر")+" — "+x.uri).join("\n");
             }
             if(packet.searchQueries?.length)answer+="\n\nعبارات البحث: "+packet.searchQueries.slice(0,6).join("؛ ");
-            if(packet.done){waiting.textContent=answer;messages.scrollTop=messages.scrollHeight}
+            if(packet.done){if(packet.searchUnavailable)answer+="\n\nملاحظة: تعذر تشغيل البحث المباشر حاليًا، لذلك هذه الإجابة لم تُدعَم بمصادر بحث حديثة.";waiting.textContent=answer;messages.scrollTop=messages.scrollHeight}
             if(packet.error)throw new Error(packet.error)
           }
           while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=decoder.decode(chunk.value,{stream:true});const lines=buffer.split(/\r?\n/);buffer=lines.pop()||"";for(const line of lines)lineHandler(line)}
