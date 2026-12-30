@@ -652,10 +652,10 @@
     </div>
   </header>
   <nav class="rwaq-quick-nav" aria-label="التنقل السريع">
-    <a href="#rwaq-home" data-rwaq-nav="home" aria-label="الرئيسية"><span aria-hidden="true">⌂</span><b>الرئيسية</b></a>
+    <a href="#prayer-widget" data-rwaq-nav="prayer"><span aria-hidden="true">☼</span><b>الصلاة</b></a>
     <a href="#sections" data-rwaq-nav="sections"><span aria-hidden="true">▦</span><b>الأقسام</b></a>
-    <button type="button" data-rwaq-nav="search"><span aria-hidden="true">⌕</span><b>ابحث</b></button>
-    <a href="/abdulfattah.html" data-rwaq-nav="profile"><span aria-hidden="true">♙</span><b>الملف الشخصي</b></a>
+    <a href="#achievements" data-rwaq-nav="daily"><span aria-hidden="true">✓</span><b>يومي</b></a>
+    <a href="#rwaq-tasbeeh" data-rwaq-nav="tasbeeh"><span aria-hidden="true">◉</span><b>السبحة</b></a>
   </nav>
   <div class="global-search" id="global-search">
     <div class="global-search-form" role="search">
@@ -710,6 +710,14 @@
         </div>
         <div class="prayer-widget-note">الحساب وفق طريقة الهيئة المصرية العامة للمساحة. قد تختلف الدقائق عن توقيت المسجد المحلي.</div>
       </aside>
+      <section class="rwaq-tasbeeh box" id="rwaq-tasbeeh" aria-labelledby="rwaq-tasbeeh-title">
+        <div class="rwaq-tasbeeh-head"><span>۞</span><div><h2 id="rwaq-tasbeeh-title">السبحة</h2><p>اختر الذكر وابدأ العدّ</p></div></div>
+        <select id="rwaq-zikr" aria-label="اختر الذكر">
+          <option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option>
+        </select>
+        <button id="rwaq-tasbeeh-count" type="button" aria-label="زيادة عداد التسبيح">0</button>
+        <button id="rwaq-tasbeeh-reset" type="button">تصفير العدّاد</button>
+      </section>
     </section>
 
     <section class="panel hijri-panel" id="hijri-calendar" aria-labelledby="hijri-title">
@@ -3720,76 +3728,72 @@
 
 
 
-<style id="rwaq-platform-navigation-style">
-/* Clean platform-style navigation and section actions */
-.rwaq-quick-nav{
- position:sticky;top:0;z-index:2100;display:flex;align-items:center;justify-content:center;
- gap:12px;padding:12px 20px;background:#fffefa;border-bottom:1px solid #e7e2d6;
- box-shadow:0 4px 18px #172b2209;backdrop-filter:blur(12px)
+
+<style id="rwaq-inspired-home-design">
+:root{--bg:#edf2ec;--card:#fffefa;--ink:#173b34;--mute:#667a72;--line:#d2ded5;--deep:#082f2b;--gold:#d8b96e}
+body{background:var(--bg);color:var(--ink)}
+header{background:#fffefa!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 3px 14px #0b30250a}
+header h1{color:var(--deep)!important}
+.site-logo{border-color:#d8bd7a!important;box-shadow:0 3px 12px #0b30251a}
+main#rwaq-home{width:min(1180px,100%);margin:0 auto;padding:18px 16px 104px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:16px;align-items:start}
+.welcome-layout{display:contents}
+.welcome-center{display:none!important}
+#prayer-widget{grid-column:1/-1;grid-row:1;width:100%;min-width:0;padding:22px 20px;border:1px solid #bda66b;border-radius:22px 22px 16px 16px;background:linear-gradient(125deg,#082d2a,#105849 58%,#0b4038);box-shadow:0 10px 25px #0b30251a;color:#f7f4e9}
+.prayer-widget-head{border-bottom-color:#d8bd7a55}
+.prayer-widget-head h2{font-size:24px}
+.prayer-widget-location{font-size:13px}
+.prayer-city-form input{border-radius:10px;background:#fffefa;color:#183b34}
+.prayer-widget button{border-radius:10px;padding:8px 13px}
+.prayer-widget-note{color:#e8dfc6}
+#hijri-calendar{grid-column:1/-1;grid-row:2;margin:0}
+#sections{grid-column:1;grid-row:3;width:100%;max-width:none;margin:0;padding:4px 0 0}
+#sections .section-heading{text-align:right;margin:4px 0 16px}
+#sections .section-heading h2{font-size:26px;color:var(--deep)}
+#sections .section-heading p{font-size:14px;color:var(--mute)}
+#sections .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;justify-content:stretch}
+#sections .nav-card{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-width:0;min-height:88px;height:auto!important;aspect-ratio:auto!important;padding:13px 14px 13px 38px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:0 3px 12px #0b30250a;text-align:right;transition:transform .18s,border-color .18s,box-shadow .18s}
+#sections .nav-card:after{content:"←";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#a28b55;font-size:18px}
+#sections .nav-card:hover{transform:translateY(-2px);border-color:#b7cbbd;box-shadow:0 8px 18px #0b302510}
+#sections .nav-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:#edf2ec;border:1px solid #e0e8df;font-size:23px}
+#sections .nav-card strong{font-size:15px;line-height:1.6;color:var(--deep);margin:0 0 3px}
+#sections .nav-card small{display:block;font-size:11px;line-height:1.55;color:var(--mute)}
+#achievements{grid-column:2;grid-row:3;width:100%;min-width:0;margin:0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 5px 16px #0b30250b}
+.progress-widget-head h2{color:var(--deep)}
+.progress-widget-tasks{grid-template-columns:1fr 1fr}
+.rwaq-tasbeeh{grid-column:2;grid-row:4;display:grid;gap:12px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 5px 16px #0b30250b}
+.rwaq-tasbeeh-head{display:flex;align-items:center;gap:11px}
+.rwaq-tasbeeh-head>span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#edf2ec;color:#a48a4c;font-size:25px}
+.rwaq-tasbeeh h2{font-size:20px;color:var(--deep)}
+.rwaq-tasbeeh p{margin:2px 0 0;color:var(--mute);font-size:12px}
+.rwaq-tasbeeh select{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:10px}
+#rwaq-tasbeeh-count{width:148px;height:148px;min-height:148px;justify-self:center;border:8px solid #d8bd7a;border-radius:50%;background:#f8faf6;color:var(--deep);font-size:43px;font-weight:700;box-shadow:inset 0 0 0 5px #fff;touch-action:manipulation}
+#rwaq-tasbeeh-reset{border:1px solid var(--line);border-radius:10px;background:#f4f6f1;color:var(--ink)}
+.panel{border-color:var(--line);border-radius:18px;background:var(--card);box-shadow:0 6px 18px #0b30250a}
+.rwaq-quick-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0;right:0;z-index:2200;display:flex;justify-content:space-around;gap:6px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:#fffefa!important;border-top:1px solid var(--line)!important;border-bottom:0!important;box-shadow:0 -5px 18px #0b30250d!important;backdrop-filter:blur(14px)}
+.rwaq-quick-nav a,.rwaq-quick-nav button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:5px 8px;border:0!important;border-radius:11px!important;background:transparent!important;color:var(--ink)!important;font-size:12px}
+.rwaq-quick-nav a:hover,.rwaq-quick-nav a[aria-current="page"]{background:#edf2ec!important;color:var(--deep)!important}
+.rwaq-quick-nav span{font-size:19px;color:#9b844b}
+@media(max-width:760px){
+ main#rwaq-home{display:flex;flex-direction:column;gap:13px;padding:12px 12px 100px}
+ #prayer-widget{order:0;padding:16px 13px;border-radius:18px}
+ #hijri-calendar{order:1;width:100%}
+ #sections{order:2;width:100%;padding-top:2px}
+ #achievements{order:3;width:100%;max-width:none}
+ .rwaq-tasbeeh{order:4;width:100%}
+ #sections .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #sections .nav-card{min-height:84px;padding:10px 10px 10px 28px;gap:8px;border-radius:13px}
+ #sections .nav-icon{flex-basis:39px;width:39px;height:39px;font-size:20px}
+ #sections .nav-card strong{font-size:13px}
+ #sections .nav-card small{font-size:10px}
+ #sections .nav-card:after{left:8px;font-size:15px}
+ .prayer-city-form{grid-template-columns:1fr 1fr auto}
+ .rwaq-quick-nav a{font-size:11px}
 }
-.rwaq-quick-nav a,.rwaq-quick-nav button{
- display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
- padding:10px 19px;border:1px solid transparent;border-radius:10px;background:transparent;
- color:#25483e;text-decoration:none;font:700 14px Tahoma,Arial,sans-serif;white-space:nowrap;
- cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s
-}
-.rwaq-quick-nav a:hover,.rwaq-quick-nav button:hover,.rwaq-quick-nav a[aria-current="page"]{
- background:#edf2ec;border-color:#dce6dc;color:#0b3934
-}
-.rwaq-quick-nav span{font-size:17px;line-height:1;color:#9a854f}
-#sections .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#sections .nav-card{
- display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;
- position:relative;min-width:0;min-height:102px;padding:16px 48px 16px 18px;
- border:1px solid #e2dfd5;border-radius:14px;background:#fffefa;
- box-shadow:0 3px 12px #142b2208;text-align:right;transition:border-color .18s,box-shadow .18s,transform .18s
-}
-#sections .nav-card:after{
- content:"←";position:absolute;left:17px;top:50%;transform:translateY(-50%);
- margin:0;color:#9b8756;font-size:20px;opacity:1
-}
-#sections .nav-card:hover{
- transform:translateY(-2px);border-color:#b8cbbb;box-shadow:0 8px 22px #142b2210;background:#fff
-}
-#sections .nav-icon{
- display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;
- border:1px solid #e2e9df;border-radius:12px;background:#f0f4ee;font-size:22px
-}
-#sections .nav-card>span:last-child{min-width:0}
-#sections .nav-card strong{display:block;margin:0 0 4px;color:#173f35;font-size:16px;line-height:1.6}
-#sections .nav-card small{display:block;color:#788078;font-size:12px;line-height:1.65}
-.rwaq-panel-back,.header-profile-btn{border-radius:10px}
-.rwaq-panel-back{background:#f7f6f0;border-color:#ded8c8}
-.header-profile-btn{border-color:#d9d5c9;background:#fffefa;color:#24483d}
-.header-profile-btn:hover{background:#edf2ec}
-@media(max-width:900px){#sections .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){
- .rwaq-quick-nav{justify-content:flex-start;gap:4px;padding:8px 10px;overflow-x:auto;scrollbar-width:none}
- .rwaq-quick-nav::-webkit-scrollbar{display:none}
- .rwaq-quick-nav a,.rwaq-quick-nav button{flex:0 0 auto;min-height:40px;padding:8px 11px;font-size:12px}
- #sections .cards{grid-template-columns:1fr;gap:10px}
- #sections .nav-card{min-height:82px;padding:12px 44px 12px 14px;gap:12px;border-radius:12px}
- #sections .nav-icon{flex-basis:40px;width:40px;height:40px;font-size:20px}
- #sections .nav-card strong{font-size:14px}
- #sections .nav-card small{font-size:11px}
- #sections .nav-card:after{left:13px;font-size:17px}
-}
+@media(max-width:370px){#sections .cards{grid-template-columns:1fr}}
 </style>
 
-<style id="rwaq-card-height-fix">
-/* Override the legacy square-tile ratio: section actions must remain compact */
-#sections .cards{align-items:stretch;grid-auto-rows:auto}
-#sections .nav-card{
- aspect-ratio:auto!important;
- height:auto!important;
- min-height:104px!important;
- max-height:none;
- box-sizing:border-box;
- align-self:stretch;
-}
-@media(max-width:620px){
- #sections .nav-card{min-height:82px!important}
-}
-</style>
+<script id="rwaq-tasbeeh-behavior">
+(()=>{const count=document.getElementById('rwaq-tasbeeh-count'),reset=document.getElementById('rwaq-tasbeeh-reset'),zikr=document.getElementById('rwaq-zikr');if(!count||!reset||!zikr)return;let n=0;try{n=Number(localStorage.getItem('rwaq-tasbeeh-count')||0)||0}catch(e){}count.textContent=n;count.addEventListener('click',()=>{n++;count.textContent=n;try{localStorage.setItem('rwaq-tasbeeh-count',String(n))}catch(e){}if(navigator.vibrate)navigator.vibrate(15)});reset.addEventListener('click',()=>{n=0;count.textContent='0';try{localStorage.setItem('rwaq-tasbeeh-count','0')}catch(e){}});zikr.addEventListener('change',()=>{n=0;count.textContent='0';try{localStorage.setItem('rwaq-tasbeeh-count','0')}catch(e){}})})();
+</script>
 </body>
 </html>
