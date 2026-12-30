@@ -371,7 +371,16 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     .glossary-tools{display:grid;gap:12px;margin:18px 0}.glossary-tools input{width:100%;padding:13px 15px;border:1px solid var(--gold);border-radius:12px;background:var(--card-bg,rgba(255,255,255,.06));color:inherit;font:inherit}.glossary-filters{display:flex;flex-wrap:wrap;gap:8px}.glossary-filters button{border:1px solid var(--gold);border-radius:999px;padding:8px 14px;background:transparent;color:inherit;font:inherit;cursor:pointer}.glossary-filters button.active{background:var(--gold);color:#17231d}.glossary-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.glossary-item{padding:16px;border:1px solid rgba(190,158,91,.5);border-radius:14px;background:rgba(190,158,91,.06)}.glossary-item h3{margin:0 0 8px;color:var(--gold)}.glossary-item p{margin:0;line-height:1.85}.glossary-item[hidden]{display:none!important}@media(max-width:650px){.glossary-list{grid-template-columns:1fr}}
 
       .design-audio-library input,.design-audio-library select{width:100%;padding:11px;border:1px solid #c8b98f;border-radius:10px;background:#fff;color:#26352c;font:inherit}.design-audio-library .source-note{line-height:1.9}.design-audio-library .creator-status{color:#59675d}
-  </style>
+  
+    #islamic-design-studio .studio-step{margin:14px 0;border:1px solid #d9cfb5;border-radius:16px;background:#fffdf7;overflow:hidden}
+    #islamic-design-studio .studio-step-button{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;padding:16px 18px;border:0;border-radius:0;background:#f5f1e6;color:var(--emerald);font:inherit;font-weight:800;text-align:right;cursor:pointer}
+    #islamic-design-studio .studio-step-button:hover{background:#eee7d7}
+    #islamic-design-studio .studio-step-button[aria-expanded="true"]{background:#e9eee7;border-bottom:1px solid #d9cfb5}
+    #islamic-design-studio .studio-step-arrow{font-size:20px;transition:transform .2s}
+    #islamic-design-studio .studio-step-button[aria-expanded="true"] .studio-step-arrow{transform:rotate(180deg)}
+    #islamic-design-studio .studio-step-content{padding:12px 16px 16px}
+    @media(max-width:620px){#islamic-design-studio .studio-step-button{padding:14px;font-size:15px}#islamic-design-studio .studio-step-content{padding:8px}}
+</style>
 
   <style id="rwaq-section-tiles">
     /* بطاقات الأقسام: مربعات صغيرة والأسماء أسفل الأيقونات */
@@ -958,7 +967,9 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     <section class="panel" id="islamic-design-studio" aria-labelledby="islamic-design-title" hidden>
       <div class="creator-hero"><div><span class="creator-kicker">۞ رِوَاقُ بِلْتَاجِي ۞ · مساحة التصميم</span><h2 id="islamic-design-title">🎨 استوديو التصميم الإسلامي</h2><p>اصنع تصاميم دعوية بخلفيات طبيعية وصور وفيديوهات متحركة من مصادر خارجية.</p></div><div class="creator-hero-mark">✦</div></div>
       <div class="creator-notice">استخدم المواد وفق الترخيص الموضح بجانب كل نتيجة، وراجع شروط المصدر قبل إعادة النشر. يمكنك معاينة الفيديو المتحرك وتصدير لقطة منه كصورة PNG أو تسجيل الحركة كفيديو WebM إذا كان المتصفح يدعم ذلك.</div>
-<div class="studio-step"><h3 class="studio-step-title">١. القرآن الكريم والأحاديث</h3>
+<div class="studio-step"><button type="button" class="studio-step-button" data-studio-target="studio-content-1" aria-controls="studio-content-1" aria-expanded="false">١. القرآن الكريم والأحاديث <span class="studio-step-arrow" aria-hidden="true">⌄</span></button>
+      <div class="studio-step-content" id="studio-content-1" hidden>
+
       <div class="design-linked-tools" style="margin:22px 0;padding:18px;border:1px solid #d9cfb5;border-radius:18px;background:#fffdf7">
         <div class="creator-section-head"><div><h3>أدوات المحتوى الإسلامي</h3><p>القرآن مع التلاوة المتزامنة في مساحة واحدة، والأحاديث في مساحة مستقلة.</p></div></div>
         <div class="audio-tabs" role="group" aria-label="أقسام أدوات التصميم">
@@ -991,7 +1002,11 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         </div>
       </div>
 </div>
-<div class="studio-step"><h3 class="studio-step-title">٢. مكتبة المقاطع الصوتية</h3>
+
+      </div>
+<div class="studio-step"><button type="button" class="studio-step-button" data-studio-target="studio-content-2" aria-controls="studio-content-2" aria-expanded="false">٢. مكتبة المقاطع الصوتية <span class="studio-step-arrow" aria-hidden="true">⌄</span></button>
+      <div class="studio-step-content" id="studio-content-2" hidden>
+
       <div class="design-audio-library"
  style="margin:18px 0;padding:18px;border:1px solid #d9cfb5;border-radius:18px;background:#fffdf7;color:#26352c">
         <div class="creator-section-head"><div><h3>🎙️ مكتبة المقاطع الصوتية للدعاة</h3><p>اختر مصدرًا صوتيًا مرخّصًا أو ملفًا مباشرًا، ثم استخدمه مع خلفية الفيديو في الاستوديو.</p></div></div>
@@ -1007,7 +1022,11 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         <div class="source-note" id="design-speaker-source">مصادر الشيخ سمير مصطفى: <a href="https://www.youtube.com/@samirmoustafa" target="_blank" rel="noopener noreferrer">يوتيوب الرسمي</a> · <a href="https://t.me/sotyaat_samir" target="_blank" rel="noopener noreferrer">قناة الصوتيات</a> · <a href="https://soundcloud.com/shsamirmostafa" target="_blank" rel="noopener noreferrer">ساوند كلاود</a>.</div>
       </div>
 </div>
-<div class="studio-step"><h3 class="studio-step-title">٣. التفريغ التلقائي ومزامنة الكلام</h3>
+
+      </div>
+<div class="studio-step"><button type="button" class="studio-step-button" data-studio-target="studio-content-3" aria-controls="studio-content-3" aria-expanded="false">٣. التفريغ التلقائي ومزامنة الكلام <span class="studio-step-arrow" aria-hidden="true">⌄</span></button>
+      <div class="studio-step-content" id="studio-content-3" hidden>
+
       <div class="creator-form-card" id="design-caption-editor"
  style="margin:18px 0">
         <div class="creator-section-head"><div><h3>🎬 محرر الكلام المتزامن مع الصوت</h3><p>اكتب كل جملة مع وقت ظهورها واختفائها، وستظهر على الفيديو أثناء تشغيل المقطع وتدخل في التصدير.</p></div><span class="creator-step">مزامنة النص</span></div>
@@ -1020,7 +1039,11 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       </div>
 
 </div>
-<div class="studio-step"><h3 class="studio-step-title">٤. مكتبة النصوص الجاهزة</h3>
+
+      </div>
+<div class="studio-step"><button type="button" class="studio-step-button" data-studio-target="studio-content-4" aria-controls="studio-content-4" aria-expanded="false">٤. مكتبة النصوص الجاهزة <span class="studio-step-arrow" aria-hidden="true">⌄</span></button>
+      <div class="studio-step-content" id="studio-content-4" hidden>
+
       <div class="copy-library"
  id="design-copy-library">
         <div class="copy-library-head"><div><h3>✍️ مكتبة النصوص الجاهزة للنسخ</h3><p>عبارات مُشَكَّلَة، وآيات قرآنية، وأحاديث نبوية مختارة؛ انسخ النص مع مصدره وانشره على المنصة التي تريدها.</p></div><span class="creator-step">نسخ ومشاركة</span></div>
@@ -1075,7 +1098,11 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       </div>
 
 </div>
-<div class="studio-step"><h3 class="studio-step-title">٥. تصميم الخلفية والمعاينة والتصدير</h3>
+
+      </div>
+<div class="studio-step"><button type="button" class="studio-step-button" data-studio-target="studio-content-5" aria-controls="studio-content-5" aria-expanded="false">٥. تصميم الخلفية والمعاينة والتصدير <span class="studio-step-arrow" aria-hidden="true">⌄</span></button>
+      <div class="studio-step-content" id="studio-content-5" hidden>
+
       <div class="design-studio-grid"
 
         <div class="creator-form-card">
@@ -1097,6 +1124,8 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         </div>
       </div>
       </div>
+      </div>
+
     </section>
 </details>
 
@@ -3402,5 +3431,20 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     }, true);
   })();
 </script>
+
+  (function(){
+    const root=document.getElementById('islamic-design-studio');
+    if(!root)return;
+    const buttons=[...root.querySelectorAll('.studio-step-button')];
+    buttons.forEach(button=>button.addEventListener('click',()=>{
+      const panel=root.querySelector('#'+button.dataset.studioTarget);
+      const willOpen=panel.hidden;
+      buttons.forEach(other=>{
+        const target=root.querySelector('#'+other.dataset.studioTarget);
+        target.hidden=true;other.setAttribute('aria-expanded','false');
+      });
+      if(willOpen){panel.hidden=false;button.setAttribute('aria-expanded','true');}
+    }));
+  })();
 </body>
 </html>
