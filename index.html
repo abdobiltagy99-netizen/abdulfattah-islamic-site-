@@ -3456,5 +3456,31 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     });
   })();
 </script>
+
+<style id="rwaq-back-to-top-style">
+  #rwaq-back-to-top{
+    position:fixed;right:max(16px,calc((100vw - var(--rwaq-page-width,1460px))/2 + 18px));
+    bottom:22px;z-index:9998;width:48px;height:48px;border:1px solid #d4b66c;
+    border-radius:50%;background:#0b3934;color:#fff;font-size:25px;font-weight:700;
+    box-shadow:0 5px 18px #061f1d35;cursor:pointer;display:grid;place-items:center;
+    opacity:0;visibility:hidden;transform:translateY(10px);
+    transition:opacity .2s ease,transform .2s ease,visibility .2s;
+  }
+  #rwaq-back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+  #rwaq-back-to-top:hover{background:#14564d}
+  #rwaq-back-to-top:focus-visible{outline:3px solid #d4b66c;outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){#rwaq-back-to-top{transition:none}}
+</style>
+<button id="rwaq-back-to-top" type="button" aria-label="العودة إلى أعلى الصفحة" title="اطلع لفوق">↑</button>
+<script id="rwaq-back-to-top-script">
+(function(){
+  const button=document.getElementById("rwaq-back-to-top");
+  if(!button)return;
+  const update=()=>button.classList.toggle("is-visible",window.scrollY>350);
+  window.addEventListener("scroll",update,{passive:true});
+  update();
+  button.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+})();
+</script>
 </body>
 </html>
