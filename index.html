@@ -1103,7 +1103,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
 <div class="studio-step"><button type="button" class="studio-step-button" data-studio-target="studio-content-5" aria-controls="studio-content-5" aria-expanded="false">٥. تصميم الخلفية والمعاينة والتصدير <span class="studio-step-arrow" aria-hidden="true">⌄</span></button>
       <div class="studio-step-content" id="studio-content-5" hidden>
 
-      <div class="design-studio-grid"
+      <div class="design-studio-grid">
 
         <div class="creator-form-card">
           <div class="creator-section-head"><div><h3>1. اختر الخلفية</h3><p>ابحث في ملفات ويكيميديا كومنز المفتوحة.</p></div><span class="creator-step">الخلفيات</span></div>
@@ -3432,19 +3432,28 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
   })();
 </script>
 
-  (function(){
-    const root=document.getElementById('islamic-design-studio');
-    if(!root)return;
-    const buttons=[...root.querySelectorAll('.studio-step-button')];
-    buttons.forEach(button=>button.addEventListener('click',()=>{
-      const panel=root.querySelector('#'+button.dataset.studioTarget);
-      const willOpen=panel.hidden;
-      buttons.forEach(other=>{
-        const target=root.querySelector('#'+other.dataset.studioTarget);
-        target.hidden=true;other.setAttribute('aria-expanded','false');
+<script>
+  (() => {
+    const root = document.getElementById('islamic-design-studio');
+    if (!root) return;
+    const buttons = [...root.querySelectorAll('.studio-step-button')];
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const panel = document.getElementById(button.dataset.studioTarget);
+        if (!panel || !root.contains(panel)) return;
+        const willOpen = panel.hidden;
+        buttons.forEach((other) => {
+          const target = document.getElementById(other.dataset.studioTarget);
+          if (target && root.contains(target)) target.hidden = true;
+          other.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          panel.hidden = false;
+          button.setAttribute('aria-expanded', 'true');
+        }
       });
-      if(willOpen){panel.hidden=false;button.setAttribute('aria-expanded','true');}
-    }));
+    });
   })();
+</script>
 </body>
 </html>
