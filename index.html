@@ -3775,5 +3775,21 @@
  #sections .nav-card:after{left:13px;font-size:17px}
 }
 </style>
+
+<style id="rwaq-card-height-fix">
+/* Override the legacy square-tile ratio: section actions must remain compact */
+#sections .cards{align-items:stretch;grid-auto-rows:auto}
+#sections .nav-card{
+ aspect-ratio:auto!important;
+ height:auto!important;
+ min-height:104px!important;
+ max-height:none;
+ box-sizing:border-box;
+ align-self:stretch;
+}
+@media(max-width:620px){
+ #sections .nav-card{min-height:82px!important}
+}
+</style>
 </body>
 </html>
