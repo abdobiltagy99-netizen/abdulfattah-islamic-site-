@@ -2857,7 +2857,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       else{image=new Image();image.crossOrigin="anonymous";image.onload=()=>{$("design-preview-label").textContent="خلفية صورة";draw(performance.now())};image.onerror=()=>status("تعذر تحميل الصورة من المصدر؛ اختر نتيجة أخرى.");image.src=item.thumb;$("design-preview-label").textContent="جارٍ تحميل الصورة"}
       const link=document.createElement("a");link.href=item.page;link.target="_blank";link.rel="noopener";link.textContent="ويكيميديا كومنز — "+item.name;const credit=$("design-source-credit");credit.replaceChildren("المصدر: ",link,document.createElement("br"),"الترخيص: "+item.license+". راجع صفحة الملف لشروط النسبة وإعادة الاستخدام.")}
     const unsafeImageTerms=/\b(?:porn(?:ography|ographic)?|xxx|hentai|erotic|sex(?:ual)?|nude|nudity|nsfw|explicit|adult content|fetish|playboy|onlyfans)\b|(?:اباحي|إباحي|اباحية|إباحية|عري|عارية|عاريات|تعري|جنس|جنسي|مثير|خادش|للكبار فقط|محتوى للكبار)/iu;
-    const unsafeMetadataTerms=/\b(?:porn(?:ography|ographic)?|xxx|hentai|erotic|nudity|nsfw|explicit(?:ly)? sexual|sexually explicit|adult entertainment|adult content|fetish|sex act|sexual intercourse|sexualized|naked woman|naked man|people|person|portrait|wedding|fashion|model|animal|animals|bird|birds|cat|cats|dog|dogs|insect|insects|architecture|building|buildings|mosque|church|temple|statue|sculpture|artwork|illustration|painting|map|diagram|vehicle|car|train|ship)\b|(?:اباحي|إباحي|اباحية|إباحية|عري|عارية|عاريات|تعري|محتوى جنسي|مواد جنسية|مشاهد جنسية|للكبار فقط|اشخاص|أشخاص|شخص|وجوه|وجه|بورتريه|زفاف|موضة|عارض|حيوان|حيوانات|طيور|قطط|كلاب|حشرات|مبنى|مبان|عمارة|مسجد|كنيسة|تمثال|منحوتة|رسم|لوحة|خريطة|مركبة|سيارة|قطار|سفينة)/iu;
+    const unsafeMetadataTerms=/\b(?:porn(?:ography|ographic)?|xxx|hentai|erotic|nudity|nsfw|explicit|adult entertainment|adult content|fetish|sex act|sexual intercourse|sexualized|naked)\b|(?:اباحي|إباحي|اباحية|إباحية|عري|عارية|تعري|محتوى جنسي|مواد جنسية|مشاهد جنسية|للكبار فقط)/iu;
     const landscapeCategoryTerms=/\b(?:landscape|landscapes|landscape photography|seascape|seascapes|mountain landscape|mountains|mountain ranges|forests|forest landscapes|waterfalls|rivers|river landscapes|lakes|lake landscapes|oceans|seas|coasts|coastlines|beaches|deserts|sand dunes|valleys|canyons|cliffs|glaciers|icebergs|islands|natural scenery|scenic views|sunsets|sunrises|cloudscapes|skyscapes|meadows|fields|wetlands|volcanoes)\b|(?:مناظر طبيعية|منظر طبيعي|مناظر جبلية|جبال|غابات|شلالات|أنهار|انهار|بحيرات|بحار|محيطات|سواحل|شواطئ|صحاري|كثبان|وديان|أودية|أودية|أخاديد|جروف|أنهار جليدية|جزر|غروب الشمس|شروق الشمس|سماء|سحب|مروج|حقول|أراض رطبة|براكين)/iu;
     function metadataText(value){const node=document.createElement("div");node.innerHTML=String(value||"");return(node.textContent||"").replace(/\s+/g," ").trim()}
     async function search(){
@@ -2871,7 +2871,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
         const exclusions=" -people -person -portrait -animal -animals -bird -birds -cat -dog -architecture -building -mosque -church -statue -artwork -illustration -painting -map -diagram -vehicle -car -train -ship -porn -xxx -hentai -erotic -nudity -nsfw -explicit -fetish -sex";
         const p=new URLSearchParams({
           action:"query",format:"json",origin:"*",generator:"search",
-          gsrsearch:(type==="video"?"filetype:video ":"filetype:bitmap ")+q+" (landscape OR nature scenery OR seascape OR mountains OR forest OR waterfall OR ocean OR desert)"+exclusions,
+          gsrsearch:(type==="video"?"filetype:video ":"filetype:bitmap ")+q+exclusions,
           gsrnamespace:"6",gsrlimit:"40",prop:"imageinfo|categories",
           cllimit:"50",clshow:"!hidden",iiprop:"url|mime|extmetadata",iiurlwidth:"480"
         });
@@ -3326,9 +3326,9 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
   const clear=document.getElementById("global-search-clear");
   if(!input||!results||!clear)return;
   const normalize=value=>String(value||"").toLocaleLowerCase("ar")
-    .normalize("NFD").replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,"")
+    .normalize("NFD").replace(/[\u064B-\u065F\u0670\u0640]/g,"")
     .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
-    .replace(/[^\\p{L}\\p{N}\\s]/gu," ").replace(/\\s+/g," ").trim();
+    .replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
   const sections=[...document.querySelectorAll("main section.panel[id]")].map(panel=>{
     const card=document.querySelector('.nav-card[href="#'+CSS.escape(panel.id)+'"]');
     const heading=panel.querySelector("h2,h3");
@@ -3341,11 +3341,11 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     if(!query){close();return;}
     const terms=query.split(" ").filter(Boolean);
     const matches=sections.map(item=>{
-      const content=normalize(item.panel.innerText||item.panel.textContent);
+      const content=normalize(item.panel.textContent||item.panel.innerText);
       const title=normalize(item.title);
       const score=terms.reduce((n,term)=>n+(title.includes(term)?4:content.includes(term)?1:0),0);
       if(score!==terms.length)return null;
-      const original=(item.panel.innerText||item.panel.textContent).replace(/\\s+/g," ").trim();
+      const original=(item.panel.textContent||item.panel.innerText).replace(/\s+/g," ").trim();
       const rawQuery=input.value.trim();
       const at=original.toLocaleLowerCase("ar").indexOf(rawQuery.toLocaleLowerCase("ar"));
       const snippet=at>=0?original.slice(Math.max(0,at-55),Math.min(original.length,at+rawQuery.length+105)):original.slice(0,155);
