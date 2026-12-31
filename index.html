@@ -1435,6 +1435,14 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
           <div><label for="yvs-logo">شعار أو صورة لإضافتها</label><input id="yvs-logo" type="file" accept="image/*"></div>
           <div><label for="yvs-logo-size">حجم الشعار</label><input id="yvs-logo-size" type="range" min="36" max="120" value="68"></div>
         </div>
+        <div class="yvs-format-picker">
+          <label for="yvs-format">مقاس الفيديو</label>
+          <select id="yvs-format" aria-label="اختيار مقاس الفيديو">
+            <option value="landscape">فيديو طويل — أفقي 16:9</option>
+            <option value="shorts">YouTube Shorts — رأسي 9:16</option>
+          </select>
+          <p class="yvs-help">سيتم تغيير أبعاد المعاينة والتصدير تلقائيًا حسب المقاس المختار.</p>
+        </div>
         <div class="yvs-preview-box"><canvas id="yvs-canvas" width="1280" height="720" aria-label="معاينة إطار الفيديو"></canvas></div>
         <div class="yvs-actions"><button type="button" id="yvs-export" disabled>تصدير الفيديو المعدّل</button><button type="button" id="yvs-stop" disabled>إيقاف التصدير</button></div>
         <p id="yvs-status" class="yvs-status" aria-live="polite">اختر ملف فيديو من جهازك لبدء المعاينة والتصدير.</p>
@@ -4095,7 +4103,7 @@ body.rwaq-dark .live-broadcast-card{background:#17251f;border-color:#806b3c}body
 .yvs-card input[type=file]{width:100%;max-width:100%;font:13px Tahoma,Arial,sans-serif}.yvs-inline,.yvs-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.yvs-inline input{flex:1}.yvs-actions{margin-top:13px}
 .yvs-card button{padding:10px 14px;border:1px solid var(--emerald);border-radius:9px;background:var(--emerald);color:#fff;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}.yvs-card button:disabled{opacity:.45;cursor:not-allowed}
 .yvs-youtube-wrap{display:grid;place-items:center;min-height:180px;margin-top:12px;overflow:hidden;border-radius:11px;background:#10231f;color:#f3f0e6;text-align:center}.yvs-youtube-wrap iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.yvs-youtube-wrap p{padding:15px}.yvs-help{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
-.yvs-editor{margin-top:14px}.yvs-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.yvs-preview-box{margin-top:15px;padding:8px;border:1px solid #d9d2bf;border-radius:12px;background:#e9e5d9}.yvs-preview-box canvas{display:block;width:100%;height:auto;border-radius:7px;background:#10231f}.yvs-status{margin:12px 0 0;padding:10px 12px;border-radius:9px;background:#f1eee4;color:#596456;font-size:13px;line-height:1.8}
+.yvs-editor{margin-top:14px}.yvs-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.yvs-format-picker{max-width:460px;margin:16px 0 0}.yvs-format-picker label{display:block;margin:0 0 7px;color:var(--emerald);font-size:13px;font-weight:700}.yvs-format-picker select{width:100%;padding:11px;border:1px solid #d9d2bf;border-radius:9px;background:#fff;color:var(--ink);font:inherit}.yvs-preview-box{margin-top:15px;padding:8px;border:1px solid #d9d2bf;border-radius:12px;background:#e9e5d9}.yvs-preview-box canvas{display:block;width:100%;height:auto;max-height:680px;margin:auto;border-radius:7px;background:#10231f}.yvs-status{margin:12px 0 0;padding:10px 12px;border-radius:9px;background:#f1eee4;color:#596456;font-size:13px;line-height:1.8}
 body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark .yvs-card h3,body.rwaq-dark .yvs-card label{color:#e4d2a5}body.rwaq-dark .yvs-notice,body.rwaq-dark .yvs-status{background:#26352c;color:#e3dcc8}
 @media(max-width:680px){.yvs-grid{grid-template-columns:1fr}.yvs-settings{grid-template-columns:1fr 1fr}}@media(max-width:420px){.yvs-settings{grid-template-columns:1fr}.yvs-inline{align-items:stretch}.yvs-inline button{width:100%}}
 </style>
@@ -4127,24 +4135,38 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   const file=e.target.files&&e.target.files[0];if(!file)return;
   if(logoUrl)URL.revokeObjectURL(logoUrl);logoUrl=URL.createObjectURL(file);logo=new Image();logo.onload=draw;logo.src=logoUrl;
  });
+ function setFormat(){
+  const shorts=$('yvs-format').value==='shorts';
+  canvas.width=shorts?720:1280;canvas.height=shorts?1280:720;
+  canvas.setAttribute('aria-label',shorts?'معاينة فيديو رأسي 9:16':'معاينة فيديو أفقي 16:9');
+  draw();
+ }
  function draw(){
-  const w=canvas.width,h=canvas.height,color=$('yvs-frame-color').value;
+  const w=canvas.width,h=canvas.height,color=$('yvs-frame-color').value,shorts=h>w;
   ctx.fillStyle='#10231f';ctx.fillRect(0,0,w,h);
   if(video.readyState>=2&&video.videoWidth){
    const scale=Math.max(w/video.videoWidth,h/video.videoHeight),dw=video.videoWidth*scale,dh=video.videoHeight*scale;
    ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh);
   }else{
-   ctx.fillStyle='#f3f0e6';ctx.textAlign='center';ctx.font='bold 34px Tahoma';ctx.fillText('معاينة الفيديو ستظهر هنا',w/2,h/2);
+   ctx.fillStyle='#f3f0e6';ctx.textAlign='center';ctx.font='bold '+(shorts?30:34)+'px Tahoma';ctx.fillText('معاينة الفيديو ستظهر هنا',w/2,h/2);
   }
-  ctx.strokeStyle=color;ctx.lineWidth=14;ctx.strokeRect(8,8,w-16,h-16);
-  ctx.fillStyle='rgba(5,25,22,.82)';ctx.fillRect(14,h-104,w-28,90);
-  const site=$('yvs-site-name').value.trim()||'رِواق بلتاجي',title=$('yvs-title').value.trim(),teacher=$('yvs-teacher').value.trim();
-  ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle=color;ctx.font='bold 31px Tahoma';ctx.fillText(site,w-42,h-57);
-  ctx.fillStyle='#fffdf7';ctx.font='bold 25px Tahoma';ctx.fillText([title,teacher].filter(Boolean).join(' — '),w-42,h-25);
-  if(logo&&logo.complete&&logo.naturalWidth){const size=Number($('yvs-logo-size').value);ctx.save();ctx.beginPath();ctx.arc(62,62,size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,62-size/2,62-size/2,size,size);ctx.restore();ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();ctx.arc(62,62,size/2,0,Math.PI*2);ctx.stroke();}
+  ctx.strokeStyle=color;ctx.lineWidth=shorts?12:14;ctx.strokeRect(8,8,w-16,h-16);
+  const bandH=shorts?190:90,site=$('yvs-site-name').value.trim()||'رِواق بلتاجي',title=$('yvs-title').value.trim(),teacher=$('yvs-teacher').value.trim();
+  ctx.fillStyle='rgba(5,25,22,.86)';ctx.fillRect(14,h-bandH-14,w-28,bandH);
+  ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle=color;
+  ctx.font='bold '+(shorts?39:31)+'px Tahoma';ctx.fillText(site,w-42,h-(shorts?112:57));
+  ctx.fillStyle='#fffdf7';ctx.font='bold '+(shorts?29:25)+'px Tahoma';
+  const subtitle=[title,teacher].filter(Boolean).join(' — ');
+  if(subtitle)ctx.fillText(subtitle,w-42,h-(shorts?58:25),w-84);
+  if(logo&&logo.complete&&logo.naturalWidth){
+   const size=Math.min(Number($('yvs-logo-size').value)*(shorts?1.35:1),shorts?150:120),x=shorts?90:62,y=shorts?100:62;
+   ctx.save();ctx.beginPath();ctx.arc(x,y,size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,x-size/2,y-size/2,size,size);ctx.restore();
+   ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();ctx.arc(x,y,size/2,0,Math.PI*2);ctx.stroke();
+  }
  }
  function loop(){draw();raf=requestAnimationFrame(loop)}
  fields.forEach(id=>$(id).addEventListener('input',draw));
+ $('yvs-format').addEventListener('change',setFormat);
  video.addEventListener('play',()=>{cancelAnimationFrame(raf);loop()});
  video.addEventListener('pause',()=>{cancelAnimationFrame(raf);draw()});
  video.addEventListener('ended',()=>{cancelAnimationFrame(raf);draw();if(recorder&&recorder.state==='recording')recorder.stop()});
@@ -4167,14 +4189,14 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
    recorder.ondataavailable=e=>{if(e.data&&e.data.size)recorded.push(e.data)};
    recorder.onstop=()=>{
     const blob=new Blob(recorded,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='riwaq-biltagy-video.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    a.href=url;a.download=$('yvs-format').value==='shorts'?'riwaq-biltagy-shorts-9x16.webm':'riwaq-biltagy-video-16x9.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
     if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('yvs-stop').disabled=true;$('yvs-export').disabled=false;setStatus('اكتمل تجهيز الملف وبدأ تنزيله بصيغة WebM.');
    };
    recorder.start(250);$('yvs-stop').disabled=false;$('yvs-export').disabled=true;setStatus('جارٍ تسجيل النسخة بإطار رِواق بلتاجي. اترك الفيديو يعمل حتى النهاية أو اضغط إيقاف التصدير.');
   }catch(err){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;setStatus('تعذر بدء التصدير. تأكد من دعم المتصفح وحاول مرة أخرى.');}
  });
  $('yvs-stop').addEventListener('click',()=>{if(recorder&&recorder.state==='recording')recorder.stop();video.pause();});
- draw();
+ setFormat();
  window.addEventListener('beforeunload',()=>{cancelAnimationFrame(raf);if(videoUrl)URL.revokeObjectURL(videoUrl);if(logoUrl)URL.revokeObjectURL(logoUrl);if(stream)stream.getTracks().forEach(t=>t.stop())});
 })();
 </script>
