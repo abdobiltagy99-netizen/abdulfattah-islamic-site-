@@ -4254,12 +4254,34 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   modal.classList.add("open");modal.setAttribute("aria-hidden","false");
   status.textContent="جارٍ تحميل الأسماء…";list.replaceChildren();
   try{
-   const snapshot=await firebase.firestore().collection("loginRegistry").get();
-   const names=[...new Set(snapshot.docs.map(doc=>String((doc.data()||{}).name||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ar"));
-   status.textContent=names.length?"عدد الأسماء: "+names.length:"لا توجد أسماء مسجلة حتى الآن.";
-   names.forEach(name=>{const li=document.createElement("li");li.textContent=name;list.appendChild(li)});
+   const db=firebase.firestore();
+   const results=await Promise.allSettled([
+    db.collection("players").get(),
+    db.collection("loginRegistry").get()
+   ]);
+   const names=[];
+   let failed=0;
+   if(results[0].status==="fulfilled"){
+    results[0].value.docs.forEach(doc=>{
+     const data=doc.data()||{};
+     const name=String(data.profileName||data.name||"").trim();
+     if(name)names.push(name);
+    });
+   }else failed++;
+   if(results[1].status==="fulfilled"){
+    results[1].value.docs.forEach(doc=>{
+     const data=doc.data()||{};
+     const name=String(data.name||"").trim();
+     if(name)names.push(name);
+    });
+   }else failed++;
+   const uniqueNames=[...new Set(names)].sort((a,b)=>a.localeCompare(b,"ar"));
+   status.textContent=uniqueNames.length
+    ? "عدد الأسماء: "+uniqueNames.length+(failed?" (تعذر تحميل أحد السجلين)":"")
+    : (failed===2?"تعذر تحميل الأسماء. راجع صلاحيات قراءة players وloginRegistry في Firestore.":"لا توجد أسماء مسجلة حتى الآن.");
+   uniqueNames.forEach(name=>{const li=document.createElement("li");li.textContent=name;list.appendChild(li)});
   }catch(error){
-   status.textContent="تعذر تحميل الأسماء. يلزم ضبط صلاحيات Firestore للسماح للمالك بالقراءة فقط.";
+   status.textContent="تعذر تحميل الأسماء. راجع صلاحيات Firestore.";
   }
  });
  firebase.auth().onAuthStateChanged(async user=>{
