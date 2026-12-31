@@ -4104,7 +4104,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
 (function(){
  const root=document.getElementById('youtube-video-studio');if(!root)return;
  const $=id=>document.getElementById(id),video=$('yvs-source-video'),canvas=$('yvs-canvas'),ctx=canvas.getContext('2d');
- const status=$('yvs-status');let videoUrl='',logoUrl='',logo=null,recorder=null,recorded=[],raf=0,videoFrame=0,stream=null,manualCapture=false,audioContext=null,audioSource=null,audioDestination=null,audioGate=null,audioStarted=false;
+ const status=$('yvs-status');let videoUrl='',logoUrl='',logo=null,recorder=null,recorded=[],raf=0,videoFrame=0,stream=null,sourceAudioStream=null,manualCapture=false,audioContext=null,audioSource=null,audioDestination=null;
  const fields=['yvs-site-name','yvs-title','yvs-teacher','yvs-frame-color','yvs-logo-size'];
  function setStatus(t){status.textContent=t}
  function youtubeId(value){
@@ -4151,7 +4151,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   if(logo&&logo.complete&&logo.naturalWidth){const size=Number($('yvs-logo-size').value);ctx.save();ctx.beginPath();ctx.arc(62,62,size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,62-size/2,62-size/2,size,size);ctx.restore();ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();ctx.arc(62,62,size/2,0,Math.PI*2);ctx.stroke();}
  }
  function stopDrawing(){if(raf){cancelAnimationFrame(raf);raf=0}if(videoFrame&&typeof video.cancelVideoFrameCallback==='function'){video.cancelVideoFrameCallback(videoFrame);videoFrame=0}}
- function startAudioAtFirstFrame(){if(!audioStarted&&audioGate&&audioContext){audioStarted=true;audioGate.gain.setValueAtTime(1,audioContext.currentTime)}}function loop(){draw();if(manualCapture&&stream){const track=stream.getVideoTracks()[0];if(track&&typeof track.requestFrame==='function')track.requestFrame()}if(typeof video.requestVideoFrameCallback==='function'){videoFrame=video.requestVideoFrameCallback(()=>{videoFrame=0;if(!video.paused&&!video.ended){startAudioAtFirstFrame();loop()}})}else{raf=requestAnimationFrame(()=>{raf=0;if(!video.paused&&!video.ended){startAudioAtFirstFrame();loop()}})}}
+ function loop(){draw();if(manualCapture&&stream){const track=stream.getVideoTracks()[0];if(track&&typeof track.requestFrame==='function')track.requestFrame()}if(typeof video.requestVideoFrameCallback==='function'){videoFrame=video.requestVideoFrameCallback(()=>{videoFrame=0;if(!video.paused&&!video.ended)loop()})}else{raf=requestAnimationFrame(()=>{raf=0;if(!video.paused&&!video.ended)loop()})}}
  fields.forEach(id=>$(id).addEventListener('input',draw));
  $('yvs-format').addEventListener('change',setCanvasFormat);
  video.addEventListener('play',()=>{stopDrawing();loop()});
@@ -4181,24 +4181,32 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
      video.currentTime=0;
     });
    }
-   // Route source audio through Web Audio so it shares the recorder timeline with canvas video.
-   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-   if(!AudioContextClass){setStatus('متصفحك لا يدعم مزامنة الصوت المطلوبة. جرّب Chrome محدّثًا.');return}
-   if(!audioContext){
-    audioContext=new AudioContextClass();
-    audioSource=audioContext.createMediaElementSource(video);
-    audioDestination=audioContext.createMediaStreamDestination();
-    // Keep the media element audible and feed the recorder directly; no zero-gain gate.
-    audioSource.connect(audioDestination);
-    audioSource.connect(audioContext.destination);
+   // Capture the original video's audio track directly; this avoids Web Audio routing
+   // failures that can produce a silent export on some mobile browsers.
+   const sourceCapture=video.captureStream||video.mozCaptureStream;
+   let sourceAudioTracks=[];
+   if(typeof sourceCapture==='function'){
+    sourceAudioStream=sourceCapture.call(video);
+    sourceAudioTracks=sourceAudioStream.getAudioTracks();
    }
-   await audioContext.resume();
+   if(!sourceAudioTracks.length){
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass)throw new Error('no-audio-capture');
+    if(!audioContext){
+     audioContext=new AudioContextClass();
+     audioSource=audioContext.createMediaElementSource(video);
+     audioDestination=audioContext.createMediaStreamDestination();
+     audioSource.connect(audioDestination);
+     audioSource.connect(audioContext.destination);
+    }
+    await audioContext.resume();
+    sourceAudioTracks=audioDestination.stream.getAudioTracks();
+   }
    stream=canvas.captureStream(0);
    const canvasTrack=stream.getVideoTracks()[0];
    manualCapture=!!(canvasTrack&&typeof canvasTrack.requestFrame==='function');
    if(!manualCapture){stream.getTracks().forEach(t=>t.stop());stream=canvas.captureStream(30)}
-   audioDestination.stream.getAudioTracks().forEach(track=>stream.addTrack(track));
-   audioStarted=true;
+   sourceAudioTracks.forEach(track=>stream.addTrack(track));
    recorded=[];recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});
    recorder.ondataavailable=e=>{if(e.data&&e.data.size)recorded.push(e.data)};
    recorder.onstop=()=>{
@@ -4206,7 +4214,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
     const blob=new Blob(recorded,{type:finalType});
     if(blob.size){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='riwaq-biltagy-video.'+format.ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus('اكتمل تجهيز الملف وبدأ تنزيله بصيغة '+format.label+'. إذا ظهر 00:00 بعد التنزيل، أرسل لنا نوع الملف وحجمه من تفاصيله.');}
     else setStatus('لم يتم تسجيل بيانات فيديو صالحة. أعد المحاولة بعد تشغيل المعاينة.');
-    if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;manualCapture=false;audioStarted=false;stopDrawing();$('yvs-stop').disabled=true;$('yvs-export').disabled=false;
+    if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;manualCapture=false;stopDrawing();if(sourceAudioStream){sourceAudioStream.getTracks().forEach(t=>t.stop());sourceAudioStream=null;}$('yvs-stop').disabled=true;$('yvs-export').disabled=false;
    };
    recorder.start(250);
    $('yvs-stop').disabled=false;$('yvs-export').disabled=true;
