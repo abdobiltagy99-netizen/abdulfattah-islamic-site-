@@ -592,6 +592,15 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
 <style id="rwaq-member-profile-style">
   #account-profile-open{border:1px solid #d9c58e;border-radius:9px;background:#e5c56e;color:#123b32;padding:7px 12px;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
   #member-profile-modal .account-dialog{max-height:90vh;overflow:auto}
+  #member-profile-modal .member-password-wrap{display:flex;align-items:center;gap:7px;margin:7px 0}
+  #member-profile-modal .member-password-wrap input{flex:1;min-width:0;margin:0}
+  #member-profile-modal .member-password-eye{flex:0 0 44px;height:42px;border:1px solid #cfc8b5;border-radius:10px;background:#f2efe5;color:#123b32;font-size:18px;cursor:pointer}
+  #member-profile-modal .member-password-label{display:block;margin:10px 2px 4px;font-size:13px;font-weight:700;color:#315b4c}
+  #member-profile-password-save{width:100%;margin:8px 0 5px;border:1px solid #d8c58e;border-radius:10px;padding:11px;background:#e5c56e;color:#123b32;font-weight:700;cursor:pointer}
+  #member-profile-email{background:#f3f0e7!important;color:#52645a!important}
+  body.rwaq-dark #member-profile-modal .member-password-label{color:#c4dfce}
+  body.rwaq-dark #member-profile-modal .member-password-eye{background:#26372f;color:#f0e4bd;border-color:#52695b}
+  body.rwaq-dark #member-profile-email{background:#26372f!important;color:#d7e2da!important}
   #member-profile-modal .account-dialog input{direction:rtl;text-align:right}
   #member-profile-modal .account-dialog>p{color:var(--muted)}
   body.rwaq-dark #member-profile-modal .account-dialog{background:#1b2823;color:#e5eee7}
@@ -2083,6 +2092,12 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       <input id="member-profile-title-input" type="text" placeholder="اللقب أو الاسم الذي يظهر في الموقع">
       <input id="member-profile-city" type="text" autocomplete="address-level2" placeholder="المدينة (مثال: دسوق)">
       <input id="member-profile-country" type="text" autocomplete="country-name" placeholder="الدولة (مثال: مصر)">
+      <input id="member-profile-email" type="email" readonly placeholder="البريد الإلكتروني للحساب">
+      <label class="member-password-label" for="member-profile-current-password">كلمة المرور الحالية لتأكيد التغيير</label>
+      <div class="member-password-wrap"><input id="member-profile-current-password" type="password" autocomplete="current-password" placeholder="كلمة المرور الحالية"><button type="button" class="member-password-eye" data-target="member-profile-current-password" aria-label="إظهار كلمة المرور" aria-pressed="false">👁</button></div>
+      <label class="member-password-label" for="member-profile-new-password">كلمة المرور الجديدة</label>
+      <div class="member-password-wrap"><input id="member-profile-new-password" type="password" autocomplete="new-password" placeholder="اكتب كلمة المرور الجديدة"><button type="button" class="member-password-eye" data-target="member-profile-new-password" aria-label="إظهار كلمة المرور" aria-pressed="false">👁</button></div>
+      <button id="member-profile-password-save" type="button">تحديث كلمة المرور</button>
       <button id="member-profile-save" type="button">حفظ بياناتي</button>
       <p id="member-profile-status" role="status" aria-live="polite"></p>
     </div>
@@ -3734,6 +3749,13 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
  const modal=$("member-profile-modal"),open=$("account-profile-open"),close=$("member-profile-close");
  const fields={name:$("member-profile-name"),title:$("member-profile-title-input"),city:$("member-profile-city"),country:$("member-profile-country")};
  const message=$("member-profile-status"),save=$("member-profile-save");
+ const emailField=$("member-profile-email"),currentPassword=$("member-profile-current-password"),newPassword=$("member-profile-new-password"),passwordSave=$("member-profile-password-save");
+ modal.querySelectorAll(".member-password-eye").forEach(button=>button.addEventListener("click",()=>{
+  const input=$(button.dataset.target);if(!input)return;
+  const visible=input.type==="password";input.type=visible?"text":"password";
+  button.textContent=visible?"🙈":"👁";button.setAttribute("aria-pressed",String(visible));
+  button.setAttribute("aria-label",visible?"إخفاء كلمة المرور":"إظهار كلمة المرور");
+ }));
  if(!modal||!open||!window.auth||!window.db)return;
  function show(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");message.textContent="";}
  function hide(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}
@@ -3757,6 +3779,8 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
    fields.title.value=data.profileTitle||"";
    fields.city.value=data.prayerCity||"";
    fields.country.value=data.prayerCountry||"";
+   if(emailField)emailField.value=user.email||"";
+
    const display=$("account-name");
    if(display&&(data.profileName||user.displayName))display.textContent=(data.profileName||user.displayName)+(data.profileTitle?" · "+data.profileTitle:"");
    if(data.prayerCity&&data.prayerCountry){
@@ -3764,6 +3788,27 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     fillPrayer(data.prayerCity,data.prayerCountry);
    }
   }catch(e){message.textContent="تعذر تحميل بيانات الملف الشخصي حاليًا.";}
+ });
+ passwordSave.addEventListener("click",async()=>{
+  const user=auth.currentUser;
+  if(!user||!user.email){message.textContent="لا يوجد بريد إلكتروني مرتبط بهذا الحساب.";return;}
+  const oldPass=currentPassword.value,newPass=newPassword.value;
+  if(!oldPass||!newPass){message.textContent="اكتب كلمة المرور الحالية والجديدة.";return;}
+  if(newPass.length<6){message.textContent="كلمة المرور الجديدة يجب ألا تقل عن 6 أحرف.";return;}
+  const provider=user.providerData?.some(p=>p.providerId==="password");
+  if(!provider){message.textContent="هذا الحساب لا يستخدم كلمة مرور من الموقع؛ لا يمكن تغييرها من هنا.";return;}
+  passwordSave.disabled=true;message.textContent="جارٍ تحديث كلمة المرور بأمان…";
+  try{
+   const credential=firebase.auth.EmailAuthProvider.credential(user.email,oldPass);
+   await user.reauthenticateWithCredential(credential);
+   await user.updatePassword(newPass);
+   currentPassword.value="";newPassword.value="";
+   currentPassword.type="password";newPassword.type="password";
+   modal.querySelectorAll(".member-password-eye").forEach(b=>{b.textContent="👁";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","إظهار كلمة المرور");});
+   message.textContent="تم تحديث كلمة المرور. لن يتم تخزينها في ملفك الشخصي.";
+  }catch(e){
+   message.textContent=e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"?"كلمة المرور الحالية غير صحيحة.":e.code==="auth/requires-recent-login"?"انتهت صلاحية تأكيد الدخول؛ سجّل الدخول من جديد ثم حاول.":"تعذر تحديث كلمة المرور. تأكد من البيانات وحاول مرة أخرى.";
+  }finally{passwordSave.disabled=false;}
  });
  save.addEventListener("click",async()=>{
   const user=auth.currentUser;
