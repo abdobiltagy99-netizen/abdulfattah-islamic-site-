@@ -17,6 +17,7 @@ function sortTools(){
  store.write(USAGE,usage);
 }
 if(toolbar&&toggle&&items){
+ let drag=null,moved=false,suppressClick=false;
  toggle.addEventListener("click",()=>{
   if(suppressClick){suppressClick=false;return;}
   const open=items.hidden;
@@ -30,24 +31,32 @@ if(toolbar&&toggle&&items){
  if(pos&&Number.isFinite(pos.right)&&Number.isFinite(pos.bottom)){
   toolbar.style.right=pos.right+"px";toolbar.style.bottom=Math.max(100,pos.bottom)+"px";
  }
- let drag=null,moved=false,suppressClick=false;
  toggle.addEventListener("pointerdown",e=>{
-  if(e.button!==0&&e.pointerType==="mouse")return;
+  if(e.isPrimary===false||(e.button!==0&&e.pointerType==="mouse"))return;
   const r=toolbar.getBoundingClientRect();
   drag={x:e.clientX,y:e.clientY,right:window.innerWidth-r.right,bottom:window.innerHeight-r.bottom};
-  moved=false;toggle.setPointerCapture?.(e.pointerId);
+  moved=false;
  });
  toggle.addEventListener("pointermove",e=>{
   if(!drag)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(Math.abs(dx)+Math.abs(dy)>7)moved=true;
+  if(Math.abs(dx)+Math.abs(dy)>9)moved=true;
   if(!moved)return;
   const right=Math.max(0,Math.min(window.innerWidth-toolbar.offsetWidth,drag.right-dx));
-  const bottom=Math.max(0,Math.min(window.innerHeight-toolbar.offsetHeight,drag.bottom-dy));
+  const bottom=Math.max(100,Math.min(window.innerHeight-toolbar.offsetHeight,drag.bottom-dy));
   toolbar.style.right=right+"px";toolbar.style.bottom=bottom+"px";
  });
- const endDrag=()=>{if(drag&&moved){const r=toolbar.getBoundingClientRect();store.write(POSITION,{right:Math.max(0,window.innerWidth-r.right),bottom:Math.max(100,window.innerHeight-r.bottom)});suppressClick=true;}drag=null;};
- toggle.addEventListener("pointerup",endDrag);toggle.addEventListener("pointercancel",endDrag);
+ const endDrag=()=>{
+  if(drag&&moved){
+   const r=toolbar.getBoundingClientRect();
+   store.write(POSITION,{right:Math.max(0,window.innerWidth-r.right),bottom:Math.max(100,window.innerHeight-r.bottom)});
+   suppressClick=true;
+   setTimeout(()=>{suppressClick=false;},350);
+  }
+  drag=null;
+ };
+ toggle.addEventListener("pointerup",endDrag);
+ toggle.addEventListener("pointercancel",()=>{drag=null;moved=false;});
  
  items.querySelectorAll("[data-rwaq-exp]").forEach(b=>b.addEventListener("click",()=>{
   const id=b.dataset.rwaqExp;usage[id]=(usage[id]||0)+1;sortTools();
