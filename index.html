@@ -764,6 +764,7 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
         <a class="nav-card" href="#common-mistakes"><span class="nav-icon">🔎</span><span><strong>أخطاء شائعة</strong><small>التثبت من المعلومات والممارسات الدينية وتصحيح المفاهيم</small></span></a>
         <a class="nav-card" href="#islamic-design-studio"><span class="nav-icon">🎨</span><span><strong>استوديو التصميم الإسلامي</strong><small>صور طبيعية وخلفيات فيديو وتصميمات متحركة</small></span></a>
         <a class="nav-card" href="#islamic-glossary"><span class="nav-icon">📖</span><span><strong>معجم المصطلحات الإسلامية</strong><small>مصطلحات شرعية مبسطة مع بحث وتصنيفات</small></span></a>
+        <a class="nav-card" href="#live-broadcast"><span class="nav-icon">📡</span><span><strong>البث المباشر</strong><small>تابع البث والمحاضرات على يوتيوب</small></span></a>
       </nav>
     </section>
 
@@ -1389,6 +1390,16 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
       </div>
       <p id="glossary-empty" class="source-note" hidden>لا توجد مصطلحات مطابقة. جرّب كلمة أخرى أو اختر تصنيفًا مختلفًا.</p>
       <div class="source-note">هذا المعجم مدخل تعريفي مختصر، وقد يختلف استعمال المصطلح باختلاف الفن والسياق والمذهب العلمي. لا يُغني عن دراسة المراجع المعتمدة وسؤال أهل العلم فيما يحتاج إلى فتوى. للاستزادة: <a href="https://shamela.ws/" target="_blank" rel="noopener noreferrer">المكتبة الشاملة</a> و<a href="https://dorar.net/" target="_blank" rel="noopener noreferrer">الدرر السنية</a>.</div>
+    </section>
+
+    <section class="panel" id="live-broadcast" aria-labelledby="live-broadcast-title" hidden>
+      <h2 id="live-broadcast-title">📡 البث المباشر</h2>
+      <p class="intro">تابع البث المباشر والمحاضرات المنشورة على قناة رِواق بلتاجي الرسمية.</p>
+      <div class="live-broadcast-card">
+        <div class="live-broadcast-mark" aria-hidden="true">▶</div>
+        <div class="live-broadcast-copy"><strong>قناة عبدالفتاح بلتاجي</strong><span>افتح صفحة البث على يوتيوب لمشاهدة البث المتاح أو معرفة مواعيد البث القادم.</span></div>
+        <a href="https://www.youtube.com/@abdobiltagy/live" target="_blank" rel="noopener noreferrer">مشاهدة البث على يوتيوب ↗</a>
+      </div>
     </section>
 
 </main>
@@ -4023,5 +4034,15 @@ body.rwaq-dark #rwaq-owner-badge{background:linear-gradient(135deg,#e9c66a,#b887
   });
 })();
 </script>
+
+<style id="rwaq-live-broadcast-style">
+.live-broadcast-card{display:flex;align-items:center;gap:14px;max-width:680px;margin:12px auto 4px;padding:16px;border:1px solid #d8c69a;border-radius:15px;background:linear-gradient(135deg,#f9f7ef,#fffdf7)}
+.live-broadcast-mark{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#0b3934;color:#f3e4bd;font-size:19px}
+.live-broadcast-copy{display:grid;gap:5px;flex:1;min-width:0}.live-broadcast-copy strong{color:#0b3934;font-size:15px}.live-broadcast-copy span{color:#65736c;font-size:12px;line-height:1.7}
+.live-broadcast-card>a{flex:0 0 auto;padding:9px 12px;border:1px solid #c8ad70;border-radius:10px;background:#0b3934;color:#fff8e8;text-decoration:none;font-size:12px;font-weight:700}
+.live-broadcast-card>a:hover{background:#14564d}
+body.rwaq-dark .live-broadcast-card{background:#17251f;border-color:#806b3c}body.rwaq-dark .live-broadcast-copy strong{color:#e4d2a5}body.rwaq-dark .live-broadcast-copy span{color:#c4c9bd}
+@media(max-width:560px){.live-broadcast-card{align-items:flex-start;flex-wrap:wrap}.live-broadcast-copy{flex-basis:calc(100% - 60px)}.live-broadcast-card>a{margin-inline-start:58px}}
+</style>
 </body>
 </html>
