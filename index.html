@@ -4160,8 +4160,18 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  $('yvs-export').addEventListener('click',async()=>{
   if(!video.src||!video.videoWidth){setStatus('اختر ملف فيديو صالحًا أولًا.');return}
   if(!canvas.captureStream||!window.MediaRecorder){setStatus('التصدير غير مدعوم في هذا المتصفح. جرّب Chrome محدّثًا.');return}
-  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
-  if(!mime){setStatus('المتصفح لا يدعم صيغة التصدير المتاحة.');return}
+  // Prefer a finalized MP4 container when the browser can record H.264/AAC.
+  // Fall back to WebM only when native MP4 recording is unavailable.
+  const formats=[
+   {mime:'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',ext:'mp4',label:'MP4'},
+   {mime:'video/mp4',ext:'mp4',label:'MP4'},
+   {mime:'video/webm;codecs=vp9,opus',ext:'webm',label:'WebM'},
+   {mime:'video/webm;codecs=vp8,opus',ext:'webm',label:'WebM'},
+   {mime:'video/webm',ext:'webm',label:'WebM'}
+  ];
+  const format=formats.find(x=>MediaRecorder.isTypeSupported(x.mime));
+  if(!format){setStatus('المتصفح لا يدعم تصدير فيديو متوافق. جرّب Chrome محدّثًا.');return}
+  const mime=format.mime;
   try{
    video.pause();
    if(video.currentTime!==0){
@@ -4192,8 +4202,9 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
    recorded=[];recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});
    recorder.ondataavailable=e=>{if(e.data&&e.data.size)recorded.push(e.data)};
    recorder.onstop=()=>{
-    const blob=new Blob(recorded,{type:mime});
-    if(blob.size){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='riwaq-biltagy-video.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus('اكتمل تجهيز الملف وبدأ تنزيله بصيغة WebM.');}
+    const finalType=recorder&&recorder.mimeType?recorder.mimeType:mime;
+    const blob=new Blob(recorded,{type:finalType});
+    if(blob.size){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='riwaq-biltagy-video.'+format.ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus('اكتمل تجهيز الملف وبدأ تنزيله بصيغة '+format.label+'. إذا ظهر 00:00 بعد التنزيل، أرسل لنا نوع الملف وحجمه من تفاصيله.');}
     else setStatus('لم يتم تسجيل بيانات فيديو صالحة. أعد المحاولة بعد تشغيل المعاينة.');
     if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;manualCapture=false;audioStarted=false;stopDrawing();$('yvs-stop').disabled=true;$('yvs-export').disabled=false;
    };
