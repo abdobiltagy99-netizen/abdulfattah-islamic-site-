@@ -4186,12 +4186,14 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
    recorded=[];recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});
    recorder.ondataavailable=e=>{if(e.data&&e.data.size)recorded.push(e.data)};
    recorder.onstop=()=>{
-    const blob=new Blob(recorded,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='riwaq-biltagy-video.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-    if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;manualCapture=false;stopDrawing();$('yvs-stop').disabled=true;$('yvs-export').disabled=false;setStatus('اكتمل تجهيز الملف وبدأ تنزيله بصيغة WebM.');
+    const blob=new Blob(recorded,{type:mime});
+    if(blob.size){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='riwaq-biltagy-video.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus('اكتمل تجهيز الملف وبدأ تنزيله بصيغة WebM.');}
+    else setStatus('لم يتم تسجيل بيانات فيديو صالحة. أعد المحاولة بعد تشغيل المعاينة.');
+    if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;manualCapture=false;stopDrawing();$('yvs-stop').disabled=true;$('yvs-export').disabled=false;
    };
-   // Start the recorder before playback so the audio track cannot get a head start.
+   // Start recording, then push the paused first video frame before audio/video playback.
    recorder.start(250);
+   if(manualCapture){draw();const firstTrack=stream.getVideoTracks()[0];if(firstTrack&&typeof firstTrack.requestFrame==='function')firstTrack.requestFrame();}
    $('yvs-stop').disabled=false;$('yvs-export').disabled=true;
    try{await video.play();}
    catch(playError){
