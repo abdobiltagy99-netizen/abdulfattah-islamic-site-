@@ -4115,12 +4115,35 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  const fields=['yvs-site-name','yvs-title','yvs-teacher','yvs-frame-color','yvs-logo-size'];
  function setStatus(t){status.textContent=t}
  function youtubeId(value){
-  try{const u=new URL(value);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(/(^|\.)youtube\.com$/.test(u.hostname)){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);return m?m[1]:null}}catch(e){}return null;
+  try{
+   const raw=/^https?:\\/\\//i.test(value)?value:'https://'+value;
+   const u=new URL(raw),host=u.hostname.toLowerCase().replace(/^www\\./,'').replace(/^m\\./,'');
+   if(host==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||null;
+   if(host==='youtube.com'||host==='youtube-nocookie.com'){
+    const v=u.searchParams.get('v');if(v)return v;
+    const parts=u.pathname.split('/').filter(Boolean);
+    if(['embed','shorts','live','v'].includes(parts[0]))return parts[1]||null;
+   }
+  }catch(e){}
+  return null;
  }
  $('yvs-load-youtube').addEventListener('click',()=>{
-  const id=youtubeId($('yvs-youtube-url').value.trim()),wrap=$('yvs-youtube-wrap');
-  if(!id||! /^[A-Za-z0-9_-]{6,20}$/.test(id)){wrap.innerHTML='<p>الرابط غير واضح. استخدم رابط فيديو YouTube صحيحًا.</p>';return}
-  const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);frame.title='معاينة فيديو يوتيوب';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';wrap.replaceChildren(frame);
+  const input=$('yvs-youtube-url').value.trim(),id=youtubeId(input),wrap=$('yvs-youtube-wrap');
+  if(!id||! /^[A-Za-z0-9_-]{6,20}$/.test(id)){
+   const msg=document.createElement('p');msg.textContent='الرابط غير صحيح أو غير مدعوم. استخدم رابط فيديو أو Shorts أو بث مباشر من يوتيوب.';wrap.replaceChildren(msg);return;
+  }
+  const frame=document.createElement('iframe');
+  frame.src='https://www.youtube.com/embed/'+encodeURIComponent(id);
+  frame.title='معاينة فيديو يوتيوب';frame.loading='lazy';
+  frame.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+  frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');frame.allowFullscreen=true;
+  const fallback=document.createElement('a');
+  fallback.href='https://www.youtube.com/watch?v='+encodeURIComponent(id);
+  fallback.target='_blank';fallback.rel='noopener noreferrer';
+  fallback.textContent='لو المعاينة لا تعمل، افتح الفيديو مباشرة على يوتيوب ↗';
+  fallback.style.cssText='display:block;padding:10px;font-size:12px;color:inherit;text-decoration:underline';
+  wrap.replaceChildren(frame,fallback);
+  setStatus('تم تجهيز مشغّل يوتيوب. إذا كان الفيديو خاصًا أو منع صاحبه التضمين، افتحه من الرابط أسفل المشغّل.');
  });
  $('yvs-file').addEventListener('change',e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
