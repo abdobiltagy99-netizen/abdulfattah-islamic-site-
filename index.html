@@ -592,6 +592,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
 <style id="rwaq-member-profile-style">
   #account-profile-open{border:1px solid #d9c58e;border-radius:9px;background:#e5c56e;color:#123b32;padding:7px 12px;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
   #member-profile-modal .account-dialog{max-height:90vh;overflow:auto}
+  #member-profile-photo-change{display:block;margin:0 auto 10px;padding:7px 13px;border:1px solid #d9c58e;border-radius:9px;background:#e5c56e;color:#123b32;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
   #member-profile-photo{display:block;width:88px;height:88px;object-fit:cover;border-radius:50%;margin:4px auto 12px;border:3px solid #d9c58e;background:#e9e5d8}
   #member-profile-photo[hidden]{display:none}
   body.rwaq-dark #member-profile-photo{border-color:#c4dfce;background:#26372f}
@@ -2090,6 +2091,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     <div class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="member-profile-title">
       <button class="close-account" id="member-profile-close" type="button" aria-label="إغلاق">×</button>
       <img id="member-profile-photo" alt="الصورة الشخصية" hidden>
+      <button id="member-profile-photo-change" type="button">تغيير صورة البروفايل</button>
       <h2 id="member-profile-title">ملفي الشخصي</h2>
       <p>احفظ بياناتك مرة واحدة لتظهر مواقيت الصلاة تلقائيًا عند دخولك لاحقًا.</p>
       <input id="member-profile-name" type="text" autocomplete="name" placeholder="الاسم">
@@ -2203,7 +2205,10 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
           const compressed=canvas.toDataURL("image/jpeg",.65);
           if(compressed.length>180000){status.textContent="الصورة كبيرة بعد الضغط؛ اختر صورة أصغر.";return;}
           await db.collection("players").doc(user.uid).set({profilePhotoData:compressed},{merge:true});
-          photo.src=compressed;photo.style.display="block";status.textContent="تم حفظ الصورة الشخصية.";
+          photo.src=compressed;photo.style.display="block";
+          const modalPhoto=document.getElementById("member-profile-photo");
+          if(modalPhoto){modalPhoto.src=compressed;modalPhoto.hidden=false;}
+          status.textContent="تم حفظ الصورة الشخصية.";
         }catch(error){status.textContent="تعذر حفظ الصورة. قد تكون صلاحيات قاعدة البيانات بحاجة إلى مراجعة.";}
         finally{event.target.value="";}
       });
@@ -3761,6 +3766,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
   button.setAttribute("aria-label",visible?"إخفاء كلمة المرور":"إظهار كلمة المرور");
  }));
  if(!modal||!open||!window.auth||!window.db)return;
+ $("member-profile-photo-change").addEventListener("click",()=>{$("account-photo-file").click();});
  function show(){
   const user=auth.currentUser,profilePhoto=$("member-profile-photo"),headerPhoto=$("account-photo");
   const photoUrl=(headerPhoto&&headerPhoto.getAttribute("src"))||(user&&user.photoURL)||"";
