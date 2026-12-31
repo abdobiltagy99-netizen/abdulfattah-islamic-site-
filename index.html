@@ -765,7 +765,8 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
         <a class="nav-card" href="#islamic-design-studio"><span class="nav-icon">🎨</span><span><strong>استوديو التصميم الإسلامي</strong><small>صور طبيعية وخلفيات فيديو وتصميمات متحركة</small></span></a>
         <a class="nav-card" href="#islamic-glossary"><span class="nav-icon">📖</span><span><strong>معجم المصطلحات الإسلامية</strong><small>مصطلحات شرعية مبسطة مع بحث وتصنيفات</small></span></a>
         <a class="nav-card" href="#live-broadcast"><span class="nav-icon">📡</span><span><strong>البث المباشر</strong><small>تابع البث والمحاضرات على يوتيوب</small></span></a>
-      </nav>
+              <a class="nav-card" href="#youtube-video-studio"><span class="nav-icon">🎬</span><span><strong>استوديو تجهيز الفيديوهات</strong><small>معاينة فيديوهات يوتيوب وإضافة هوية رِواق بلتاجي</small></span></a>
+</nav>
     </section>
 
     <section class="panel ramadan-panel" id="ramadan" aria-labelledby="ramadan-title" hidden>
@@ -1402,6 +1403,43 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
       </div>
     </section>
 
+
+    <section class="panel" id="youtube-video-studio" aria-labelledby="youtube-video-studio-title" hidden>
+      <h2 id="youtube-video-studio-title">🎬 استوديو تجهيز الفيديوهات</h2>
+      <p class="intro">الصق رابط يوتيوب للمعاينة، ثم جهّز إطار وهوية رِواق بلتاجي. لتصدير فيديو فعلي، اختر ملف الفيديو الأصلي من جهازك.</p>
+      <div class="yvs-notice">تنبيه: مشغّل يوتيوب مخصص للمعاينة فقط؛ لا يمكن للموقع سحب الفيديو من يوتيوب أو تصدير نسخة منه بسبب قيود المنصة وحقوق المحتوى. التصدير يعمل على ملف فيديو تختاره من جهازك، وتتم المعالجة محليًا داخل المتصفح.</div>
+      <div class="yvs-grid">
+        <div class="yvs-card">
+          <h3>١. معاينة فيديو يوتيوب</h3>
+          <label for="yvs-youtube-url">رابط الفيديو</label>
+          <div class="yvs-inline"><input id="yvs-youtube-url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url"><button type="button" id="yvs-load-youtube">معاينة</button></div>
+          <div class="yvs-youtube-wrap" id="yvs-youtube-wrap"><p>الصق رابط فيديو لعرضه هنا.</p></div>
+          <p class="yvs-help">المعاينة لا تعني تنزيل الفيديو أو تحويله إلى ملف قابل للتصدير.</p>
+        </div>
+        <div class="yvs-card">
+          <h3>٢. ملف الفيديو للتصدير</h3>
+          <label for="yvs-file">اختر الفيديو الأصلي من جهازك</label>
+          <input id="yvs-file" type="file" accept="video/*">
+          <video id="yvs-source-video" controls playsinline preload="metadata" hidden></video>
+          <p class="yvs-help">يفضل استخدام ملف تملك حق تعديله. قد تحتاج المعالجة إلى وقت وموارد من جهازك، خصوصًا مع الفيديوهات الكبيرة.</p>
+          <div class="yvs-actions"><button type="button" id="yvs-play" disabled>تشغيل المعاينة</button><button type="button" id="yvs-pause" disabled>إيقاف مؤقت</button></div>
+        </div>
+      </div>
+      <div class="yvs-card yvs-editor">
+        <h3>٣. تخصيص الهوية والإطار</h3>
+        <div class="yvs-settings">
+          <div><label for="yvs-site-name">اسم الموقع</label><input id="yvs-site-name" type="text" value="رِواق بلتاجي"></div>
+          <div><label for="yvs-title">عنوان الفيديو</label><input id="yvs-title" type="text" placeholder="اكتب عنوان الفيديو"></div>
+          <div><label for="yvs-teacher">اسم الشيخ (اختياري)</label><input id="yvs-teacher" type="text" placeholder="اسم الشيخ"></div>
+          <div><label for="yvs-frame-color">لون الإطار</label><select id="yvs-frame-color"><option value="#c8ad70">ذهبي</option><option value="#0b3934">أخضر زمردي</option><option value="#f3f0e6">عاجي</option></select></div>
+          <div><label for="yvs-logo">شعار أو صورة لإضافتها</label><input id="yvs-logo" type="file" accept="image/*"></div>
+          <div><label for="yvs-logo-size">حجم الشعار</label><input id="yvs-logo-size" type="range" min="36" max="120" value="68"></div>
+        </div>
+        <div class="yvs-preview-box"><canvas id="yvs-canvas" width="1280" height="720" aria-label="معاينة إطار الفيديو"></canvas></div>
+        <div class="yvs-actions"><button type="button" id="yvs-export" disabled>تصدير الفيديو المعدّل</button><button type="button" id="yvs-stop" disabled>إيقاف التصدير</button></div>
+        <p id="yvs-status" class="yvs-status" aria-live="polite">اختر ملف فيديو من جهازك لبدء المعاينة والتصدير.</p>
+      </div>
+    </section>
 </main>
   <script>
   (function(){
@@ -4049,5 +4087,89 @@ body.rwaq-dark .live-broadcast-card{background:#17251f;border-color:#806b3c}body
 <style id="sermon-teacher-photo-style">
 .sermon-teacher-photo{width:64px;height:64px;flex:0 0 64px;object-fit:cover;object-position:center;border-radius:15px;border:2px solid var(--gold);box-shadow:0 3px 12px #0b393422;background:var(--ivory);display:block}.sermon-teacher-head{display:flex;align-items:center;gap:12px}.sermon-teacher-head>div{min-width:0}
 </style>
+
+<style id="youtube-video-studio-style">
+.yvs-notice{margin:15px 0;padding:13px 15px;border-right:4px solid var(--gold);border-radius:10px;background:#f4f0e4;color:#625638;font-size:13px;line-height:1.9}
+.yvs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.yvs-card{min-width:0;padding:17px;border:1px solid #ded6c4;border-radius:15px;background:#fffefa}.yvs-card h3{margin:0 0 13px;color:var(--emerald);font-size:17px}.yvs-card label{display:block;margin:10px 0 6px;color:var(--emerald);font-size:13px;font-weight:700}
+.yvs-card input:not([type=file]):not([type=range]),.yvs-card select{width:100%;min-width:0;padding:11px;border:1px solid #d9d2bf;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.yvs-card input[type=file]{width:100%;max-width:100%;font:13px Tahoma,Arial,sans-serif}.yvs-inline,.yvs-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.yvs-inline input{flex:1}.yvs-actions{margin-top:13px}
+.yvs-card button{padding:10px 14px;border:1px solid var(--emerald);border-radius:9px;background:var(--emerald);color:#fff;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}.yvs-card button:disabled{opacity:.45;cursor:not-allowed}
+.yvs-youtube-wrap{display:grid;place-items:center;min-height:180px;margin-top:12px;overflow:hidden;border-radius:11px;background:#10231f;color:#f3f0e6;text-align:center}.yvs-youtube-wrap iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.yvs-youtube-wrap p{padding:15px}.yvs-help{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
+.yvs-editor{margin-top:14px}.yvs-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.yvs-preview-box{margin-top:15px;padding:8px;border:1px solid #d9d2bf;border-radius:12px;background:#e9e5d9}.yvs-preview-box canvas{display:block;width:100%;height:auto;border-radius:7px;background:#10231f}.yvs-status{margin:12px 0 0;padding:10px 12px;border-radius:9px;background:#f1eee4;color:#596456;font-size:13px;line-height:1.8}
+body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark .yvs-card h3,body.rwaq-dark .yvs-card label{color:#e4d2a5}body.rwaq-dark .yvs-notice,body.rwaq-dark .yvs-status{background:#26352c;color:#e3dcc8}
+@media(max-width:680px){.yvs-grid{grid-template-columns:1fr}.yvs-settings{grid-template-columns:1fr 1fr}}@media(max-width:420px){.yvs-settings{grid-template-columns:1fr}.yvs-inline{align-items:stretch}.yvs-inline button{width:100%}}
+</style>
+<script id="youtube-video-studio-script">
+(function(){
+ const root=document.getElementById('youtube-video-studio');if(!root)return;
+ const $=id=>document.getElementById(id),video=$('yvs-source-video'),canvas=$('yvs-canvas'),ctx=canvas.getContext('2d');
+ const status=$('yvs-status');let videoUrl='',logoUrl='',logo=null,recorder=null,recorded=[],raf=0,stream=null;
+ const fields=['yvs-site-name','yvs-title','yvs-teacher','yvs-frame-color','yvs-logo-size'];
+ function setStatus(t){status.textContent=t}
+ function youtubeId(value){
+  try{const u=new URL(value);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(/(^|\.)youtube\.com$/.test(u.hostname)){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);return m?m[1]:null}}catch(e){}return null;
+ }
+ $('yvs-load-youtube').addEventListener('click',()=>{
+  const id=youtubeId($('yvs-youtube-url').value.trim()),wrap=$('yvs-youtube-wrap');
+  if(!id||! /^[A-Za-z0-9_-]{6,20}$/.test(id)){wrap.innerHTML='<p>الرابط غير واضح. استخدم رابط فيديو YouTube صحيحًا.</p>';return}
+  const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);frame.title='معاينة فيديو يوتيوب';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';wrap.replaceChildren(frame);
+ });
+ $('yvs-file').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(file);video.src=videoUrl;video.hidden=false;
+  $('yvs-play').disabled=false;$('yvs-pause').disabled=false;$('yvs-export').disabled=false;
+  video.onloadedmetadata=()=>{draw();setStatus('تم تحميل الملف محليًا. شغّل الفيديو ثم اضغط تصدير الفيديو المعدّل.');};
+  video.onerror=()=>setStatus('تعذر قراءة هذا الملف. جرّب ملف فيديو بصيغة يدعمها المتصفح.');
+ });
+ $('yvs-play').addEventListener('click',()=>video.play().catch(()=>setStatus('اضغط تشغيل من مشغل الفيديو ثم جرّب مرة أخرى.')));
+ $('yvs-pause').addEventListener('click',()=>video.pause());
+ $('yvs-logo').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(logoUrl)URL.revokeObjectURL(logoUrl);logoUrl=URL.createObjectURL(file);logo=new Image();logo.onload=draw;logo.src=logoUrl;
+ });
+ function draw(){
+  const w=canvas.width,h=canvas.height,color=$('yvs-frame-color').value;
+  ctx.fillStyle='#10231f';ctx.fillRect(0,0,w,h);
+  if(video.readyState>=2&&video.videoWidth){
+   const scale=Math.max(w/video.videoWidth,h/video.videoHeight),dw=video.videoWidth*scale,dh=video.videoHeight*scale;
+   ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh);
+  }else{
+   ctx.fillStyle='#f3f0e6';ctx.textAlign='center';ctx.font='bold 34px Tahoma';ctx.fillText('معاينة الفيديو ستظهر هنا',w/2,h/2);
+  }
+  ctx.strokeStyle=color;ctx.lineWidth=14;ctx.strokeRect(8,8,w-16,h-16);
+  ctx.fillStyle='rgba(5,25,22,.82)';ctx.fillRect(14,h-104,w-28,90);
+  const site=$('yvs-site-name').value.trim()||'رِواق بلتاجي',title=$('yvs-title').value.trim(),teacher=$('yvs-teacher').value.trim();
+  ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle=color;ctx.font='bold 31px Tahoma';ctx.fillText(site,w-42,h-57);
+  ctx.fillStyle='#fffdf7';ctx.font='bold 25px Tahoma';ctx.fillText([title,teacher].filter(Boolean).join(' — '),w-42,h-25);
+  if(logo&&logo.complete&&logo.naturalWidth){const size=Number($('yvs-logo-size').value);ctx.save();ctx.beginPath();ctx.arc(62,62,size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,62-size/2,62-size/2,size,size);ctx.restore();ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();ctx.arc(62,62,size/2,0,Math.PI*2);ctx.stroke();}
+ }
+ function loop(){draw();raf=requestAnimationFrame(loop)}
+ fields.forEach(id=>$(id).addEventListener('input',draw));
+ video.addEventListener('play',()=>{cancelAnimationFrame(raf);loop()});
+ video.addEventListener('pause',()=>{cancelAnimationFrame(raf);draw()});
+ video.addEventListener('ended',()=>{cancelAnimationFrame(raf);draw();if(recorder&&recorder.state==='recording')recorder.stop()});
+ $('yvs-export').addEventListener('click',async()=>{
+  if(!video.src||!video.videoWidth){setStatus('اختر ملف فيديو صالحًا أولًا.');return}
+  if(!canvas.captureStream||!window.MediaRecorder){setStatus('التصدير غير مدعوم في هذا المتصفح. جرّب Chrome محدّثًا.');return}
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+  if(!mime){setStatus('المتصفح لا يدعم صيغة التصدير المتاحة.');return}
+  try{
+   video.pause();video.currentTime=0;await video.play();
+   stream=canvas.captureStream(30);recorded=[];recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});
+   recorder.ondataavailable=e=>{if(e.data&&e.data.size)recorded.push(e.data)};
+   recorder.onstop=()=>{
+    const blob=new Blob(recorded,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='riwaq-biltagy-video.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('yvs-stop').disabled=true;$('yvs-export').disabled=false;setStatus('اكتمل تجهيز الملف وبدأ تنزيله بصيغة WebM.');
+   };
+   recorder.start(250);$('yvs-stop').disabled=false;$('yvs-export').disabled=true;setStatus('جارٍ تسجيل النسخة بإطار رِواق بلتاجي. اترك الفيديو يعمل حتى النهاية أو اضغط إيقاف التصدير.');
+  }catch(err){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;setStatus('تعذر بدء التصدير. تأكد من دعم المتصفح وحاول مرة أخرى.');}
+ });
+ $('yvs-stop').addEventListener('click',()=>{if(recorder&&recorder.state==='recording')recorder.stop();video.pause();});
+ draw();
+ window.addEventListener('beforeunload',()=>{cancelAnimationFrame(raf);if(videoUrl)URL.revokeObjectURL(videoUrl);if(logoUrl)URL.revokeObjectURL(logoUrl);if(stream)stream.getTracks().forEach(t=>t.stop())});
+})();
+</script>
+
 </body>
 </html>
