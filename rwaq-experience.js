@@ -18,6 +18,7 @@ function sortTools(){
 }
 if(toolbar&&toggle&&items){
  toggle.addEventListener("click",()=>{
+  if(suppressClick){suppressClick=false;return;}
   const open=items.hidden;
   items.hidden=!open;
   toggle.setAttribute("aria-expanded",String(open));
@@ -27,9 +28,9 @@ if(toolbar&&toggle&&items){
  sortTools();
  const pos=store.read(POSITION,null);
  if(pos&&Number.isFinite(pos.right)&&Number.isFinite(pos.bottom)){
-  toolbar.style.right=pos.right+"px";toolbar.style.bottom=pos.bottom+"px";
+  toolbar.style.right=pos.right+"px";toolbar.style.bottom=Math.max(100,pos.bottom)+"px";
  }
- let drag=null,moved=false;
+ let drag=null,moved=false,suppressClick=false;
  toggle.addEventListener("pointerdown",e=>{
   if(e.button!==0&&e.pointerType==="mouse")return;
   const r=toolbar.getBoundingClientRect();
@@ -45,16 +46,16 @@ if(toolbar&&toggle&&items){
   const bottom=Math.max(0,Math.min(window.innerHeight-toolbar.offsetHeight,drag.bottom-dy));
   toolbar.style.right=right+"px";toolbar.style.bottom=bottom+"px";
  });
- const endDrag=()=>{if(drag&&moved){const r=toolbar.getBoundingClientRect();store.write(POSITION,{right:Math.max(0,window.innerWidth-r.right),bottom:Math.max(0,window.innerHeight-r.bottom)});}drag=null;};
+ const endDrag=()=>{if(drag&&moved){const r=toolbar.getBoundingClientRect();store.write(POSITION,{right:Math.max(0,window.innerWidth-r.right),bottom:Math.max(100,window.innerHeight-r.bottom)});suppressClick=true;}drag=null;};
  toggle.addEventListener("pointerup",endDrag);toggle.addEventListener("pointercancel",endDrag);
- toggle.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;}});
+ 
  items.querySelectorAll("[data-rwaq-exp]").forEach(b=>b.addEventListener("click",()=>{
   const id=b.dataset.rwaqExp;usage[id]=(usage[id]||0)+1;sortTools();
  }));
  window.addEventListener("resize",()=>{
   const r=toolbar.getBoundingClientRect();
   if(r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight){
-   toolbar.style.right="8px";toolbar.style.bottom="76px";store.write(POSITION,{right:8,bottom:76});
+   toolbar.style.right="8px";toolbar.style.bottom="100px";store.write(POSITION,{right:8,bottom:100});
   }
  });
 }
