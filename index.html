@@ -3982,7 +3982,7 @@ body.rwaq-dark #rwaq-owner-badge{background:linear-gradient(135deg,#e9c66a,#b887
 
 
 <div id="rwaq-experience-tools" aria-label="أدوات الموقع">
- <button type="button" id="rwaq-tools-toggle" aria-expanded="false" aria-controls="rwaq-tools-items" title="فتح اختصارات الموقع">☰ الاختصارات</button>
+ <button type="button" id="rwaq-tools-toggle" aria-expanded="false" aria-controls="rwaq-tools-items" title="فتح اختصارات الموقع" onclick="const menu=document.getElementById('rwaq-tools-items');const opening=menu.hidden;menu.hidden=!opening;this.setAttribute('aria-expanded',String(opening));this.textContent=opening?'✕ إغلاق الاختصارات':'☰ الاختصارات';event.stopImmediatePropagation();">☰ الاختصارات</button>
  <div id="rwaq-tools-items" hidden>
  <button type="button" data-rwaq-exp="reading" title="تشغيل وضع القراءة">📖 وضع القراءة</button>
  <button type="button" data-rwaq-exp="favorites">☆ المفضلة</button>
