@@ -1431,6 +1431,7 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
           <div><label for="yvs-site-name">اسم الموقع</label><input id="yvs-site-name" type="text" value="رِواق بلتاجي"></div>
           <div><label for="yvs-title">عنوان الفيديو</label><input id="yvs-title" type="text" placeholder="اكتب عنوان الفيديو"></div>
           <div><label for="yvs-teacher">اسم الشيخ (اختياري)</label><input id="yvs-teacher" type="text" placeholder="اسم الشيخ"></div>
+          <div><label for="yvs-format">مقاس الفيديو</label><select id="yvs-format"><option value="landscape">أفقي 16:9 — 1280×720</option><option value="portrait">شورتس 9:16 — 720×1280</option></select></div>
           <div><label for="yvs-frame-color">لون الإطار</label><select id="yvs-frame-color"><option value="#c8ad70">ذهبي</option><option value="#0b3934">أخضر زمردي</option><option value="#f3f0e6">عاجي</option></select></div>
           <div><label for="yvs-logo">شعار أو صورة لإضافتها</label><input id="yvs-logo" type="file" accept="image/*"></div>
           <div><label for="yvs-logo-size">حجم الشعار</label><input id="yvs-logo-size" type="range" min="36" max="120" value="68"></div>
@@ -4095,7 +4096,7 @@ body.rwaq-dark .live-broadcast-card{background:#17251f;border-color:#806b3c}body
 .yvs-card input[type=file]{width:100%;max-width:100%;font:13px Tahoma,Arial,sans-serif}.yvs-inline,.yvs-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.yvs-inline input{flex:1}.yvs-actions{margin-top:13px}
 .yvs-card button{padding:10px 14px;border:1px solid var(--emerald);border-radius:9px;background:var(--emerald);color:#fff;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}.yvs-card button:disabled{opacity:.45;cursor:not-allowed}
 .yvs-youtube-wrap{display:grid;place-items:center;min-height:180px;margin-top:12px;overflow:hidden;border-radius:11px;background:#10231f;color:#f3f0e6;text-align:center}.yvs-youtube-wrap iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.yvs-youtube-wrap p{padding:15px}.yvs-help{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
-.yvs-editor{margin-top:14px}.yvs-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.yvs-preview-box{margin-top:15px;padding:8px;border:1px solid #d9d2bf;border-radius:12px;background:#e9e5d9}.yvs-preview-box canvas{display:block;width:100%;height:auto;border-radius:7px;background:#10231f}.yvs-status{margin:12px 0 0;padding:10px 12px;border-radius:9px;background:#f1eee4;color:#596456;font-size:13px;line-height:1.8}
+.yvs-editor{margin-top:14px}.yvs-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.yvs-preview-box{margin-top:15px;padding:8px;border:1px solid #d9d2bf;border-radius:12px;background:#e9e5d9}.yvs-preview-box canvas{display:block;width:100%;height:auto;border-radius:7px;background:#10231f}.yvs-preview-box.yvs-portrait{max-width:430px;margin:15px auto 0}.yvs-status{margin:12px 0 0;padding:10px 12px;border-radius:9px;background:#f1eee4;color:#596456;font-size:13px;line-height:1.8}
 body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark .yvs-card h3,body.rwaq-dark .yvs-card label{color:#e4d2a5}body.rwaq-dark .yvs-notice,body.rwaq-dark .yvs-status{background:#26352c;color:#e3dcc8}
 @media(max-width:680px){.yvs-grid{grid-template-columns:1fr}.yvs-settings{grid-template-columns:1fr 1fr}}@media(max-width:420px){.yvs-settings{grid-template-columns:1fr}.yvs-inline{align-items:stretch}.yvs-inline button{width:100%}}
 </style>
@@ -4127,6 +4128,12 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   const file=e.target.files&&e.target.files[0];if(!file)return;
   if(logoUrl)URL.revokeObjectURL(logoUrl);logoUrl=URL.createObjectURL(file);logo=new Image();logo.onload=draw;logo.src=logoUrl;
  });
+ function setCanvasFormat(){
+  const portrait=$('yvs-format').value==='portrait';
+  canvas.width=portrait?720:1280;canvas.height=portrait?1280:720;
+  $('yvs-canvas').parentElement.classList.toggle('yvs-portrait',portrait);
+  draw();
+ }
  function draw(){
   const w=canvas.width,h=canvas.height,color=$('yvs-frame-color').value;
   ctx.fillStyle='#10231f';ctx.fillRect(0,0,w,h);
@@ -4145,6 +4152,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  }
  function loop(){draw();raf=requestAnimationFrame(loop)}
  fields.forEach(id=>$(id).addEventListener('input',draw));
+ $('yvs-format').addEventListener('change',setCanvasFormat);
  video.addEventListener('play',()=>{cancelAnimationFrame(raf);loop()});
  video.addEventListener('pause',()=>{cancelAnimationFrame(raf);draw()});
  video.addEventListener('ended',()=>{cancelAnimationFrame(raf);draw();if(recorder&&recorder.state==='recording')recorder.stop()});
@@ -4174,7 +4182,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   }catch(err){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;setStatus('تعذر بدء التصدير. تأكد من دعم المتصفح وحاول مرة أخرى.');}
  });
  $('yvs-stop').addEventListener('click',()=>{if(recorder&&recorder.state==='recording')recorder.stop();video.pause();});
- draw();
+ setCanvasFormat();
  window.addEventListener('beforeunload',()=>{cancelAnimationFrame(raf);if(videoUrl)URL.revokeObjectURL(videoUrl);if(logoUrl)URL.revokeObjectURL(logoUrl);if(stream)stream.getTracks().forEach(t=>t.stop())});
 })();
 </script>
