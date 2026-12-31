@@ -20,11 +20,7 @@ if(toolbar&&toggle&&items){
  let drag=null,moved=false,suppressClick=false;
  toggle.addEventListener("click",()=>{
   if(suppressClick){suppressClick=false;return;}
-  const open=items.hidden;
-  items.hidden=!open;
-  toggle.setAttribute("aria-expanded",String(open));
-  toggle.textContent=open?"✕ إغلاق الاختصارات":"☰ الاختصارات";
-  if(open)sortTools();
+  if(!items.hidden)sortTools();
  });
  sortTools();
  const pos=store.read(POSITION,null);
