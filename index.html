@@ -219,6 +219,12 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
     .account-profile{display:none;align-items:center;gap:9px;color:#fff8e8;font-size:13px;flex-wrap:wrap}
     .account-profile img{width:36px;height:36px;object-fit:cover;border-radius:50%;border:1px solid var(--gold);display:none}
     .account-profile button{border:1px solid #d9c58e;border-radius:9px;background:transparent;color:#fff8e8;padding:7px 10px;font:inherit;cursor:pointer}
+    .account-menu-wrap{position:relative;display:inline-flex;align-items:center}
+    .account-profile .account-menu-toggle{width:39px;height:36px;padding:0;border:1px solid #d9c58e;border-radius:9px;background:#e5c56e;color:#123b32;font-size:22px;font-weight:700;line-height:1;cursor:pointer}
+    .account-menu{position:absolute;top:calc(100% + 9px);right:0;z-index:1200;min-width:160px;padding:7px;display:flex;flex-direction:column;gap:6px;background:#17483b;border:1px solid #d9c58e;border-radius:12px;box-shadow:0 10px 28px #0004}
+    .account-menu[hidden]{display:none}
+    .account-menu button{width:100%;text-align:right;white-space:nowrap}
+    .account-menu button:hover{background:#e5c56e;color:#123b32}
     .account-message{width:100%;margin:4px 0 0;color:#f3ead5;font-size:12px}
     .account-modal{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:16px;background:#061f1dcc}
     .account-modal.open{display:flex}
@@ -664,10 +670,15 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
       <div class="account-profile" id="account-profile">
         <img id="account-photo" alt="الصورة الشخصية">
         <strong id="account-name"></strong>
-        <button id="account-profile-open" type="button">ملفي</button>
-        <button id="account-photo-change" type="button">تغيير الصورة</button>
-        <button id="account-logout" type="button">تسجيل الخروج</button>
-        <button id="account-old-backup" type="button" hidden>تنزيل بياناتي القديمة</button>
+        <div class="account-menu-wrap">
+          <button id="account-menu-toggle" class="account-menu-toggle" type="button" aria-label="فتح قائمة الحساب" aria-expanded="false" aria-controls="account-menu">☰</button>
+          <div id="account-menu" class="account-menu" hidden>
+            <button id="account-profile-open" type="button">ملفي</button>
+            <button id="account-photo-change" type="button">تغيير الصورة</button>
+            <button id="account-logout" type="button">تسجيل الخروج</button>
+            <button id="account-old-backup" type="button" hidden>تنزيل بياناتي القديمة</button>
+          </div>
+        </div>
         <input id="account-photo-file" type="file" accept="image/*" hidden>
       </div>
       <p class="account-message" id="account-status" aria-live="polite"></p>
@@ -2292,6 +2303,20 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
       $("account-google").addEventListener("click",()=>runAuth("google"));
       $("account-reset").addEventListener("click",()=>runAuth("reset"));
       loginBtn.addEventListener("click",openModal);
+      const accountMenu=$("account-menu"),accountMenuToggle=$("account-menu-toggle");
+      function closeAccountMenu(){accountMenu.hidden=true;accountMenuToggle.setAttribute("aria-expanded","false");}
+      accountMenuToggle.addEventListener("click",()=>{
+        const opening=accountMenu.hidden;
+        accountMenu.hidden=!opening;
+        accountMenuToggle.setAttribute("aria-expanded",String(opening));
+      });
+      document.addEventListener("click",event=>{
+        if(!event.target.closest(".account-menu-wrap"))closeAccountMenu();
+      });
+      document.addEventListener("keydown",event=>{if(event.key==="Escape")closeAccountMenu();});
+      $("account-profile-open").addEventListener("click",closeAccountMenu);
+      $("account-photo-change").addEventListener("click",closeAccountMenu);
+      $("account-logout").addEventListener("click",closeAccountMenu);
       $("account-logout").addEventListener("click",()=>auth.signOut().catch(()=>status.textContent="تعذر تسجيل الخروج."));
       oldBackupButton.addEventListener("click",()=>{
         if(!legacyBackupJson)return;
