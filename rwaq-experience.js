@@ -6,7 +6,59 @@ const store={
  write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 const FAV="rwaq-exp-favorites-v1",HIST="rwaq-exp-history-v1",FONT="rwaq-exp-font-v1";
+const USAGE="rwaq-tools-usage-v1",POSITION="rwaq-tools-position-v1";
 let favorites=store.read(FAV,[]),historyItems=store.read(HIST,[]);
+
+const toolbar=$("rwaq-experience-tools"),toggle=$("rwaq-tools-toggle"),items=$("rwaq-tools-items");
+let usage=store.read(USAGE,{});
+function sortTools(){
+ if(!items)return;
+ [...items.querySelectorAll("[data-rwaq-exp]")].sort((a,b)=>(usage[b.dataset.rwaqExp]||0)-(usage[a.dataset.rwaqExp]||0)).forEach(b=>items.appendChild(b));
+ store.write(USAGE,usage);
+}
+if(toolbar&&toggle&&items){
+ toggle.addEventListener("click",()=>{
+  const open=items.hidden;
+  items.hidden=!open;
+  toggle.setAttribute("aria-expanded",String(open));
+  toggle.textContent=open?"✕ إغلاق الاختصارات":"☰ الاختصارات";
+  if(open)sortTools();
+ });
+ sortTools();
+ const pos=store.read(POSITION,null);
+ if(pos&&Number.isFinite(pos.right)&&Number.isFinite(pos.bottom)){
+  toolbar.style.right=pos.right+"px";toolbar.style.bottom=pos.bottom+"px";
+ }
+ let drag=null,moved=false;
+ toggle.addEventListener("pointerdown",e=>{
+  if(e.button!==0&&e.pointerType==="mouse")return;
+  const r=toolbar.getBoundingClientRect();
+  drag={x:e.clientX,y:e.clientY,right:window.innerWidth-r.right,bottom:window.innerHeight-r.bottom};
+  moved=false;toggle.setPointerCapture?.(e.pointerId);
+ });
+ toggle.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>7)moved=true;
+  if(!moved)return;
+  const right=Math.max(0,Math.min(window.innerWidth-toolbar.offsetWidth,drag.right-dx));
+  const bottom=Math.max(0,Math.min(window.innerHeight-toolbar.offsetHeight,drag.bottom-dy));
+  toolbar.style.right=right+"px";toolbar.style.bottom=bottom+"px";
+ });
+ const endDrag=()=>{if(drag&&moved){const r=toolbar.getBoundingClientRect();store.write(POSITION,{right:Math.max(0,window.innerWidth-r.right),bottom:Math.max(0,window.innerHeight-r.bottom)});}drag=null;};
+ toggle.addEventListener("pointerup",endDrag);toggle.addEventListener("pointercancel",endDrag);
+ toggle.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;}});
+ items.querySelectorAll("[data-rwaq-exp]").forEach(b=>b.addEventListener("click",()=>{
+  const id=b.dataset.rwaqExp;usage[id]=(usage[id]||0)+1;sortTools();
+ }));
+ window.addEventListener("resize",()=>{
+  const r=toolbar.getBoundingClientRect();
+  if(r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight){
+   toolbar.style.right="8px";toolbar.style.bottom="76px";store.write(POSITION,{right:8,bottom:76});
+  }
+ });
+}
+
 const panels=[...document.querySelectorAll("main section.panel[id]")];
 const modal=$("rwaq-exp-modal"),content=$("rwaq-exp-content"),title=$("rwaq-exp-title");
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
