@@ -4162,7 +4162,15 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
   if(!mime){setStatus('المتصفح لا يدعم صيغة التصدير المتاحة.');return}
   try{
-   video.pause();video.currentTime=0;await video.play();
+   video.pause();
+   if(video.currentTime!==0){
+    await new Promise(resolve=>{
+     const done=()=>{video.removeEventListener('seeked',done);resolve()};
+     video.addEventListener('seeked',done,{once:true});
+     video.currentTime=0;
+    });
+   }
+   // Prepare both tracks while the source video is still paused.
    stream=canvas.captureStream(30);
    const sourceStream=typeof video.captureStream==='function'?video.captureStream():(typeof video.mozCaptureStream==='function'?video.mozCaptureStream():null);
    if(sourceStream){
@@ -4178,7 +4186,17 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
     a.href=url;a.download='riwaq-biltagy-video.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
     if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('yvs-stop').disabled=true;$('yvs-export').disabled=false;setStatus('اكتمل تجهيز الملف وبدأ تنزيله بصيغة WebM.');
    };
-   recorder.start(250);$('yvs-stop').disabled=false;$('yvs-export').disabled=true;setStatus('جارٍ تسجيل النسخة بإطار رِواق بلتاجي. اترك الفيديو يعمل حتى النهاية أو اضغط إيقاف التصدير.');
+   // Start the recorder before playback so the audio track cannot get a head start.
+   recorder.start(250);
+   $('yvs-stop').disabled=false;$('yvs-export').disabled=true;
+   try{await video.play();}
+   catch(playError){
+    if(recorder&&recorder.state==='recording')recorder.stop();
+    video.pause();
+    setStatus('تعذر تشغيل الفيديو لبدء التصدير. اضغط تشغيل المعاينة ثم حاول مرة أخرى.');
+    return;
+   }
+   setStatus('جارٍ تسجيل النسخة مع بدء الصوت والصورة من نقطة واحدة. اترك الفيديو يعمل حتى النهاية أو اضغط إيقاف التصدير.');
   }catch(err){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;setStatus('تعذر بدء التصدير. تأكد من دعم المتصفح وحاول مرة أخرى.');}
  });
  $('yvs-stop').addEventListener('click',()=>{if(recorder&&recorder.state==='recording')recorder.stop();video.pause();});
