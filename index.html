@@ -4013,5 +4013,15 @@ body.rwaq-dark #rwaq-owner-badge{background:linear-gradient(135deg,#e9c66a,#b887
 </div>
 <script src="./rwaq-experience.js" defer></script>
 
+<script id="rwaq-remove-stray-footer-marker">
+(function(){
+  // Remove only an accidental standalone newline marker outside page components.
+  document.body.childNodes.forEach(node=>{
+    if(node.nodeType===Node.TEXT_NODE && /^(?:\\n|\\\\n|\\/n|n\\\\?)$/.test(node.textContent.trim())){
+      node.remove();
+    }
+  });
+})();
+</script>
 </body>
 </html>
