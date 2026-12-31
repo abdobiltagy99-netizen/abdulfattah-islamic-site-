@@ -1428,7 +1428,7 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
       <div class="yvs-card yvs-editor">
         <h3>٣. تخصيص الهوية والإطار</h3>
         <div class="yvs-settings">
-          <div><label for="yvs-site-name">اسم الموقع</label><input id="yvs-site-name" type="text" value="رِواق بلتاجي"></div>
+          <div><label for="yvs-site-name">اسم الموقع</label><input id="yvs-site-name" type="text" value="۞ رِوَاقُ بِلْتَاجِي ۞"></div>
           <div><label for="yvs-title">عنوان الفيديو</label><input id="yvs-title" type="text" placeholder="اكتب عنوان الفيديو"></div>
           <div><label for="yvs-teacher">اسم الشيخ (اختياري)</label><input id="yvs-teacher" type="text" placeholder="اسم الشيخ"></div>
           <div><label for="yvs-format">مقاس الفيديو</label><select id="yvs-format"><option value="landscape">أفقي 16:9 — 1280×720</option><option value="portrait">شورتس 9:16 — 720×1280</option></select></div>
@@ -4145,7 +4145,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   }
   ctx.strokeStyle=color;ctx.lineWidth=14;ctx.strokeRect(8,8,w-16,h-16);
   ctx.fillStyle='rgba(5,25,22,.82)';ctx.fillRect(14,h-104,w-28,90);
-  const site=$('yvs-site-name').value.trim()||'رِواق بلتاجي',title=$('yvs-title').value.trim(),teacher=$('yvs-teacher').value.trim();
+  const site=$('yvs-site-name').value.trim()||'۞ رِوَاقُ بِلْتَاجِي ۞',title=$('yvs-title').value.trim(),teacher=$('yvs-teacher').value.trim();
   ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle=color;ctx.font='bold 31px Tahoma';ctx.fillText(site,w-42,h-57);
   ctx.fillStyle='#fffdf7';ctx.font='bold 25px Tahoma';ctx.fillText([title,teacher].filter(Boolean).join(' — '),w-42,h-25);
   if(logo&&logo.complete&&logo.naturalWidth){const size=Number($('yvs-logo-size').value);ctx.save();ctx.beginPath();ctx.arc(62,62,size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,62-size/2,62-size/2,size,size);ctx.restore();ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();ctx.arc(62,62,size/2,0,Math.PI*2);ctx.stroke();}
