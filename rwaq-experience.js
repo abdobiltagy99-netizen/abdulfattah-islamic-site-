@@ -33,15 +33,15 @@ if(toolbar&&toggle&&items){
   drag={x:e.clientX,y:e.clientY,right:window.innerWidth-r.right,bottom:window.innerHeight-r.bottom};
   moved=false;
  });
- toggle.addEventListener("pointermove",e=>{
+ window.addEventListener("pointermove",e=>{
   if(!drag)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(Math.abs(dx)+Math.abs(dy)>9)moved=true;
+  if(Math.abs(dx)+Math.abs(dy)>7)moved=true;
   if(!moved)return;
   const right=Math.max(0,Math.min(window.innerWidth-toolbar.offsetWidth,drag.right-dx));
-  const bottom=Math.max(100,Math.min(window.innerHeight-toolbar.offsetHeight,drag.bottom-dy));
+  const bottom=Math.max(8,Math.min(window.innerHeight-toolbar.offsetHeight,drag.bottom-dy));
   toolbar.style.right=right+"px";toolbar.style.bottom=bottom+"px";
- });
+ },{passive:true});
  const endDrag=()=>{
   if(drag&&moved){
    const r=toolbar.getBoundingClientRect();
@@ -51,8 +51,8 @@ if(toolbar&&toggle&&items){
   }
   drag=null;
  };
- toggle.addEventListener("pointerup",endDrag);
- toggle.addEventListener("pointercancel",()=>{drag=null;moved=false;});
+ window.addEventListener("pointerup",endDrag);
+ window.addEventListener("pointercancel",()=>{drag=null;moved=false;});
  
  items.querySelectorAll("[data-rwaq-exp]").forEach(b=>b.addEventListener("click",()=>{
   const id=b.dataset.rwaqExp;usage[id]=(usage[id]||0)+1;sortTools();
