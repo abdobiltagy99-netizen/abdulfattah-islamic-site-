@@ -4215,5 +4215,70 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
 })();
 </script>
 
+
+<style id="rwaq-owner-login-list-style">
+#rwaq-owner-login-list{display:none;align-items:center;gap:5px;margin-inline-start:7px;padding:7px 11px;border:1px solid #e5bd55;border-radius:10px;background:#fff4cf;color:#3b2a05;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}
+#rwaq-login-names-modal{display:none;position:fixed;inset:0;z-index:2147483001;align-items:center;justify-content:center;padding:18px;background:#061f1dcc}
+#rwaq-login-names-modal.open{display:flex}
+#rwaq-login-names-dialog{width:min(460px,100%);max-height:min(75vh,650px);overflow:auto;padding:20px;border:1px solid #c8ad70;border-radius:18px;background:#fffdf7;color:#20312d;box-shadow:0 20px 60px #0005}
+#rwaq-login-names-dialog h2{margin:0 0 12px;color:#0b3934;font-size:21px}
+#rwaq-login-names-close{float:left;border:1px solid #d9d2bf;border-radius:8px;padding:6px 10px;background:#fff;color:#20312d;font:inherit;cursor:pointer}
+#rwaq-login-names-status{margin:10px 0;color:#65736c;font-size:13px;line-height:1.8}
+#rwaq-login-names-list{display:grid;gap:7px;margin:12px 0 0;padding:0;list-style:none}
+#rwaq-login-names-list li{padding:10px 12px;border:1px solid #e1dac8;border-radius:9px;background:#f8f5eb;color:#0b3934;font-weight:700}
+</style>
+<div id="rwaq-login-names-modal" aria-hidden="true">
+ <section id="rwaq-login-names-dialog" role="dialog" aria-modal="true" aria-labelledby="rwaq-login-names-title">
+  <button id="rwaq-login-names-close" type="button">إغلاق ✕</button>
+  <h2 id="rwaq-login-names-title">أسماء من سجّلوا الدخول</h2>
+  <p id="rwaq-login-names-status">جارٍ تحميل الأسماء…</p>
+  <ul id="rwaq-login-names-list"></ul>
+ </section>
+</div>
+<script id="rwaq-owner-login-list">
+(function(){
+ const ownerEmail="abdobiltagy99@gmail.com";
+ const badge=document.getElementById("rwaq-owner-badge");
+ const modal=document.getElementById("rwaq-login-names-modal");
+ const status=document.getElementById("rwaq-login-names-status");
+ const list=document.getElementById("rwaq-login-names-list");
+ if(!badge||!modal||typeof firebase==="undefined")return;
+ const button=document.createElement("button");
+ button.type="button";button.id="rwaq-owner-login-list";button.textContent="أسماء المسجلين";
+ badge.insertAdjacentElement("afterend",button);
+ const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true")};
+ document.getElementById("rwaq-login-names-close").addEventListener("click",close);
+ modal.addEventListener("click",e=>{if(e.target===modal)close()});
+ button.addEventListener("click",async()=>{
+  if(!firebase.auth().currentUser||String(firebase.auth().currentUser.email||"").toLowerCase()!==ownerEmail)return;
+  modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  status.textContent="جارٍ تحميل الأسماء…";list.replaceChildren();
+  try{
+   const snapshot=await firebase.firestore().collection("loginRegistry").get();
+   const names=[...new Set(snapshot.docs.map(doc=>String((doc.data()||{}).name||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ar"));
+   status.textContent=names.length?"عدد الأسماء: "+names.length:"لا توجد أسماء مسجلة حتى الآن.";
+   names.forEach(name=>{const li=document.createElement("li");li.textContent=name;list.appendChild(li)});
+  }catch(error){
+   status.textContent="تعذر تحميل الأسماء. يلزم ضبط صلاحيات Firestore للسماح للمالك بالقراءة فقط.";
+  }
+ });
+ firebase.auth().onAuthStateChanged(async user=>{
+  const isOwner=!!user&&String(user.email||"").trim().toLowerCase()===ownerEmail;
+  button.style.display=isOwner?"inline-flex":"none";
+  if(!user)return;
+  const nameEl=document.getElementById("account-name");
+  let displayName=(nameEl&&nameEl.textContent||"").trim()||String(user.displayName||"").trim()||String(user.email||"").split("@")[0];
+  try{
+   const profile=await firebase.firestore().collection("players").doc(user.uid).get();
+   const data=profile.exists?profile.data():{};
+   displayName=String(data.profileName||data.name||displayName).trim();
+   if(displayName)await firebase.firestore().collection("loginRegistry").doc(user.uid).set({name:displayName,lastLoginAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  }catch(error){
+   if(isOwner)status.textContent="تعذر تسجيل الدخول في السجل أو قراءة بياناته. راجع قواعد Firestore.";
+  }
+ });
+})();
+</script>
+
 </body>
 </html>
