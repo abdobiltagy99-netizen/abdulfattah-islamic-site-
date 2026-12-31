@@ -629,9 +629,15 @@ body.rwaq-reading-mode header,body.rwaq-reading-mode .site-footer{filter:saturat
 body.rwaq-reading-mode main{max-width:900px;margin-inline:auto}
 body.rwaq-reading-mode main p,body.rwaq-reading-mode main li{line-height:2.15}
 body.rwaq-reading-mode .welcome-layout,body.rwaq-reading-mode .global-search{display:none}
-#rwaq-experience-tools{position:fixed;right:12px;left:auto;bottom:18px;z-index:2500;display:grid;gap:7px}
-#rwaq-experience-tools button{border:1px solid #d5bd83;border-radius:13px;padding:10px 13px;background:#0b3934;color:#fff4d4;box-shadow:0 5px 18px #0003;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
+#rwaq-experience-tools{position:fixed;right:12px;left:auto;bottom:18px;z-index:2500;display:grid;gap:7px;touch-action:none}
+#rwaq-tools-toggle,#rwaq-tools-items button{border:1px solid #d5bd83;border-radius:13px;padding:10px 13px;background:#0b3934;color:#fff4d4;box-shadow:0 5px 18px #0003;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
+#rwaq-tools-items{display:grid;gap:7px}
+#rwaq-tools-items[hidden]{display:none}
 #rwaq-experience-tools button:focus-visible,.rwaq-exp-dialog button:focus-visible{outline:3px solid #d4b66c;outline-offset:3px}
+body.rwaq-reading-mode #rwaq-experience-tools{opacity:.12;transform:translateX(8px);transition:opacity .2s,transform .2s}
+body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mode #rwaq-experience-tools:hover{opacity:1;transform:none}
+#rwaq-tools-items button{position:relative}
+#rwaq-tools-items button:hover::after,#rwaq-tools-items button:focus-visible::after{content:attr(title);position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);padding:6px 9px;border-radius:7px;background:#102b25;color:#fff4d4;white-space:nowrap;font-size:11px;pointer-events:none}
 .rwaq-exp-fav{margin-inline-start:10px;border:1px solid #c8ad70;border-radius:9px;background:#fff8e8;color:#6b5420;padding:6px 9px;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}
 .rwaq-exp-fav[aria-pressed=true]{background:#ead8a7}
 #rwaq-exp-modal{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:15px;background:#061f1dcc}
@@ -3976,10 +3982,13 @@ body.rwaq-dark #rwaq-owner-badge{background:linear-gradient(135deg,#e9c66a,#b887
 
 
 <div id="rwaq-experience-tools" aria-label="أدوات الموقع">
- <button type="button" data-rwaq-exp="reading">📖 وضع القراءة</button>
+ <button type="button" id="rwaq-tools-toggle" aria-expanded="false" aria-controls="rwaq-tools-items" title="فتح اختصارات الموقع">☰ الاختصارات</button>
+ <div id="rwaq-tools-items" hidden>
+ <button type="button" data-rwaq-exp="reading" title="تشغيل وضع القراءة">📖 وضع القراءة</button>
  <button type="button" data-rwaq-exp="favorites">☆ المفضلة</button>
  <button type="button" data-rwaq-exp="history">🕘 سجل الزيارة</button>
- <button type="button" data-rwaq-exp="control">⚙️ مركز التحكم</button>
+ <button type="button" data-rwaq-exp="control" title="إعدادات الحساب والمظهر والخصوصية">⚙️ مركز التحكم</button>
+ </div>
 </div>
 <div id="rwaq-exp-modal" aria-hidden="true">
  <div class="rwaq-exp-dialog" role="dialog" aria-modal="true" aria-labelledby="rwaq-exp-title">
