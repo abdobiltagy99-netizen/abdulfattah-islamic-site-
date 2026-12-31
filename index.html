@@ -592,6 +592,9 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
 <style id="rwaq-member-profile-style">
   #account-profile-open{border:1px solid #d9c58e;border-radius:9px;background:#e5c56e;color:#123b32;padding:7px 12px;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
   #member-profile-modal .account-dialog{max-height:90vh;overflow:auto}
+  #member-profile-photo{display:block;width:88px;height:88px;object-fit:cover;border-radius:50%;margin:4px auto 12px;border:3px solid #d9c58e;background:#e9e5d8}
+  #member-profile-photo[hidden]{display:none}
+  body.rwaq-dark #member-profile-photo{border-color:#c4dfce;background:#26372f}
   #member-profile-modal .member-password-wrap{display:flex;align-items:center;gap:7px;margin:7px 0}
   #member-profile-modal .member-password-wrap input{flex:1;min-width:0;margin:0}
   #member-profile-modal .member-password-eye{flex:0 0 44px;height:42px;border:1px solid #cfc8b5;border-radius:10px;background:#f2efe5;color:#123b32;font-size:18px;cursor:pointer}
@@ -2086,6 +2089,7 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
   <div class="account-modal" id="member-profile-modal" aria-hidden="true">
     <div class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="member-profile-title">
       <button class="close-account" id="member-profile-close" type="button" aria-label="إغلاق">×</button>
+      <img id="member-profile-photo" alt="الصورة الشخصية" hidden>
       <h2 id="member-profile-title">ملفي الشخصي</h2>
       <p>احفظ بياناتك مرة واحدة لتظهر مواقيت الصلاة تلقائيًا عند دخولك لاحقًا.</p>
       <input id="member-profile-name" type="text" autocomplete="name" placeholder="الاسم">
@@ -3757,7 +3761,13 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
   button.setAttribute("aria-label",visible?"إخفاء كلمة المرور":"إظهار كلمة المرور");
  }));
  if(!modal||!open||!window.auth||!window.db)return;
- function show(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");message.textContent="";}
+ function show(){
+  const user=auth.currentUser,profilePhoto=$("member-profile-photo"),headerPhoto=$("account-photo");
+  const photoUrl=(headerPhoto&&headerPhoto.getAttribute("src"))||(user&&user.photoURL)||"";
+  if(photoUrl){profilePhoto.src=photoUrl;profilePhoto.hidden=false;}else{profilePhoto.removeAttribute("src");profilePhoto.hidden=true;}
+  if(emailField&&user)emailField.value=user.email||"";
+  modal.classList.add("open");modal.setAttribute("aria-hidden","false");message.textContent="";
+ }
  function hide(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}
  open.addEventListener("click",show);close.addEventListener("click",hide);
  modal.addEventListener("click",e=>{if(e.target===modal)hide();});
