@@ -595,6 +595,11 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
   #member-profile-photo-change{display:block;margin:0 auto 10px;padding:7px 13px;border:1px solid #d9c58e;border-radius:9px;background:#e5c56e;color:#123b32;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
   #member-profile-photo{display:block;width:88px;height:88px;object-fit:cover;border-radius:50%;margin:4px auto 12px;border:3px solid #d9c58e;background:#e9e5d8}
   #member-profile-photo[hidden]{display:none}
+  #member-profile-photo{cursor:zoom-in}
+  #member-photo-lightbox{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.88);cursor:zoom-out}
+  #member-photo-lightbox.open{display:flex}
+  #member-photo-lightbox img{display:block;max-width:min(94vw,900px);max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 12px 48px #0009}
+  #member-photo-lightbox-close{position:absolute;top:16px;right:18px;width:44px;height:44px;border:1px solid #fff8;border-radius:50%;background:#183b31;color:#fff;font-size:28px;cursor:pointer}
   body.rwaq-dark #member-profile-photo{border-color:#c4dfce;background:#26372f}
   #member-profile-modal .member-password-wrap{display:flex;align-items:center;gap:7px;margin:7px 0}
   #member-profile-modal .member-password-wrap input{flex:1;min-width:0;margin:0}
@@ -2107,6 +2112,10 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
       <button id="member-profile-save" type="button">حفظ بياناتي</button>
       <p id="member-profile-status" role="status" aria-live="polite"></p>
     </div>
+  </div>
+  <div id="member-photo-lightbox" aria-hidden="true">
+    <button id="member-photo-lightbox-close" type="button" aria-label="إغلاق الصورة">×</button>
+    <img id="member-photo-lightbox-image" alt="الصورة الشخصية بالحجم الكبير">
   </div>
   <div class="account-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
     <div class="account-dialog">
@@ -3767,6 +3776,16 @@ n    .library-tools{max-width:620px;margin:18px auto 22px}.library-tools label{d
  }));
  if(!modal||!open||!window.auth||!window.db)return;
  $("member-profile-photo-change").addEventListener("click",()=>{$("account-photo-file").click();});
+ const photoLightbox=$("member-photo-lightbox"),largePhoto=$("member-photo-lightbox-image");
+ function closePhotoLightbox(){photoLightbox.classList.remove("open");photoLightbox.setAttribute("aria-hidden","true");largePhoto.removeAttribute("src");}
+ $("member-profile-photo").addEventListener("click",()=>{
+  const src=$("member-profile-photo").src;if(!src)return;
+  largePhoto.src=src;photoLightbox.classList.add("open");photoLightbox.setAttribute("aria-hidden","false");
+ });
+ $("member-photo-lightbox-close").addEventListener("click",closePhotoLightbox);
+ photoLightbox.addEventListener("click",e=>{if(e.target===photoLightbox)closePhotoLightbox();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&photoLightbox.classList.contains("open"))closePhotoLightbox();});
+
  function show(){
   const user=auth.currentUser,profilePhoto=$("member-profile-photo"),headerPhoto=$("account-photo");
   const photoUrl=(headerPhoto&&headerPhoto.getAttribute("src"))||(user&&user.photoURL)||"";
