@@ -943,6 +943,7 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
         <a class="nav-card" href="#learn"><span class="nav-icon">🧭</span><span><strong>تعلّم الإسلام</strong><small>موضوعات أساسية ومراجع للتعلّم</small></span></a>
         <a class="nav-card" href="#islamic-sciences-map"><span class="nav-icon">🗺️</span><span><strong>خريطة العلوم الإسلامية</strong><small>مسارات مترابطة للتعرّف إلى العلوم الإسلامية</small></span></a>
         <a class="nav-card" href="#ramadan"><span class="nav-icon">🌙</span><span><strong>رمضان</strong><small>عبادات وخطة يومية وفوائد الشهر</small></span></a>
+        <a class="nav-card" href="#occasion-cards"><span class="nav-icon">🎉</span><span><strong>بطاقات المناسبات الإسلامية</strong><small>صمّم وحمّل وشارك بطاقات التهنئة</small></span></a>
         <a class="nav-card" href="#hijri-calendar"><span class="nav-icon">🗓️</span><span><strong>التقويم الهجري</strong><small>التاريخ الهجري والشهر والمناسبات الإسلامية</small></span></a>
         <a class="nav-card" href="#library"><span class="nav-icon">📚</span><span><strong>المكتبة الإسلامية</strong><small>كتب ومراجع موثوقة للقراءة والبحث</small></span></a>
         <a class="nav-card" href="#audio-library"><span class="nav-icon">🎧</span><span><strong>الاستماع الإسلامي</strong><small>تلاوات وإذاعات ومحتوى صوتي</small></span></a>
@@ -956,6 +957,28 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
         <a class="nav-card" href="#live-broadcast"><span class="nav-icon">📡</span><span><strong>البث المباشر</strong><small>تابع البث والمحاضرات على يوتيوب</small></span></a>
               <a class="nav-card" href="#youtube-video-studio"><span class="nav-icon">🎬</span><span><strong>استوديو تجهيز الفيديوهات</strong><small>معاينة فيديوهات يوتيوب وإضافة هوية رِواق بلتاجي</small></span></a>
 </nav>
+    </section>
+
+     
+    <section class="panel" id="occasion-cards" aria-labelledby="occasion-cards-title" hidden>
+      <div class="occasion-head"><div><p class="occasion-kicker">۞ رِوَاقُ بِلْتَاجِي ۞</p><h2 id="occasion-cards-title">🎉 بطاقات المناسبات الإسلامية</h2><p class="intro">اختر المناسبة لتظهر بطاقة تهنئة بهوية الرواق، ثم حمّلها أو شاركها.</p></div></div>
+      <div class="occasion-layout">
+        <div class="occasion-picker" id="occasion-picker" aria-label="اختيار المناسبة">
+          <button type="button" class="occasion-choice active" data-occasion="ramadan">🏮 رمضان المبارك</button>
+          <button type="button" class="occasion-choice" data-occasion="fitr">🌙 عيد الفطر</button>
+          <button type="button" class="occasion-choice" data-occasion="adha">🐑 عيد الأضحى</button>
+          <button type="button" class="occasion-choice" data-occasion="qadr">✨ ليلة القدر</button>
+          <button type="button" class="occasion-choice" data-occasion="arafah">🕋 يوم عرفة</button>
+          <button type="button" class="occasion-choice" data-occasion="hijri">🌙 رأس السنة الهجرية</button>
+          <button type="button" class="occasion-choice" data-occasion="mawlid">🕌 المولد النبوي</button>
+          <button type="button" class="occasion-choice" data-occasion="isra">⭐ الإسراء والمعراج</button>
+        </div>
+        <div class="occasion-preview-wrap">
+          <canvas id="occasion-canvas" width="1080" height="1350" role="img" aria-label="معاينة بطاقة التهنئة"></canvas>
+          <div class="occasion-actions"><button type="button" id="occasion-download">⬇️ تحميل البطاقة</button><button type="button" id="occasion-share">↗️ مشاركة البطاقة</button></div>
+          <p id="occasion-status" class="occasion-status" aria-live="polite">اختر المناسبة ثم حمّل البطاقة أو شاركها.</p>
+        </div>
+      </div>
     </section>
 
     <section class="panel ramadan-panel" id="ramadan" aria-labelledby="ramadan-title" hidden>
@@ -4698,6 +4721,68 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
     });
     heading.insertAdjacentElement("afterend",button);button.insertAdjacentElement("afterend",status);
   });
+})();
+</script>
+
+
+<style id="rwaq-occasion-cards-style">
+#occasion-cards .occasion-head{margin-bottom:18px}
+#occasion-cards .occasion-kicker{color:var(--gold,#c8ad70);font-weight:800;letter-spacing:.4px}
+#occasion-cards .occasion-layout{display:grid;grid-template-columns:minmax(180px,.75fr) minmax(260px,1.25fr);gap:20px;align-items:start}
+#occasion-cards .occasion-picker{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#occasion-cards .occasion-choice,#occasion-cards .occasion-actions button{border:1px solid var(--gold,#c8ad70);border-radius:14px;padding:12px 10px;background:#0b3934;color:#fff1c9;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer;transition:.18s ease}
+#occasion-cards .occasion-choice:hover,#occasion-cards .occasion-choice.active{background:#c8ad70;color:#123d34;border-color:#0b6653}
+#occasion-cards .occasion-preview-wrap{min-width:0;text-align:center}
+#occasion-canvas{display:block;width:min(100%,440px);height:auto;margin:0 auto;border:1px solid #c8ad70;border-radius:18px;box-shadow:0 10px 28px #102c251c;background:#0b3934}
+#occasion-cards .occasion-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:13px}
+#occasion-cards .occasion-actions button{padding:11px 16px}
+#occasion-cards .occasion-actions button:hover{background:#155247}
+#occasion-cards .occasion-status{min-height:22px;color:var(--text-muted,#777);font-size:13px}
+@media(max-width:650px){#occasion-cards .occasion-layout{grid-template-columns:1fr}#occasion-cards .occasion-picker{grid-template-columns:1fr 1fr}#occasion-cards .occasion-choice{font-size:12px;padding:10px 6px}}
+</style>
+
+
+<script id="rwaq-occasion-cards-script">
+(function(){
+ const canvas=document.getElementById("occasion-canvas");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ const data={
+  ramadan:{title:"رمضان كريم",line:"تقبّل الله صيامكم وقيامكم، وملأ أيامكم بالخير والبركة",symbol:"🏮",sub:"أهلاً بشهر الرحمة والقرآن"},
+  fitr:{title:"عيد فطر مبارك",line:"تقبّل الله طاعاتكم، وأعاد العيد عليكم بالخير واليُمن والبركات",symbol:"🌙",sub:"كل عام وأنتم بخير"},
+  adha:{title:"عيد أضحى مبارك",line:"أضحى مبارك، تقبّل الله منا ومنكم صالح الأعمال",symbol:"🐑",sub:"أيامكم فرح وطمأنينة"},
+  qadr:{title:"ليلة قدر مباركة",line:"نسأل الله أن يكتب لكم فيها الرحمة والمغفرة والقبول",symbol:"✨",sub:"ليلة خير من ألف شهر"},
+  arafah:{title:"يوم عرفة مبارك",line:"تقبّل الله دعاءكم وصالح أعمالكم، وكتب لكم الخير",symbol:"🕋",sub:"يوم عظيم وفضل كريم"},
+  hijri:{title:"عام هجري مبارك",line:"جعله الله عامًا مليئًا بالطاعة والسلام والخير",symbol:"🌙",sub:"كل عام وأنتم إلى الله أقرب"},
+  mawlid:{title:"ذكرى المولد النبوي",line:"نسأل الله أن يرزقنا محبة النبي ﷺ واتباع هديه",symbol:"🕌",sub:"صلّوا وسلّموا على رسول الله"},
+  isra:{title:"ذكرى الإسراء والمعراج",line:"نسأل الله أن يملأ قلوبنا إيمانًا ويقينًا",symbol:"⭐",sub:"ذكرى تحمل معاني الإيمان والصلاة"}
+ };
+ let current="ramadan";
+ function draw(){
+  const d=data[current],w=canvas.width,h=canvas.height;
+  const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#082f2b");g.addColorStop(.55,"#105044");g.addColorStop(1,"#062923");
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle="#d8bd7b";ctx.lineWidth=8;ctx.strokeRect(38,38,w-76,h-76);
+  ctx.strokeStyle="rgba(232,207,145,.55)";ctx.lineWidth=2;ctx.strokeRect(58,58,w-116,h-116);
+  for(let y=95;y<h-90;y+=82){for(let x=95;x<w-90;x+=82){ctx.fillStyle="rgba(232,207,145,.10)";ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();}}
+  ctx.textAlign="center";ctx.direction="rtl";
+  ctx.fillStyle="#e8cf91";ctx.font="bold 38px Tahoma";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,155);
+  ctx.font="190px Tahoma";ctx.fillText(d.symbol,w/2,475);
+  ctx.fillStyle="#fff4d8";ctx.font="bold 82px Tahoma";ctx.fillText(d.title,w/2,650);
+  ctx.fillStyle="#e8cf91";ctx.font="bold 38px Tahoma";ctx.fillText(d.sub,w/2,745);
+  ctx.fillStyle="#fff8e8";ctx.font="36px Tahoma";
+  const words=d.line.split(" ");let lines=[],line="";
+  words.forEach(word=>{let test=line?line+" "+word:word;if(ctx.measureText(test).width>820&&line){lines.push(line);line=word}else line=test});
+  if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,w/2,875+i*62));
+  ctx.strokeStyle="#d8bd7b";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(220,1100);ctx.lineTo(860,1100);ctx.stroke();
+  ctx.fillStyle="#e8cf91";ctx.font="bold 30px Tahoma";ctx.fillText("مع أطيب التهاني",w/2,1170);
+  ctx.fillStyle="#fff4d8";ctx.font="bold 34px Tahoma";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,1245);
+ }
+ document.querySelectorAll("#occasion-picker [data-occasion]").forEach(btn=>btn.addEventListener("click",()=>{current=btn.dataset.occasion;document.querySelectorAll("#occasion-picker .occasion-choice").forEach(x=>x.classList.toggle("active",x===btn));draw();}));
+ const status=document.getElementById("occasion-status");
+ document.getElementById("occasion-download").addEventListener("click",()=>{const a=document.createElement("a");a.download="بطاقة-"+data[current].title+".png";a.href=canvas.toDataURL("image/png");a.click();status.textContent="تم تجهيز البطاقة للتحميل."});
+ document.getElementById("occasion-share").addEventListener("click",async()=>{try{const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("no blob");const file=new File([blob],"بطاقة-"+data[current].title+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:data[current].title,text:data[current].line});status.textContent="تم فتح خيارات المشاركة."}else{const a=document.createElement("a");a.download=file.name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status.textContent="جهازك لا يدعم مشاركة الصورة مباشرة؛ تم تنزيلها لتشاركها بنفسك."}}catch(e){if(e.name!=="AbortError")status.textContent="تعذرت المشاركة؛ يمكنك تحميل البطاقة أولاً."}});
+ draw();
 })();
 </script>
 
