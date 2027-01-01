@@ -5478,7 +5478,7 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
  if(!bell||!modal||!window.firebase||!firebase.messaging)return;
  const $=id=>document.getElementById(id),db=window.db||firebase.firestore(),auth=window.auth||firebase.auth();
  const vapidKey="BCpolhZVWXxQ8tpbsS9NYQ13yTQI4R8Yb2ab5yFHW2XMOwX-Lvsg1C0Nut_FTRaT-q1Zfv4abDkMFHw7aDx08qI";
- const ownerEmail="abdobiltagy99@gmail.com";let messaging=null,swReg=null;
+ const ownerEmail="abdobiltagy99@gmail.com";let messaging=null,swReg=null,foregroundHandlerReady=false;
  const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");};
  const ownerButton=$("rwaq-owner-publish-open");
  function syncOwnerButton(user){const allowed=!!user&&String(user.email||"").toLowerCase()===ownerEmail&&user.emailVerified===true;if(ownerButton)ownerButton.hidden=!allowed;}
@@ -5506,7 +5506,16 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
   if(!window.isSecureContext)throw new Error("يلزم فتح الموقع عبر HTTPS.");
   if(!messaging)messaging=firebase.messaging();
   swReg=await navigator.serviceWorker.register("/firebase-messaging-sw.js");
-  return messaging;
+  if(!foregroundHandlerReady){
+    messaging.onMessage(async payload=>{
+     const data=payload.data||{},title=data.title||"رِواق بلتاجي";
+     if(Notification.permission==="granted"&&swReg){
+      await swReg.showNotification(title,{body:data.body||"هناك جديد في رواق بلتاجي.",icon:"/favicon.png",badge:"/favicon.png",data:{url:data.url||"/"},dir:"rtl",lang:"ar"});
+     }
+    });
+    foregroundHandlerReady=true;
+   }
+   return messaging;
  }
  async function subscribe(){
   if(Notification.permission==="denied")throw new Error("إذن الإشعارات محظور من إعدادات المتصفح. غيّره يدويًا للسماح.");
