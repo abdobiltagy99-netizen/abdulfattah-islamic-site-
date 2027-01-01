@@ -5438,8 +5438,7 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
 <div id="rwaq-push-modal" aria-hidden="true">
  <section id="rwaq-push-dialog" role="dialog" aria-modal="true" aria-labelledby="rwaq-push-title">
   <h2 id="rwaq-push-title">إشعارات رواق بلتاجي</h2>
-  <p id="rwaq-push-description">تابع آخر الإعلانات والإشعارات المنشورة من رواق بلتاجي، وفعّل إشعارات المتصفح ليصلك الجديد حتى عندما لا يكون الموقع مفتوحًا.</p>
-  <div id="rwaq-public-notifications" style="margin:12px 0;text-align:right"><h3 style="margin:8px 0;color:#0b3934">آخر إشعارات الرواق</h3><p id="rwaq-public-notifications-status" style="margin:6px 0">جارٍ تحميل الإشعارات…</p><div id="rwaq-public-notifications-list" style="display:grid;gap:9px;max-height:300px;overflow:auto"></div></div>
+  <p id="rwaq-push-description">فعّل الإشعارات ليصلك جديد الرواق حتى عندما لا يكون الموقع مفتوحًا، إذا كان جهازك ومتصفحك يدعمان ذلك.</p>
   <div id="rwaq-push-owner" hidden>
    <label for="rwaq-push-message-title">عنوان الإشعار</label>
    <input id="rwaq-push-message-title" maxlength="90" placeholder="عنوان الإعلان">
@@ -5491,8 +5490,7 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
   await db.collection("pushSubscriptions").doc(user.uid).set({uid:user.uid,token,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),userAgent:navigator.userAgent.slice(0,180)},{merge:true});
   bell.dataset.state="on";status("تم تفعيل الإشعارات على هذا الجهاز.");
  }
- async function loadPublicNotifications(){const list=$("rwaq-public-notifications-list"),msg=$("rwaq-public-notifications-status");list.replaceChildren();msg.textContent="جارٍ تحميل الإشعارات…";try{const res=await fetch("/api/send-notification",{method:"GET",cache:"no-store"});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"تعذر تحميل الإشعارات.");const items=Array.isArray(data.items)?data.items:[];msg.textContent=items.length?"":"لا توجد إشعارات منشورة حتى الآن.";items.forEach(item=>{const card=document.createElement("article");card.style.cssText="padding:11px;border:1px solid #d9d2bf;border-radius:11px;background:#fffdf7;color:#20312d";const title=document.createElement("strong");title.textContent=item.title||"إشعار من الرواق";title.style.cssText="display:block;color:#0b3934;margin-bottom:5px";const body=document.createElement("p");body.textContent=item.body||"";body.style.cssText="margin:0 0 7px;line-height:1.7";const date=document.createElement("small");date.textContent=item.createdAt?new Date(item.createdAt).toLocaleString("ar-EG"):"";date.style.color="#65736c";card.append(title,body,date);list.append(card);});}catch(e){msg.textContent=e.message||"تعذر تحميل الإشعارات.";} }
- bell.addEventListener("click",()=>{open();$("rwaq-push-owner").hidden=true;status(Notification.permission==="granted"?"الإشعارات مسموح بها على هذا الجهاز.":"يمكنك تفعيل إشعارات المتصفح من الزر أعلى الصفحة.");loadPublicNotifications();});
+ bell.addEventListener("click",()=>{open();$("rwaq-push-owner").hidden=true;status(Notification.permission==="granted"?"الإشعارات مسموح بها على هذا الجهاز.":"اضغط «تفعيل الإشعارات» للسماح بوصول إشعارات الرواق.");});
  $("rwaq-push-enable-open").addEventListener("click",async()=>{open();$("rwaq-push-owner").hidden=true;const btn=$("rwaq-push-enable-open");btn.disabled=true;status("جارٍ تفعيل الإشعارات…");try{await subscribe();}catch(e){status(e.message||"تعذر تفعيل الإشعارات.");}finally{btn.disabled=false;}});
 
  $("rwaq-push-history-toggle").addEventListener("click",async()=>{
@@ -5531,7 +5529,6 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
    const data=await res.json().catch(()=>({}));
    if(!res.ok)throw new Error(data.error||"تعذر الإرسال. راجع إعداد الخادم.");
    status("تم إرسال الإشعار إلى "+(data.sent||0)+" جهاز.");
-   await loadPublicNotifications();
    $("rwaq-push-message-title").value="";$("rwaq-push-message-body").value="";
   }catch(e){status(e.message||"تعذر إرسال الإشعار.");}
   finally{btn.disabled=false;}
