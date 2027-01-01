@@ -4843,8 +4843,6 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  const status=document.getElementById("occasion-status");
  document.getElementById("occasion-download").addEventListener("click",()=>{const a=document.createElement("a");a.download="بطاقة-"+data[current].title+".png";a.href=canvas.toDataURL("image/png");a.click();status.textContent="تم تجهيز البطاقة للتحميل."});
  document.getElementById("occasion-share").addEventListener("click",async()=>{try{const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("no blob");const file=new File([blob],"بطاقة-"+data[current].title+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:data[current].title,text:data[current].line});status.textContent="تم فتح خيارات المشاركة."}else{const a=document.createElement("a");a.download=file.name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status.textContent="جهازك لا يدعم مشاركة الصورة مباشرة؛ تم تنزيلها لتشاركها بنفسك."}}catch(e){if(e.name!=="AbortError")status.textContent="تعذرت المشاركة؛ يمكنك تحميل البطاقة أولاً."}});
- renderCustom();
-
  // شاشة التخصيص مستقلة عن واجهة البطاقات الأصلية.
  const customCanvas=document.getElementById("occasion-custom-canvas");
  const customCtx=customCanvas&&customCanvas.getContext("2d");
@@ -4880,6 +4878,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  document.getElementById("occasion-custom-download").addEventListener("click",()=>{const a=document.createElement("a");a.download="بطاقة-مخصصة-"+data[current].title+".png";a.href=customCanvas.toDataURL("image/png");a.click();document.getElementById("occasion-custom-status").textContent="تم تجهيز البطاقة المخصصة للتحميل."});
  document.getElementById("occasion-custom-share").addEventListener("click",async()=>{const status=document.getElementById("occasion-custom-status");try{const blob=await new Promise(resolve=>customCanvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("no blob");const file=new File([blob],"بطاقة-مخصصة.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:data[current].title});status.textContent="تم فتح خيارات المشاركة."}else{const a=document.createElement("a");a.download=file.name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status.textContent="تم تنزيل البطاقة لتشاركها بنفسك."}}catch(e){if(e.name!=="AbortError")status.textContent="تعذرت المشاركة؛ حمّل البطاقة أولًا."}});
 
+ renderCustom();
  draw();
 })();
 </script>
