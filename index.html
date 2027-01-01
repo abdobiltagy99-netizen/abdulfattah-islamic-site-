@@ -4785,7 +4785,31 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
    ctx.strokeStyle="#f7e5ad";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-34,-92);ctx.lineTo(-34,65);ctx.moveTo(34,-92);ctx.lineTo(34,65);ctx.stroke();
    ctx.fillStyle="#fff1bd";ctx.shadowBlur=30;ctx.beginPath();ctx.arc(0,-15,25,0,Math.PI*2);ctx.fill();
    ctx.restore();
-  }else{ctx.font="190px Tahoma";ctx.fillText(d.symbol,w/2,475);}
+  }else{
+   // تكوين بصري متعدد العناصر بدل الرمز المنفرد، مع عناصر مختلفة لكل مناسبة
+   const motifs={
+    fitr:["🌙","🎈","🎉","🍬","⭐","✨"],
+    adha:["🐑","🌙","🕋","⭐","✨"],
+    qadr:["🕌","🌙","⭐","✨","🕯️"],
+    arafah:["🕋","⛰️","🌙","⭐","✨"],
+    hijri:["🌙","🕌","⭐","✨","🏮"],
+    isra:["🕌","🌙","⭐","✨","🪽"],
+    salawat:["📿","🌹","🌙","⭐","✨"]
+   };
+   const items=motifs[current]||[d.symbol,"🌙","⭐","✨"];
+   ctx.save();ctx.textAlign="center";ctx.shadowColor="#e8cf91";ctx.shadowBlur=13;
+   const positions=[
+    [w/2,435,150], [w/2-235,340,76], [w/2+235,340,76],
+    [w/2-255,515,66], [w/2+255,515,66], [w/2,285,58]
+   ];
+   items.forEach((symbol,i)=>{const p=positions[i];ctx.font=p[2]+"px Tahoma";ctx.fillText(symbol,p[0],p[1]);});
+   // زخارف ذهبية صغيرة تربط عناصر البطاقة بصريًا
+   ctx.shadowBlur=0;ctx.strokeStyle="rgba(232,207,145,.8)";ctx.lineWidth=3;
+   ctx.beginPath();ctx.arc(w/2,420,205,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
+   ctx.fillStyle="#e8cf91";
+   [[w/2-175,260],[w/2+175,260],[w/2-320,420],[w/2+320,420],[w/2,570]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();});
+   ctx.restore();
+  }
   ctx.fillStyle="#fff4d8";ctx.font="bold 82px Tahoma";ctx.fillText(d.title,w/2,650);
   ctx.fillStyle="#e8cf91";ctx.font="bold 38px Tahoma";ctx.fillText(d.sub,w/2,745);
   ctx.fillStyle="#fff8e8";ctx.font="36px Tahoma";
