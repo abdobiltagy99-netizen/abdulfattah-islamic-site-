@@ -31,7 +31,8 @@ module.exports=async function handler(req,res){
    const title=f.title&&f.title.stringValue||"إشعار من الرواق";
    const body=f.body&&f.body.stringValue||"";
    const createdAt=f.createdAt&&f.createdAt.timestampValue||null;
-   return {title,body,createdAt};
+   const url=f.url&&f.url.stringValue||"";
+   return {title,body,createdAt,url};
   }).filter(x=>x.title&&x.body&&x.createdAt)
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   res.status(200).json({items});
