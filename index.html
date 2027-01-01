@@ -941,7 +941,7 @@ header.rwaq-header-hidden{transform:translateY(-110%);opacity:0;pointer-events:n
         <img id="account-photo" alt="الصورة الشخصية">
         <strong id="account-name"></strong>
         <div class="account-menu-wrap">
-          <button id="account-menu-toggle" class="account-menu-toggle" type="button" aria-label="فتح قائمة الحساب" aria-expanded="false" aria-controls="account-menu">☰</button>
+          <button id="rwaq-push-bell" class="account-menu-toggle" type="button" aria-label="تفعيل إشعارات رواق بلتاجي" title="الإشعارات" style="margin-inline-end:7px;background:#123f35;color:#f6e7bd;border-color:#c8ad70">🔔</button><button id="account-menu-toggle" class="account-menu-toggle" type="button" aria-label="فتح قائمة الحساب" aria-expanded="false" aria-controls="account-menu">☰</button>
           <div id="account-menu" class="account-menu" hidden>
             <button id="account-profile-open" type="button">ملفي</button>
             <button id="account-photo-change" type="button">تغيير الصورة</button>
@@ -5412,6 +5412,101 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   last=y;raf=false;
  }
  window.addEventListener("scroll",()=>{if(!raf){raf=true;requestAnimationFrame(update)}},{passive:true});
+})();
+</script>
+
+
+<style id="rwaq-push-style">
+#rwaq-push-bell{position:relative;font-size:18px}
+#rwaq-push-bell[data-state="on"]::after{content:"";position:absolute;width:8px;height:8px;left:4px;top:4px;border-radius:50%;background:#8fd39b;border:1px solid #123f35}
+#rwaq-push-modal{position:fixed;inset:0;z-index:13000;display:none;align-items:center;justify-content:center;padding:14px;background:#071b18b8}
+#rwaq-push-modal.open{display:flex}
+#rwaq-push-dialog{width:min(460px,100%);padding:20px;background:var(--white,#fffdf7);color:var(--ink,#20312d);border:1px solid var(--gold,#c8ad70);border-radius:18px;box-shadow:0 20px 60px #0005}
+#rwaq-push-dialog h2{margin:0 0 10px;color:var(--emerald,#0b3934)}
+#rwaq-push-dialog p{line-height:1.8;color:var(--muted,#65736c)}
+#rwaq-push-dialog input,#rwaq-push-dialog textarea{width:100%;padding:11px;border:1px solid #d9d2bf;border-radius:10px;background:#fff;color:#20312d;font:inherit;margin:5px 0}
+#rwaq-push-dialog textarea{min-height:95px;resize:vertical}
+#rwaq-push-dialog button{padding:10px 14px;border:1px solid var(--gold,#c8ad70);border-radius:10px;background:#0b3934;color:#fff4d7;font:700 14px Tahoma;cursor:pointer}
+#rwaq-push-dialog button:disabled{opacity:.55;cursor:wait}
+#rwaq-push-status{min-height:24px;font-size:13px}
+body.rwaq-dark #rwaq-push-dialog{background:#14251e;color:#edf2ed}
+body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea{background:#1a2d25;color:#edf2ed;border-color:#52675a}
+</style>
+<div id="rwaq-push-modal" aria-hidden="true">
+ <section id="rwaq-push-dialog" role="dialog" aria-modal="true" aria-labelledby="rwaq-push-title">
+  <h2 id="rwaq-push-title">إشعارات رواق بلتاجي</h2>
+  <p id="rwaq-push-description">فعّل الإشعارات ليصلك جديد الرواق حتى عندما لا يكون الموقع مفتوحًا، إذا كان جهازك ومتصفحك يدعمان ذلك.</p>
+  <div id="rwaq-push-owner" hidden>
+   <label for="rwaq-push-message-title">عنوان الإشعار</label>
+   <input id="rwaq-push-message-title" maxlength="90" placeholder="عنوان الإعلان">
+   <label for="rwaq-push-message-body">نص الإشعار</label>
+   <textarea id="rwaq-push-message-body" maxlength="240" placeholder="اكتب رسالة قصيرة للمشتركين…"></textarea>
+   <button id="rwaq-push-send" type="button">إرسال لكل المشتركين</button>
+  </div>
+  <p id="rwaq-push-status" role="status" aria-live="polite"></p>
+  <button id="rwaq-push-close" type="button">إغلاق</button>
+ </section>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script id="rwaq-web-push-client">
+(function(){
+ const bell=document.getElementById("rwaq-push-bell"),modal=document.getElementById("rwaq-push-modal");
+ if(!bell||!modal||!window.firebase||!firebase.messaging)return;
+ const $=id=>document.getElementById(id),db=window.db||firebase.firestore(),auth=window.auth||firebase.auth();
+ const vapidKey="BCpolhZVWXxQ8tpbsS9NYQ13yTQI4R8Yb2ab5yFHW2XMOwX-Lvsg1C0Nut_FTRaT-q1Zfv4abDkMFHw7aDx08qI";
+ const ownerEmail="abdobiltagy99@gmail.com";let messaging=null,swReg=null;
+ const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");};
+ const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true");};
+ $("rwaq-push-close").addEventListener("click",close);
+ modal.addEventListener("click",e=>{if(e.target===modal)close();});
+ function status(t){$("rwaq-push-status").textContent=t;}
+ async function setup(){
+  if(!("serviceWorker" in navigator)||!("Notification" in window)){throw new Error("الإشعارات غير مدعومة في هذا المتصفح.");}
+  if(!window.isSecureContext)throw new Error("يلزم فتح الموقع عبر HTTPS.");
+  if(!messaging)messaging=firebase.messaging();
+  swReg=await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+  return messaging;
+ }
+ async function subscribe(){
+  if(Notification.permission==="denied")throw new Error("إذن الإشعارات محظور من إعدادات المتصفح. غيّره يدويًا للسماح.");
+  const m=await setup();
+  const permission=Notification.permission==="granted"?"granted":await Notification.requestPermission();
+  if(permission!=="granted")throw new Error("لم يتم السماح بالإشعارات.");
+  let user=auth.currentUser;if(!user){user=(await auth.signInAnonymously()).user;}
+  const token=await m.getToken({vapidKey,serviceWorkerRegistration:swReg});
+  if(!token)throw new Error("لم يصدر المتصفح رمز الاشتراك.");
+  await db.collection("pushSubscriptions").doc(user.uid).set({uid:user.uid,token,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),userAgent:navigator.userAgent.slice(0,180)},{merge:true});
+  bell.dataset.state="on";status("تم تفعيل الإشعارات على هذا الجهاز.");
+ }
+ bell.addEventListener("click",async()=>{
+  open();status("جارٍ التحقق من حالة الإشعارات…");
+  const user=auth.currentUser;
+  const isOwner=!!user&&String(user.email||"").toLowerCase()===ownerEmail;
+  $("rwaq-push-owner").hidden=!isOwner;
+  if(isOwner){status("لوحة إرسال الإشعارات للمالك.");return;}
+  if(Notification.permission==="granted"){try{await subscribe();}catch(e){status(e.message||"تعذر تفعيل الإشعارات.");}return;}
+  status("اضغط تفعيل الإشعارات للمتابعة.");
+  const btn=document.createElement("button");btn.type="button";btn.textContent="تفعيل الإشعارات";btn.id="rwaq-push-enable";
+  const old=$("rwaq-push-enable");if(old)old.remove();
+  $("rwaq-push-status").after(btn);
+  btn.addEventListener("click",async()=>{btn.disabled=true;try{await subscribe();btn.remove();}catch(e){status(e.message||"تعذر تفعيل الإشعارات.");btn.disabled=false;}});
+ });
+ $("rwaq-push-send").addEventListener("click",async()=>{
+  const title=$("rwaq-push-message-title").value.trim(),body=$("rwaq-push-message-body").value.trim(),btn=$("rwaq-push-send"),user=auth.currentUser;
+  if(!title||!body){status("اكتب عنوان الإشعار ونصه.");return;}
+  if(!user){status("سجّل الدخول بحساب المالك أولًا.");return;}
+  btn.disabled=true;status("جارٍ إرسال الإشعار…");
+  try{
+   const idToken=await user.getIdToken(true);
+   const res=await fetch("/api/send-notification",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({title,body})});
+   const data=await res.json().catch(()=>({}));
+   if(!res.ok)throw new Error(data.error||"تعذر الإرسال. راجع إعداد الخادم.");
+   status("تم إرسال الإشعار إلى "+(data.sent||0)+" جهاز.");
+   $("rwaq-push-message-title").value="";$("rwaq-push-message-body").value="";
+  }catch(e){status(e.message||"تعذر إرسال الإشعار.");}
+  finally{btn.disabled=false;}
+ });
+ if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.type==="rwaq-push-open")location.href=e.data.url||"/";});}
 })();
 </script>
 
