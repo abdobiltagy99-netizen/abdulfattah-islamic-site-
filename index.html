@@ -4885,8 +4885,9 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   if(addedEmojis.length){
    customCtx.save();customCtx.textAlign="center";customCtx.shadowColor="#e8cf91";customCtx.shadowBlur=12;customCtx.font="58px Tahoma";
    // توزيع الإيموجي المضافة على قوس دائري علوي حول الرمز الأساسي، مثل البطاقة الجاهزة.
-   const centerX=w/2,centerY=405,radius=235;
-   const startAngle=Math.PI*1.12,endAngle=Math.PI*1.88;
+   // قوس علوي أقرب للرمز الأساسي، مع ترك مساحة واضحة لعنوان البطاقة.
+   const centerX=w/2,centerY=475,radius=190;
+   const startAngle=Math.PI*1.10,endAngle=Math.PI*1.90;
    addedEmojis.slice(0,8).forEach((emoji,i)=>{
     const angle=addedEmojis.length===1?(startAngle+endAngle)/2:startAngle+(endAngle-startAngle)*i/(Math.min(addedEmojis.length,8)-1);
     customCtx.fillText(emoji,centerX+Math.cos(angle)*radius,centerY+Math.sin(angle)*radius);
