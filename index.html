@@ -2026,6 +2026,28 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
     .footer-section-link.nav-card{font-size:10px}
     .footer-social-column .social-links a{padding:7px;font-size:11px}
   }
+  /* روابط الأقسام في شريط التذييل تظهر كعناصر ناعمة بدل النصوص ذات الحواف الحادة */
+  .footer-sections .footer-section-link.nav-card{
+    display:flex;
+    align-items:center;
+    min-height:36px;
+    padding:7px 10px;
+    border:1px solid rgba(232,207,145,.32);
+    border-radius:12px;
+    background:rgba(255,255,255,.045);
+    color:#fff8e8;
+    text-decoration:none;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .footer-sections .footer-section-link.nav-card:hover,
+  .footer-sections .footer-section-link.nav-card:focus-visible{
+    border-color:#e8cf91;
+    border-radius:12px;
+    background:rgba(232,207,145,.13);
+    color:#e8cf91;
+    text-decoration:none;
+    transform:translateY(-1px);
+  }
 </style>
   <div class="footer-bottom">© جميع الحقوق محفوظة لـ ۞ رِوَاقُ بِلْتَاجِي ۞ · 2026</div>
 </footer>
