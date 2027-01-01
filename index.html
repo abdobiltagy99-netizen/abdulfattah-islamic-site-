@@ -4767,7 +4767,25 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   for(let y=95;y<h-90;y+=82){for(let x=95;x<w-90;x+=82){ctx.fillStyle="rgba(232,207,145,.10)";ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();}}
   ctx.textAlign="center";ctx.direction="rtl";
   ctx.fillStyle="#e8cf91";ctx.font="bold 38px Tahoma";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,155);
-  ctx.font="190px Tahoma";ctx.fillText(d.symbol,w/2,475);
+  if(current==="ramadan"){
+   // فانوس رمضان المصري التقليدي: معدن نحاسي وزجاج ملوّن وقبة مدببة
+   ctx.save();ctx.translate(w/2,405);
+   ctx.shadowColor="#e8cf91";ctx.shadowBlur=24;
+   ctx.strokeStyle="#d8bd7b";ctx.fillStyle="#d8bd7b";ctx.lineWidth=9;ctx.lineJoin="round";
+   ctx.beginPath();ctx.moveTo(0,-205);ctx.lineTo(0,-175);ctx.stroke();
+   ctx.beginPath();ctx.arc(0,-215,27,Math.PI,0);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(-58,-165);ctx.lineTo(0,-205);ctx.lineTo(58,-165);ctx.lineTo(45,-135);ctx.lineTo(-45,-135);ctx.closePath();ctx.fill();
+   ctx.fillStyle="#b84b32";ctx.beginPath();ctx.moveTo(-45,-135);ctx.lineTo(45,-135);ctx.lineTo(83,-65);ctx.lineTo(68,105);ctx.lineTo(-68,105);ctx.lineTo(-83,-65);ctx.closePath();ctx.fill();
+   ctx.fillStyle="#e7b85b";ctx.beginPath();ctx.moveTo(-45,-128);ctx.lineTo(-8,-128);ctx.lineTo(-8,95);ctx.lineTo(-61,95);ctx.lineTo(-74,-60);ctx.closePath();ctx.fill();
+   ctx.fillStyle="#287c68";ctx.beginPath();ctx.moveTo(8,-128);ctx.lineTo(45,-128);ctx.lineTo(74,-60);ctx.lineTo(61,95);ctx.lineTo(8,95);ctx.closePath();ctx.fill();
+   ctx.fillStyle="#f5d58a";ctx.beginPath();ctx.moveTo(-8,-115);ctx.lineTo(8,-115);ctx.lineTo(8,85);ctx.lineTo(-8,85);ctx.closePath();ctx.fill();
+   ctx.strokeStyle="#d8bd7b";ctx.lineWidth=10;ctx.strokeRect(-84,-70,168,18);ctx.strokeRect(-70,90,140,17);
+   ctx.beginPath();ctx.moveTo(-68,108);ctx.lineTo(-48,145);ctx.lineTo(48,145);ctx.lineTo(68,108);ctx.closePath();ctx.fill();
+   ctx.beginPath();ctx.moveTo(-48,145);ctx.lineTo(0,185);ctx.lineTo(48,145);ctx.closePath();ctx.fill();
+   ctx.strokeStyle="#f7e5ad";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-34,-92);ctx.lineTo(-34,65);ctx.moveTo(34,-92);ctx.lineTo(34,65);ctx.stroke();
+   ctx.fillStyle="#fff1bd";ctx.shadowBlur=30;ctx.beginPath();ctx.arc(0,-15,25,0,Math.PI*2);ctx.fill();
+   ctx.restore();
+  }else{ctx.font="190px Tahoma";ctx.fillText(d.symbol,w/2,475);}
   ctx.fillStyle="#fff4d8";ctx.font="bold 82px Tahoma";ctx.fillText(d.title,w/2,650);
   ctx.fillStyle="#e8cf91";ctx.font="bold 38px Tahoma";ctx.fillText(d.sub,w/2,745);
   ctx.fillStyle="#fff8e8";ctx.font="36px Tahoma";
