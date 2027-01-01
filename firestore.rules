@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owner() {
+      return signedIn() && request.auth.token.email == 'abdobiltagy99@gmail.com';
+    }
+    match /contactThreads/{threadId} {
+      allow get: if owner() || (signedIn() && request.auth.uid == threadId);
+      allow list: if owner();
+      allow create: if signedIn()
+        && request.auth.uid == threadId
+        && request.resource.data.uid == threadId
+        && request.resource.data.keys().hasOnly(['uid','displayName','lastMessage','lastSenderRole','updatedAt'])
+        && request.resource.data.lastSenderRole == 'visitor';
+      allow update: if owner() || (
+        signedIn() && request.auth.uid == threadId
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName','lastMessage','lastSenderRole','updatedAt'])
+        && request.resource.data.lastSenderRole == 'visitor'
+      );
+      allow delete: if owner();
+      match /messages/{messageId} {
+        allow read: if owner() || (signedIn() && request.auth.uid == threadId);
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['text','senderUid','senderRole','senderName','createdAt','imageUrl'])
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 3000
+          && (
+            (request.auth.uid == threadId && request.resource.data.senderRole == 'visitor')
+            || (owner() && request.resource.data.senderRole == 'owner')
+          );
+        allow update, delete: if owner();
+      }
+    }
+  }
+}
