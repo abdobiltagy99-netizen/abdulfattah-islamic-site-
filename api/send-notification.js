@@ -23,8 +23,6 @@ module.exports=async function handler(req,res){
   const verify=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key="+"AIzaSyC-vcmyQn-dH_NfdCMI3-_NRM2-Ab3-eO4",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken})});
   const identity=await verify.json(),account=identity.users&&identity.users[0];
   if(!verify.ok||!account||String(account.email||"").toLowerCase()!==OWNER_EMAIL||account.emailVerified!==true){res.status(403).json({error:"الإرسال متاح لحساب المالك الموثّق فقط."});return;}
-  const title=String(req.body&&req.body.title||"").trim().slice(0,90),body=String(req.body&&req.body.body||"").trim().slice(0,240);
-  if(!title||!body){res.status(400).json({error:"العنوان والنص مطلوبان."});return;}
   if(!process.env.FIREBASE_SERVICE_ACCOUNT_JSON){res.status(503).json({error:"إعداد الإرسال الآمن غير مكتمل على Vercel."});return;}
   const sa=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
   const token=await accessToken(sa);
@@ -36,6 +34,8 @@ module.exports=async function handler(req,res){
    const items=(j.documents||[]).map(d=>{const f=d.fields||{},v=k=>f[k]&&Object.values(f[k])[0];return {id:(d.name||"").split("/").pop(),title:v("title")||"",body:v("body")||"",sent:Number(v("sent")||0),total:Number(v("total")||0),createdAt:v("createdAt")||null};}).sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));
    res.status(200).json({items});return;
   }
+  const title=String(req.body&&req.body.title||"").trim().slice(0,90),body=String(req.body&&req.body.body||"").trim().slice(0,240);
+  if(!title||!body){res.status(400).json({error:"العنوان والنص مطلوبان."});return;}
   const docs=[];let pageToken="";
   do{
    const u=new URL("https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/pushSubscriptions");
