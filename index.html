@@ -4884,8 +4884,13 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   }
   if(addedEmojis.length){
    customCtx.save();customCtx.textAlign="center";customCtx.shadowColor="#e8cf91";customCtx.shadowBlur=12;customCtx.font="58px Tahoma";
-   const orbit=[[-225,-105],[0,-175],[225,-105],[-260,65],[260,65],[-175,175],[0,205],[175,175]];
-   addedEmojis.slice(0,8).forEach((emoji,i)=>{const p=orbit[i];customCtx.fillText(emoji,w/2+p[0],405+p[1]);});
+   // توزيع الإيموجي المضافة على قوس دائري علوي حول الرمز الأساسي، مثل البطاقة الجاهزة.
+   const centerX=w/2,centerY=405,radius=235;
+   const startAngle=Math.PI*1.12,endAngle=Math.PI*1.88;
+   addedEmojis.slice(0,8).forEach((emoji,i)=>{
+    const angle=addedEmojis.length===1?(startAngle+endAngle)/2:startAngle+(endAngle-startAngle)*i/(Math.min(addedEmojis.length,8)-1);
+    customCtx.fillText(emoji,centerX+Math.cos(angle)*radius,centerY+Math.sin(angle)*radius);
+   });
    customCtx.restore();
   }
   customCtx.fillStyle="#fff4d8";customCtx.font="bold 72px Tahoma";customCtx.fillText(d.title,w/2,650);
