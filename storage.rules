@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function owner() {
+      return request.auth != null && request.auth.token.email == 'abdobiltagy99@gmail.com';
+    }
+    match /contactUploads/{threadId}/{fileName} {
+      allow read: if owner() || (request.auth != null && request.auth.uid == threadId);
+      allow create: if request.auth != null
+        && request.auth.uid == threadId
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif)');
+      allow update, delete: if false;
+    }
+  }
+}
