@@ -1,0 +1,51 @@
+const crypto = require("crypto");
+const PROJECT_ID = "abdulfattah-islamic";
+const OWNER_EMAIL = "abdobiltagy99@gmail.com";
+function b64url(value){return Buffer.from(value).toString("base64url");}
+async function accessToken(sa){
+ const now=Math.floor(Date.now()/1000);
+ const header=b64url(JSON.stringify({alg:"RS256",typ:"JWT"}));
+ const claim=b64url(JSON.stringify({iss:sa.client_email,scope:"https://www.googleapis.com/auth/firebase.messaging https://www.googleapis.com/auth/datastore",aud:"https://oauth2.googleapis.com/token",iat:now,exp:now+3600}));
+ const input=header+"."+claim;
+ const signer=crypto.createSign("RSA-SHA256");signer.update(input);signer.end();
+ const assertion=input+"."+signer.sign(sa.private_key,"base64url");
+ const form=new URLSearchParams({grant_type:"urn:ietf:params:oauth:grant-type:jwt-bearer",assertion});
+ const r=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:form});
+ const j=await r.json();if(!r.ok||!j.access_token)throw new Error("تعذر اعتماد خدمة Firebase.");return j.access_token;
+}
+module.exports=async function handler(req,res){
+ res.setHeader("Cache-Control","no-store");
+ if(req.method!=="POST"){res.status(405).json({error:"Method not allowed"});return;}
+ try{
+  const auth=String(req.headers.authorization||"");
+  if(!auth.startsWith("Bearer ")){res.status(401).json({error:"يلزم تسجيل الدخول بحساب المالك."});return;}
+  const idToken=auth.slice(7);
+  const verify=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key="+process.env.FIREBASE_WEB_API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken})});
+  const identity=await verify.json(),account=identity.users&&identity.users[0];
+  if(!verify.ok||!account||String(account.email||"").toLowerCase()!==OWNER_EMAIL||account.emailVerified!==true){res.status(403).json({error:"الإرسال متاح لحساب المالك الموثّق فقط."});return;}
+  const title=String(req.body&&req.body.title||"").trim().slice(0,90),body=String(req.body&&req.body.body||"").trim().slice(0,240);
+  if(!title||!body){res.status(400).json({error:"العنوان والنص مطلوبان."});return;}
+  if(!process.env.FIREBASE_SERVICE_ACCOUNT_JSON){res.status(503).json({error:"إعداد الإرسال الآمن غير مكتمل على Vercel."});return;}
+  const sa=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+  const token=await accessToken(sa);
+  const docs=[];let pageToken="";
+  do{
+   const u=new URL("https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/pushSubscriptions");
+   u.searchParams.set("pageSize","1000");if(pageToken)u.searchParams.set("pageToken",pageToken);
+   const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});const j=await r.json();
+   if(!r.ok)throw new Error("تعذر قراءة قائمة المشتركين من Firestore.");
+   docs.push(...(j.documents||[]));pageToken=j.nextPageToken||"";
+  }while(pageToken);
+  const tokens=docs.map(d=>d.fields&&d.fields.token&&d.fields.token.stringValue).filter(Boolean);
+  let sent=0,failed=0;
+  for(let i=0;i<tokens.length;i+=400){
+   const chunk=tokens.slice(i,i+400);
+   const results=await Promise.all(chunk.map(async t=>{
+    const r=await fetch("https://fcm.googleapis.com/v1/projects/"+PROJECT_ID+"/messages:send",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({message:{token:t,data:{title,body,url:"/"},webpush:{headers:{Urgency:"normal"}}}})});
+    return r.ok;
+   }));
+   sent+=results.filter(Boolean).length;failed+=results.filter(x=>!x).length;
+  }
+  res.status(200).json({sent,failed,total:tokens.length});
+ }catch(e){res.status(500).json({error:e.message||"حدث خطأ أثناء إرسال الإشعار."});}
+};
