@@ -6,7 +6,8 @@ service cloud.firestore {
       return signedIn() && request.auth.token.email == 'abdobiltagy99@gmail.com';
     }
     match /pushSubscriptions/{uid} {
-      allow get, create, update: if signedIn() && request.auth.uid == uid
+      allow get: if owner() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid
         && request.resource.data.uid == uid
         && request.resource.data.token is string
         && request.resource.data.token.size() <= 4096;
