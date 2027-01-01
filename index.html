@@ -962,7 +962,7 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
      
     <section class="panel" id="occasion-cards" aria-labelledby="occasion-cards-title" hidden>
       <div class="occasion-head"><div><p class="occasion-kicker">۞ رِوَاقُ بِلْتَاجِي ۞</p><h2 id="occasion-cards-title">🎉 بِطَاقَاتُ الْمُنَاسَبَاتِ الْإِسْلَامِيَّةِ</h2><p class="intro">اِخْتَرِ الْبِطَاقَةَ الَّتِي تُرِيدُهَا بِهُوِيَّةِ الرِّوَاقِ، ثُمَّ حَمِّلْهَا أَوْ شَارِكْهَا.</p></div></div>
-      <button type="button" id="occasion-open-custom" class="occasion-custom-open">✍️ تَخْصِيصُ الْبِطَاقَةِ</button>
+      <button type="button" id="occasion-open-custom" class="occasion-custom-open" aria-expanded="false" aria-controls="occasion-customizer">✍️ تَخْصِيصُ الْبِطَاقَةِ</button>
       <div id="occasion-customizer" class="occasion-customizer" hidden>
         <div class="occasion-custom-head"><h3>تَخْصِيصُ بِطَاقَتِكَ</h3><p>اكتب اسم الشخص وعبارة التهنئة التي تريدها، ثم عاين النتيجة.</p></div>
         <label for="occasion-recipient">اسم الشخص (اختياري)</label><input id="occasion-recipient" type="text" maxlength="40" placeholder="مثال: أحمد">
@@ -4904,8 +4904,8 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   customCtx.strokeStyle="#d8bd7b";customCtx.lineWidth=2;customCtx.beginPath();customCtx.moveTo(220,1140);customCtx.lineTo(860,1140);customCtx.stroke();
   customCtx.fillStyle="#fff4d8";customCtx.font="bold 34px Tahoma";customCtx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,1245);
  }
- openCustom.addEventListener("click",()=>{originalView.hidden=true;openCustom.hidden=true;customView.hidden=false;renderCustom();});
- document.getElementById("occasion-custom-back").addEventListener("click",()=>{customView.hidden=true;originalView.hidden=false;openCustom.hidden=false;});
+ openCustom.addEventListener("click",()=>{const opening=customView.hidden;originalView.hidden=opening;customView.hidden=!opening;openCustom.setAttribute("aria-expanded",String(opening));openCustom.textContent=opening?"✍️ إغلاق التخصيص":"✍️ تَخْصِيصُ الْبِطَاقَةِ";if(opening)renderCustom();});
+ document.getElementById("occasion-custom-back").addEventListener("click",()=>{customView.hidden=true;originalView.hidden=false;openCustom.hidden=false;openCustom.setAttribute("aria-expanded","false");openCustom.textContent="✍️ تَخْصِيصُ الْبِطَاقَةِ";});
  [recipientInput,messageInput].forEach(el=>el.addEventListener("input",renderCustom));
  document.querySelectorAll("#occasion-emoji-picker [data-emoji]").forEach(btn=>btn.addEventListener("click",()=>{if(addedEmojis.length>=8){document.getElementById("occasion-custom-status").textContent="يمكنك إضافة ٨ إيموجي كحد أقصى.";return;}addedEmojis.push(btn.dataset.emoji);renderCustom();document.getElementById("occasion-custom-status").textContent="تمت إضافة "+btn.dataset.emoji+" إلى البطاقة.";}));
  document.getElementById("occasion-emoji-remove").addEventListener("click",()=>{addedEmojis.pop();renderCustom();});
@@ -4917,6 +4917,24 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
 
  renderCustom();
  draw();
+})();
+</script>
+
+
+<script id="rwaq-reopenable-controls">
+(function(){
+  // أي زر يعلن عن لوحة عبر aria-controls يغلقها عند الضغط عليه مرة أخرى.
+  document.addEventListener("click",function(event){
+    const button=event.target.closest("button[aria-controls][aria-expanded='true']");
+    if(!button)return;
+    const ids=(button.getAttribute("aria-controls")||"").trim().split(/\s+/).filter(Boolean);
+    const targets=ids.map(id=>document.getElementById(id)).filter(Boolean);
+    if(!targets.length)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    targets.forEach(target=>{target.hidden=true;});
+    button.setAttribute("aria-expanded","false");
+  },true);
 })();
 </script>
 
