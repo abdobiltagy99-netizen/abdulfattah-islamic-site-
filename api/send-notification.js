@@ -15,7 +15,7 @@ async function accessToken(sa){
 }
 module.exports=async function handler(req,res){
  res.setHeader("Cache-Control","no-store");
- if(req.method!=="POST"){res.status(405).json({error:"Method not allowed"});return;}
+ if(req.method!=="POST"&&req.method!=="GET"){res.status(405).json({error:"Method not allowed"});return;}
  try{
   const auth=String(req.headers.authorization||"");
   if(!auth.startsWith("Bearer ")){res.status(401).json({error:"يلزم تسجيل الدخول بحساب المالك."});return;}
@@ -28,6 +28,14 @@ module.exports=async function handler(req,res){
   if(!process.env.FIREBASE_SERVICE_ACCOUNT_JSON){res.status(503).json({error:"إعداد الإرسال الآمن غير مكتمل على Vercel."});return;}
   const sa=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
   const token=await accessToken(sa);
+  const historyBase="https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/notificationHistory";
+  if(req.method==="GET"){
+   const u=new URL(historyBase);u.searchParams.set("pageSize","100");
+   const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});const j=await r.json();
+   if(!r.ok)throw new Error("تعذر قراءة سجل الإشعارات من Firestore.");
+   const items=(j.documents||[]).map(d=>{const f=d.fields||{},v=k=>f[k]&&Object.values(f[k])[0];return {id:(d.name||"").split("/").pop(),title:v("title")||"",body:v("body")||"",sent:Number(v("sent")||0),total:Number(v("total")||0),createdAt:v("createdAt")||null};}).sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));
+   res.status(200).json({items});return;
+  }
   const docs=[];let pageToken="";
   do{
    const u=new URL("https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/pushSubscriptions");
@@ -46,6 +54,9 @@ module.exports=async function handler(req,res){
    }));
    sent+=results.filter(Boolean).length;failed+=results.filter(x=>!x).length;
   }
+  const historyUrl=new URL(historyBase);historyUrl.searchParams.set("documentId",crypto.randomUUID());
+  const history=await fetch(historyUrl,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({fields:{title:{stringValue:title},body:{stringValue:body},sent:{integerValue:String(sent)},total:{integerValue:String(tokens.length)},createdAt:{timestampValue:new Date().toISOString()}}})});
+  if(!history.ok)throw new Error("تم تنفيذ الإرسال، لكن تعذر حفظه في سجل الإشعارات.");
   res.status(200).json({sent,failed,total:tokens.length});
  }catch(e){res.status(500).json({error:e.message||"حدث خطأ أثناء إرسال الإشعار."});}
 };
