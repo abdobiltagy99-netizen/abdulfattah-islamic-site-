@@ -4932,6 +4932,51 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
 .mosque-source-note{font-size:10px;line-height:1.6}
 .mosque-coming{margin-top:12px;padding:12px;font-size:12px}
 @media(max-width:700px){.mosque-selector{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.mosque-choice{min-height:70px;padding:8px}.mosque-detail{padding:12px}.mosque-info-grid{grid-template-columns:1fr}.mosque-exploded-stack{grid-template-columns:1fr}.mosque-photo-panel img{height:210px}.mosque-search{max-width:none}}
+
+/* Refined mosque encyclopedia layout */
+#mosque-encyclopedia{max-width:1160px;margin-inline:auto}
+#mosque-encyclopedia .mosque-hero{position:relative;overflow:hidden;padding:clamp(20px,3vw,34px);border:1px solid rgba(177,145,75,.32);background:linear-gradient(135deg,rgba(14,75,57,.08),rgba(190,158,94,.09));box-shadow:0 12px 32px rgba(24,45,35,.055)}
+#mosque-encyclopedia .mosque-hero:after{content:"۞";position:absolute;inset-inline-end:22px;bottom:-34px;font-size:150px;line-height:1;color:rgba(174,139,69,.09);pointer-events:none}
+#mosque-encyclopedia .mosque-hero h2{font-size:clamp(24px,3.5vw,36px);letter-spacing:-.4px}
+#mosque-encyclopedia .mosque-hero>p:not(.history-kicker){max-width:760px;font-size:14px;line-height:1.95}
+#mosque-encyclopedia .mosque-notice{max-width:800px;border-inline-start:3px solid #b69755;border-radius:8px;background:rgba(255,255,255,.55);padding:9px 12px;line-height:1.8}
+#mosque-encyclopedia .mosque-selector-wrap{padding:14px;border:1px solid rgba(177,145,75,.2);border-radius:17px;background:rgba(255,255,255,.48)}
+#mosque-encyclopedia .mosque-search{max-width:100%;height:44px;padding-inline:15px;border-color:rgba(177,145,75,.42);box-shadow:0 3px 12px rgba(24,45,35,.035)}
+#mosque-encyclopedia .mosque-selector{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}
+#mosque-encyclopedia .mosque-choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:88px;padding:12px 13px;border:1px solid rgba(177,145,75,.25);border-radius:13px;background:var(--card,#fff);text-align:right;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#mosque-encyclopedia .mosque-choice:hover{transform:translateY(-2px);border-color:#b69755;box-shadow:0 8px 20px rgba(24,45,35,.08)}
+#mosque-encyclopedia .mosque-choice.active{border-color:#b69755;background:linear-gradient(145deg,rgba(15,83,61,.1),rgba(190,158,94,.12));box-shadow:inset 0 0 0 1px rgba(182,151,85,.35)}
+#mosque-encyclopedia .mosque-choice.active:after{content:"✓";position:absolute;top:9px;left:10px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#1c624c;color:#fff;font-size:11px}
+#mosque-encyclopedia .mosque-choice span{color:#9a783b;font-size:10px;font-weight:800;letter-spacing:.2px}
+#mosque-encyclopedia .mosque-choice strong{font-size:13px;line-height:1.6;color:var(--text,#243c32)}
+#mosque-encyclopedia .mosque-choice small{font-size:10px;opacity:.72}
+#mosque-encyclopedia .mosque-detail{margin-top:16px;padding:clamp(14px,2.2vw,24px);border:1px solid rgba(177,145,75,.28);border-radius:19px;background:var(--card,#fff);box-shadow:0 14px 34px rgba(24,45,35,.065)}
+#mosque-encyclopedia .mosque-detail-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid rgba(177,145,75,.2)}
+#mosque-encyclopedia .mosque-country{font-size:11px;color:#98763d;font-weight:800;margin-bottom:4px}
+#mosque-encyclopedia .mosque-detail h3{font-size:clamp(20px,3vw,28px);line-height:1.4;margin:0 0 5px}
+#mosque-encyclopedia .mosque-detail-head p:last-child{max-width:760px;font-size:13px;line-height:1.9;margin:0}
+#mosque-encyclopedia .mosque-seal{width:52px;height:52px;flex:0 0 52px;border:1px solid rgba(177,145,75,.5);border-radius:16px;background:rgba(190,158,94,.1);color:#a48343;display:grid;place-items:center}
+#mosque-encyclopedia .mosque-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+#mosque-encyclopedia .mosque-info-grid>div{padding:13px;border:1px solid rgba(177,145,75,.2);border-radius:12px;background:rgba(190,158,94,.045)}
+#mosque-encyclopedia .mosque-info-grid h4{font-size:12px;margin:0 0 7px;color:#94733b}
+#mosque-encyclopedia .mosque-info-grid p{font-size:12px;line-height:1.9;margin:0}
+#mosque-encyclopedia .mosque-photo-panel{padding:13px;margin:14px 0;border:1px solid rgba(177,145,75,.22);border-radius:15px;background:rgba(190,158,94,.035)}
+#mosque-encyclopedia .mosque-photo-panel h4{font-size:13px;margin:0 0 10px}
+#mosque-encyclopedia .mosque-photo-panel figure{display:block;margin:0;overflow:hidden;border-radius:11px;background:linear-gradient(135deg,#eee9dd,#f8f5ed)}
+#mosque-encyclopedia .mosque-photo-panel img{display:block;width:100%;height:clamp(220px,42vw,430px);max-height:430px;object-fit:contain;background:#eee9dd}
+#mosque-encyclopedia .mosque-photo-panel figcaption{padding:8px 10px;background:rgba(20,54,42,.045);font-size:11px;line-height:1.8}
+#mosque-encyclopedia .mosque-photo-panel figcaption a{font-weight:800;color:#98763d}
+#mosque-encyclopedia .mosque-exploded-panel{padding:14px;border:1px solid rgba(177,145,75,.2);border-radius:14px;background:rgba(190,158,94,.035)}
+#mosque-encyclopedia .mosque-parts-head h4{font-size:14px}
+#mosque-encyclopedia .mosque-parts-head button{min-height:36px;padding:7px 13px}
+#mosque-encyclopedia .mosque-exploded-layer{background:rgba(255,255,255,.65);border:1px solid rgba(177,145,75,.16)}
+#mosque-encyclopedia .mosque-tour-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+#mosque-encyclopedia .mosque-tour-actions a,#mosque-encyclopedia .mosque-tour-actions button{min-height:40px;border-radius:10px;padding:9px 15px}
+#mosque-encyclopedia .mosque-source-note{margin-top:10px;opacity:.75;line-height:1.8}
+#mosque-encyclopedia .mosque-coming{margin-top:14px;border:1px dashed rgba(177,145,75,.38);border-radius:14px;background:rgba(190,158,94,.035)}
+@media(max-width:900px){#mosque-encyclopedia .mosque-selector{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#mosque-encyclopedia .mosque-hero{padding:17px}#mosque-encyclopedia .mosque-selector-wrap{padding:10px}#mosque-encyclopedia .mosque-selector{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#mosque-encyclopedia .mosque-choice{min-height:78px;padding:9px}#mosque-encyclopedia .mosque-choice strong{font-size:12px}#mosque-encyclopedia .mosque-detail{padding:12px}#mosque-encyclopedia .mosque-info-grid{grid-template-columns:1fr}#mosque-encyclopedia .mosque-photo-panel img{height:230px}#mosque-encyclopedia .mosque-tour-actions>*{flex:1 1 100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){#mosque-encyclopedia .mosque-choice{transition:none}}
 </style>
 
 
@@ -5144,7 +5189,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  const buttons=[...root.querySelectorAll("[data-mosque]")];let selectedKey="alfath";
  const fields=["country","name","summary","history","architecture","type","tour","source","note"];
  const viewer=root.querySelector("#mosque-inline-tour"),frame=root.querySelector("#mosque-tour-frame"),embed=root.querySelector("#mosque-tour-embed");
- function choose(key){const d=data[key];if(!d)return;selectedKey=key;root.querySelector("#mosque-detail").className="mosque-detail theme-"+key;viewer.hidden=true;frame.removeAttribute("src");embed.hidden=!d.embeddedTour&&!d.photo;embed.textContent=d.embeddedTour?"عرض الجولة داخل الصفحة":"استكشف المسجد داخل الموقع";buttons.forEach(b=>{const on=b.dataset.mosque===key;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});root.querySelector("#mosque-country").textContent=d.country;root.querySelector("#mosque-name").textContent=d.name;root.querySelector("#mosque-summary").textContent=d.summary;root.querySelector("#mosque-history").textContent=d.history;root.querySelector("#mosque-architecture").textContent=d.architecture;root.querySelector("#mosque-tour-type").textContent=d.type;root.querySelector("#mosque-tour-link").href=d.tour;root.querySelector("#mosque-source-link").href=d.source;root.querySelector("#mosque-source-note").textContent=d.note;const photo=root.querySelector("#mosque-photo"),photoPanel=root.querySelector("#mosque-photo-panel"),photoCredit=root.querySelector("#mosque-photo-credit"),photoSource=root.querySelector("#mosque-photo-source");photo.onerror=()=>{photo.hidden=true;photoPanel.hidden=true;};photo.onload=()=>{photo.hidden=false;photoPanel.hidden=false;};photo.removeAttribute("loading");photo.src=d.photo||"";photo.alt="صورة فوتوغرافية للمسجد: "+d.name;photo.hidden=!d.photo;photoCredit.textContent=d.photoCredit||"صورة منشورة للمسجد.";photoSource.href=d.photoSource||d.source;photoPanel.hidden=!d.photo;const explodedPanel=root.querySelector("#mosque-exploded-panel");
+ function choose(key){const d=data[key];if(!d)return;selectedKey=key;root.querySelector("#mosque-detail").className="mosque-detail theme-"+key;viewer.hidden=true;frame.removeAttribute("src");embed.hidden=!d.embeddedTour;embed.textContent=d.embeddedTour?"عرض الجولة داخل الصفحة":"استكشف المسجد داخل الموقع";buttons.forEach(b=>{const on=b.dataset.mosque===key;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});root.querySelector("#mosque-country").textContent=d.country;root.querySelector("#mosque-name").textContent=d.name;root.querySelector("#mosque-summary").textContent=d.summary;root.querySelector("#mosque-history").textContent=d.history;root.querySelector("#mosque-architecture").textContent=d.architecture;root.querySelector("#mosque-tour-type").textContent=d.type;root.querySelector("#mosque-tour-link").href=d.tour;root.querySelector("#mosque-source-link").href=d.source;root.querySelector("#mosque-source-note").textContent=d.note;const photo=root.querySelector("#mosque-photo"),photoPanel=root.querySelector("#mosque-photo-panel"),photoCredit=root.querySelector("#mosque-photo-credit"),photoSource=root.querySelector("#mosque-photo-source");photo.onerror=()=>{photo.hidden=true;photoPanel.hidden=true;};photo.onload=()=>{photo.hidden=false;photoPanel.hidden=false;};photo.removeAttribute("loading");photo.src=d.photo||"";photo.alt="صورة فوتوغرافية للمسجد: "+d.name;photo.hidden=!d.photo;photoCredit.textContent=d.photoCredit||"صورة منشورة للمسجد.";photoSource.href=d.photoSource||d.source;photoPanel.hidden=!d.photo;const explodedPanel=root.querySelector("#mosque-exploded-panel");
  const mosqueParts={
  alfath:[["القبة الرئيسية","القبة المركزية الرئيسية؛ الأبعاد منشورة في بيانات هيئة الاستعلامات."],["القباب الثانوية","أربع قباب فرعية وفق البيانات المنشورة."],["قباب المداخل","ست قباب مرتبطة بالمداخل."],["قباب بوابات الأسوار","عشر قباب تعلو بوابات الأسوار الخارجية."],["المآذن","أربع مآذن؛ الارتفاع المنشور يقارب 95 مترًا."],["صحن المسجد والساحة","مساحات الصلاة الداخلية والخارجية."],["البدروم والمصلى اليومي","يضم مصلى يوميًا ومرافق خدمية وفق البيانات الرسمية."]],
  muhammadali:[["القبة المركزية","القبة الرئيسية التي تعلو قاعة الصلاة."],["أنصاف القباب","أنصاف القباب المحيطة بالتكوين المركزي."],["المئذنتان","مئذنتا المسجد وفق وصفه المعماري."],["باحة المسجد","الباحة الخارجية ذات العناصر الرخامية."],["قاعة الصلاة","الحيز الداخلي الرئيسي للصلاة."],["نافورة الوضوء","عنصر في الباحة؛ تراجع تفاصيله في صفحة الوزارة."]],
