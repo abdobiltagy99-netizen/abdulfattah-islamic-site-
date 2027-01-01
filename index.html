@@ -5288,6 +5288,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  modal.addEventListener("click",e=>{if(e.target===modal)close()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))close()});
  let isOwner=false,threadId=null,threadStop=null,listStop=null,messageStop=null,activeThread=null;
+ const authReady=new Promise(resolve=>{let done=false;auth.onAuthStateChanged(user=>{if(!done){done=true;resolve(user);}});});
  const escText=v=>String(v||"");
  function show(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");}
  function drawMessages(snapshot,target){
@@ -5346,6 +5347,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  open.addEventListener("click",async()=>{
   show();$("rwaq-contact-status").textContent="";$("rwaq-contact-owner-status").textContent="";
   try{
+   await authReady;
    const user=auth.currentUser;
    isOwner=!!user&&String(user.email||"").trim().toLowerCase()===ownerEmail;
    if(isOwner){ownerInbox();return;}
