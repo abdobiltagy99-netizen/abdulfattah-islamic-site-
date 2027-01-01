@@ -5262,8 +5262,8 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
    <form id="rwaq-contact-form">
     <input id="rwaq-contact-name" maxlength="60" placeholder="اسمك (اختياري)">
     <textarea id="rwaq-contact-text" maxlength="3000" placeholder="اكتب رسالتك أو اقتراحك…" required></textarea>
-    <label for="rwaq-contact-image">إرفاق صورة (اختياري – حتى 5 ميجابايت)</label>
-    <input id="rwaq-contact-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+    <label for="rwaq-contact-image">إرفاق صورة (اختياري – تُضغط تلقائيًا قبل الإرسال)</label>
+    <input id="rwaq-contact-image" type="file" accept="image/jpeg,image/png,image/webp">
     <button class="rwaq-contact-action" type="submit">إرسال الرسالة</button>
     <div class="rwaq-contact-status" id="rwaq-contact-status" role="status"></div>
    </form>
@@ -5282,7 +5282,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  const ownerEmail="abdobiltagy99@gmail.com";
  const modal=document.getElementById("rwaq-contact-modal"),open=document.getElementById("rwaq-contact-open");
  if(!modal||!open||!window.firebase)return;
- const $=id=>document.getElementById(id),auth=firebase.auth(),db=firebase.firestore(),storage=firebase.storage();
+ const $=id=>document.getElementById(id),auth=firebase.auth(),db=firebase.firestore();
  const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true")};
  $("rwaq-contact-close").addEventListener("click",close);
  modal.addEventListener("click",e=>{if(e.target===modal)close()});
@@ -5298,7 +5298,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
    const m=doc.data(),item=document.createElement("article");item.className="rwaq-contact-msg"+(m.senderRole==="owner"?" owner":"");
    const meta=document.createElement("small");meta.textContent=(m.senderRole==="owner"?"عبدالفتاح بلتاجي":(m.senderName||"زائر"));item.append(meta);
    if(m.text){const body=document.createElement("div");body.textContent=escText(m.text);item.append(body);}
-   if(m.imageUrl){const img=document.createElement("img");img.src=m.imageUrl;img.alt="صورة مرفقة بالرسالة";img.loading="lazy";item.append(img);}
+   if(m.imageData){const img=document.createElement("img");img.src=m.imageData;img.alt="صورة مرفقة بالرسالة";img.loading="lazy";item.append(img);}else if(m.imageUrl){const img=document.createElement("img");img.src=m.imageUrl;img.alt="صورة مرفقة بالرسالة";img.loading="lazy";item.append(img);}
    target.append(item);
   });
   target.scrollTop=target.scrollHeight;
@@ -5357,21 +5357,43 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
    $("rwaq-contact-status").textContent=msg;
   }
  });
+ async function compressContactImage(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("اختَر صورة JPG أو PNG أو WEBP.");
+  if(file.size>5*1024*1024)throw new Error("حجم الصورة الأصلية أكبر من 5 ميجابايت.");
+  const bitmap=await createImageBitmap(file),canvas=document.createElement("canvas");
+  let scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height)),blob=null;
+  for(let attempt=0;attempt<8;attempt++){
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+   canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   const ctx=canvas.getContext("2d",{alpha:false});
+   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+   blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",Math.max(.42,.76-attempt*.045)));
+   if(blob&&blob.size<=400*1024)break;
+   scale*=.82;
+  }
+  bitmap.close();
+  if(!blob||blob.size>400*1024)throw new Error("الصورة كبيرة؛ جرّب صورة أصغر.");
+  return await new Promise((resolve,reject)=>{
+   const reader=new FileReader();reader.onload=()=>resolve(reader.result);
+   reader.onerror=()=>reject(new Error("تعذر تجهيز الصورة."));reader.readAsDataURL(blob);
+  });
+ }
  $("rwaq-contact-form").addEventListener("submit",async e=>{
   e.preventDefault();const user=auth.currentUser,text=$("rwaq-contact-text").value.trim(),file=$("rwaq-contact-image").files[0],send=e.submitter;
   if(!user||!threadId||!text){$("rwaq-contact-status").textContent="اكتب الرسالة أولًا.";return;}
-  if(file&&(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)||file.size>5*1024*1024)){$("rwaq-contact-status").textContent="الصورة لازم تكون JPG أو PNG أو WEBP أو GIF وبحد أقصى 5 ميجابايت.";return;}
+  if(file&&(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>5*1024*1024)){$("rwaq-contact-status").textContent="اختَر صورة JPG أو PNG أو WEBP، وحجمها الأصلي حتى 5 ميجابايت.";return;}
   send.disabled=true;$("rwaq-contact-status").textContent="جارٍ الإرسال…";
   try{
-   const name=$("rwaq-contact-name").value.trim().slice(0,60)||"زائر";let imageUrl=null;
-   if(file){const path="contactUploads/"+threadId+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const ref=storage.ref(path);await ref.put(file,{contentType:file.type});imageUrl=await ref.getDownloadURL();}
+   const name=$("rwaq-contact-name").value.trim().slice(0,60)||"زائر";let imageData=null;
+   if(file)imageData=await compressContactImage(file);
    const thread=db.collection("contactThreads").doc(threadId);
    await thread.set({uid:threadId,displayName:name,lastMessage:text||"صورة مرفقة",lastSenderRole:"visitor",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
    const msg={text,senderUid:user.uid,senderRole:"visitor",senderName:name,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-   if(imageUrl)msg.imageUrl=imageUrl;
+   if(imageData)msg.imageData=imageData;
    await thread.collection("messages").add(msg);
    $("rwaq-contact-text").value="";$("rwaq-contact-image").value="";$("rwaq-contact-status").textContent="تم إرسال رسالتك.";
-  }catch(err){$("rwaq-contact-status").textContent="لم تُرسل الرسالة. يلزم نشر قواعد Firestore وStorage وتفعيل Anonymous في Firebase.";}
+  }catch(err){$("rwaq-contact-status").textContent=err&&err.message?err.message:"لم تُرسل الرسالة. راجع قواعد Firestore وتفعيل Anonymous.";}
   finally{send.disabled=false;}
  });
  auth.onAuthStateChanged(user=>{
