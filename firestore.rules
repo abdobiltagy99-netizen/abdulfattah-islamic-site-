@@ -5,6 +5,14 @@ service cloud.firestore {
     function owner() {
       return signedIn() && request.auth.token.email == 'abdobiltagy99@gmail.com';
     }
+    match /pushSubscriptions/{uid} {
+      allow get, create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.token is string
+        && request.resource.data.token.size() <= 4096;
+      allow list: if owner();
+      allow delete: if owner() || (signedIn() && request.auth.uid == uid);
+    }
     match /contactThreads/{threadId} {
       allow get: if owner() || (signedIn() && request.auth.uid == threadId);
       allow list: if owner();
