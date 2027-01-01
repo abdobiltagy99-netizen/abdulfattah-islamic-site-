@@ -962,6 +962,14 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
      
     <section class="panel" id="occasion-cards" aria-labelledby="occasion-cards-title" hidden>
       <div class="occasion-head"><div><p class="occasion-kicker">۞ رِوَاقُ بِلْتَاجِي ۞</p><h2 id="occasion-cards-title">🎉 بِطَاقَاتُ الْمُنَاسَبَاتِ الْإِسْلَامِيَّةِ</h2><p class="intro">اِخْتَرِ الْبِطَاقَةَ الَّتِي تُرِيدُهَا بِهُوِيَّةِ الرِّوَاقِ، ثُمَّ حَمِّلْهَا أَوْ شَارِكْهَا.</p></div></div>
+      <button type="button" id="occasion-open-custom" class="occasion-custom-open">✍️ تَخْصِيصُ الْبِطَاقَةِ</button>
+      <div id="occasion-customizer" class="occasion-customizer" hidden>
+        <div class="occasion-custom-head"><h3>تَخْصِيصُ بِطَاقَتِكَ</h3><p>اكتب اسم الشخص وعبارة التهنئة التي تريدها، ثم عاين النتيجة.</p></div>
+        <label for="occasion-recipient">اسم الشخص (اختياري)</label><input id="occasion-recipient" type="text" maxlength="40" placeholder="مثال: أحمد">
+        <label for="occasion-custom-message">عبارة التهنئة الخاصة بك</label><textarea id="occasion-custom-message" rows="3" maxlength="180" placeholder="اكتب تهنئتك هنا..."></textarea>
+        <div class="occasion-custom-actions"><button type="button" id="occasion-custom-back">← العودة إلى البطاقات</button><button type="button" id="occasion-custom-clear">مسح التخصيص</button></div>
+        <div class="occasion-preview-wrap"><canvas id="occasion-custom-canvas" width="1080" height="1350" role="img" aria-label="معاينة البطاقة المخصصة"></canvas><div class="occasion-actions"><button type="button" id="occasion-custom-download">⬇️ تحميل البطاقة المخصصة</button><button type="button" id="occasion-custom-share">↗️ مشاركة البطاقة المخصصة</button></div><p id="occasion-custom-status" class="occasion-status" aria-live="polite"></p></div>
+      </div>
       <div class="occasion-layout">
         <div class="occasion-picker" id="occasion-picker" aria-label="اِخْتِيَارُ الْمُنَاسَبَةِ">
           <button type="button" class="occasion-choice active" data-occasion="ramadan">🏮 رَمَضَانُ الْمُبَارَكُ</button>
@@ -4726,6 +4734,17 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
 
 
 <style id="rwaq-occasion-cards-style">
+#occasion-cards .occasion-custom-open{display:block;margin:0 auto 16px;padding:11px 18px;border:1px solid var(--gold,#c8ad70);border-radius:14px;background:#0b3934;color:#fff1c9;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}
+#occasion-cards .occasion-customizer{max-width:680px;margin:0 auto 18px;padding:18px;border:1px solid #d9c28a;border-radius:16px;background:#fbfaf5}
+#occasion-cards .occasion-customizer[hidden]{display:none}
+#occasion-cards .occasion-customizer label{display:block;margin:12px 0 6px;color:#0b3934;font-weight:700}
+#occasion-cards .occasion-customizer input,#occasion-cards .occasion-customizer textarea{width:100%;padding:11px 12px;border:1px solid #d9d2bf;border-radius:10px;background:white;color:#20312d;font:inherit;resize:vertical}
+#occasion-cards .occasion-custom-head{text-align:center}
+#occasion-cards .occasion-custom-head h3{margin:0 0 6px;color:#0b3934}
+#occasion-cards .occasion-custom-head p{margin:0;color:#65736c;line-height:1.8}
+#occasion-cards .occasion-custom-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#occasion-cards .occasion-custom-actions button{padding:9px 13px;border:1px solid #c8ad70;border-radius:10px;background:#0b3934;color:#fff1c9;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
+#occasion-custom-canvas{display:block;width:min(100%,440px);height:auto;margin:8px auto;border:1px solid #c8ad70;border-radius:18px;box-shadow:0 10px 28px #102c251c;background:#0b3934}
 #occasion-cards .occasion-head{margin-bottom:18px}
 #occasion-cards .occasion-kicker{color:var(--gold,#c8ad70);font-weight:800;letter-spacing:.4px}
 #occasion-cards .occasion-layout{display:grid;grid-template-columns:minmax(180px,.75fr) minmax(260px,1.25fr);gap:20px;align-items:start}
@@ -4824,6 +4843,43 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  const status=document.getElementById("occasion-status");
  document.getElementById("occasion-download").addEventListener("click",()=>{const a=document.createElement("a");a.download="بطاقة-"+data[current].title+".png";a.href=canvas.toDataURL("image/png");a.click();status.textContent="تم تجهيز البطاقة للتحميل."});
  document.getElementById("occasion-share").addEventListener("click",async()=>{try{const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("no blob");const file=new File([blob],"بطاقة-"+data[current].title+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:data[current].title,text:data[current].line});status.textContent="تم فتح خيارات المشاركة."}else{const a=document.createElement("a");a.download=file.name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status.textContent="جهازك لا يدعم مشاركة الصورة مباشرة؛ تم تنزيلها لتشاركها بنفسك."}}catch(e){if(e.name!=="AbortError")status.textContent="تعذرت المشاركة؛ يمكنك تحميل البطاقة أولاً."}});
+ renderCustom();
+
+ // شاشة التخصيص مستقلة عن واجهة البطاقات الأصلية.
+ const customCanvas=document.getElementById("occasion-custom-canvas");
+ const customCtx=customCanvas&&customCanvas.getContext("2d");
+ const customView=document.getElementById("occasion-customizer");
+ const originalView=document.querySelector("#occasion-cards .occasion-layout");
+ const openCustom=document.getElementById("occasion-open-custom");
+ const recipientInput=document.getElementById("occasion-recipient");
+ const messageInput=document.getElementById("occasion-custom-message");
+ function renderCustom(){
+  if(!customCtx)return;
+  const w=customCanvas.width,h=customCanvas.height,d=data[current];
+  const g=customCtx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#082f2b");g.addColorStop(.55,"#105044");g.addColorStop(1,"#062923");
+  customCtx.fillStyle=g;customCtx.fillRect(0,0,w,h);
+  customCtx.strokeStyle="#d8bd7b";customCtx.lineWidth=8;customCtx.strokeRect(38,38,w-76,h-76);
+  customCtx.strokeStyle="rgba(232,207,145,.55)";customCtx.lineWidth=2;customCtx.strokeRect(58,58,w-116,h-116);
+  customCtx.textAlign="center";customCtx.direction="rtl";customCtx.fillStyle="#e8cf91";customCtx.font="bold 38px Tahoma";customCtx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,155);
+  customCtx.font="150px Tahoma";customCtx.fillText(d.symbol,w/2,490);
+  customCtx.fillStyle="#fff4d8";customCtx.font="bold 72px Tahoma";customCtx.fillText(d.title,w/2,650);
+  customCtx.fillStyle="#e8cf91";customCtx.font="bold 36px Tahoma";customCtx.fillText(d.sub,w/2,745);
+  const recipient=recipientInput.value.trim(),message=messageInput.value.trim()||d.line;
+  const lines=[];let line="";
+  message.split(/\s+/).forEach(word=>{const test=line?line+" "+word:word;if(customCtx.measureText(test).width>850&&line){lines.push(line);line=word}else line=test});if(line)lines.push(line);
+  customCtx.fillStyle="#fff8e8";customCtx.font="34px Tahoma";lines.slice(0,3).forEach((v,i)=>customCtx.fillText(v,w/2,875+i*58));
+  if(recipient){customCtx.fillStyle="#e8cf91";customCtx.font="bold 36px Tahoma";customCtx.fillText("إلى "+recipient, w/2,1080);}
+  customCtx.strokeStyle="#d8bd7b";customCtx.lineWidth=2;customCtx.beginPath();customCtx.moveTo(220,1140);customCtx.lineTo(860,1140);customCtx.stroke();
+  customCtx.fillStyle="#fff4d8";customCtx.font="bold 34px Tahoma";customCtx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,1245);
+ }
+ openCustom.addEventListener("click",()=>{originalView.hidden=true;openCustom.hidden=true;customView.hidden=false;renderCustom();});
+ document.getElementById("occasion-custom-back").addEventListener("click",()=>{customView.hidden=true;originalView.hidden=false;openCustom.hidden=false;});
+ [recipientInput,messageInput].forEach(el=>el.addEventListener("input",renderCustom));
+ document.getElementById("occasion-custom-clear").addEventListener("click",()=>{recipientInput.value="";messageInput.value="";renderCustom();});
+ document.querySelectorAll("#occasion-picker [data-occasion]").forEach(btn=>btn.addEventListener("click",()=>{setTimeout(()=>{if(!customView.hidden)renderCustom()},0)}));
+ document.getElementById("occasion-custom-download").addEventListener("click",()=>{const a=document.createElement("a");a.download="بطاقة-مخصصة-"+data[current].title+".png";a.href=customCanvas.toDataURL("image/png");a.click();document.getElementById("occasion-custom-status").textContent="تم تجهيز البطاقة المخصصة للتحميل."});
+ document.getElementById("occasion-custom-share").addEventListener("click",async()=>{const status=document.getElementById("occasion-custom-status");try{const blob=await new Promise(resolve=>customCanvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("no blob");const file=new File([blob],"بطاقة-مخصصة.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:data[current].title});status.textContent="تم فتح خيارات المشاركة."}else{const a=document.createElement("a");a.download=file.name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status.textContent="تم تنزيل البطاقة لتشاركها بنفسك."}}catch(e){if(e.name!=="AbortError")status.textContent="تعذرت المشاركة؛ حمّل البطاقة أولًا."}});
+
  draw();
 })();
 </script>
