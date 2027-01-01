@@ -5517,6 +5517,7 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
    }
    return messaging;
  }
+ setup().catch(e=>console.warn("تعذر تهيئة استقبال الإشعارات أثناء فتح الموقع.",e));
  async function subscribe(){
   if(Notification.permission==="denied")throw new Error("إذن الإشعارات محظور من إعدادات المتصفح. غيّره يدويًا للسماح.");
   const m=await setup();
