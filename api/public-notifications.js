@@ -1,0 +1,39 @@
+const crypto = require("crypto");
+const PROJECT_ID = "abdulfattah-islamic";
+function b64url(value){return Buffer.from(value).toString("base64url");}
+async function accessToken(sa){
+ const now=Math.floor(Date.now()/1000);
+ const header=b64url(JSON.stringify({alg:"RS256",typ:"JWT"}));
+ const claim=b64url(JSON.stringify({iss:sa.client_email,scope:"https://www.googleapis.com/auth/datastore",aud:"https://oauth2.googleapis.com/token",iat:now,exp:now+3600}));
+ const input=header+"."+claim;
+ const signer=crypto.createSign("RSA-SHA256");signer.update(input);signer.end();
+ const assertion=input+"."+signer.sign(sa.private_key,"base64url");
+ const form=new URLSearchParams({grant_type:"urn:ietf:params:oauth:grant-type:jwt-bearer",assertion});
+ const r=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:form});
+ const j=await r.json();if(!r.ok||!j.access_token)throw new Error("تعذر الاتصال بخدمة الإشعارات.");
+ return j.access_token;
+}
+module.exports=async function handler(req,res){
+ res.setHeader("Cache-Control","no-store");
+ res.setHeader("Access-Control-Allow-Origin","*");
+ if(req.method!=="GET"){res.status(405).json({error:"Method not allowed"});return;}
+ try{
+  if(!process.env.FIREBASE_SERVICE_ACCOUNT_JSON){res.status(503).json({error:"خدمة عرض الإشعارات غير مهيأة."});return;}
+  const sa=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+  const token=await accessToken(sa);
+  const u=new URL("https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/notificationHistory");
+  u.searchParams.set("pageSize","100");
+  const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});
+  const j=await r.json();
+  if(!r.ok)throw new Error("تعذر تحميل الإشعارات المنشورة.");
+  const items=(j.documents||[]).map(d=>{
+   const f=d.fields||{};
+   const title=f.title&&f.title.stringValue||"إشعار من الرواق";
+   const body=f.body&&f.body.stringValue||"";
+   const createdAt=f.createdAt&&f.createdAt.timestampValue||null;
+   return {title,body,createdAt};
+  }).filter(x=>x.title&&x.body&&x.createdAt)
+    .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  res.status(200).json({items});
+ }catch(e){res.status(500).json({error:e.message||"حدث خطأ أثناء تحميل الإشعارات."});}
+};
