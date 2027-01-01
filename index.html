@@ -4616,5 +4616,89 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
 })();
 </script>
 
+<style id="rwaq-enhancements-2346">
+  #rwaq-section-loading{position:fixed;inset:0;z-index:2147483100;display:none;place-items:center;background:#061f1d55;backdrop-filter:blur(2px)}
+  #rwaq-section-loading.open{display:grid}
+  #rwaq-section-loading-card{display:flex;align-items:center;gap:12px;padding:15px 20px;border:1px solid #c8ad70;border-radius:16px;background:#fffdf7;color:#0b3934;box-shadow:0 12px 34px #0003;font:700 14px Tahoma,Arial,sans-serif}
+  #rwaq-section-loading .spinner{width:22px;height:22px;border:3px solid #e5dcc5;border-top-color:#0b6a54;border-radius:50%;animation:rwaq-spin .75s linear infinite}
+  @keyframes rwaq-spin{to{transform:rotate(360deg)}}
+  .rwaq-section-share{display:inline-flex;align-items:center;gap:7px;margin:8px 0 12px;padding:8px 12px;border:1px solid #0b6653;border-radius:12px;background:#edf3e9;color:#0b5145;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer;transition:background .18s,border-color .18s}
+  .rwaq-section-share:hover{background:#e3ecdF;border-color:#c8ad70}
+  .rwaq-section-share-status{display:inline-block;margin-inline-start:8px;color:#617266;font-size:12px}
+  #rwaq-search-suggestions{display:none;flex-wrap:wrap;gap:7px;margin-top:8px;padding:10px;border:1px solid #d9d2bf;border-radius:13px;background:#fffdf7}
+  #rwaq-search-suggestions.open{display:flex}
+  #rwaq-search-suggestions button{padding:7px 10px;border:1px solid #0b6653;border-radius:999px;background:#f2f4ec;color:#0b5145;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}
+  #rwaq-search-suggestions button:hover{background:#e5eddf;border-color:#c8ad70}
+  @media(prefers-reduced-motion:reduce){#rwaq-section-loading .spinner{animation:none}}
+</style>
+<div id="rwaq-section-loading" aria-live="polite" aria-hidden="true">
+  <div id="rwaq-section-loading-card"><span class="spinner" aria-hidden="true"></span><span>جارٍ فتح القسم…</span></div>
+</div>
+<script id="rwaq-enhancements-2346">
+(function(){
+  const loading=document.getElementById("rwaq-section-loading");
+  let loadingTimer;
+  function showLoading(){
+    if(!loading)return;
+    clearTimeout(loadingTimer);
+    loading.classList.add("open");loading.setAttribute("aria-hidden","false");
+    loadingTimer=setTimeout(()=>{loading.classList.remove("open");loading.setAttribute("aria-hidden","true")},520);
+  }
+  document.querySelectorAll("#sections .nav-card").forEach(card=>card.addEventListener("click",showLoading));
+  const searchInput=document.getElementById("global-search-input");
+  const searchBox=document.getElementById("global-search");
+  if(searchInput&&searchBox){
+    const suggestions=document.createElement("div");
+    suggestions.id="rwaq-search-suggestions";
+    suggestions.setAttribute("aria-label","اقتراحات البحث");
+    searchBox.appendChild(suggestions);
+    const titles=[...document.querySelectorAll("main section.panel[id]")].map(panel=>{
+      const heading=panel.querySelector("h2,h3");
+      return heading?heading.textContent.trim():"";
+    }).filter(Boolean);
+    function showSuggestions(){
+      if(searchInput.value.trim()){suggestions.classList.remove("open");return;}
+      suggestions.replaceChildren();
+      titles.slice(0,8).forEach(title=>{
+        const button=document.createElement("button");button.type="button";button.textContent=title;
+        button.addEventListener("click",()=>{searchInput.value=title;searchInput.dispatchEvent(new Event("input",{bubbles:true}));suggestions.classList.remove("open");});
+        suggestions.appendChild(button);
+      });
+      suggestions.classList.toggle("open",titles.length>0);
+    }
+    searchInput.addEventListener("focus",showSuggestions);
+    searchInput.addEventListener("input",()=>suggestions.classList.remove("open"));
+    searchInput.addEventListener("keydown",event=>{if(event.key==="Escape")suggestions.classList.remove("open");});
+    document.addEventListener("click",event=>{if(!event.target.closest("#global-search"))suggestions.classList.remove("open");});
+  }
+  const greeting=document.querySelector(".welcome-copy");
+  if(greeting){
+    const hour=new Date().getHours();
+    const prefix=hour<12?"صباح الخير":hour<17?"نهارك سعيد":"مساء الخير";
+    greeting.textContent=prefix+"، أهلًا بك في رِواق بلتاجي. تصفّح المحتوى واختر ما ينفعك.";
+  }
+  document.querySelectorAll("main section.panel[id]").forEach(panel=>{
+    const heading=panel.querySelector("h2");
+    if(!heading||panel.querySelector(".rwaq-section-share"))return;
+    const button=document.createElement("button");
+    button.type="button";button.className="rwaq-section-share";
+    button.textContent="🔗 مشاركة رابط القسم";
+    const status=document.createElement("span");status.className="rwaq-section-share-status";status.setAttribute("aria-live","polite");
+    button.addEventListener("click",async()=>{
+      const url=location.origin+location.pathname+"#"+panel.id;
+      try{
+        if(navigator.share){await navigator.share({title:heading.textContent.trim(),url});status.textContent="";}
+        else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);status.textContent="تم نسخ رابط القسم ✓";}
+        else{
+          const field=document.createElement("textarea");field.value=url;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+          const copied=document.execCommand("copy");field.remove();status.textContent=copied?"تم نسخ رابط القسم ✓":"تعذر النسخ";
+        }
+      }catch(error){if(error&&error.name!=="AbortError")status.textContent="تعذرت المشاركة";}
+    });
+    heading.insertAdjacentElement("afterend",button);button.insertAdjacentElement("afterend",status);
+  });
+})();
+</script>
+
 </body>
 </html>
