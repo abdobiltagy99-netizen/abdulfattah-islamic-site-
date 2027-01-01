@@ -25,7 +25,7 @@ module.exports=async function handler(req,res){
  try{
   const auth=String(req.headers.authorization||"");
   if(!auth.startsWith("Bearer ")){res.status(401).json({error:"يلزم تسجيل دخول المالك."});return;}
-  const verify=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyC-vcmyQn-dH_NfdCMI-3-_NRM2-Ab3-eO4",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:auth.slice(7)})});
+  const verify=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyC-vcmyQn-dH_NfdCMI3-_NRM2-Ab3-eO4",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:auth.slice(7)})});
   const identity=await verify.json(),account=identity.users&&identity.users[0];
   if(!verify.ok||!account||String(account.email||"").toLowerCase()!==OWNER_EMAIL||account.emailVerified!==true){res.status(403).json({error:"هذه العملية متاحة لحساب المالك الموثّق فقط."});return;}
   const sections=Array.isArray(req.body&&req.body.sections)?req.body.sections:[];
