@@ -4861,8 +4861,33 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   customCtx.strokeStyle="#d8bd7b";customCtx.lineWidth=8;customCtx.strokeRect(38,38,w-76,h-76);
   customCtx.strokeStyle="rgba(232,207,145,.55)";customCtx.lineWidth=2;customCtx.strokeRect(58,58,w-116,h-116);
   customCtx.textAlign="center";customCtx.direction="rtl";customCtx.fillStyle="#e8cf91";customCtx.font="bold 38px Tahoma";customCtx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,155);
-  customCtx.font="150px Tahoma";customCtx.fillText(d.symbol,w/2,430);
-  if(addedEmojis.length){customCtx.font="58px Tahoma";const shown=addedEmojis.slice(-8);const gap=92;const start=w/2-((shown.length-1)*gap)/2;shown.forEach((emoji,i)=>customCtx.fillText(emoji,start+i*gap,555));}
+  if(current==="ramadan"){
+   // نفس الفانوس المصري المرسوم في البطاقة الجاهزة
+   customCtx.save();customCtx.translate(w/2,405);
+   customCtx.shadowColor="#e8cf91";customCtx.shadowBlur=24;
+   customCtx.strokeStyle="#d8bd7b";customCtx.fillStyle="#d8bd7b";customCtx.lineWidth=9;customCtx.lineJoin="round";
+   customCtx.beginPath();customCtx.moveTo(0,-205);customCtx.lineTo(0,-175);customCtx.stroke();
+   customCtx.beginPath();customCtx.arc(0,-215,27,Math.PI,0);customCtx.stroke();
+   customCtx.beginPath();customCtx.moveTo(-58,-165);customCtx.lineTo(0,-205);customCtx.lineTo(58,-165);customCtx.lineTo(45,-135);customCtx.lineTo(-45,-135);customCtx.closePath();customCtx.fill();
+   customCtx.fillStyle="#b84b32";customCtx.beginPath();customCtx.moveTo(-45,-135);customCtx.lineTo(45,-135);customCtx.lineTo(83,-65);customCtx.lineTo(68,105);customCtx.lineTo(-68,105);customCtx.lineTo(-83,-65);customCtx.closePath();customCtx.fill();
+   customCtx.fillStyle="#e7b85b";customCtx.beginPath();customCtx.moveTo(-45,-128);customCtx.lineTo(-8,-128);customCtx.lineTo(-8,95);customCtx.lineTo(-61,95);customCtx.lineTo(-74,-60);customCtx.closePath();customCtx.fill();
+   customCtx.fillStyle="#287c68";customCtx.beginPath();customCtx.moveTo(8,-128);customCtx.lineTo(45,-128);customCtx.lineTo(74,-60);customCtx.lineTo(61,95);customCtx.lineTo(8,95);customCtx.closePath();customCtx.fill();
+   customCtx.fillStyle="#f5d58a";customCtx.beginPath();customCtx.moveTo(-8,-115);customCtx.lineTo(8,-115);customCtx.lineTo(8,85);customCtx.lineTo(-8,85);customCtx.closePath();customCtx.fill();
+   customCtx.strokeStyle="#d8bd7b";customCtx.lineWidth=10;customCtx.strokeRect(-84,-70,168,18);customCtx.strokeRect(-70,90,140,17);
+   customCtx.beginPath();customCtx.moveTo(-68,108);customCtx.lineTo(-48,145);customCtx.lineTo(48,145);customCtx.lineTo(68,108);customCtx.closePath();customCtx.fill();
+   customCtx.beginPath();customCtx.moveTo(-48,145);customCtx.lineTo(0,185);customCtx.lineTo(48,145);customCtx.closePath();customCtx.fill();
+   customCtx.strokeStyle="#f7e5ad";customCtx.lineWidth=5;customCtx.beginPath();customCtx.moveTo(-34,-92);customCtx.lineTo(-34,65);customCtx.moveTo(34,-92);customCtx.lineTo(34,65);customCtx.stroke();
+   customCtx.fillStyle="#fff1bd";customCtx.shadowBlur=30;customCtx.beginPath();customCtx.arc(0,-15,25,0,Math.PI*2);customCtx.fill();
+   customCtx.restore();
+  }else{
+   customCtx.save();customCtx.textAlign="center";customCtx.shadowColor="#e8cf91";customCtx.shadowBlur=16;customCtx.font="150px Tahoma";customCtx.fillText(d.symbol,w/2,480);customCtx.restore();
+  }
+  if(addedEmojis.length){
+   customCtx.save();customCtx.textAlign="center";customCtx.shadowColor="#e8cf91";customCtx.shadowBlur=12;customCtx.font="58px Tahoma";
+   const orbit=[[-225,-105],[0,-175],[225,-105],[-260,65],[260,65],[-175,175],[0,205],[175,175]];
+   addedEmojis.slice(0,8).forEach((emoji,i)=>{const p=orbit[i];customCtx.fillText(emoji,w/2+p[0],405+p[1]);});
+   customCtx.restore();
+  }
   customCtx.fillStyle="#fff4d8";customCtx.font="bold 72px Tahoma";customCtx.fillText(d.title,w/2,650);
   customCtx.fillStyle="#e8cf91";customCtx.font="bold 36px Tahoma";customCtx.fillText(d.sub,w/2,745);
   const recipient=recipientInput.value.trim(),message=messageInput.value.trim()||d.line;
