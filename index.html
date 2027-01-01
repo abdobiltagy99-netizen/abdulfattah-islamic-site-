@@ -967,6 +967,7 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
         <div class="occasion-custom-head"><h3>تَخْصِيصُ بِطَاقَتِكَ</h3><p>اكتب اسم الشخص وعبارة التهنئة التي تريدها، ثم عاين النتيجة.</p></div>
         <label for="occasion-recipient">اسم الشخص (اختياري)</label><input id="occasion-recipient" type="text" maxlength="40" placeholder="مثال: أحمد">
         <label for="occasion-custom-message">عبارة التهنئة الخاصة بك</label><textarea id="occasion-custom-message" rows="3" maxlength="180" placeholder="اكتب تهنئتك هنا..."></textarea>
+        <label>إضافة رموز تعبيرية إلى البطاقة</label><p class="occasion-emoji-hint">اضغط على أي إيموجي لإضافته إلى تصميمك:</p><div id="occasion-emoji-picker" class="occasion-emoji-picker" aria-label="اختيار إيموجي"><button type="button" class="occasion-emoji-btn" data-emoji="🌙" aria-label="إضافة 🌙">🌙</button><button type="button" class="occasion-emoji-btn" data-emoji="⭐" aria-label="إضافة ⭐">⭐</button><button type="button" class="occasion-emoji-btn" data-emoji="✨" aria-label="إضافة ✨">✨</button><button type="button" class="occasion-emoji-btn" data-emoji="🏮" aria-label="إضافة 🏮">🏮</button><button type="button" class="occasion-emoji-btn" data-emoji="🎉" aria-label="إضافة 🎉">🎉</button><button type="button" class="occasion-emoji-btn" data-emoji="🎈" aria-label="إضافة 🎈">🎈</button><button type="button" class="occasion-emoji-btn" data-emoji="🎊" aria-label="إضافة 🎊">🎊</button><button type="button" class="occasion-emoji-btn" data-emoji="🍬" aria-label="إضافة 🍬">🍬</button><button type="button" class="occasion-emoji-btn" data-emoji="🐑" aria-label="إضافة 🐑">🐑</button><button type="button" class="occasion-emoji-btn" data-emoji="🕋" aria-label="إضافة 🕋">🕋</button><button type="button" class="occasion-emoji-btn" data-emoji="🕌" aria-label="إضافة 🕌">🕌</button><button type="button" class="occasion-emoji-btn" data-emoji="📿" aria-label="إضافة 📿">📿</button><button type="button" class="occasion-emoji-btn" data-emoji="🌹" aria-label="إضافة 🌹">🌹</button><button type="button" class="occasion-emoji-btn" data-emoji="🤍" aria-label="إضافة 🤍">🤍</button><button type="button" class="occasion-emoji-btn" data-emoji="💚" aria-label="إضافة 💚">💚</button><button type="button" class="occasion-emoji-btn" data-emoji="🌸" aria-label="إضافة 🌸">🌸</button><button type="button" class="occasion-emoji-btn" data-emoji="☪️" aria-label="إضافة ☪️">☪️</button><button type="button" class="occasion-emoji-btn" data-emoji="🪽" aria-label="إضافة 🪽">🪽</button><button type="button" class="occasion-emoji-btn" data-emoji="⛰️" aria-label="إضافة ⛰️">⛰️</button><button type="button" class="occasion-emoji-btn" data-emoji="🕯️" aria-label="إضافة 🕯️">🕯️</button></div><div class="occasion-custom-actions"><button type="button" id="occasion-emoji-remove">حذف آخر إيموجي</button><button type="button" id="occasion-emoji-clear">مسح الإيموجي المضافة</button></div>
         <div class="occasion-custom-actions"><button type="button" id="occasion-custom-back">← العودة إلى البطاقات</button><button type="button" id="occasion-custom-clear">مسح التخصيص</button></div>
         <div class="occasion-preview-wrap"><canvas id="occasion-custom-canvas" width="1080" height="1350" role="img" aria-label="معاينة البطاقة المخصصة"></canvas><div class="occasion-actions"><button type="button" id="occasion-custom-download">⬇️ تحميل البطاقة المخصصة</button><button type="button" id="occasion-custom-share">↗️ مشاركة البطاقة المخصصة</button></div><p id="occasion-custom-status" class="occasion-status" aria-live="polite"></p></div>
       </div>
@@ -4739,7 +4740,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
 #occasion-cards .occasion-customizer[hidden]{display:none}
 #occasion-cards .occasion-customizer label{display:block;margin:12px 0 6px;color:#0b3934;font-weight:700}
 #occasion-cards .occasion-customizer input,#occasion-cards .occasion-customizer textarea{width:100%;padding:11px 12px;border:1px solid #d9d2bf;border-radius:10px;background:white;color:#20312d;font:inherit;resize:vertical}
-#occasion-cards .occasion-custom-head{text-align:center}
+#occasion-cards .occasion-emoji-hint{margin:0;color:#65736c;font-size:13px}#occasion-cards .occasion-emoji-picker{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}#occasion-cards .occasion-emoji-btn{width:43px;height:43px;border:1px solid #c8ad70;border-radius:11px;background:#fff;color:#123d34;font:26px Tahoma;cursor:pointer}#occasion-cards .occasion-emoji-btn:hover{background:#efe5c9;transform:translateY(-1px)}#occasion-cards .occasion-custom-head{text-align:center}
 #occasion-cards .occasion-custom-head h3{margin:0 0 6px;color:#0b3934}
 #occasion-cards .occasion-custom-head p{margin:0;color:#65736c;line-height:1.8}
 #occasion-cards .occasion-custom-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -4851,6 +4852,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  const openCustom=document.getElementById("occasion-open-custom");
  const recipientInput=document.getElementById("occasion-recipient");
  const messageInput=document.getElementById("occasion-custom-message");
+ const addedEmojis=[];
  function renderCustom(){
   if(!customCtx)return;
   const w=customCanvas.width,h=customCanvas.height,d=data[current];
@@ -4859,7 +4861,8 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   customCtx.strokeStyle="#d8bd7b";customCtx.lineWidth=8;customCtx.strokeRect(38,38,w-76,h-76);
   customCtx.strokeStyle="rgba(232,207,145,.55)";customCtx.lineWidth=2;customCtx.strokeRect(58,58,w-116,h-116);
   customCtx.textAlign="center";customCtx.direction="rtl";customCtx.fillStyle="#e8cf91";customCtx.font="bold 38px Tahoma";customCtx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,155);
-  customCtx.font="150px Tahoma";customCtx.fillText(d.symbol,w/2,490);
+  customCtx.font="150px Tahoma";customCtx.fillText(d.symbol,w/2,430);
+  if(addedEmojis.length){customCtx.font="58px Tahoma";const shown=addedEmojis.slice(-8);const gap=92;const start=w/2-((shown.length-1)*gap)/2;shown.forEach((emoji,i)=>customCtx.fillText(emoji,start+i*gap,555));}
   customCtx.fillStyle="#fff4d8";customCtx.font="bold 72px Tahoma";customCtx.fillText(d.title,w/2,650);
   customCtx.fillStyle="#e8cf91";customCtx.font="bold 36px Tahoma";customCtx.fillText(d.sub,w/2,745);
   const recipient=recipientInput.value.trim(),message=messageInput.value.trim()||d.line;
@@ -4873,7 +4876,10 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  openCustom.addEventListener("click",()=>{originalView.hidden=true;openCustom.hidden=true;customView.hidden=false;renderCustom();});
  document.getElementById("occasion-custom-back").addEventListener("click",()=>{customView.hidden=true;originalView.hidden=false;openCustom.hidden=false;});
  [recipientInput,messageInput].forEach(el=>el.addEventListener("input",renderCustom));
- document.getElementById("occasion-custom-clear").addEventListener("click",()=>{recipientInput.value="";messageInput.value="";renderCustom();});
+ document.querySelectorAll("#occasion-emoji-picker [data-emoji]").forEach(btn=>btn.addEventListener("click",()=>{if(addedEmojis.length>=8){document.getElementById("occasion-custom-status").textContent="يمكنك إضافة ٨ إيموجي كحد أقصى.";return;}addedEmojis.push(btn.dataset.emoji);renderCustom();document.getElementById("occasion-custom-status").textContent="تمت إضافة "+btn.dataset.emoji+" إلى البطاقة.";}));
+ document.getElementById("occasion-emoji-remove").addEventListener("click",()=>{addedEmojis.pop();renderCustom();});
+ document.getElementById("occasion-emoji-clear").addEventListener("click",()=>{addedEmojis.length=0;renderCustom();});
+ document.getElementById("occasion-custom-clear").addEventListener("click",()=>{recipientInput.value="";messageInput.value="";addedEmojis.length=0;renderCustom();});
  document.querySelectorAll("#occasion-picker [data-occasion]").forEach(btn=>btn.addEventListener("click",()=>{setTimeout(()=>{if(!customView.hidden)renderCustom()},0)}));
  document.getElementById("occasion-custom-download").addEventListener("click",()=>{const a=document.createElement("a");a.download="بطاقة-مخصصة-"+data[current].title+".png";a.href=customCanvas.toDataURL("image/png");a.click();document.getElementById("occasion-custom-status").textContent="تم تجهيز البطاقة المخصصة للتحميل."});
  document.getElementById("occasion-custom-share").addEventListener("click",async()=>{const status=document.getElementById("occasion-custom-status");try{const blob=await new Promise(resolve=>customCanvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("no blob");const file=new File([blob],"بطاقة-مخصصة.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:data[current].title});status.textContent="تم فتح خيارات المشاركة."}else{const a=document.createElement("a");a.download=file.name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status.textContent="تم تنزيل البطاقة لتشاركها بنفسك."}}catch(e){if(e.name!=="AbortError")status.textContent="تعذرت المشاركة؛ حمّل البطاقة أولًا."}});
