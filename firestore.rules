@@ -23,10 +23,11 @@ service cloud.firestore {
       match /messages/{messageId} {
         allow read: if owner() || (signedIn() && request.auth.uid == threadId);
         allow create: if signedIn()
-          && request.resource.data.keys().hasOnly(['text','senderUid','senderRole','senderName','createdAt','imageUrl'])
+          && request.resource.data.keys().hasOnly(['text','senderUid','senderRole','senderName','createdAt','imageUrl','imageData'])
           && request.resource.data.senderUid == request.auth.uid
           && request.resource.data.text is string
           && request.resource.data.text.size() <= 3000
+          && (!('imageData' in request.resource.data) || (request.resource.data.imageData is string && request.resource.data.imageData.size() <= 550000))
           && (
             (request.auth.uid == threadId && request.resource.data.senderRole == 'visitor')
             || (owner() && request.resource.data.senderRole == 'owner')
