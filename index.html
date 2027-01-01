@@ -751,22 +751,41 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
   }
 </style>
 <style id="rwaq-gold-navigation-style">
-  /* شريط التنقل العلوي: خلفية ذهبية ونص وأيقونات خضراء */
+  /* أزرار شريط التنقل بإطار أخضر ناعم مع تمييز الوجهة الحالية */
   .rwaq-top-nav{
     background:linear-gradient(135deg,#e8d39b,#c8ad70)!important;
     border:1px solid #a88b4d!important;
   }
   .rwaq-top-nav a,
-  .rwaq-top-nav a *,
   .rwaq-top-nav a:visited{
     color:#0b3934!important;
+    border:1px solid #0b3934!important;
+    border-radius:13px!important;
+    background:#f0dfb3!important;
+    box-shadow:inset 0 0 0 1px #0b39340d;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
   }
-  .rwaq-top-nav a:hover,
-  .rwaq-top-nav a:focus-visible,
-  .rwaq-top-nav a:first-child{
-    background:#f3e6c4!important;
+  .rwaq-top-nav a *,
+  .rwaq-top-nav a:visited *{color:#0b3934!important}
+  .rwaq-top-nav a[aria-current="location"]{
+    background:#0b3934!important;
     border-color:#0b3934!important;
+    color:#fff1c9!important;
+    box-shadow:0 3px 10px #0b393433,inset 0 0 0 1px #e8d39b!important;
+  }
+  .rwaq-top-nav a[aria-current="location"] *{color:#fff1c9!important}
+  .rwaq-top-nav a:hover,
+  .rwaq-top-nav a:focus-visible{
+    background:#f7ebcf!important;
+    border-color:#07584c!important;
     color:#0b3934!important;
+    transform:translateY(-1px);
+    outline:none;
+    box-shadow:0 0 0 2px #0b393422!important;
+  }
+  .rwaq-top-nav a[aria-current="location"]:hover,
+  .rwaq-top-nav a[aria-current="location"]:focus-visible{
+    background:#155247!important;color:#fff1c9!important;
   }
 </style>
 </head>
@@ -4458,5 +4477,29 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
 })();
 </script>
 
+<script id="rwaq-navigation-current-state">
+(function(){
+  const nav=document.querySelector('.rwaq-top-nav');
+  if(!nav)return;
+  const links=Array.from(nav.querySelectorAll('a[href^="#"]'));
+  function markCurrent(){
+    const hash=location.hash||'#top';
+    links.forEach(link=>{
+      if(link.getAttribute('href')===hash) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  links.forEach(link=>link.addEventListener('click',()=>{
+    const hash=link.getAttribute('href');
+    links.forEach(item=>{
+      if(item===link)item.setAttribute('aria-current','location');
+      else item.removeAttribute('aria-current');
+    });
+    if(hash==='#top') links[0].setAttribute('aria-current','location');
+  }));
+  window.addEventListener('hashchange',markCurrent);
+  markCurrent();
+})();
+</script>
 </body>
 </html>
