@@ -5479,7 +5479,20 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
  const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");};
  const ownerButton=$("rwaq-owner-publish-open");
  function syncOwnerButton(user){const allowed=!!user&&String(user.email||"").toLowerCase()===ownerEmail&&user.emailVerified===true;if(ownerButton)ownerButton.hidden=!allowed;}
- auth.onAuthStateChanged(user=>syncOwnerButton(user));
+ async function announceNewSections(user){
+  if(!user||String(user.email||"").toLowerCase()!==ownerEmail||user.emailVerified!==true)return;
+  try{
+   const sections=[...document.querySelectorAll("main section.panel[id]")].map(panel=>{
+    const card=[...document.querySelectorAll(".nav-card[href^='#']")].find(a=>a.getAttribute("href")==="#"+panel.id);
+    const name=card?.querySelector("strong")?.textContent?.trim()||panel.querySelector("h2")?.textContent?.trim()||panel.id;
+    return {id:panel.id,name};
+   });
+   if(!sections.length)return;
+   const idToken=await user.getIdToken();
+   await fetch("/api/announce-new-sections",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({sections})});
+  }catch(e){console.warn("تعذر فحص الأقسام الجديدة.",e);}
+ }
+ auth.onAuthStateChanged(user=>{syncOwnerButton(user);if(user)setTimeout(()=>announceNewSections(user),1800);});
  if(ownerButton)ownerButton.addEventListener("click",()=>{const user=auth.currentUser;const allowed=!!user&&String(user.email||"").toLowerCase()===ownerEmail&&user.emailVerified===true;if(!allowed){status("زر الإرسال متاح لحساب المالك الموثّق فقط.");return;} $("rwaq-push-owner").hidden=false;open();status("اكتب عنوان الإشعار ونصه ثم أرسله للمشتركين.");});
  const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true");};
  $("rwaq-push-close").addEventListener("click",close);
@@ -5522,7 +5535,11 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
     const date=item.createdAt?new Date(item.createdAt):null;
     time.textContent=date&&!Number.isNaN(date.getTime())?"وقت النشر: "+date.toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}):"وقت النشر غير متاح";
     if(date&&!Number.isNaN(date.getTime()))time.dateTime=date.toISOString();
-    card.append(title,body,time);feed.append(card);
+    if(item.url&&/^\/#[-a-z0-9]+$/i.test(item.url)){
+     const link=document.createElement("a");link.href=item.url;link.style.cssText="display:block;color:inherit;text-decoration:none";
+     link.append(title,body,time);card.append(link);
+    }else card.append(title,body,time);
+    feed.append(card);
    });
   }catch(e){feed.replaceChildren();const error=document.createElement("p");error.className="rwaq-feed-empty";error.textContent=e.message||"تعذر تحميل الإشعارات.";feed.append(error);}
  }
