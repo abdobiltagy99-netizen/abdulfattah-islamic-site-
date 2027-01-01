@@ -961,7 +961,7 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
 
      
     <section class="panel" id="occasion-cards" aria-labelledby="occasion-cards-title" hidden>
-      <div class="occasion-head"><div><p class="occasion-kicker">۞ رِوَاقُ بِلْتَاجِي ۞</p><h2 id="occasion-cards-title">🎉 بطاقات المناسبات الإسلامية</h2><p class="intro">اختر المناسبة لتظهر بطاقة تهنئة بهوية الرواق، ثم حمّلها أو شاركها.</p></div></div>
+      <div class="occasion-head"><div><p class="occasion-kicker">۞ رِوَاقُ بِلْتَاجِي ۞</p><h2 id="occasion-cards-title">🎉 بطاقات المناسبات الإسلامية</h2><p class="intro">اختر البطاقة التي تريدها بهوية الرواق، ثم حمّلها أو شاركها.</p></div></div>
       <div class="occasion-layout">
         <div class="occasion-picker" id="occasion-picker" aria-label="اختيار المناسبة">
           <button type="button" class="occasion-choice active" data-occasion="ramadan">🏮 رمضان المبارك</button>
@@ -971,6 +971,7 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
           <button type="button" class="occasion-choice" data-occasion="arafah">🕋 يوم عرفة</button>
           <button type="button" class="occasion-choice" data-occasion="hijri">🌙 رأس السنة الهجرية</button>
           <button type="button" class="occasion-choice" data-occasion="isra">⭐ الإسراء والمعراج</button>
+          <button type="button" class="occasion-choice" data-occasion="salawat">📿 الصلاة على النبي ﷺ</button>
         </div>
         <div class="occasion-preview-wrap">
           <canvas id="occasion-canvas" width="1080" height="1350" role="img" aria-label="معاينة بطاقة التهنئة"></canvas>
@@ -4753,7 +4754,8 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   qadr:{title:"ليلة قدر مباركة",line:"نسأل الله أن يكتب لكم فيها الرحمة والمغفرة والقبول",symbol:"✨",sub:"ليلة خير من ألف شهر"},
   arafah:{title:"يوم عرفة مبارك",line:"تقبّل الله دعاءكم وصالح أعمالكم، وكتب لكم الخير",symbol:"🕋",sub:"يوم عظيم وفضل كريم"},
   hijri:{title:"عام هجري مبارك",line:"جعله الله عامًا مليئًا بالطاعة والسلام والخير",symbol:"🌙",sub:"كل عام وأنتم إلى الله أقرب"},
-  isra:{title:"ذكرى الإسراء والمعراج",line:"نسأل الله أن يملأ قلوبنا إيمانًا ويقينًا",symbol:"⭐",sub:"ذكرى تحمل معاني الإيمان والصلاة"}
+  isra:{title:"ذكرى الإسراء والمعراج",line:"نسأل الله أن يملأ قلوبنا إيمانًا ويقينًا",symbol:"⭐",sub:"ذكرى تحمل معاني الإيمان والصلاة"},
+  salawat:{title:"الصلاة على النبي ﷺ",line:"اللهم صلِّ وسلم على نبينا محمد",symbol:"📿",sub:"ذكرٌ ودعاءٌ واتباعٌ للسنة"}
  };
  let current="ramadan";
  function draw(){
