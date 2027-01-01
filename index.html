@@ -961,22 +961,22 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
 
      
     <section class="panel" id="occasion-cards" aria-labelledby="occasion-cards-title" hidden>
-      <div class="occasion-head"><div><p class="occasion-kicker">۞ رِوَاقُ بِلْتَاجِي ۞</p><h2 id="occasion-cards-title">🎉 بطاقات المناسبات الإسلامية</h2><p class="intro">اختر البطاقة التي تريدها بهوية الرواق، ثم حمّلها أو شاركها.</p></div></div>
+      <div class="occasion-head"><div><p class="occasion-kicker">۞ رِوَاقُ بِلْتَاجِي ۞</p><h2 id="occasion-cards-title">🎉 بِطَاقَاتُ الْمُنَاسَبَاتِ الْإِسْلَامِيَّةِ</h2><p class="intro">اِخْتَرِ الْبِطَاقَةَ الَّتِي تُرِيدُهَا بِهُوِيَّةِ الرِّوَاقِ، ثُمَّ حَمِّلْهَا أَوْ شَارِكْهَا.</p></div></div>
       <div class="occasion-layout">
-        <div class="occasion-picker" id="occasion-picker" aria-label="اختيار المناسبة">
-          <button type="button" class="occasion-choice active" data-occasion="ramadan">🏮 رمضان المبارك</button>
-          <button type="button" class="occasion-choice" data-occasion="fitr">🌙 عيد الفطر</button>
-          <button type="button" class="occasion-choice" data-occasion="adha">🐑 عيد الأضحى</button>
-          <button type="button" class="occasion-choice" data-occasion="qadr">✨ ليلة القدر</button>
-          <button type="button" class="occasion-choice" data-occasion="arafah">🕋 يوم عرفة</button>
-          <button type="button" class="occasion-choice" data-occasion="hijri">🌙 رأس السنة الهجرية</button>
-          <button type="button" class="occasion-choice" data-occasion="isra">⭐ الإسراء والمعراج</button>
-          <button type="button" class="occasion-choice" data-occasion="salawat">📿 الصلاة على النبي ﷺ</button>
+        <div class="occasion-picker" id="occasion-picker" aria-label="اِخْتِيَارُ الْمُنَاسَبَةِ">
+          <button type="button" class="occasion-choice active" data-occasion="ramadan">🏮 رَمَضَانُ الْمُبَارَكُ</button>
+          <button type="button" class="occasion-choice" data-occasion="fitr">🌙 عِيدُ الْفِطْرِ</button>
+          <button type="button" class="occasion-choice" data-occasion="adha">🐑 عِيدُ الْأَضْحَى</button>
+          <button type="button" class="occasion-choice" data-occasion="qadr">✨ لَيْلَةُ الْقَدْرِ</button>
+          <button type="button" class="occasion-choice" data-occasion="arafah">🕋 يَوْمُ عَرَفَةَ</button>
+          <button type="button" class="occasion-choice" data-occasion="hijri">🌙 رَأْسُ السَّنَةِ الْهِجْرِيَّةِ</button>
+          <button type="button" class="occasion-choice" data-occasion="isra">⭐ الْإِسْرَاءُ وَالْمِعْرَاجُ</button>
+          <button type="button" class="occasion-choice" data-occasion="salawat">📿 الصَّلَاةُ عَلَى النَّبِيِّ ﷺ</button>
         </div>
         <div class="occasion-preview-wrap">
-          <canvas id="occasion-canvas" width="1080" height="1350" role="img" aria-label="معاينة بطاقة التهنئة"></canvas>
-          <div class="occasion-actions"><button type="button" id="occasion-download">⬇️ تحميل البطاقة</button><button type="button" id="occasion-share">↗️ مشاركة البطاقة</button></div>
-          <p id="occasion-status" class="occasion-status" aria-live="polite">اختر المناسبة ثم حمّل البطاقة أو شاركها.</p>
+          <canvas id="occasion-canvas" width="1080" height="1350" role="img" aria-label="مُعَايَنَةُ بِطَاقَةِ التَّهْنِئَةِ"></canvas>
+          <div class="occasion-actions"><button type="button" id="occasion-download">⬇️ تَحْمِيلُ الْبِطَاقَةِ</button><button type="button" id="occasion-share">↗️ مُشَارَكَةُ الْبِطَاقَةِ</button></div>
+          <p id="occasion-status" class="occasion-status" aria-live="polite">اِخْتَرِ الْمُنَاسَبَةَ، ثُمَّ حَمِّلِ الْبِطَاقَةَ أَوْ شَارِكْهَا.</p>
         </div>
       </div>
     </section>
@@ -4748,14 +4748,14 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  if(!canvas)return;
  const ctx=canvas.getContext("2d");
  const data={
-  ramadan:{title:"رمضان كريم",line:"تقبّل الله صيامكم وقيامكم، وملأ أيامكم بالخير والبركة",symbol:"🏮",sub:"أهلاً بشهر الرحمة والقرآن"},
-  fitr:{title:"عيد فطر مبارك",line:"تقبّل الله طاعاتكم، وأعاد العيد عليكم بالخير واليُمن والبركات",symbol:"🌙",sub:"كل عام وأنتم بخير"},
-  adha:{title:"عيد أضحى مبارك",line:"أضحى مبارك، تقبّل الله منا ومنكم صالح الأعمال",symbol:"🐑",sub:"أيامكم فرح وطمأنينة"},
-  qadr:{title:"ليلة قدر مباركة",line:"نسأل الله أن يكتب لكم فيها الرحمة والمغفرة والقبول",symbol:"✨",sub:"ليلة خير من ألف شهر"},
-  arafah:{title:"يوم عرفة مبارك",line:"تقبّل الله دعاءكم وصالح أعمالكم، وكتب لكم الخير",symbol:"🕋",sub:"يوم عظيم وفضل كريم"},
-  hijri:{title:"عام هجري مبارك",line:"جعله الله عامًا مليئًا بالطاعة والسلام والخير",symbol:"🌙",sub:"كل عام وأنتم إلى الله أقرب"},
-  isra:{title:"ذكرى الإسراء والمعراج",line:"نسأل الله أن يملأ قلوبنا إيمانًا ويقينًا",symbol:"⭐",sub:"ذكرى تحمل معاني الإيمان والصلاة"},
-  salawat:{title:"الصلاة على النبي ﷺ",line:"اللهم صلِّ وسلم على نبينا محمد",symbol:"📿",sub:"ذكرٌ ودعاءٌ واتباعٌ للسنة"}
+  ramadan:{title:"رَمَضَانُ كَرِيمٌ",line:"تَقَبَّلَ اللَّهُ صِيَامَكُمْ وَقِيَامَكُمْ، وَمَلَأَ أَيَّامَكُمْ بِالْخَيْرِ وَالْبَرَكَةِ",symbol:"🏮",sub:"أَهْلًا بِشَهْرِ الرَّحْمَةِ وَالْقُرْآنِ"},
+  fitr:{title:"عِيدُ فِطْرٍ مُبَارَكٌ",line:"تَقَبَّلَ اللَّهُ طَاعَاتِكُمْ، وَأَعَادَ الْعِيدَ عَلَيْكُمْ بِالْخَيْرِ وَالْيُمْنِ وَالْبَرَكَاتِ",symbol:"🌙",sub:"كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ"},
+  adha:{title:"عِيدُ أَضْحًى مُبَارَكٌ",line:"أَضْحًى مُبَارَكٌ، تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ صَالِحَ الْأَعْمَالِ",symbol:"🐑",sub:"أَيَّامُكُمْ فَرَحٌ وَطُمَأْنِينَةٌ"},
+  qadr:{title:"لَيْلَةُ قَدْرٍ مُبَارَكَةٌ",line:"نَسْأَلُ اللَّهَ أَنْ يَكْتُبَ لَكُمْ فِيهَا الرَّحْمَةَ وَالْمَغْفِرَةَ وَالْقَبُولَ",symbol:"✨",sub:"لَيْلَةٌ خَيْرٌ مِنْ أَلْفِ شَهْرٍ"},
+  arafah:{title:"يَوْمُ عَرَفَةَ مُبَارَكٌ",line:"تَقَبَّلَ اللَّهُ دُعَاءَكُمْ وَصَالِحَ أَعْمَالِكُمْ، وَكَتَبَ لَكُمُ الْخَيْرَ",symbol:"🕋",sub:"يَوْمٌ عَظِيمٌ وَفَضْلٌ كَرِيمٌ"},
+  hijri:{title:"عَامٌ هِجْرِيٌّ مُبَارَكٌ",line:"جَعَلَهُ اللَّهُ عَامًا مَلِيئًا بِالطَّاعَةِ وَالسَّلَامِ وَالْخَيْرِ",symbol:"🌙",sub:"كُلُّ عَامٍ وَأَنْتُمْ إِلَى اللَّهِ أَقْرَبُ"},
+  isra:{title:"ذِكْرَى الْإِسْرَاءِ وَالْمِعْرَاجِ",line:"نَسْأَلُ اللَّهَ أَنْ يَمْلَأَ قُلُوبَنَا إِيمَانًا وَيَقِينًا",symbol:"⭐",sub:"ذِكْرَى تَحْمِلُ مَعَانِيَ الْإِيمَانِ وَالصَّلَاةِ"},
+  salawat:{title:"الصَّلَاةُ عَلَى النَّبِيِّ ﷺ",line:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",symbol:"📿",sub:"ذِكْرٌ وَدُعَاءٌ وَاتِّبَاعٌ لِلسُّنَّةِ"}
  };
  let current="ramadan";
  function draw(){
@@ -4775,7 +4775,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   words.forEach(word=>{let test=line?line+" "+word:word;if(ctx.measureText(test).width>820&&line){lines.push(line);line=word}else line=test});
   if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,w/2,875+i*62));
   ctx.strokeStyle="#d8bd7b";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(220,1100);ctx.lineTo(860,1100);ctx.stroke();
-  ctx.fillStyle="#e8cf91";ctx.font="bold 30px Tahoma";ctx.fillText("مع أطيب التهاني",w/2,1170);
+  ctx.fillStyle="#e8cf91";ctx.font="bold 30px Tahoma";ctx.fillText("مَعَ أَطْيَبِ التَّهَانِي",w/2,1170);
   ctx.fillStyle="#fff4d8";ctx.font="bold 34px Tahoma";ctx.fillText("۞ رِوَاقُ بِلْتَاجِي ۞",w/2,1245);
  }
  document.querySelectorAll("#occasion-picker [data-occasion]").forEach(btn=>btn.addEventListener("click",()=>{current=btn.dataset.occasion;document.querySelectorAll("#occasion-picker .occasion-choice").forEach(x=>x.classList.toggle("active",x===btn));draw();}));
