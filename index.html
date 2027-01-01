@@ -717,20 +717,36 @@ body.rwaq-reading-mode #rwaq-experience-tools:focus-within,body.rwaq-reading-mod
 
 
 <style id="rwaq-gold-button-frames">
-  /* إطار ذهبي موحّد لكل أزرار الموقع مع الحفاظ على ألوانها وأشكالها */
-  button,
-  input[type="button"],
-  input[type="submit"],
-  input[type="reset"],
-  [role="button"]{
+  /* إطار ذهبي موحّد لكل عناصر التحكم والبطاقات والروابط المصممة كأزرار */
+  :is(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    [role="button"],
+    [onclick],
+    summary,
+    a.nav-card,
+    a.welcome-button,
+    .sermon-links a,
+    .live-broadcast-card > a
+  ){
     border:1px solid var(--gold,#c8ad70)!important;
   }
-  button:focus-visible,
-  input[type="button"]:focus-visible,
-  input[type="submit"]:focus-visible,
-  input[type="reset"]:focus-visible,
-  [role="button"]:focus-visible{
-    outline:2px solid var(--gold,#c8ad70);
+  :is(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    [role="button"],
+    [onclick],
+    summary,
+    a.nav-card,
+    a.welcome-button,
+    .sermon-links a,
+    .live-broadcast-card > a
+  ):focus-visible{
+    outline:2px solid var(--gold,#c8ad70)!important;
     outline-offset:3px;
   }
 </style>
