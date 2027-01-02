@@ -72,9 +72,21 @@ module.exports=async function handler(req,res){
    }));
    sent+=results.filter(x=>x.ok).length;failed+=results.filter(x=>!x.ok).length;
   }
-  const historyUrl=new URL(historyBase);historyUrl.searchParams.set("documentId",crypto.randomUUID());
-  const history=await fetch(historyUrl,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({fields:{title:{stringValue:title},body:{stringValue:body},sent:{integerValue:String(sent)},total:{integerValue:String(tokens.length)},createdAt:{timestampValue:new Date().toISOString()}}})});
-  if(!history.ok)throw new Error("تم تنفيذ الإرسال، لكن تعذر حفظه في سجل الإشعارات.");
+  const historyId=crypto.randomUUID();
+  const createdAt=new Date().toISOString();
+  const historyUrl=new URL(historyBase);historyUrl.searchParams.set("documentId",historyId);
+  const history=await fetch(historyUrl,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({fields:{title:{stringValue:title},body:{stringValue:body},sent:{integerValue:String(sent)},total:{integerValue:String(tokens.length)},createdAt:{timestampValue:createdAt}}})});
+  const historyResult=await history.json().catch(()=>({}));
+  if(!history.ok)throw new Error("تم تنفيذ الإرسال، لكن فشل حفظ سجل الإشعار في Firestore (HTTP "+history.status+").");
+  const verifyUrl=historyBase+"/"+encodeURIComponent(historyId);
+  const verifyHistory=await fetch(verifyUrl,{headers:{Authorization:"Bearer "+token}});
+  const verifyData=await verifyHistory.json().catch(()=>({}));
+  const savedFields=verifyData.fields||{};
+  const savedTitle=savedFields.title&&savedFields.title.stringValue;
+  const savedBody=savedFields.body&&savedFields.body.stringValue;
+  if(!verifyHistory.ok||savedTitle!==title||savedBody!==body){
+   throw new Error("أُرسل الإشعار، لكن فشل التحقق من وجوده في سجل Firestore بعد الحفظ. كود القراءة: "+verifyHistory.status+".");
+  }
   if(tokens.length===0){
    res.status(200).json({sent:0,failed:0,total:0,warning:"لا يوجد أي جهاز مسجل حاليًا في قائمة المشتركين. يجب تفعيل الإشعارات من جهاز واحد على الأقل."});return;
   }
