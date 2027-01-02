@@ -5454,13 +5454,8 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
    <label for="rwaq-push-message-body">نص الإشعار</label>
    <textarea id="rwaq-push-message-body" maxlength="240" placeholder="اكتب رسالة قصيرة للمشتركين…"></textarea>
    <button id="rwaq-push-send" type="button">إرسال لكل المشتركين</button>
-   <button id="rwaq-push-history-toggle" type="button" style="margin-top:9px;background:#f4ecd7;color:#0b3934">الإشعارات السابقة</button>
-   <div id="rwaq-push-history" hidden style="margin-top:14px;display:none;max-height:310px;overflow:auto;text-align:right">
-    <p id="rwaq-push-history-status" style="margin:6px 0">اضغط لعرض سجل الإشعارات.</p>
-    <div id="rwaq-push-history-list" style="display:grid;gap:9px"></div>
-   </div>
   </div>
-  <section aria-label="الإشعارات المنشورة">
+  <section id="rwaq-public-feed-section" aria-label="الإشعارات المنشورة">
    <h3 style="margin:14px 0 8px;color:var(--emerald,#0b3934)">الإشعارات المنشورة</h3>
    <div id="rwaq-public-feed" aria-live="polite"><p class="rwaq-feed-empty">جارٍ تحميل الإشعارات…</p></div>
   </section>
@@ -5493,7 +5488,7 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
   }catch(e){console.warn("تعذر فحص الأقسام الجديدة.",e);}
  }
  auth.onAuthStateChanged(user=>{syncOwnerButton(user);if(user)setTimeout(()=>announceNewSections(user),1800);});
- if(ownerButton)ownerButton.addEventListener("click",()=>{const user=auth.currentUser;const allowed=!!user&&String(user.email||"").toLowerCase()===ownerEmail&&user.emailVerified===true;if(!allowed){status("زر الإرسال متاح لحساب المالك الموثّق فقط.");return;} $("rwaq-push-owner").hidden=false;open();status("اكتب عنوان الإشعار ونصه ثم أرسله للمشتركين.");});
+ if(ownerButton)ownerButton.addEventListener("click",()=>{const user=auth.currentUser;const allowed=!!user&&String(user.email||"").toLowerCase()===ownerEmail&&user.emailVerified===true;if(!allowed){status("زر الإرسال متاح لحساب المالك الموثّق فقط.");return;} $("rwaq-push-owner").hidden=false;$("rwaq-public-feed-section").hidden=true;open();status("اكتب عنوان الإشعار ونصه ثم أرسله للمشتركين.");});
  const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true");};
  $("rwaq-push-close").addEventListener("click",close);
  modal.addEventListener("click",e=>{if(e.target===modal)close();});
@@ -5582,34 +5577,9 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
  window.addEventListener("focus",refreshUnreadCount);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshUnreadCount();});
  setInterval(refreshUnreadCount,60000);
- bell.addEventListener("click",()=>{open();$("rwaq-push-owner").hidden=true;loadPublicNotifications(true);status(Notification.permission==="granted"?"الإشعارات مسموح بها على هذا الجهاز.":"اضغط «تفعيل الإشعارات» للسماح بوصول إشعارات الرواق.");});
+ bell.addEventListener("click",()=>{open();$("rwaq-push-owner").hidden=true;$("rwaq-public-feed-section").hidden=false;loadPublicNotifications(true);status(Notification.permission==="granted"?"الإشعارات مسموح بها على هذا الجهاز.":"اضغط «تفعيل الإشعارات» للسماح بوصول إشعارات الرواق.");});
  $("rwaq-push-enable-open").addEventListener("click",async()=>{open();$("rwaq-push-owner").hidden=true;const btn=$("rwaq-push-enable-open");btn.disabled=true;status("جارٍ تفعيل الإشعارات…");try{await subscribe();}catch(e){status(e.message||"تعذر تفعيل الإشعارات.");}finally{btn.disabled=false;}});
 
- $("rwaq-push-history-toggle").addEventListener("click",async()=>{
-  const box=$("rwaq-push-history"),list=$("rwaq-push-history-list"),label=$("rwaq-push-history-toggle");
-  const opening=box.hidden;
-  box.hidden=!opening;box.style.display=opening?"block":"none";
-  if(!opening){label.textContent="الإشعارات السابقة";return;}
-  label.textContent="إخفاء الإشعارات السابقة";
-  $("rwaq-push-history-status").textContent="جارٍ تحميل السجل…";list.replaceChildren();
-  try{
-   const user=auth.currentUser;if(!user)throw new Error("سجّل الدخول بحساب المالك أولًا.");
-   const idToken=await user.getIdToken(true);
-   const res=await fetch("/api/send-notification",{method:"GET",headers:{Authorization:"Bearer "+idToken}});
-   const data=await res.json().catch(()=>({}));
-   if(!res.ok)throw new Error(data.error||"تعذر تحميل سجل الإشعارات.");
-   const items=Array.isArray(data.items)?data.items:[];
-   $("rwaq-push-history-status").textContent=items.length?"عدد الإشعارات السابقة: "+items.length:"لا توجد إشعارات سابقة مسجلة حتى الآن.";
-   items.forEach(item=>{
-    const card=document.createElement("article");
-    card.style.cssText="padding:11px;border:1px solid #d9d2bf;border-radius:11px;background:#fffdf7;color:#20312d";
-    const title=document.createElement("strong");title.textContent=item.title||"إشعار من الرواق";title.style.cssText="display:block;color:#0b3934;margin-bottom:5px";
-    const body=document.createElement("p");body.textContent=item.body||"";body.style.cssText="margin:0 0 7px;line-height:1.7";
-    const meta=document.createElement("small");meta.textContent=(item.createdAt?new Date(item.createdAt).toLocaleString("ar-EG"):"تاريخ غير متاح")+" · وصل إلى "+(Number(item.sent)||0)+" جهاز";
-    meta.style.color="#65736c";card.append(title,body,meta);list.append(card);
-   });
-  }catch(e){$("rwaq-push-history-status").textContent=e.message||"تعذر تحميل السجل.";}
- });
  $("rwaq-push-send").addEventListener("click",async()=>{
   const title=$("rwaq-push-message-title").value.trim(),body=$("rwaq-push-message-body").value.trim(),btn=$("rwaq-push-send"),user=auth.currentUser;
   if(!title||!body){status("اكتب عنوان الإشعار ونصه.");return;}
@@ -5627,8 +5597,9 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
    const failedText=data.failed?("، وفشل "+data.failed):"";
    status("تم حفظ الإشعار. وصل إلى "+(data.sent||0)+" جهاز"+failedText+".");
    $("rwaq-push-message-title").value="";$("rwaq-push-message-body").value="";
-   await loadPublicNotifications(false);
-   await refreshUnreadCount();
+   $("rwaq-push-owner").hidden=true;
+   $("rwaq-public-feed-section").hidden=false;
+   await loadPublicNotifications(true);
   }catch(e){status(e.message||"تعذر إرسال الإشعار.");}
   finally{btn.disabled=false;}
  });
