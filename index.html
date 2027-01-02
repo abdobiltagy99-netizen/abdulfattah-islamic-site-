@@ -968,6 +968,10 @@ body.rwaq-dark .rwaq-bell-empty{color:#c4c9bd}
  .rwaq-bell-panel{left:-2px;width:min(330px,calc(100vw - 18px))}
  #rwaq-theme-toggle{right:9px;top:9px}
 }
+#rwaq-notification-enable{position:absolute;top:50px;left:0;z-index:1500;white-space:nowrap;padding:9px 12px;border:1px solid #c8ad70;border-radius:11px;background:#0b3934;color:#fff4d6;font:700 12px Tahoma,Arial,sans-serif;box-shadow:0 5px 16px #0003;cursor:pointer}
+#rwaq-notification-enable:disabled{opacity:.85;cursor:default}
+body.rwaq-dark #rwaq-notification-enable{background:#e4d2a5;color:#142c25}
+@media(max-width:600px){#rwaq-notification-enable{top:44px;left:-2px;padding:8px 9px;font-size:11px}}
 </style>
 </head>
 <body id="top">
@@ -984,6 +988,7 @@ body.rwaq-dark .rwaq-bell-empty{color:#c4c9bd}
           <div class="rwaq-bell-head"><strong>الإشعارات</strong><button id="rwaq-bell-close" type="button" aria-label="إغلاق">×</button></div>
           <div id="rwaq-bell-list" class="rwaq-bell-list" aria-live="polite"><p class="rwaq-bell-empty">جارٍ تحميل الإشعارات…</p></div>
         </section>
+        <button id="rwaq-notification-enable" class="rwaq-notification-enable" type="button">🔔 تفعيل الإشعارات</button>
       </div>
       <div class="account-tools" dir="rtl">
         <button class="account-btn" id="account-login-open" type="button" aria-label="فتح الحساب" title="الحساب"><span aria-hidden="true">👤</span></button>
@@ -1104,17 +1109,9 @@ body.rwaq-dark .rwaq-bell-empty{color:#c4c9bd}
         <a class="nav-card" href="#islamic-glossary"><span class="nav-icon">📖</span><span><strong>معجم المصطلحات الإسلامية</strong><small>مصطلحات شرعية مبسطة مع بحث وتصنيفات</small></span></a>
         <a class="nav-card" href="#live-broadcast"><span class="nav-icon">📡</span><span><strong>البث المباشر</strong><small>تابع البث والمحاضرات على يوتيوب</small></span></a>
               <a class="nav-card" href="#youtube-video-studio"><span class="nav-icon">🎬</span><span><strong>استوديو تجهيز الفيديوهات</strong><small>معاينة فيديوهات يوتيوب وإضافة هوية رِواق بلتاجي</small></span></a>
-        <a class="nav-card" href="#notification-test"><span class="nav-icon">🧪</span><span><strong>اختبار الإشعارات</strong><small>قسم تجريبي للتأكد من وصول إشعار القسم الجديد</small></span></a>
 </nav>
     </section>
-
-     
-    <section class="panel" id="notification-test" aria-labelledby="notification-test-title" hidden>
-      <h2 id="notification-test-title">اختبار الإشعارات</h2>
-      <p class="intro">ده قسم تجريبي مؤقت لاختبار ظهور إشعار القسم الجديد في الجرس.</p>
-    </section>
-
-    <section class="panel" id="occasion-cards" aria-labelledby="occasion-cards-title" hidden>
+<section class="panel" id="occasion-cards" aria-labelledby="occasion-cards-title" hidden>
       <div class="occasion-head"><div><p class="occasion-kicker">۞ رِوَاقُ بِلْتَاجِي ۞</p><h2 id="occasion-cards-title">🎉 بِطَاقَاتُ الْمُنَاسَبَاتِ الْإِسْلَامِيَّةِ</h2><p class="intro">اِخْتَرِ الْبِطَاقَةَ الَّتِي تُرِيدُهَا بِهُوِيَّةِ الرِّوَاقِ، ثُمَّ حَمِّلْهَا أَوْ شَارِكْهَا.</p></div></div>
       <button type="button" id="occasion-open-custom" class="occasion-custom-open" aria-expanded="false" aria-controls="occasion-customizer">✍️ تَخْصِيصُ الْبِطَاقَةِ</button>
       <div id="occasion-customizer" class="occasion-customizer" hidden>
@@ -5537,6 +5534,32 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
   });
  }
  if(window.rwaqFirebaseReady)start();else window.addEventListener("load",start,{once:true});
+})();
+</script>
+<script id="rwaq-notification-permission-button">
+(function(){
+ const button=document.getElementById("rwaq-notification-enable");
+ if(!button)return;
+ if(!("Notification" in window)||!window.isSecureContext){button.hidden=true;return;}
+ function syncPermission(){
+  if(Notification.permission==="granted"){button.hidden=true;return;}
+  if(Notification.permission==="denied"){
+   button.disabled=true;button.textContent="الإشعارات محظورة من إعدادات المتصفح";
+   button.title="غيّر إذن الإشعارات من إعدادات الموقع في المتصفح.";
+  }
+ }
+ syncPermission();
+ button.addEventListener("click",async()=>{
+  if(Notification.permission==="granted"){button.hidden=true;return;}
+  if(Notification.permission==="denied"){syncPermission();return;}
+  button.disabled=true;button.textContent="جارٍ طلب الإذن…";
+  try{
+   const permission=await Notification.requestPermission();
+   if(permission==="granted"){button.hidden=true;}
+   else if(permission==="denied"){button.textContent="الإشعارات محظورة من إعدادات المتصفح";button.title="غيّر إذن الإشعارات من إعدادات الموقع في المتصفح.";}
+   else{button.disabled=false;button.textContent="🔔 تفعيل الإشعارات";}
+  }catch(error){button.disabled=false;button.textContent="🔔 حاول تفعيل الإشعارات مجددًا";console.warn("Notification permission:",error);}
+ });
 })();
 </script>
 </body>
