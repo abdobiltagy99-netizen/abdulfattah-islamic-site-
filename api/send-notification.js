@@ -93,6 +93,6 @@ module.exports=async function handler(req,res){
   if(sent===0){
    res.status(502).json({error:"لم يقبل Firebase إرسال الإشعار إلى أي جهاز.",sent,failed,total:tokens.length,failureCodes,failureSamples});return;
   }
-  res.status(200).json({sent,failed,total:tokens.length,failureCodes,failureSamples});
+  res.status(200).json({sent,failed,total:tokens.length,failureCodes,failureSamples,historyId,historyCreatedAt:createdAt});
  }catch(e){res.status(500).json({error:e.message||"حدث خطأ أثناء إرسال الإشعار."});}
 };
