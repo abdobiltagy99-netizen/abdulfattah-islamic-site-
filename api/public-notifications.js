@@ -21,12 +21,16 @@ module.exports=async function handler(req,res){
   if(!process.env.FIREBASE_SERVICE_ACCOUNT_JSON){res.status(503).json({error:"خدمة عرض الإشعارات غير مهيأة."});return;}
   const sa=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
   const token=await accessToken(sa);
-  const u=new URL("https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/notificationHistory");
-  u.searchParams.set("pageSize","100");u.searchParams.set("orderBy","createdAt desc");
-  const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});
-  const j=await r.json();
-  if(!r.ok)throw new Error("تعذر تحميل الإشعارات المنشورة.");
-  const items=(j.documents||[]).map(d=>{
+  const base="https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/notificationHistory";
+  const documents=[];let pageToken="";
+  do{
+   const u=new URL(base);u.searchParams.set("pageSize","100");if(pageToken)u.searchParams.set("pageToken",pageToken);
+   const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});
+   const j=await r.json();
+   if(!r.ok)throw new Error("تعذر تحميل الإشعارات المنشورة.");
+   documents.push(...(j.documents||[]));pageToken=j.nextPageToken||"";
+  }while(pageToken);
+  const items=documents.map(d=>{
    const f=d.fields||{};
    const title=f.title&&f.title.stringValue||"إشعار من الرواق";
    const body=f.body&&f.body.stringValue||"";
@@ -34,7 +38,7 @@ module.exports=async function handler(req,res){
    const url=f.url&&f.url.stringValue||"";
    return {title,body,createdAt,url};
   }).filter(x=>x.title&&x.body&&x.createdAt)
-    .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+    .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,100);
   res.status(200).json({items});
  }catch(e){res.status(500).json({error:e.message||"حدث خطأ أثناء تحميل الإشعارات."});}
 };
