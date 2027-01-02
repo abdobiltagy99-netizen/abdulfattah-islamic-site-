@@ -5594,11 +5594,9 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
     throw new Error((data.error||"تعذر الإرسال.")+" الأجهزة الناجحة: "+(data.sent||0)+"، الفاشلة: "+(data.failed||0)+" من "+(data.total||0)+"."+sample);
    }
    if(data.warning){status(data.warning);return;}
-   const checkRes=await fetch("/api/public-notifications",{method:"GET",headers:{"Accept":"application/json"},cache:"no-store"});
+   const checkRes=await fetch("/api/public-notifications?id="+encodeURIComponent(data.historyId),{method:"GET",headers:{"Accept":"application/json"},cache:"no-store"});
    const checkData=await checkRes.json().catch(()=>({}));
-   if(!checkRes.ok)throw new Error("تم إرسال الإشعار، لكن تعذّر التحقق من ظهوره في قائمة الجرس: "+(checkData.error||"خطأ HTTP "+checkRes.status));
-   const visible=(Array.isArray(checkData.items)?checkData.items:[]).some(item=>item.id===data.historyId);
-   if(!visible)throw new Error("قبل Firebase الإرسال وحُفظ السجل، لكن واجهة قائمة الجرس لم تستلمه بعد. معرّف السجل: "+String(data.historyId||"غير متاح"));
+   if(!checkRes.ok||!checkData.item||checkData.item.id!==data.historyId)throw new Error("تم إرسال الإشعار، لكن تعذّر على خدمة الجرس قراءة سجلّه مباشرة: "+(checkData.error||"خطأ HTTP "+checkRes.status)+". معرّف السجل: "+String(data.historyId||"غير متاح"));
    const failedText=data.failed?("، وفشل "+data.failed):"";
    status("تم حفظ الإشعار وظهر في قائمة الجرس. وصل إلى "+(data.sent||0)+" جهاز"+failedText+".");
    $("rwaq-push-message-title").value="";$("rwaq-push-message-body").value="";
