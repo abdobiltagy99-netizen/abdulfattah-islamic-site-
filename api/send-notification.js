@@ -49,8 +49,10 @@ module.exports=async function handler(req,res){
   for(let i=0;i<tokens.length;i+=400){
    const chunk=tokens.slice(i,i+400);
    const results=await Promise.all(chunk.map(async t=>{
-    const r=await fetch("https://fcm.googleapis.com/v1/projects/"+PROJECT_ID+"/messages:send",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({message:{token:t,data:{title,body,url:"/"},webpush:{headers:{Urgency:"normal"}}}})});
-    return r.ok;
+    try{
+     const r=await fetch("https://fcm.googleapis.com/v1/projects/"+PROJECT_ID+"/messages:send",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({message:{token:t,data:{title,body,url:"/"},webpush:{headers:{Urgency:"normal"}}}})});
+     return r.ok;
+    }catch(e){return false;}
    }));
    sent+=results.filter(Boolean).length;failed+=results.filter(x=>!x).length;
   }
