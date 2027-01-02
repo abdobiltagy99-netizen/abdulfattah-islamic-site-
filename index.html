@@ -5620,8 +5620,10 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
    const res=await fetch("/api/send-notification",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({title,body})});
    const data=await res.json().catch(()=>({}));
    if(!res.ok)throw new Error(data.error||"تعذر الإرسال. راجع إعداد الخادم.");
-   status("تم إرسال الإشعار إلى "+(data.sent||0)+" جهاز.");
+   status("تم حفظ الإشعار وإرساله إلى "+(data.sent||0)+" جهاز.");
    $("rwaq-push-message-title").value="";$("rwaq-push-message-body").value="";
+   await loadPublicNotifications(false);
+   await refreshUnreadCount();
   }catch(e){status(e.message||"تعذر إرسال الإشعار.");}
   finally{btn.disabled=false;}
  });
