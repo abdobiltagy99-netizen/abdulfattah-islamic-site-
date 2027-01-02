@@ -34,23 +34,18 @@ module.exports=async function handler(req,res){
    if(!item.title||!item.body){res.status(422).json({error:"السجل موجود، لكن حقول العنوان أو النص ناقصة."});return;}
    res.status(200).json({item});return;
   }
-  const documents=[];let pageToken="";
-  do{
-   const u=new URL(base);u.searchParams.set("pageSize","100");if(pageToken)u.searchParams.set("pageToken",pageToken);
-   const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});
-   const j=await r.json();
-   if(!r.ok)throw new Error("تعذر تحميل الإشعارات المنشورة.");
-   documents.push(...(j.documents||[]));pageToken=j.nextPageToken||"";
-  }while(pageToken);
-  const items=documents.map(d=>{
-   const f=d.fields||{};
+  const queryUrl="https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents:runQuery";
+  const queryResponse=await fetch(queryUrl,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"notificationHistory"}],orderBy:[{field:{fieldPath:"createdAt"},direction:"DESCENDING"}],limit:100}})});
+  const queryData=await queryResponse.json().catch(()=>({}));
+  if(!queryResponse.ok)throw new Error("تعذر جلب أحدث الإشعارات من Firestore (HTTP "+queryResponse.status+").");
+  const items=(Array.isArray(queryData)?queryData:[]).filter(row=>row.document).map(row=>{
+   const d=row.document,f=d.fields||{};
    const title=f.title&&f.title.stringValue||"إشعار من الرواق";
    const body=f.body&&f.body.stringValue||"";
    const createdAt=(f.createdAt&&(f.createdAt.timestampValue||f.createdAt.stringValue))||d.createTime||d.updateTime||null;
    const url=f.url&&f.url.stringValue||"";
    return {id:(d.name||"").split("/").pop(),title,body,createdAt,url};
-  }).filter(x=>x.title&&x.body)
-    .sort((a,b)=>(Date.parse(b.createdAt||"")||0)-(Date.parse(a.createdAt||"")||0)).slice(0,100);
+  }).filter(item=>item.title&&item.body);
   res.status(200).json({items});
  }catch(e){res.status(500).json({error:e.message||"حدث خطأ أثناء تحميل الإشعارات."});}
 };
