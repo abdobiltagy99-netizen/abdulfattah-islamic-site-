@@ -5597,9 +5597,6 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
    const failedText=data.failed?("، وفشل "+data.failed):"";
    status("تم حفظ الإشعار. وصل إلى "+(data.sent||0)+" جهاز"+failedText+".");
    $("rwaq-push-message-title").value="";$("rwaq-push-message-body").value="";
-   $("rwaq-push-owner").hidden=true;
-   $("rwaq-public-feed-section").hidden=false;
-   await loadPublicNotifications(true);
   }catch(e){status(e.message||"تعذر إرسال الإشعار.");}
   finally{btn.disabled=false;}
  });
