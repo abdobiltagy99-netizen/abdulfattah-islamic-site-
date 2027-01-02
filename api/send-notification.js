@@ -33,10 +33,10 @@ module.exports=async function handler(req,res){
     const u=new URL(historyBase);u.searchParams.set("pageSize","100");if(historyPage)u.searchParams.set("pageToken",historyPage);
     const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});const j=await r.json();
     if(!r.ok)throw new Error("تعذر قراءة سجل الإشعارات من Firestore.");
-    items.push(...(j.documents||[]).map(d=>{const f=d.fields||{},v=k=>f[k]&&Object.values(f[k])[0];return {id:(d.name||"").split("/").pop(),title:v("title")||"",body:v("body")||"",sent:Number(v("sent")||0),total:Number(v("total")||0),createdAt:v("createdAt")||null};}));
+    items.push(...(j.documents||[]).map(d=>{const f=d.fields||{},v=k=>f[k]&&Object.values(f[k])[0];return {id:(d.name||"").split("/").pop(),title:v("title")||"",body:v("body")||"",sent:Number(v("sent")||0),total:Number(v("total")||0),createdAt:v("createdAt")||d.createTime||d.updateTime||null};}));
     historyPage=j.nextPageToken||"";
    }while(historyPage);
-   items.sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));
+   items.sort((x,y)=>(Date.parse(y.createdAt||"")||0)-(Date.parse(x.createdAt||"")||0));
    res.status(200).json({items:items.slice(0,100)});return;
   }
   const title=String(req.body&&req.body.title||"").trim().slice(0,90),body=String(req.body&&req.body.body||"").trim().slice(0,240);
