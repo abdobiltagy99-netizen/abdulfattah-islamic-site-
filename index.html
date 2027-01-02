@@ -973,6 +973,17 @@ body.rwaq-dark .rwaq-bell-empty{color:#c4c9bd}
 body.rwaq-dark #rwaq-notification-enable{background:#e4d2a5;color:#142c25}
 @media(max-width:600px){#rwaq-notification-enable{top:44px;left:-2px;padding:8px 9px;font-size:11px}}
 </style>
+
+<style id="rwaq-unified-branded-messages">
+#rwaq-branded-toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-18px);z-index:2147483647;width:min(440px,calc(100vw - 28px));padding:13px 16px 14px;border:1px solid #c8ad70;border-radius:16px;background:linear-gradient(145deg,#0b3934,#061f1d);color:#fff8e8;box-shadow:0 14px 38px #061f1d55,0 0 0 4px #c8ad7018;direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}
+#rwaq-branded-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#rwaq-branded-toast .rwaq-toast-brand{display:block;margin-bottom:5px;color:#f1d99e;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif;font-size:15px;font-weight:700;letter-spacing:.2px}
+#rwaq-branded-toast .rwaq-toast-brand:before{content:"۞  ";color:#d6bd7d}#rwaq-branded-toast .rwaq-toast-brand:after{content:"  ۞";color:#d6bd7d}
+#rwaq-branded-toast .rwaq-toast-message{display:block;color:#fffdf7;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+#rwaq-branded-toast[data-kind="success"]{border-color:#c8ad70}#rwaq-branded-toast[data-kind="error"]{border-color:#c98270}#rwaq-branded-toast[data-kind="error"] .rwaq-toast-brand{color:#f2c0ad}
+#rwaq-branded-toast[data-kind="info"]{border-color:#a8bcae}
+@media(prefers-reduced-motion:reduce){#rwaq-branded-toast{transition:none}}
+</style>
 </head>
 <body id="top">
   <header>
@@ -5560,6 +5571,22 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
    else{button.disabled=false;button.textContent="🔔 تفعيل الإشعارات";}
   }catch(error){button.disabled=false;button.textContent="🔔 حاول تفعيل الإشعارات مجددًا";console.warn("Notification permission:",error);}
  });
+})();
+</script>
+
+<script id="rwaq-unified-branded-messages">
+(function(){
+ if(document.getElementById("rwaq-branded-toast"))return;
+ const toast=document.createElement("div");toast.id="rwaq-branded-toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");toast.innerHTML='<strong class="rwaq-toast-brand">رِوَاقُ بِلْتَاجِي</strong><span class="rwaq-toast-message"></span>';document.body.appendChild(toast);
+ const message=toast.querySelector(".rwaq-toast-message");let hideTimer=null,lastText="",lastAt=0;
+ const ignored=/^(جار[ٍي]|جاري|تحميل|اختر |اختر$|يتم التحميل|انتظر)/i;
+ function show(text){text=String(text||"").replace(/\\s+/g," ").trim();if(!text||text.length<2||ignored.test(text))return;const now=Date.now();if(text===lastText&&now-lastAt<1300)return;lastText=text;lastAt=now;message.textContent=text;const lower=text.toLocaleLowerCase("ar");const kind=/(تعذر|فشل|خطأ|لم يتم|لم تُ|غير صحيح|مرفوض)/.test(lower)?"error":/(تم |نجح|اكتمل|أتممت|حُفظ|حفظ)/.test(lower)?"success":"info";toast.dataset.kind=kind;toast.classList.add("show");clearTimeout(hideTimer);hideTimer=setTimeout(()=>toast.classList.remove("show"),4300);}
+ const ignoredRoots=new Set(["rwaq-branded-toast","ai-messages","rwaq-contact-messages","rwaq-contact-owner-chat","rwaq-contact-threads"]);
+ function eligible(el){if(!(el instanceof Element)||ignoredRoots.has(el.id)||el.closest("#rwaq-branded-toast,#ai-messages,#rwaq-contact-messages,#rwaq-contact-owner-chat,#rwaq-contact-threads"))return false;return el.matches('[role="status"],[aria-live="polite"],.creator-notice,.mosque-notice,.yvs-notice,.science-quiz-feedback');}
+ const seen=new WeakMap();
+ function inspect(el){if(!eligible(el))return;const text=el.innerText||el.textContent||"";if(text!==seen.get(el)){seen.set(el,text);show(text);}}
+ const observer=new MutationObserver(records=>{const targets=new Set();for(const record of records){let el=record.target.nodeType===1?record.target:record.target.parentElement;while(el&&el!==document.body){if(eligible(el)){targets.add(el);break;}el=el.parentElement;}if(record.type==="childList")record.addedNodes.forEach(node=>{if(node.nodeType===1){if(eligible(node))targets.add(node);node.querySelectorAll?.('[role="status"],[aria-live="polite"],.creator-notice,.mosque-notice,.yvs-notice,.science-quiz-feedback').forEach(child=>{if(eligible(child))targets.add(child);});}});}targets.forEach(inspect);});
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
 </script>
 </body>
