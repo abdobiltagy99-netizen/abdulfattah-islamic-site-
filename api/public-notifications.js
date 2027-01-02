@@ -36,7 +36,7 @@ module.exports=async function handler(req,res){
    const body=f.body&&f.body.stringValue||"";
    const createdAt=(f.createdAt&&(f.createdAt.timestampValue||f.createdAt.stringValue))||d.createTime||d.updateTime||null;
    const url=f.url&&f.url.stringValue||"";
-   return {title,body,createdAt,url};
+   return {id:(d.name||"").split("/").pop(),title,body,createdAt,url};
   }).filter(x=>x.title&&x.body)
     .sort((a,b)=>(Date.parse(b.createdAt||"")||0)-(Date.parse(a.createdAt||"")||0)).slice(0,100);
   res.status(200).json({items});
