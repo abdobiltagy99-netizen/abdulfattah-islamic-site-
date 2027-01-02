@@ -5597,9 +5597,17 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
    const checkRes=await fetch("/api/public-notifications?id="+encodeURIComponent(data.historyId),{method:"GET",headers:{"Accept":"application/json"},cache:"no-store"});
    const checkData=await checkRes.json().catch(()=>({}));
    if(!checkRes.ok||!checkData.item||checkData.item.id!==data.historyId)throw new Error("تم إرسال الإشعار، لكن تعذّر على خدمة الجرس قراءة سجلّه مباشرة: "+(checkData.error||"خطأ HTTP "+checkRes.status)+". معرّف السجل: "+String(data.historyId||"غير متاح"));
+   const debugRes=await fetch("/api/public-notifications?debug=1&id="+encodeURIComponent(data.historyId),{method:"GET",headers:{"Accept":"application/json","Authorization":"Bearer "+idToken},cache:"no-store"});
+   const debugData=await debugRes.json().catch(()=>({}));
+   if(!debugRes.ok||!debugData.debug)throw new Error("تم حفظ الإشعار، لكن فشل فحص استعلام قائمة الجرس: "+(debugData.error||"HTTP "+debugRes.status));
    const failedText=data.failed?("، وفشل "+data.failed):"";
-   status("تم حفظ الإشعار وظهر في قائمة الجرس. وصل إلى "+(data.sent||0)+" جهاز"+failedText+".");
+   if(debugData.targetFound){
+    status("فحص الجرس: استعلام Firestore رجّع الإشعار الجديد ضمن "+debugData.rawCount+" سجلًا. وصل إلى "+(data.sent||0)+" جهاز"+failedText+". افتح الجرس الآن؛ لو لم يظهر فالمشكلة في عرض الواجهة لا في استعلام Firestore.");
+   }else{
+    status("فحص الجرس: المستند محفوظ ومقروء مباشرة، لكن استعلام القائمة لم يُرجعه ضمن أحدث "+debugData.rawCount+" سجلًا. دي نتيجة التشخيص المطلوبة لتحديد الخلل. وصل إلى "+(data.sent||0)+" جهاز"+failedText+".");
+   }
    $("rwaq-push-message-title").value="";$("rwaq-push-message-body").value="";
+   if(debugData.targetFound)await loadPublicNotifications(false);
   }catch(e){status(e.message||"تعذر إرسال الإشعار.");}
   finally{btn.disabled=false;}
  });
