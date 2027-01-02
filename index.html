@@ -5599,7 +5599,7 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
    if(!checkRes.ok||!checkData.item||checkData.item.id!==data.historyId)throw new Error("تم إرسال الإشعار، لكن تعذّر على خدمة الجرس قراءة سجلّه مباشرة: "+(checkData.error||"خطأ HTTP "+checkRes.status)+". معرّف السجل: "+String(data.historyId||"غير متاح"));
    const debugRes=await fetch("/api/public-notifications?debug=1&id="+encodeURIComponent(data.historyId),{method:"GET",headers:{"Accept":"application/json","Authorization":"Bearer "+idToken},cache:"no-store"});
    const debugData=await debugRes.json().catch(()=>({}));
-   if(!debugRes.ok||!debugData.debug)throw new Error("تم حفظ الإشعار، لكن فشل فحص استعلام قائمة الجرس: "+(debugData.error||"HTTP "+debugRes.status));
+   if(!debugRes.ok||!debugData.debug)throw new Error("تم حفظ الإشعار، لكن فشل فحص استعلام قائمة الجرس: "+(debugData.error||"HTTP "+debugRes.status)+" (HTTP التحقق: "+(debugData.authHttpStatus??"غير متاح")+"، الحساب: "+(debugData.accountFound?"موجود":"غير موجود")+"، البريد مطابق: "+(debugData.emailMatches?"نعم":"لا")+"، البريد موثّق: "+(debugData.emailVerified?"نعم":"لا")+"، سبب Firebase: "+(debugData.identityError||"غير متاح")+")");
    const failedText=data.failed?("، وفشل "+data.failed):"";
    if(debugData.targetFound){
     status("فحص الجرس: استعلام Firestore رجّع الإشعار الجديد ضمن "+debugData.rawCount+" سجلًا. وصل إلى "+(data.sent||0)+" جهاز"+failedText+". افتح الجرس الآن؛ لو لم يظهر فالمشكلة في عرض الواجهة لا في استعلام Firestore.");
