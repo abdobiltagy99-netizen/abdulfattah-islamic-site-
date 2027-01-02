@@ -5494,7 +5494,7 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
    const title=document.createElement("strong");title.textContent=item.title||"إشعار جديد";
    const body=document.createElement("small");body.textContent=[item.body||"",item.createdAt&&item.createdAt.toDate?item.createdAt.toDate().toLocaleString("ar-EG"):""].filter(Boolean).join(" · ");
    b.append(title,body);
-   b.addEventListener("click",()=>{read.add(item.id);saveRead(read);draw(currentItems);close();const href=String(item.href||"");if(/^#[A-Za-z0-9_-]+$/.test(href)){const target=document.querySelector(href);if(target){target.hidden=false;target.scrollIntoView({behavior:"smooth",block:"start"});}}});
+   b.addEventListener("click",()=>{read.add(item.id);saveRead(read);draw(currentItems);close();const href=String(item.href||"");if(/^#[A-Za-z0-9_-]+$/.test(href)){const card=Array.from(document.querySelectorAll("#sections .nav-card")).find(a=>a.getAttribute("href")===href);if(card){card.click();}else{const target=document.querySelector(href);if(target){target.hidden=false;target.scrollIntoView({behavior:"smooth",block:"start"});}}}});
    list.append(b);
   });
  }
