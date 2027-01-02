@@ -22,7 +22,7 @@ module.exports=async function handler(req,res){
   const sa=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
   const token=await accessToken(sa);
   const u=new URL("https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/notificationHistory");
-  u.searchParams.set("pageSize","100");
+  u.searchParams.set("pageSize","100");u.searchParams.set("orderBy","createdAt desc");
   const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});
   const j=await r.json();
   if(!r.ok)throw new Error("تعذر تحميل الإشعارات المنشورة.");
