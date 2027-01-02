@@ -5619,8 +5619,13 @@ body.rwaq-dark #rwaq-push-dialog input,body.rwaq-dark #rwaq-push-dialog textarea
    const idToken=await user.getIdToken(true);
    const res=await fetch("/api/send-notification",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({title,body})});
    const data=await res.json().catch(()=>({}));
-   if(!res.ok)throw new Error(data.error||"تعذر الإرسال. راجع إعداد الخادم.");
-   status("تم حفظ الإشعار وإرساله إلى "+(data.sent||0)+" جهاز.");
+   if(!res.ok){
+    const sample=Array.isArray(data.failureSamples)&&data.failureSamples[0]?(" السبب: "+data.failureSamples[0].code+" — "+data.failureSamples[0].message):"";
+    throw new Error((data.error||"تعذر الإرسال.")+" الأجهزة الناجحة: "+(data.sent||0)+"، الفاشلة: "+(data.failed||0)+" من "+(data.total||0)+"."+sample);
+   }
+   if(data.warning){status(data.warning);return;}
+   const failedText=data.failed?("، وفشل "+data.failed):"";
+   status("تم حفظ الإشعار. وصل إلى "+(data.sent||0)+" جهاز"+failedText+".");
    $("rwaq-push-message-title").value="";$("rwaq-push-message-body").value="";
    await loadPublicNotifications(false);
    await refreshUnreadCount();
