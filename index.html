@@ -984,6 +984,20 @@ body.rwaq-dark #rwaq-notification-enable{background:#e4d2a5;color:#142c25}
 #rwaq-branded-toast[data-kind="info"]{border-color:#a8bcae}
 @media(prefers-reduced-motion:reduce){#rwaq-branded-toast{transition:none}}
 </style>
+
+<style id="rwaq-polish-tools-style">
+.rwaq-panel-enter{animation:rwaqPanelEnter .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes rwaqPanelEnter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.rwaq-panel-share{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:9px 13px;border:1px solid var(--gold);border-radius:11px;background:var(--emerald);color:#fff8e8;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
+body.rwaq-dark .rwaq-panel-share{background:#285b46;color:#fff}
+#rwaq-first-visit{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;padding:18px;background:#061f1dcc;backdrop-filter:blur(5px)}
+#rwaq-first-visit[hidden]{display:none}
+.rwaq-first-card{width:min(440px,100%);padding:28px 22px;text-align:center;border:2px solid var(--gold);border-radius:22px;background:linear-gradient(145deg,#0b3934,#061f1d);color:#f5e8c6;box-shadow:0 20px 60px #0006}
+.rwaq-first-card .brand{font:700 23px Tahoma,Arial,sans-serif;color:#f0d58f}
+.rwaq-first-card p{margin:14px 0 20px;line-height:2;color:#f3ead5}
+.rwaq-first-card button{padding:11px 24px;border:1px solid var(--gold);border-radius:11px;background:#d7bd7b;color:#123b32;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.rwaq-panel-enter{animation:none}}
+</style>
 </head>
 <body id="top">
   <header>
@@ -5587,6 +5601,58 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
  function inspect(el){if(!eligible(el))return;const text=el.innerText||el.textContent||"";if(text!==seen.get(el)){seen.set(el,text);show(text);}}
  const observer=new MutationObserver(records=>{const targets=new Set();for(const record of records){let el=record.target.nodeType===1?record.target:record.target.parentElement;while(el&&el!==document.body){if(eligible(el)){targets.add(el);break;}el=el.parentElement;}if(record.type==="childList")record.addedNodes.forEach(node=>{if(node.nodeType===1){if(eligible(node))targets.add(node);node.querySelectorAll?.('[role="status"],[aria-live="polite"],.creator-notice,.mosque-notice,.yvs-notice,.science-quiz-feedback').forEach(child=>{if(eligible(child))targets.add(child);});}});}targets.forEach(inspect);});
  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+})();
+</script>
+
+<script id="rwaq-navigation-share-welcome">
+(function(){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ // Smooth entrance whenever an existing content panel is opened.
+ const panelSelector="main .panel[id]";
+ function animatePanel(panel){if(!panel||panel.hidden||reduced)return;panel.classList.remove("rwaq-panel-enter");void panel.offsetWidth;panel.classList.add("rwaq-panel-enter");}
+ const observer=new MutationObserver(records=>records.forEach(record=>{
+  if(record.type==="attributes"&&record.attributeName==="hidden"&&!record.target.hidden)animatePanel(record.target);
+ }));
+ document.querySelectorAll(panelSelector).forEach(panel=>observer.observe(panel,{attributes:true,attributeFilter:["hidden"]}));
+ document.querySelectorAll(".nav-card").forEach(card=>card.addEventListener("click",()=>{
+  const id=(card.getAttribute("href")||"").slice(1);
+  if(!id)return;
+  requestAnimationFrame(()=>animatePanel(document.getElementById(id)));
+ }));
+ // Share a direct deep link to the specific content panel.
+ function addShareButtons(){
+  document.querySelectorAll(panelSelector).forEach(panel=>{
+   if(panel.querySelector(":scope > .rwaq-panel-share"))return;
+   const heading=panel.querySelector("h2,h3");
+   if(!heading)return;
+   const button=document.createElement("button");
+   button.type="button";button.className="rwaq-panel-share";button.textContent="↗ مشاركة هذا المحتوى";
+   button.addEventListener("click",async()=>{
+    const title=(heading.textContent||"محتوى من رواق بلتاجي").trim();
+    const url=location.origin+location.pathname+location.search+"#"+encodeURIComponent(panel.id);
+    const data={title:"۞ رِوَاقُ بِلْتَاجِي ۞ — "+title,text:title+"\nمن رِواق بلتاجي",url};
+    try{
+     if(navigator.share){await navigator.share(data);}
+     else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);button.textContent="✓ تم نسخ رابط المحتوى";}
+     else{const field=document.createElement("textarea");field.value=url;field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("copy failed");button.textContent="✓ تم نسخ رابط المحتوى";}
+    }catch(error){if(error&&error.name!=="AbortError"){button.textContent="تعذرت المشاركة؛ حاول مرة أخرى";}}
+    setTimeout(()=>button.textContent="↗ مشاركة هذا المحتوى",2600);
+   });
+   heading.insertAdjacentElement("afterend",button);
+  });
+ }
+ addShareButtons();
+ // First-visit welcome, shown once per browser after explicit dismissal.
+ let welcomed=false;try{welcomed=localStorage.getItem("rwaq-welcome-seen-v1")==="1";}catch(e){}
+ if(!welcomed){
+  const overlay=document.createElement("div");overlay.id="rwaq-first-visit";
+  overlay.innerHTML='<div class="rwaq-first-card" role="dialog" aria-modal="true" aria-labelledby="rwaq-first-title"><div class="brand" id="rwaq-first-title">۞ رِوَاقُ بِلْتَاجِي ۞</div><p>أهلًا بك في رِواق بلتاجي.<br>تصفّح المحتوى واختر ما تريد من البطاقات، ونتمنى لك وقتًا نافعًا ومفيدًا.</p><button type="button">ابدأ التصفّح</button></div>';
+  document.body.append(overlay);
+  const close=()=>{overlay.remove();try{localStorage.setItem("rwaq-welcome-seen-v1","1");}catch(e){}};
+  overlay.querySelector("button").addEventListener("click",close);
+  overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+  document.addEventListener("keydown",function onKey(e){if(e.key==="Escape"&&document.getElementById("rwaq-first-visit")){close();document.removeEventListener("keydown",onKey);}});
+ }
 })();
 </script>
 </body>
