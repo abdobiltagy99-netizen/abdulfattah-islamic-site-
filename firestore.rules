@@ -5,6 +5,22 @@ service cloud.firestore {
     function owner() {
       return signedIn() && request.auth.token.email == 'abdobiltagy99@gmail.com';
     }
+    match /siteNotifications/{notificationId} {
+      allow get, list: if true;
+      allow create: if owner()
+        && request.resource.data.keys().hasOnly(['title','body','href','createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 180
+        && request.resource.data.body is string
+        && request.resource.data.body.size() <= 500
+        && request.resource.data.href is string
+        && request.resource.data.href.size() <= 300
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if owner();
+    }
+    match /siteMeta/{metaId} {
+      allow read, write: if owner();
+    }
     match /contactThreads/{threadId} {
       allow get: if owner() || (signedIn() && request.auth.uid == threadId);
       allow list: if owner();
