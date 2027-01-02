@@ -28,11 +28,16 @@ module.exports=async function handler(req,res){
   const token=await accessToken(sa);
   const historyBase="https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/notificationHistory";
   if(req.method==="GET"){
-   const u=new URL(historyBase);u.searchParams.set("pageSize","100");u.searchParams.set("orderBy","createdAt desc");
-   const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});const j=await r.json();
-   if(!r.ok)throw new Error("تعذر قراءة سجل الإشعارات من Firestore.");
-   const items=(j.documents||[]).map(d=>{const f=d.fields||{},v=k=>f[k]&&Object.values(f[k])[0];return {id:(d.name||"").split("/").pop(),title:v("title")||"",body:v("body")||"",sent:Number(v("sent")||0),total:Number(v("total")||0),createdAt:v("createdAt")||null};}).sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));
-   res.status(200).json({items});return;
+   const items=[];let historyPage="";
+   do{
+    const u=new URL(historyBase);u.searchParams.set("pageSize","100");if(historyPage)u.searchParams.set("pageToken",historyPage);
+    const r=await fetch(u,{headers:{Authorization:"Bearer "+token}});const j=await r.json();
+    if(!r.ok)throw new Error("تعذر قراءة سجل الإشعارات من Firestore.");
+    items.push(...(j.documents||[]).map(d=>{const f=d.fields||{},v=k=>f[k]&&Object.values(f[k])[0];return {id:(d.name||"").split("/").pop(),title:v("title")||"",body:v("body")||"",sent:Number(v("sent")||0),total:Number(v("total")||0),createdAt:v("createdAt")||null};}));
+    historyPage=j.nextPageToken||"";
+   }while(historyPage);
+   items.sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));
+   res.status(200).json({items:items.slice(0,100)});return;
   }
   const title=String(req.body&&req.body.title||"").trim().slice(0,90),body=String(req.body&&req.body.body||"").trim().slice(0,240);
   if(!title||!body){res.status(400).json({error:"العنوان والنص مطلوبان."});return;}
