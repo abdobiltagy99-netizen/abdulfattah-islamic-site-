@@ -22,6 +22,18 @@ module.exports=async function handler(req,res){
   const sa=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
   const token=await accessToken(sa);
   const base="https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/notificationHistory";
+  const requestedId=String(req.query&&req.query.id||"").trim();
+  if(requestedId){
+   if(!/^[0-9a-f-]{36}$/i.test(requestedId)){res.status(400).json({error:"معرّف الإشعار غير صالح."});return;}
+   const r=await fetch(base+"/"+encodeURIComponent(requestedId),{headers:{Authorization:"Bearer "+token}});
+   const d=await r.json().catch(()=>({}));
+   if(r.status===404){res.status(404).json({error:"الإشعار غير موجود في سجل النشر العام."});return;}
+   if(!r.ok)throw new Error("تعذرت قراءة سجل الإشعار المحدد من Firestore (HTTP "+r.status+").");
+   const f=d.fields||{};
+   const item={id:requestedId,title:f.title&&f.title.stringValue||"",body:f.body&&f.body.stringValue||"",createdAt:f.createdAt&&(f.createdAt.timestampValue||f.createdAt.stringValue)||d.createTime||d.updateTime||null,url:f.url&&f.url.stringValue||""};
+   if(!item.title||!item.body){res.status(422).json({error:"السجل موجود، لكن حقول العنوان أو النص ناقصة."});return;}
+   res.status(200).json({item});return;
+  }
   const documents=[];let pageToken="";
   do{
    const u=new URL(base);u.searchParams.set("pageSize","100");if(pageToken)u.searchParams.set("pageToken",pageToken);
