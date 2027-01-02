@@ -34,11 +34,11 @@ module.exports=async function handler(req,res){
    const f=d.fields||{};
    const title=f.title&&f.title.stringValue||"إشعار من الرواق";
    const body=f.body&&f.body.stringValue||"";
-   const createdAt=f.createdAt&&f.createdAt.timestampValue||null;
+   const createdAt=(f.createdAt&&(f.createdAt.timestampValue||f.createdAt.stringValue))||d.createTime||d.updateTime||null;
    const url=f.url&&f.url.stringValue||"";
    return {title,body,createdAt,url};
-  }).filter(x=>x.title&&x.body&&x.createdAt)
-    .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,100);
+  }).filter(x=>x.title&&x.body)
+    .sort((a,b)=>(Date.parse(b.createdAt||"")||0)-(Date.parse(a.createdAt||"")||0)).slice(0,100);
   res.status(200).json({items});
  }catch(e){res.status(500).json({error:e.message||"حدث خطأ أثناء تحميل الإشعارات."});}
 };
