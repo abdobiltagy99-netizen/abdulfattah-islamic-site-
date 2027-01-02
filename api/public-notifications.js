@@ -49,18 +49,22 @@ module.exports=async function handler(req,res){
    if(!item.title||!item.body){res.status(422).json({error:"السجل موجود، لكن حقول العنوان أو النص ناقصة."});return;}
    res.status(200).json({item});return;
   }
-  const queryUrl="https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents:runQuery";
-  const queryResponse=await fetch(queryUrl,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"notificationHistory"}],orderBy:[{field:{fieldPath:"createdAt"},direction:"DESCENDING"}],limit:100}})});
-  const queryData=await queryResponse.json().catch(()=>({}));
-  if(!queryResponse.ok)throw new Error("تعذر جلب أحدث الإشعارات من Firestore (HTTP "+queryResponse.status+").");
-  const items=(Array.isArray(queryData)?queryData:[]).filter(row=>row.document).map(row=>{
-   const d=row.document,f=d.fields||{};
-   const title=f.title&&f.title.stringValue||"إشعار من الرواق";
-   const body=f.body&&f.body.stringValue||"";
-   const createdAt=(f.createdAt&&(f.createdAt.timestampValue||f.createdAt.stringValue))||d.createTime||d.updateTime||null;
-   const url=f.url&&f.url.stringValue||"";
-   return {id:(d.name||"").split("/").pop(),title,body,createdAt,url};
-  }).filter(item=>item.title&&item.body);
-  res.status(200).json({items});
+  const items=[];let pageToken="";
+  do{
+   const u=new URL(base);u.searchParams.set("pageSize","1000");if(pageToken)u.searchParams.set("pageToken",pageToken);
+   const response=await fetch(u,{headers:{Authorization:"Bearer "+token}});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error("تعذر جلب الإشعارات من Firestore (HTTP "+response.status+").");
+   (result.documents||[]).forEach(d=>{
+    const f=d.fields||{};
+    const title=f.title&&f.title.stringValue||"";
+    const body=f.body&&f.body.stringValue||"";
+    const createdAt=f.createdAt&&(f.createdAt.timestampValue||f.createdAt.stringValue)||d.createTime||d.updateTime||null;
+    if(title&&body)items.push({id:(d.name||"").split("/").pop(),title,body,createdAt,url:f.url&&f.url.stringValue||""});
+   });
+   pageToken=result.nextPageToken||"";
+  }while(pageToken);
+  items.sort((a,b)=>(Date.parse(b.createdAt||"")||0)-(Date.parse(a.createdAt||"")||0));
+  res.status(200).json({items:items.slice(0,100)});
  }catch(e){res.status(500).json({error:e.message||"حدث خطأ أثناء تحميل الإشعارات."});}
 };
