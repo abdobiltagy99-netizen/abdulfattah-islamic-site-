@@ -999,48 +999,7 @@ body.rwaq-dark .rwaq-panel-share{background:#285b46;color:#fff}
 @media(prefers-reduced-motion:reduce){.rwaq-panel-enter{animation:none}}
 </style>
 
-<style id="rwaq-header-layout-style">
-header{display:flex!important;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(12px,3vw,36px)!important;direction:rtl}
-.rwaq-header-bar{display:contents}
-.rwaq-header-menu{display:flex;align-items:center;justify-content:center;gap:12px;flex:1;min-width:0;direction:rtl}
-.site-brand{order:0;justify-content:flex-start;min-height:58px;flex:0 0 auto;gap:10px}
-.site-brand .site-logo{width:54px;height:54px;flex-basis:54px}
-.site-brand h1{font-size:clamp(21px,2.5vw,30px);white-space:nowrap}
-.rwaq-top-nav{display:flex;align-items:center;justify-content:center;gap:4px;width:auto;margin:0;padding:0;border:0;background:transparent;flex:1}
-.rwaq-top-nav a{min-height:40px;padding:8px 11px;white-space:nowrap}
-.rwaq-header-contact{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid var(--gold);border-radius:10px;background:#ffffff12;color:#f6e7bd;font:700 13px Tahoma,Arial,sans-serif;white-space:nowrap;cursor:pointer}
-.rwaq-header-controls{display:flex;align-items:center;gap:8px;direction:rtl;flex:0 0 auto}
-.rwaq-header-controls #rwaq-theme-toggle{position:static!important;min-height:40px!important}
-.rwaq-header-controls .rwaq-header-actions{position:static!important;display:flex;align-items:center;gap:8px;direction:ltr}
-.rwaq-header-controls .rwaq-bell-wrap{order:3}
-.rwaq-header-controls .account-tools{order:0}
-.rwaq-copy-page{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 11px;border:1px solid var(--gold);border-radius:10px;background:#ffffff12;color:#f6e7bd;font:700 12px Tahoma,Arial,sans-serif;white-space:nowrap;cursor:pointer}
-.rwaq-mobile-search,.rwaq-menu-toggle{display:none}
-body.rwaq-dark header{background:linear-gradient(135deg,#071b18,#102c24)}
-@media(max-width:850px){
- header{display:block!important;padding:8px 10px!important}
- .rwaq-header-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:rtl;min-height:48px}
- .site-brand{min-height:46px;gap:7px;flex:1;min-width:0;justify-content:flex-start}
- .site-brand .site-logo{width:40px;height:40px;flex-basis:40px}
- .site-brand h1{font-size:clamp(17px,4.5vw,23px);white-space:nowrap}
- .rwaq-mobile-search,.rwaq-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #d9c58e;border-radius:11px;background:#fff8e8;color:#123b32;font-size:19px;cursor:pointer}
- .rwaq-header-bar>.rwaq-bell-wrap{display:inline-flex;position:relative;flex:0 0 38px}
- .rwaq-header-bar #rwaq-bell-toggle{width:38px;height:38px}
- .rwaq-header-bar #rwaq-notification-enable{top:43px;left:0}
- .rwaq-header-menu{display:none;flex-direction:column;align-items:stretch;gap:9px;margin-top:9px;padding:10px;border:1px solid #c8ad7066;border-radius:14px;background:#082d2a;box-shadow:0 10px 24px #0003}
- header.rwaq-menu-open .rwaq-header-menu{display:flex}
- .rwaq-top-nav{display:flex;flex-wrap:wrap;justify-content:stretch;width:100%;gap:5px;margin:0}
- .rwaq-top-nav a{flex:1 1 100px;min-height:38px}
- .rwaq-header-contact{width:100%}
- .rwaq-header-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
- .rwaq-header-controls #rwaq-theme-toggle{position:static!important;min-height:38px!important}
- .rwaq-header-controls .rwaq-header-actions{position:static!important}
- .rwaq-header-controls .rwaq-bell-wrap{display:none}
- .rwaq-header-controls .account-tools{display:flex}
- #global-search{scroll-margin-top:100px}
-}
-@media(max-width:390px){.site-brand h1{font-size:16px}.site-brand .site-logo{width:36px;height:36px;flex-basis:36px}.rwaq-mobile-search,.rwaq-menu-toggle{width:35px;height:35px;flex-basis:35px}}
-</style>
+
 </head>
 <body id="top">
   <header>
@@ -5699,37 +5658,6 @@ body.rwaq-dark .yvs-card{background:#17251f;border-color:#40584e}body.rwaq-dark 
 })();
 </script>
 
-<script id="rwaq-header-layout-script">
-(function(){
- const header=document.querySelector("body>header");
- if(!header)return;
- const brand=header.querySelector(".site-brand");
- const nav=header.querySelector(".rwaq-top-nav");
- const oldActions=header.querySelector(".rwaq-header-actions");
- const bell=oldActions&&oldActions.querySelector(".rwaq-bell-wrap");
- const account=oldActions&&oldActions.querySelector(".account-tools");
- const theme=document.getElementById("rwaq-theme-toggle");
- const contact=document.getElementById("rwaq-contact-open");
- if(!brand||!nav||!bell||!account||!theme)return;
- const bar=document.createElement("div");bar.className="rwaq-header-bar";
- const menu=document.createElement("div");menu.className="rwaq-header-menu";
- const controls=document.createElement("div");controls.className="rwaq-header-controls";
- const search=document.createElement("button");search.type="button";search.className="rwaq-mobile-search";search.textContent="⌕";search.setAttribute("aria-label","فتح البحث");
- search.addEventListener("click",()=>{const input=document.getElementById("global-search-input");input?.focus();document.getElementById("global-search")?.scrollIntoView({behavior:"smooth",block:"start"});});
- const burger=document.createElement("button");burger.type="button";burger.className="rwaq-menu-toggle";burger.textContent="☰";burger.setAttribute("aria-label","فتح القائمة");burger.setAttribute("aria-expanded","false");
- burger.addEventListener("click",()=>{const open=header.classList.toggle("rwaq-menu-open");burger.setAttribute("aria-expanded",String(open));burger.textContent=open?"×":"☰";burger.setAttribute("aria-label",open?"إغلاق القائمة":"فتح القائمة");});
- const copy=document.createElement("button");copy.type="button";copy.className="rwaq-copy-page";copy.textContent="🔗 نسخ رابط الصفحة";
- copy.addEventListener("click",async()=>{try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);}else{const f=document.createElement("textarea");f.value=location.href;f.style.position="fixed";f.style.opacity="0";document.body.append(f);f.select();const ok=document.execCommand("copy");f.remove();if(!ok)throw Error("copy failed");}copy.textContent="✓ تم نسخ الرابط";}catch(e){copy.textContent="تعذر النسخ";}setTimeout(()=>copy.textContent="🔗 نسخ رابط الصفحة",2200);});
- bar.append(brand,search,bell,burger);
- controls.append(theme,copy,account);
- if(contact){contact.className="rwaq-header-contact";menu.append(nav,contact,controls);}
- else menu.append(nav,controls);
- oldActions.remove();
- header.replaceChildren(bar,menu);
- document.addEventListener("click",e=>{if(header.classList.contains("rwaq-menu-open")&&!header.contains(e.target)){header.classList.remove("rwaq-menu-open");burger.setAttribute("aria-expanded","false");burger.textContent="☰";}});
- nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{header.classList.remove("rwaq-menu-open");burger.setAttribute("aria-expanded","false");burger.textContent="☰";}));
- if(contact)contact.addEventListener("click",()=>{header.classList.remove("rwaq-menu-open");burger.setAttribute("aria-expanded","false");burger.textContent="☰";});
-})();
-</script>
+
 </body>
 </html>
