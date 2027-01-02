@@ -22,6 +22,25 @@ module.exports=async function handler(req,res){
   const sa=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
   const token=await accessToken(sa);
   const base="https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/notificationHistory";
+  const debug=String(req.query&&req.query.debug||"")==="1";
+  if(debug){
+   const auth=String(req.headers.authorization||"");
+   if(!auth.startsWith("Bearer ")){res.status(401).json({error:"يلزم تسجيل دخول المالك لفحص قائمة الإشعارات."});return;}
+   const verify=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyC-vcmyQn-dH_NfdCMI-3-_NRM2-Ab3-eO4",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:auth.slice(7)})});
+   const identity=await verify.json().catch(()=>({})),account=identity.users&&identity.users[0];
+   if(!verify.ok||!account||String(account.email||"").toLowerCase()!=="abdobiltagy99@gmail.com"||account.emailVerified!==true){res.status(403).json({error:"فحص قائمة الإشعارات متاح للمالك الموثّق فقط."});return;}
+   const targetId=String(req.query&&req.query.id||"").trim();
+   const queryUrl="https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents:runQuery";
+   const queryResponse=await fetch(queryUrl,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"notificationHistory"}],orderBy:[{field:{fieldPath:"createdAt"},direction:"DESCENDING"}],limit:100}})});
+   const queryData=await queryResponse.json().catch(()=>({}));
+   if(!queryResponse.ok)throw new Error("فشل استعلام قائمة الجرس (HTTP "+queryResponse.status+").");
+   const rows=(Array.isArray(queryData)?queryData:[]).filter(row=>row.document).map(row=>{
+    const d=row.document,f=d.fields||{},id=(d.name||"").split("/").pop();
+    return {id,createdAt:f.createdAt&&(f.createdAt.timestampValue||f.createdAt.stringValue)||d.createTime||null,hasTitle:!!(f.title&&f.title.stringValue),hasBody:!!(f.body&&f.body.stringValue),createdAtType:f.createdAt?Object.keys(f.createdAt)[0]:"missing"};
+   });
+   res.status(200).json({debug:true,rawCount:rows.length,targetId,targetFound:!!targetId&&rows.some(row=>row.id===targetId),rows});
+   return;
+  }
   const requestedId=String(req.query&&req.query.id||"").trim();
   if(requestedId){
    if(!/^[0-9a-f-]{36}$/i.test(requestedId)){res.status(400).json({error:"معرّف الإشعار غير صالح."});return;}
